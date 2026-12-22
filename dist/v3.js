@@ -1,60 +1,97 @@
-// The learning hub is isolated from patient assessment, storage and calculators.
+// The learning area is isolated from patient assessment, storage and calculators.
 const learnV3=(()=>{
- const topics=dengueLessons,groups=[...new Set(topics.map(t=>t.group))];
- let returnFrom=null,active=null,query='',filter='All',locationY=0,returnY=0;
- const completed=new Set(),answers=new Map();
- const clean=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const label=(i)=>guides.link(i).replace('onclick="guides.show('+i+')"','onclick="learnV3.guide('+i+')"');
- function dialog(){return $('learnV3')}
- function head(title,back){return '<div class="v3-learn-head"><button type="button" onclick="learnV3.'+back+'()">‹ Back</button><h2>'+title+'</h2></div>'}
- function show(){if(!dialog().open)dialog().showModal()}
- function count(){return completed.size+' of '+topics.length+' complete this session'}
+ const topics=dengueLessons,groups=[...new Set(topics.map(t=>t.group))]
+ const views=[['lessons','Lessons'],['guides','Visual guides'],['cases','Case questions']]
+ let returnFrom=null,view='lessons',active=null,caseAt=0,query='',filter='All',listY=0,readY=0
+ const completed=new Set(),answers=new Map()
+ const clean=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+ const wide=()=>matchMedia('(min-width:1024px)').matches
+ const dialog=()=>$('learnV3')
+ const guideName=i=>guides.link(i).replace(/<[^>]+>|▧|&nbsp;/g,'').trim().replace(/ guide$/,'')
+ const guideLink=i=>'<button type="button" class="guideLink" onclick="learnV3.guide('+i+')">'+guideName(i)+'</button>'
+ // On a phone the page scrolls; on a workstation the lesson list and the reader scroll separately.
+ const scroller=part=>wide()?dialog().querySelector(part==='list'?'.learnList':'.learnRead'):dialog()
+ function remember(){const l=scroller('list'),r=scroller('read');if(wide()){listY=l?.scrollTop||0;readY=r?.scrollTop||0}else if(active===null)listY=dialog().scrollTop;else readY=dialog().scrollTop}
  function open(restore=false){
-  active=null;const el=dialog();
-  if(!restore){query='';filter='All';locationY=0}
-  el.innerHTML=head('Learn dengue','close')+'<div class="learn-index-layout"><div class="learn-index-tools">'+
-   '<div class="v3-learn-hero"><h3>Learn dengue.</h3><p>Adult clinical learning</p></div>'+
-   '<div class="learn-progress"><div><strong>Clinical curriculum</strong><span>'+count()+'</span></div><progress value="'+completed.size+'" max="'+topics.length+'" aria-label="Lessons completed"></progress><small>Progress is for this session only.</small></div>'+
-   '<label class="learn-search"><span>Find a topic, e.g. HLH, HCT, pregnancy</span><input type="search" id="learnSearch" placeholder="Search lessons" autocomplete="off"></label>'+
-   '<div id="learnFilters" class="learn-filters" aria-label="Lesson topics"></div></div><div class="learn-index-content"><div id="learnResults" aria-live="polite"></div>'+
-   '<section class="learn-library"><h3>Visual reference library</h3><p>Practice bedside interpretation with 21 illustrated guides.</p><button class="learn-primary" onclick="learnV3.trajectory()">Explore the disease trajectory ↗</button><details><summary>All 21 visual guides</summary><div class="v3-all-guides">'+Array.from({length:21},(_,i)=>label(i)).join('')+'</div></details></section>'+
-   '<p class="learn-note">Original teaching summaries based on the Malaysian adult dengue CPG, 4th edition (2026). MaHTAS, Ministry of Health Malaysia. Adult clinical preview; use alongside the full guideline and local protocols.</p></div></div>';
-  el.querySelector('#learnSearch').value=query;
-  el.querySelector('#learnSearch').addEventListener('input',e=>{query=e.currentTarget.value;renderIndex()});
-  renderIndex();show();el.scrollTop=restore?locationY:0;el.querySelector('button').focus({preventScroll:true});
+  if(!restore){view='lessons';active=null;query='';filter='All';listY=readY=0}
+  draw();if(!dialog().open)dialog().showModal()
+  place(restore)
+ }
+ function place(restore){
+  const l=scroller('list'),r=scroller('read')
+  if(wide()){if(l)l.scrollTop=listY;if(r)r.scrollTop=restore?readY:0}
+  else dialog().scrollTop=active===null?(view==='lessons'?listY:restore?readY:0):restore?readY:0
+ }
+ function draw(){
+  const reading=view==='lessons'&&active!==null
+  dialog().innerHTML='<div class="learnHead'+(reading?' reading':'')+'"><button type="button" class="learnBack" onclick="learnV3.'+(reading?'index':'close')+'()">‹ '+(reading?'All lessons':'Back')+'</button><h2 tabindex="-1">Learn dengue</h2><div class="learnTabs" role="group" aria-label="Learning sections">'+views.map(([k,s])=>'<button type="button" aria-pressed="'+(k===view)+'" onclick="learnV3.show(\''+k+'\')">'+s+'</button>').join('')+'<button type="button" onclick="learnV3.trajectory()">Disease trajectory</button></div><button type="button" class="learnDone" onclick="learnV3.close()">Done</button></div>'+
+   (view==='lessons'?'<div class="learnBody'+(reading?' reading':'')+'"><div class="learnList">'+listTools()+'<div id="learnResults" aria-live="polite"></div></div><div class="learnRead">'+(reading?lesson(active):overview())+'</div></div>':view==='guides'?guidePage():casePage())
+  if(view==='lessons'){
+   const s=$('learnSearch');s.value=query
+   s.addEventListener('input',e=>{query=e.currentTarget.value;renderIndex()})
+   renderIndex()
+  }
+  if(reading)renderQuiz(active)
+  if(view==='cases')renderQuiz(caseAt)
+ }
+ function listTools(){
+  return '<label class="learnSearch">Find a topic<input type="search" id="learnSearch" placeholder="HLH, HCT, pregnancy" autocomplete="off"></label><div id="learnFilters" class="learnFilters" role="group" aria-label="Lesson topics"></div>'
+ }
+ const progress=()=>'<div class="learnProgress"><span>'+completed.size+' of '+topics.length+' lessons complete this session</span><progress value="'+completed.size+'" max="'+topics.length+'" aria-label="Lessons completed"></progress></div>'
+ const note='<p class="learnNote">Original teaching summaries based on the Malaysian adult dengue CPG, 4th edition (2026). MaHTAS, Ministry of Health Malaysia. Adult clinical preview; use alongside the full guideline and local protocols.</p>'
+ function overview(){
+  const next=topics.findIndex((_,i)=>!completed.has(i))
+  return '<div class="learnOverview"><div class="learnArt" role="img" aria-label="Illustrated mosquito, the learning mascot"></div><h3>'+topics.length+' adult dengue lessons</h3><p>Each has short sections, one fictional case question and links to the guideline pages it summarises.</p>'+progress()+
+   (next>=0?'<button type="button" class="primary" onclick="learnV3.topic('+next+')">'+(completed.size?'Continue: ':'Start: ')+topics[next].title+'</button>':'<p><b>All lessons complete for this session.</b></p>')+note+'</div>'
  }
  function renderIndex(){
-  const matched=topics.map((t,i)=>({t,i})).filter(({t})=>(filter==='All'||filter===t.group)&&(!query.trim()||[t.title,t.intro,t.group,t.sections.flat().join(' '),t.take,t.q].join(' ').toLowerCase().includes(query.trim().toLowerCase())));
-  $('learnFilters').innerHTML=['All',...groups].map((g,i)=>'<button type="button" aria-pressed="'+(filter===g)+'" onclick="learnV3.setFilter('+i+')">'+g+'</button>').join('');
-  $('learnResults').innerHTML=(query.trim()||filter!=='All'?'<p class="learn-match">'+matched.length+' matching '+(matched.length===1?'lesson':'lessons')+'</p>':'')+
-  (matched.length?groups.map(g=>{const rows=matched.filter(({t})=>t.group===g);return rows.length?'<section class="learn-group"><h3>'+g+'</h3><div class="v3-learn-path">'+rows.map(({t,i})=>'<button type="button" class="v3-lesson" onclick="learnV3.topic('+i+')"><img loading="lazy" src="'+t.art+'" alt=""><span><strong>'+t.title+'</strong><small>'+t.intro+'</small></span><b class="lesson-mark" aria-label="'+(completed.has(i)?'Completed':'Open lesson')+'">'+(completed.has(i)?'✓':'›')+'</b></button>').join('')+'</div></section>':''}).join(''):'<div class="learn-empty"><strong>No matching lessons</strong><p>Try another term or select All topics.</p><button onclick="learnV3.resetSearch()">Clear search</button></div>');
+  const q=query.trim().toLowerCase()
+  const matched=topics.map((t,i)=>({t,i})).filter(({t})=>(filter==='All'||filter===t.group)&&(!q||[t.title,t.intro,t.group,t.sections.flat().join(' '),t.take,t.q].join(' ').toLowerCase().includes(q)))
+  $('learnFilters').innerHTML=['All',...groups].map((g,i)=>'<button type="button" aria-pressed="'+(filter===g)+'" onclick="learnV3.setFilter('+i+')">'+g+'</button>').join('')
+  $('learnResults').innerHTML=(q||filter!=='All'?'<p class="learnMatch">'+matched.length+' matching '+(matched.length===1?'lesson':'lessons')+'</p>':'')+
+   (matched.length?groups.map(g=>{const rows=matched.filter(({t})=>t.group===g);return rows.length?'<section><h3>'+g+'</h3>'+rows.map(({t,i})=>'<button type="button" class="lessonRow" onclick="learnV3.topic('+i+')"'+(active===i?' aria-current="true"':'')+'><span>'+t.title+'<small>'+t.intro+'</small></span>'+(completed.has(i)?'<b>Done</b>':'')+'</button>').join('')+'</section>':''}).join(''):'<div class="learnEmpty"><strong>No matching lessons</strong><p>Try another term or select All topics.</p><button type="button" onclick="learnV3.resetSearch()">Clear search</button></div>')
+ }
+ const quiz='<p class="learnExample">Fictional teaching case</p>'
+ function lesson(i){
+  const t=topics[i]
+  return '<article class="learnArticle"><header><p>'+t.group+'</p><h3 tabindex="-1" id="lessonTitle">'+t.title+'</h3><p>'+t.intro+'</p></header>'+
+   '<div class="learnText">'+t.sections.map(([title,body])=>'<section><h4>'+title+'</h4><p>'+body+'</p></section>').join('')+'<div class="learnTake"><h4>Clinical takeaway</h4><p>'+t.take+'</p></div></div>'+
+   '<div class="learnAside"><section class="learnPractice"><h4>Apply it</h4>'+quiz+'<p class="learnCase">'+t.q+'</p><div id="learnOptions"></div><div id="learnFeedback" aria-live="polite"></div></section>'+
+   '<section><h4>See it</h4><div class="guideLinks">'+(t.trajectory?'<button type="button" class="guideLink" onclick="learnV3.trajectory()">Animated disease trajectory</button>':'')+t.guides.map(guideLink).join('')+'</div></section>'+
+   '<section><h4>Read the guideline</h4><p>Malaysia · Management of Dengue in Adults (4th ed., 2026), printed pp. '+t.pp+'. MaHTAS, Ministry of Health Malaysia.</p><a target="_blank" rel="noopener" href="./cpg-2026.pdf#page='+(t.pdf+1)+'">Open related CPG pages ↗</a><p><small>The full PDF is available offline once saved through Clinical sources.</small></p></section></div>'+
+   '<div class="learnNext"><button type="button" onclick="learnV3.index()">All lessons</button>'+(i+1<topics.length?'<button type="button" class="primary" onclick="learnV3.topic('+(i+1)+')">Next: '+topics[i+1].title+'</button>':'<button type="button" class="primary" onclick="learnV3.index()">Finish</button>')+'</div></article>'
+ }
+ function guidePage(){
+  const set=(title,from,to)=>'<section><h3>'+title+'</h3><div class="guideGrid">'+Array.from({length:to-from},(_,i)=>guideLink(from+i)).join('')+'</div></section>'
+  return '<div class="learnPage"><p>21 illustrated guides for bedside interpretation. All values are teaching examples.</p>'+set('Reading a measurement',0,13)+set('Reading a trend',13,21)+note+'</div>'
+ }
+ function casePage(){
+  const t=topics[caseAt]
+  return '<div class="learnPage learnCases">'+progress()+'<div class="caseNav"><button type="button" onclick="learnV3.caseGo('+((caseAt+topics.length-1)%topics.length)+')">‹ Previous</button><span>Case '+(caseAt+1)+' of '+topics.length+'</span><button type="button" onclick="learnV3.caseGo('+((caseAt+1)%topics.length)+')">Next ›</button></div><section class="learnPractice"><p class="learnExample">'+t.group+'. Fictional teaching case</p><p class="learnCase" tabindex="-1" id="caseText">'+t.q+'</p><div id="learnOptions"></div><div id="learnFeedback" aria-live="polite"></div><button type="button" class="guideLink" onclick="learnV3.topic('+caseAt+')">Read the lesson: '+t.title+'</button></section></div>'
+ }
+ function renderQuiz(i){
+  const t=topics[i],picked=answers.get(i)
+  $('learnOptions').innerHTML=t.options.map((s,j)=>'<button type="button" class="learnAnswer'+(picked!==undefined&&j===t.correct?' right':picked===j?' wrong':'')+'" aria-pressed="'+(picked===j)+'" onclick="learnV3.answer('+j+')"><span>'+clean(s)+'</span>'+(picked!==undefined&&j===t.correct?'<b>Correct</b>':picked===j?'<b>Your answer</b>':'')+'</button>').join('')
+  $('learnFeedback').innerHTML=picked===undefined?'':'<div class="learnFeedback"><strong>'+(picked===t.correct?'Correct. Lesson complete.':'Not quite. Review the reasoning and try again.')+'</strong><p>'+t.why+'</p></div>'
+ }
+ function answer(j){
+  const i=view==='cases'?caseAt:active
+  if(i===null||!Number.isInteger(j)||j<0||j>=topics[i].options.length)return
+  answers.set(i,j);if(j===topics[i].correct)completed.add(i)
+  renderQuiz(i);if(view==='lessons')renderIndex()
+  const bar=dialog().querySelector('.learnProgress');if(bar)bar.outerHTML=progress()
+  $('learnOptions').children[j].focus({preventScroll:true})
  }
  function setFilter(i){filter=['All',...groups][i]||'All';renderIndex()}
  function resetSearch(){query='';filter='All';$('learnSearch').value='';renderIndex()}
  function close(){if(dialog().open)dialog().close()}
- function index(){open(true)}
- function topic(i,restore=false){
-  const t=topics[i];if(!t)return;
-  const el=dialog();if(active===null&&!restore)locationY=el.scrollTop;active=i;
-  el.innerHTML=head('Clinical lesson','index')+
-   '<article class="learn-article"><div class="learn-article-hero" style="background-image:linear-gradient(90deg,#391223e8,#39122377),url('+t.art+')"><small>'+t.group+'</small><h3>'+t.title+'</h3><p>'+t.intro+'</p></div>'+
-   '<div class="learn-reading">'+t.sections.map(([title,body])=>'<section><h4>'+title+'</h4><p>'+body+'</p></section>').join('')+'</div>'+
-   '<div class="learn-take"><strong>Clinical takeaway</strong><p>'+t.take+'</p></div>'+
-   '<section class="learn-practice"><h3>Apply what you learned</h3><p class="learn-example">Fictional teaching case</p><p class="learn-case">'+t.q+'</p><div id="learnOptions" class="learn-options"></div><div id="learnFeedback" aria-live="polite"></div></section>'+
-   '<section class="learn-related"><h3>Visualise the concept</h3>'+(t.trajectory?'<button class="learn-primary" onclick="learnV3.trajectory()">Explore animated trajectory ↗</button>':'')+'<div class="v3-all-guides">'+t.guides.map(label).join('')+'</div></section>'+
-   '<section class="learn-source"><h3>Read the guideline</h3><p>Malaysia · Management of Dengue in Adults (4th ed., 2026), printed pp. '+t.pp+'. MaHTAS, Ministry of Health Malaysia.</p><a class="learn-primary" target="_blank" rel="noopener" href="./cpg-2026.pdf#page='+(t.pdf+1)+'">Open related CPG pages ↗</a><small>The full PDF is available offline once saved through Clinical sources.</small></section>'+
-   '<div class="learn-next"><button type="button" onclick="learnV3.index()">All lessons</button>'+(i+1<topics.length?'<button class="learn-primary" type="button" onclick="learnV3.topic('+(i+1)+')">Next lesson ›</button>':'<button class="learn-primary" onclick="learnV3.index()">Finish ›</button>')+'</div></article>';
-  renderQuiz();show();el.scrollTop=restore?returnY:0;el.querySelector('button').focus({preventScroll:true});
- }
- function renderQuiz(){
-  const t=topics[active],picked=answers.get(active);
-  $('learnOptions').innerHTML=t.options.map((s,i)=>'<button type="button" class="learn-answer'+(picked===i?' chosen':'')+(picked!==undefined&&i===t.correct?' right':'')+'" aria-pressed="'+(picked===i)+'" onclick="learnV3.answer('+i+')">'+clean(s)+(picked!==undefined&&i===t.correct?'<b aria-label="Correct answer">✓</b>':'')+'</button>').join('');
-  $('learnFeedback').innerHTML=picked===undefined?'':'<div class="learn-feedback '+(picked===t.correct?'correct':'retry')+'"><strong>'+(picked===t.correct?'Correct. Lesson complete.':'Not quite. Review the reasoning and try again.')+'</strong><p>'+t.why+'</p></div>';
- }
- function answer(i){if(active===null||!Number.isInteger(i)||i<0||i>=topics[active].options.length)return;answers.set(active,i);if(i===topics[active].correct)completed.add(active);renderQuiz();$('learnOptions').children[i].focus({preventScroll:true})}
- function leaveTo(id,showOther){returnY=dialog().scrollTop;if(active===null)locationY=returnY;returnFrom=id;close();showOther()}
+ function show(k){remember();view=k;active=null;draw();place(false);dialog().querySelector('.learnTabs [aria-pressed=true]').focus({preventScroll:true})}
+ function index(){remember();active=null;view='lessons';draw();place(false);dialog().querySelector('h2').focus({preventScroll:true})}
+ function topic(i){if(!topics[i])return;if(dialog().open)remember();view='lessons';active=i;draw();if(!dialog().open)dialog().showModal();place(false);$('lessonTitle').focus({preventScroll:true})}
+ function caseGo(i){if(!topics[i])return;caseAt=i;draw();place(false);$('caseText').focus({preventScroll:true})}
+ function leaveTo(id,other){remember();returnFrom=id;close();other()}
  function guide(i){leaveTo('lesson',()=>guides.show(i))}
  function trajectory(){leaveTo('roundPanel',()=>roundUI.open(3))}
- document.addEventListener('close',e=>{if(e.target.id===returnFrom){returnFrom=null;const i=active;i===null?open(true):topic(i,true)}},true)
- return {open,close,index,topic,answer,guide,trajectory,setFilter,resetSearch}
+ document.addEventListener('close',e=>{if(e.target.id===returnFrom){returnFrom=null;open(true)}},true)
+ return {open,close,index,show,topic,caseGo,answer,guide,trajectory,setFilter,resetSearch,forget:()=>{returnFrom=null}}
 })()

@@ -1,0 +1,164 @@
+// Browser checks for the v4 interface. Needs Playwright with Chromium (development only; the app has no dependencies).
+// node ux/ux-check.cjs [path-to-original-dist]   The optional path enables the old-versus-new clinical text comparison.
+const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert/strict')
+const T={js:'text/javascript',css:'text/css',html:'text/html',svg:'image/svg+xml',webp:'image/webp',png:'image/png',pdf:'application/pdf',webmanifest:'application/json'}
+let failed=0
+const step=async(name,fn)=>{try{const r=await fn();console.log('PASS',name,r?'· '+r:'')}catch(e){failed++;console.log('FAIL',name,'·',e.message.split('\n').slice(0,6).join(' | '))}}
+function serve(dir){const s={dir};s.srv=http.createServer((q,r)=>{const u=q.url.split('?')[0],f=path.join(s.dir,u==='/'?'index.html':u);if(!fs.existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('Content-Type',T[f.split('.').pop()]||'');fs.createReadStream(f).pipe(r)});return new Promise(ok=>s.srv.listen(0,()=>{s.url='http://localhost:'+s.srv.address().port+'/';ok(s)}))}
+const screens={
+ home:'0',question:'shell33.start(2)',mechanisms:'shell33.start(3)',hctQuestion:'shell33.start(2);answer(2);answer(1)',result:'shell33.start(2);answer(0)',bleeding:'shell33.start(4);answer(0)',hlhResult:'shell33.start(5);answer(4);answer(0)',b2:'shell33.start(0);answer(0);answer(0);answer(1)',
+ fluid:'tool(1)',hct:'tool(2)',urine:'tool(3)',hlh:'tool(4)',icu:'tool(6)',discharge:'tool(5)',assessment:'openTab(0,false)',icuFull:'openTab(6,false)',fluidFull:'openTab(1,false)',blood:"tool(7);bloodPick('btReason',0)",bloodCalc:"tool(7);bloodPick('btPage',1);bloodPick('btProduct',0)",
+ tools:'libraryOpen()',schedule:'roundsGuide.show(0)',meds:'meds.open()',medCard:'meds.open();meds.card(3)',dexa:'meds.open();meds.card(8)',learn:'learnV3.open()',lesson:'learnV3.open();learnV3.topic(1)',cases:"learnV3.open();learnV3.show('cases')",guides:"learnV3.open();learnV3.show('guides')",guide:'guides.show(3)',trajectory:'roundUI.open(3)',round:'roundUI.open(0)',missing:'roundUI.open(1)',guided:'walkOpen(0)',guidedStep:'walkOpen(6,0)',sources:"showInfo('sourcesApp')",about:"showInfo('aboutApp')",more:'shell33.more()',weight:'editWeight()'}
+;(async()=>{
+ const now=await serve(path.join(__dirname,'../dist')),b=await chromium.launch(),errors=[]
+ const open=async(opt={},url=now.url)=>{const c=await b.newContext({viewport:{width:1366,height:768},serviceWorkers:'block',...opt}),p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());await p.goto(url);return p}
+ // Layout, size and contrast on every screen at every required width, plus 200% zoom equivalents.
+ for(const [w,h] of [[320,640],[360,740],[390,844],[683,384],[768,1024],[1024,768],[1366,768],[1920,1080]])await step('layout '+w+'x'+h+', '+Object.keys(screens).length+' screens',async()=>{
+  const bad=[]
+  const p=await open({viewport:{width:w,height:h},hasTouch:w<1024})
+  for(const [name,js] of Object.entries(screens)){
+   await p.goto(now.url);await p.evaluate(js);await p.waitForTimeout(40)
+   const r=await p.evaluate(()=>{
+    const out=[],scope=[...document.querySelectorAll('dialog:modal')].at(-1)||document.body
+    if(document.documentElement.scrollWidth>innerWidth+1)out.push('page overflows to '+document.documentElement.scrollWidth)
+    for(const d of document.querySelectorAll('dialog[open]'))if(d.scrollWidth>d.clientWidth+1)out.push(d.id+' overflows by '+(d.scrollWidth-d.clientWidth))
+    const lum=c=>{const [r,g,b]=c.map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b}
+    const cv=document.createElement('canvas').getContext('2d',{willReadFrequently:true})
+    const rgb=s=>{cv.clearRect(0,0,1,1);cv.fillStyle=s;cv.fillRect(0,0,1,1);const d=cv.getImageData(0,0,1,1).data;return [d[0],d[1],d[2],d[3]/255]}
+    const tw=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT),seen=new Set()
+    while(tw.nextNode()){
+     const e=tw.currentNode.parentElement
+     if(!tw.currentNode.data.trim()||seen.has(e)||e.closest('[inert],svg,option,script,style,#sheet33:not([open]),[hidden]')||!e.checkVisibility({visibilityProperty:true}))continue
+     seen.add(e);const box=e.getBoundingClientRect();if(!box.width||box.height<2)continue
+     const cs=getComputedStyle(e);if(cs.clipPath!=='none'||e.closest('h2')&&getComputedStyle(e.closest('h2')).clipPath!=='none')continue
+     let bg=[255,255,255,1];const chain=[];for(let x=e;x;x=x.parentElement)chain.unshift(rgb(getComputedStyle(x).backgroundColor))
+     for(const c of chain)bg=bg.map((v,i)=>i<3?v*(1-c[3])+c[i]*c[3]:1)
+     const f=rgb(cs.color),a=lum(f.slice(0,3)),z=lum(bg.slice(0,3)),ratio=(Math.max(a,z)+.05)/(Math.min(a,z)+.05)
+     const big=parseFloat(cs.fontSize)>=24||parseFloat(cs.fontSize)>=18.66&&+cs.fontWeight>=700
+     if(ratio<(big?3:4.5))out.push('contrast '+ratio.toFixed(2)+' "'+e.textContent.trim().slice(0,24)+'"')
+     if(parseFloat(cs.fontSize)<12.9&&innerWidth>=360)out.push('small text '+cs.fontSize+' "'+e.textContent.trim().slice(0,24)+'"')
+    }
+    if(innerWidth<1024)for(const e of scope.querySelectorAll('button,input:not([type=radio],[type=range]),select')){
+     if(e.closest('[inert]')||!e.checkVisibility())continue
+     const x=e.getBoundingClientRect();if(x.width&&(x.height<38||x.width<38))out.push('target '+Math.round(x.width)+'x'+Math.round(x.height)+' "'+e.textContent.trim().slice(0,20)+'"')
+     if(!e.textContent.trim()&&!e.getAttribute('aria-label')&&!e.labels?.length&&!e.getAttribute('aria-labelledby'))out.push('unnamed '+e.tagName+' '+e.id)
+    }
+    return [...new Set(out)].slice(0,6)
+   })
+   if(r.length)bad.push(name+': '+r.join('; '))
+  }
+  await p.context().close();assert.equal(bad.length,0,bad.join(' || '))
+ })
+ await step('workstation rail: every entry opens one pane and keeps the rail live',async()=>{
+  const p=await open(),keys=await p.$$eval('#rail [data-key]',a=>a.map(x=>x.dataset.key))
+  for(const k of [...keys,...keys.slice().reverse()]){
+   await p.click('#rail [data-key="'+k+'"]');await p.waitForTimeout(30)
+   const s=await p.evaluate(()=>({cur:document.querySelector('#rail [aria-current]')?.dataset.key,n:document.querySelectorAll('dialog[open]').length,modal:!!document.querySelector('dialog:modal')}))
+   assert.equal(s.cur,k);assert(s.n<=1&&!s.modal,k+' '+JSON.stringify(s))
+  }
+  await p.context().close();return keys.length+' entries, both directions'
+ })
+ await step('keyboard: skip link, arrows, Enter, Escape, search shortcut, focus return',async()=>{
+  const p=await open()
+  await p.evaluate('shell33.start(2)');await p.keyboard.press('ArrowDown');await p.keyboard.press('ArrowDown')
+  assert.match(await p.evaluate('document.activeElement.textContent'),/First bolus underway/)
+  assert.equal(await p.evaluate('current'),'dStage');await p.keyboard.press('Enter');assert.equal(await p.evaluate('current'),'@dMonitor')
+  await p.keyboard.press('/');assert.equal(await p.evaluate('document.activeElement.id'),'look')
+  await p.keyboard.type('noradrenaline');await p.keyboard.press('Escape');assert.equal(await p.evaluate("$('library').open"),false)
+  await p.focus('#rail [data-key=medPanel]');await p.keyboard.press('Enter');assert(await p.evaluate("$('medPanel').open&&$('companion').inert"))
+  await p.keyboard.press('Escape');assert(await p.evaluate("!$('medPanel').open&&!$('companion').inert"))
+  assert.equal(await p.evaluate('document.activeElement.dataset.key'),'medPanel')
+  await p.evaluate('shell33.home()');await p.focus('#rail [data-key=walk0]');await p.keyboard.press('Enter');await p.keyboard.press('Escape');assert.equal(await p.evaluate("$('walk').open"),false);await p.evaluate('shell33.home()')
+  const outline=await p.evaluate(()=>{const e=document.querySelector('#welcome .primary33');e.focus({focusVisible:true});return getComputedStyle(e).outlineStyle+getComputedStyle(e).outlineWidth});assert.equal(outline,'solid3px')
+  await p.context().close()
+ })
+ await step('mobile bedside path: weight, dose, calculator, resume, reassess, new patient',async()=>{
+  const p=await open({viewport:{width:390,height:844},hasTouch:true})
+  await p.click('text=Decompensated shock');await p.click('text=Not started')
+  await p.fill('[data-weight44=kg]','60');await p.fill('[data-weight44=height]','165')
+  assert.match(await p.innerText('.dose'),/1200 mL · 15–30 min/)
+  assert.match(await p.innerText('#weight33'),/Actual 60 kg/)
+  await p.click('#appFoot >> text=Tools');await p.click('#matches >> text=HCT change');await p.fill('#base','40');await p.fill('#cur','48')
+  assert.match(await p.innerText('#shortResult'),/8[\s\S]*20/)
+  await p.click('#appFoot >> text=Home');assert(await p.isVisible('text=Reassess patient'));await p.click('text=View previous result')
+  assert.match(await p.innerText('.dose'),/1200 mL/)
+  await p.click('#appFoot >> text=Home');await p.click('#appFoot >> text=More')
+  await Promise.all([p.waitForNavigation(),p.click('#moreList >> text=New patient')]);assert.equal(await p.evaluate("v.kg===undefined&&current==='start'&&!v.base"),true)
+  await p.context().close()
+ })
+ await step('patient pane mirrors entered values and never keeps them after reload',async()=>{
+  const p=await open();await p.click('#casePane >> text=Set weight');await p.fill('#kg','95');await p.fill('#height','165');await p.click('#sexChoices >> text=Female')
+  await p.click('#fluidBasisChoices >> text=Adjusted');await p.click('#urineBasisChoices >> text=Actual');await p.click('#apply')
+  const t=await p.innerText('#casePane'),want=await p.evaluate("v.fb+' '+fmt(v.dose,2)");assert(t.includes(want)&&t.includes('Actual 95 kg'),t)
+  assert.equal(await p.evaluate('localStorage.length+sessionStorage.length'),0);await p.reload();assert.match(await p.innerText('#casePane'),/Not entered/)
+  await p.context().close();return want+' kg'
+ })
+ await step('HCT conflict hides treatment and links back to the warning',async()=>{
+  const p=await open({viewport:{width:390,height:844}});await p.evaluate('shell33.start(2);answer(2);answer(1);answer(0)')
+  const f=p.locator('.panel41 input');await f.nth(0).fill('40');await f.nth(1).fill('32')
+  assert(!await p.isVisible('#routeTreatment44'));assert(await p.isVisible('.guardJump'));await p.click('.guardJump');assert(await p.evaluate("document.activeElement.closest('#routeGuard44')!==null"))
+  await f.nth(1).fill('48');assert(await p.isVisible('#routeTreatment44'));assert(!await p.isVisible('.guardJump'));await p.context().close()
+ })
+ await step('paediatric guard holds in the medication index',async()=>{
+  const p=await open();await p.evaluate("v.age='9'");await p.click('#rail [data-key=medPanel]');assert(!await p.isVisible('#medIndex'));assert.match(await p.innerText('#medPanel'),/Adult references only/);await p.context().close()
+ })
+ await step('Learn: 19 lessons, search, filters, cases, 21 guides, return from guide',async()=>{
+  for(const width of [390,1366]){
+   const p=await open({viewport:{width,height:800}});await p.evaluate('learnV3.open()');assert.equal(await p.locator('.lessonRow').count(),19)
+   await p.fill('#learnSearch','HLH');const n=await p.locator('.lessonRow').count();assert(n>0&&n<19);await p.evaluate('learnV3.resetSearch()')
+   for(let i=0;i<19;i++){await p.evaluate('learnV3.topic('+i+')');await p.evaluate('learnV3.answer(dengueLessons['+i+'].correct)');assert.match(await p.innerText('#learnFeedback'),/Correct/)}
+   await p.click('.learnAside .guideLink >> nth=0');assert(await p.evaluate("$('lesson').open||$('roundPanel').open"));await p.evaluate("$('lesson').open?$('lesson').close():$('roundPanel').close()");await p.waitForTimeout(60);assert(await p.evaluate("$('learnV3').open&&!!$('lessonTitle')"))
+   await p.evaluate("learnV3.show('cases')");assert.match(await p.innerText('.learnProgress'),/19 of 19/);await p.evaluate("learnV3.show('guides')");assert.equal(await p.locator('.guideGrid .guideLink').count(),21);await p.context().close()
+  }
+ })
+ await step('trajectory: labelled illustrative, pauses, and starts paused with reduced motion',async()=>{
+  const p=await open();assert.match(await p.innerText('#skyHero'),/Not this patient’s data/);const at=()=>p.evaluate("$('skyHero').style.getPropertyValue('--p')")
+  const a=await at();await p.waitForTimeout(300);assert.notEqual(await at(),a);await p.click('#skyHero .hold');const c=await at();await p.waitForTimeout(300);assert.equal(await at(),c)
+  const q=await open({reducedMotion:'reduce'}),d=await q.evaluate("$('skyHero').style.getPropertyValue('--p')");await q.waitForTimeout(300);assert.equal(await q.evaluate("$('skyHero').style.getPropertyValue('--p')"),d);await p.context().close();await q.context().close()
+ })
+ await step('no request leaves the app during a full session',async()=>{
+  const p=await open(),out=[];p.on('request',r=>{if(!r.url().startsWith(now.url))out.push(r.url())})
+  for(const js of Object.values(screens)){await p.evaluate(js);await p.evaluate("document.querySelectorAll('dialog[open]').forEach(d=>d.close())")}
+  assert.deepEqual(out,[]);await p.context().close()
+ })
+ const oldDir=process.argv[2]
+ if(oldDir){
+  const was=await serve(oldDir)
+  await step('clinical text identical to the original build',async()=>{
+   const a=await open({},was.url),n=await open()
+   const crawl=`(()=>{
+    const out={},done=new Set(),norm=s=>s.replace(/\\s+/g,' ').trim()
+    const text=()=>{const c=$('companion').querySelector('.newScreen').cloneNode(true);c.querySelectorAll('.guardJump').forEach(x=>x.remove());return norm(c.textContent)}
+    const setups=[()=>{},()=>{Object.assign(v,{kg:'95',height:'165',sex:'1',ub:'Actual',uw:95,sbp:'84',dbp:'70',hr:'128',ml:'60',hours:'3'});v.fb='Adjusted';v.dose=bodyMass(95,165,1).Adjusted},()=>{Object.assign(v,{base:'40',cur:'30',unit:'0',card:'1',preg:'1',kg:'60',height:'165',fb:'Actual',dose:60});syncHct44()}]
+    let k=0,stack=[],seed=7;const rnd=m=>{seed=(seed*1103515245+12345)%2147483648;return seed%m}
+    window.confirm=()=>true
+    for(let s=0;s<3;s++)for(let run=0;run<420;run++){
+     for(const key of Object.keys(v))if(key!=='time'&&key!=='when')delete v[key];pairs={};older={};former={};restart();setups[s]()
+     answer(run%9);let hops=0
+     while(steps[current]&&hops++<25){out[s+'|'+path.join('>')+'|'+Object.values(answers).join('/')+'|'+current]=text();if(steps[current].multi){markMechanism(rnd(5));markMechanism(rnd(4));if(!picks.length)markMechanism(4);submitMechanisms()}else answer(run<9*9&&hops===1?Math.floor(run/9)%steps[current].choices.length:rnd(steps[current].choices.length))}
+     out[s+'|'+path.join('>')+'|'+Object.values(answers).join('/')+'|'+current]=text()
+    }
+    for(const r of Object.keys(refs)){try{openReference('@'+r);out['ref|'+r]=text()}catch(e){out['ref|'+r]='ERR '+e.message}}
+    reference='';restart()
+    for(const [i,q] of [[0,0],[0,1],[1,0],[1,1],[2,0],[2,1],[3,0],[3,1],[4,1],[5,0],[5,1],[6,0],[6,1],[7,1]]){openTab(i,!!q);out['tool|'+i+q]=norm($('form').textContent+$('result').textContent+$('flags').textContent)}
+    for(let i=0;i<meds.rows.length;i++){meds.card(i);out['med|'+i]=norm($('medPanel').textContent)}
+    $('medPanel').close();return out})()`
+   const [x,y]=[await a.evaluate(crawl),await n.evaluate(crawl)],kx=Object.keys(x)
+   assert.deepEqual(Object.keys(y),kx);const diff=kx.filter(k=>x[k]!==y[k].replaceAll('\u200b',''))
+   assert.equal(diff.length,0,diff.length+' differ, e.g. '+diff.slice(0,2).map(k=>{let i=0;while(x[k][i]===y[k][i])i++;return k+': OLD '+x[k].slice(i-20,i+60)+' NEW '+y[k].slice(i-20,i+60)}).join(' / '))
+   const results=new Set(kx.filter(k=>/\|@/.test(k)).map(k=>k.split('|').at(-1)));await a.context().close();await n.context().close();return kx.length+' states, '+results.size+' result pages, '+kx.filter(k=>k.startsWith('med|')).length+' medication cards'
+  })
+  await step('PWA: installs, works offline, waits politely when updating from the original',async()=>{
+   const sw={dir:oldDir},s=await serve(oldDir),c=await b.newContext({viewport:{width:390,height:844}}),p=await c.newPage();await p.goto(s.url);await p.evaluate('navigator.serviceWorker.ready.then(()=>1)');await p.waitForTimeout(800)
+   await p.reload();s.dir=path.join(__dirname,'../dist');await p.evaluate("navigator.serviceWorker.getRegistration().then(r=>r.update())");await p.waitForTimeout(2500)
+   assert(await p.evaluate("navigator.serviceWorker.getRegistration().then(r=>!!r.waiting)"),'update should wait');assert(!(await p.content()).includes('app.css'),'open client must keep the old shell')
+   await p.close();await new Promise(r=>setTimeout(r,800));const q=await c.newPage();await q.goto(s.url);await q.waitForTimeout(800);if(!(await q.content()).includes('app.css')){await q.reload()}
+   assert((await q.content()).includes('app.css'),'new shell after reopening')
+   const keys=await q.evaluate('caches.keys()');await c.setOffline(true);s.srv.closeAllConnections();s.srv.close();await q.goto(s.url);assert(await q.isVisible('text=What are you managing?'));await q.evaluate('shell33.start(2);answer(0)');assert.match(await q.innerText('.dose'),/20 mL\/kg/);await q.evaluate('learnV3.open()');assert.equal(await q.locator('.lessonRow').count(),19)
+   await c.close();return keys.filter(k=>k.startsWith('dengue-my')).length+' shell cache kept'
+  })
+  was.srv.close()
+ }
+ await step('no script errors anywhere',async()=>assert.deepEqual([...new Set(errors)],[]))
+ await b.close();now.srv.close();console.log(failed?failed+' check(s) failed':'All UX checks passed');process.exitCode=failed?1:0
+})()

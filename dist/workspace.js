@@ -1,0 +1,166 @@
+// Presentation layer only. Reads the existing session state; never writes clinical values.
+const workspace=(()=>{
+ const wide=matchMedia('(min-width:1024px)')
+ const panes=['library','medPanel','learnV3','roundPanel','walk','lesson','sourcesApp']
+ const behind=()=>[document.querySelector('header'),document.querySelector('.focusBar'),$('companion'),document.querySelector('main'),$('casePane'),$('appFoot')]
+ let depth=20,ready=false
+ const item=(key,label,fn)=>'<button type="button" data-key="'+key+'" onclick="workspace.go(()=>'+fn+')">'+label+'</button>'
+ const railGroups=[
+  ['Calculators',[['t1','Fluid maths','tool(1)'],['t2','HCT change','tool(2)'],['t3','Urine output','tool(3)'],['t7','Blood products','tool(7)'],['t4','HLH screen','tool(4)'],['t6','ICU measures','tool(6)'],['medPanel','Medications','meds.open()']]],
+  ['Assess and review',[['walk0','Guided assessment','walkOpen(0)'],['walk6','ICU assessment','walkOpen(6)'],['round0','Consultant round','roundUI.open(0)'],['round1','What am I missing?','roundUI.open(1)'],['t0','Observation record','(leaveFocus(),openTab(0,false))'],['t5','Discharge review','tool(5)']]],
+  ['Reference',[['learnV3','Learn','learnV3.open()'],['round3','Disease trajectory','roundUI.open(3)'],['sourcesApp','CPG and sources',"showInfo('sourcesApp')"]]]]
+ const openPanes=()=>panes.map($).filter(d=>d.open)
+ const docked=()=>openPanes().filter(d=>!d.matches(':modal'))
+
+ function init(){
+  $('rail').innerHTML='<div class="railBrand"><img src="icon.svg" alt="" width="30" height="36"><strong>MY Dengue Companion</strong></div>'+
+   '<button type="button" id="railResume" class="primary" hidden onclick="workspace.go(()=>shell33.resume())">Resume assessment</button>'+
+   '<div class="railTop">'+item('home','Home','shell33.home()')+item('library','Search tools and guides','libraryOpen()')+'</div>'+
+   railGroups.map(([title,list])=>'<h2>'+title+'</h2>'+list.map(x=>item(...x)).join('')).join('')+
+   '<div class="railEnd">'+'<button type="button" onclick="shell33.more()">More</button></div>'
+  // On a workstation these panels sit beside the rail instead of covering the page.
+  for(const id of panes){
+   const d=$(id),modal=d.showModal
+   d.showModal=function(){
+    if(!wide.matches)modal.call(this)
+    else if(!this.open){this.style.zIndex=++depth;this.show()}
+    settle()
+   }
+  }
+  document.addEventListener('close',settle,true)
+  document.addEventListener('keydown',keys)
+  for(const type of ['input','change','click'])document.addEventListener(type,()=>setTimeout(patient,0))
+  new MutationObserver(groupLibrary).observe($('library'),{childList:true,subtree:true})
+  new MutationObserver(markMed).observe($('medPanel'),{childList:true})
+  const pdf=$('sourcesApp');pdf.addEventListener('click',readPdf)
+  const size=()=>{document.body.toggleAttribute('data-wide',wide.matches);settle()}
+  wide.addEventListener('change',size);ready=true;size();render()
+ }
+ function closeAll(){
+  learnV3.forget()
+  for(const d of openPanes())d.id==='walk'?walkClose():d.close()
+ }
+ function go(fn){closeAll();fn();settle()}
+ function settle(){
+  const dock=docked(),on=dock.length>0
+  for(const el of behind())el.inert=on
+  document.body.classList.toggle('docked',on)
+  const med=dock.includes($('medPanel'))
+  if(med&&$('medIndex').hidden)medList()
+  $('medIndex').hidden=!med||tooYoung()
+  document.body.classList.toggle('medDock',!$('medIndex').hidden)
+  $('medIndex').style.zIndex=$('medPanel').style.zIndex
+  mark()
+ }
+ function mark(){
+  const top=openPanes().sort((a,b)=>(+a.style.zIndex)-(+b.style.zIndex)).at(-1)
+  let key=shell33.view()==='tool'?'t'+tab:shell33.view()==='home'?'home':''
+  if(top)key=top.id==='walk'?'walk'+tab:top.id==='roundPanel'?'round'+['Consultant round','What am I missing?','','Disease trajectory'].indexOf(top.querySelector('h2')?.textContent):top.id==='lesson'?'learnV3':top.id
+  for(const b of $('rail').querySelectorAll('[data-key]'))b.dataset.key===key?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')
+ }
+ function render(){
+  if(!ready)return // The protected app draws once before start-up finishes; init() draws again.
+  const v=shell33.view()
+  $('railResume').hidden=current==='start'||v==='home'||v==='question'||v==='review'||v==='result'&&!reference
+  layout();patient();mark()
+ }
+ // Place supporting material beside the question or treatment on wide screens. Order in the page is unchanged.
+ function layout(){
+  const page=$('companion').querySelector('.newScreen')
+  if(!page||page.querySelector(':scope > .lead'))return
+  const kids=[...page.childNodes],actions=page.querySelector(':scope > .resultActions')
+  const treat=kids.find(n=>n.id==='routeTreatment44')
+  const split=treat?kids.indexOf(treat)+1:kids.findIndex(n=>n.classList?.contains('cpgNote'))
+  if(split>0){
+   const lead=document.createElement('div'),side=document.createElement('div')
+   lead.className='lead';side.className='side'
+   kids.forEach((n,i)=>{if(n!==actions)(i<split?lead:side).append(n)})
+   page.prepend(lead);lead.after(side)
+  }
+  // Give the calculated regimen its own block. The conditions above it stay above it.
+  const dose=page.querySelector('[data-dose44]')
+  if(dose){
+   const box=document.createElement('div');box.className='dose'
+   const head=dose.previousElementSibling;head.before(box);box.append(head,dose)
+  }
+  const guard=$('routeGuard44'),hct=$('advice41')
+  if(guard&&hct){
+   const jump=document.createElement('button')
+   jump.type='button';jump.className='guardJump';jump.textContent='Treatment is hidden until HCT is reconciled. Go to the warning'
+   jump.onclick=()=>{guard.scrollIntoView({block:'center'});guard.querySelector('button')?.focus({preventScroll:true})}
+   hct.after(jump)
+   const sync=()=>jump.hidden=!guard.textContent
+   sync();new MutationObserver(sync).observe(guard,{childList:true})
+  }
+ }
+ const tooYoung=()=>v.age!==''&&v.age!=null&&+v.age<18
+ function patient(){
+  const el=$('casePane')
+  if(!ready)return
+  const row=(k,x)=>'<div><dt>'+k+'</dt><dd>'+x+'</dd></div>'
+  const {pp,u,b,c,d}=facts(),num=k=>Number.isFinite(n(k)),read=[]
+  if(num('sbp')&&num('dbp'))read.push(row('BP',fmt(n('sbp'))+'/'+fmt(n('dbp'))+' mmHg'))
+  if(Number.isFinite(pp))read.push(row('Pulse pressure',fmt(pp)+' mmHg'))
+  if(num('hr'))read.push(row('Heart rate',fmt(n('hr'))+' bpm'))
+  if(Number.isFinite(d))read.push(row('HCT',fmt(b)+' to '+fmt(c)+'%'),row('HCT change',fmt(d/b*100)+'% relative'))
+  if(Number.isFinite(u))read.push(row('Urine',fmt(u,2)+' mL/kg/h'))
+  const steps_=path.filter(k=>answers[k])
+  const html='<section><h2>Weight</h2>'+(+v.kg>0?'<dl>'+row('Actual',fmt(+v.kg,2)+' kg')+row('Fluid',v.dose>0?textSafe(v.fb)+' '+fmt(+v.dose,2)+' kg':'Not set')+row('Urine',v.uw>0?textSafe(v.ub||'')+' '+fmt(+v.uw,2)+' kg':'Not set')+'</dl>':'<p>Not entered. Needed for volumes and rates.</p>')+'<button type="button" onclick="editWeight()">'+(+v.kg>0?'Edit weight':'Set weight')+'</button></section>'+
+   '<section><h2>Assessment</h2>'+(steps_.length?'<ol>'+steps_.map(k=>'<li>'+textSafe(steps[k].title)+'<b>'+textSafe(shown(k))+'</b></li>').join('')+'</ol>'+(shell33.done()&&!reviewing?'<button type="button" onclick="workspace.go(()=>reviewAnswers(true))">Edit answers</button>':''):'<p>Not started.</p>')+'</section>'+
+   (read.length?'<section><h2>Entered readings</h2><dl>'+read.join('')+'</dl></section>':'')+
+   '<section class="caseEnd"><button type="button" onclick="shell33.action(5)">New patient</button><p>Kept in this window only. Reloading clears everything.</p></section>'
+  if(el.dataset.html!==html){el.dataset.html=html;el.innerHTML=html}
+ }
+ // Search results arrive as one long list; add headings that match what each entry opens.
+ const kinds=[[/^tool\(|meds\.open/,'Calculators and medications'],[/roundUI\./,'Bedside review'],[/roundsGuide\./,'Monitoring and care guides'],[/openReference/,'Clinical references'],[/guides\.show/,'Visual guides']]
+ function groupLibrary(){
+  const box=$('matches')
+  if(!box||box.querySelector('h3'))return
+  let last=''
+  for(const b of [...box.querySelectorAll(':scope > .choice')]){
+   const kind=kinds.find(([re])=>re.test(b.getAttribute('onclick')))?.[1]
+   if(kind&&kind!==last){const h=document.createElement('h3');h.textContent=kind;b.before(h);last=kind}
+  }
+ }
+ function medList(){
+  $('medIndex').innerHTML='<label>All medications<input type="search" id="medFind" placeholder="Drug, indication or class" autocomplete="off"></label><div id="medRows"></div>'
+  $('medFind').oninput=medRows;medRows()
+ }
+ function medRows(){
+  const q=$('medFind').value.trim(),list=(q?meds.matches(q):[...meds.rows]).sort((a,b)=>a.name.localeCompare(b.name))
+  $('medRows').innerHTML=list.map(r=>'<button type="button" data-med="'+r.id+'" onclick="workspace.med('+r.id+')">'+r.name+'</button>').join('')||'<p>No match in this library.</p>'
+  markMed()
+ }
+ function med(id){tooYoung()?meds.open():meds.card(id)}
+ function markMed(){
+  const name=$('drug33')?.textContent
+  for(const b of $('medIndex').querySelectorAll('[data-med]'))name&&b.textContent===name?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')
+ }
+ // Guideline sections open beside the index when the browser can show PDFs; otherwise the link behaves as before.
+ function readPdf(e){
+  const a=e.target.closest('a.jumpPage,a.pdfOpen')
+  if(!a||!wide.matches||!navigator.pdfViewerEnabled||e.ctrlKey||e.metaKey||e.shiftKey)return
+  e.preventDefault()
+  $('sourcesApp').querySelector('iframe')?.remove()
+  const f=document.createElement('iframe');f.title='Management of Dengue in Adults, 4th edition';f.src=a.getAttribute('href')+(a.hash?'&navpanes=0':'')
+  $('sourcesApp').classList.add('reading');$('sourcesApp').append(f)
+  for(const x of $('sourcesApp').querySelectorAll('.jumpPage,.pdfOpen'))x===a?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current')
+ }
+ function keys(e){
+  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey)return
+  const typing=e.target.closest?.('input,select,textarea')
+  if(e.key==='Escape'&&!document.querySelector('dialog:modal')){
+   const top=docked().sort((a,b)=>(+a.style.zIndex)-(+b.style.zIndex)).at(-1)
+   if(top){e.preventDefault();top.id==='walk'?walkClose():top.close();settle()}
+   return
+  }
+  if(e.key==='/'&&!typing&&wide.matches&&!document.querySelector('dialog:modal')){e.preventDefault();go(()=>libraryOpen());$('look')?.focus();return}
+  // Arrow keys move between answers. Enter still confirms, so a stray key cannot change the pathway.
+  if(!typing&&(e.key==='ArrowDown'||e.key==='ArrowUp')&&document.body.dataset.view==='question'&&!document.querySelector('dialog[open]')){
+   const list=[...$('companion').querySelectorAll('.choice')],at=list.indexOf(document.activeElement)
+   if(at<0&&document.activeElement!==$('companion').querySelector('h1')&&document.activeElement!==document.body)return
+   e.preventDefault();list[Math.max(0,Math.min(list.length-1,at+(e.key==='ArrowDown'?1:-1)))]?.focus()
+  }
+ }
+ return {init,go,render,patient,med}
+})()

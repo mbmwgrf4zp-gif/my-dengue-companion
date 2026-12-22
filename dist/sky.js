@@ -1,5 +1,5 @@
 const sky=(()=>{
-const colours=['#ffb34f','#ff668c','#a6a0ff','#55deff','#ff93df','#ffe684','#57f2c1'],phases=['Febrile','Critical','Reabsorption'],reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const colours=['#b45309','#b3112f','#5b4bb7','#0b7285','#a0307a','#75620a','#1b7a4a'],phases=['Febrile','Critical','Reabsorption'],reduce=matchMedia('(prefers-reduced-motion: reduce)')
 let homePause=reduce.matches,t=.04,last=0,frame,paused=reduce.matches,stamp='',slow=0,zoom=1
 function line(a){
  let d='M0 '+a[0]
@@ -8,35 +8,14 @@ function line(a){
 }
 function svg(i){
  let d=line(roundUI.trend[i][4])
- return '<svg aria-hidden="true" viewBox="0 -1 300 21" preserveAspectRatio="none" style="color:'+colours[i]+'"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="2.4" vector-effect="non-scaling-stroke"/><circle fill="white" r="2"/></svg>'
+ return '<svg aria-hidden="true" viewBox="0 -1 300 21" preserveAspectRatio="none" style="color:'+colours[i]+'"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="2.4" vector-effect="non-scaling-stroke"/><circle fill="currentColor" r="2.6"/></svg>'
 }
-const art=[
-'M14 13.5V5a3 3 0 0 0-6 0v8.5a5 5 0 1 0 6 0M11 9v8m6-12h3m-3 4h2',
-'M2 12h5l3-9 4 18 3-9h5',
-'M20 5c-2-2-6-2-8 1-3-4-10-3-10 3 0 4 6 9 10 12 4-3 10-8 10-12 0-2-1-3-2-4M6 12h3l2-3 2 6 2-3h3',
-'M4 4h14v12H4zM7 8h8M7 12h2m4 0h2m-4 4v3a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-5',
-'M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0c0-4-5-8-7-12ZM9 14q0 3 3 4',
-'M10 9C11 3 4 2 3 9s2 11 5 9q3-2 0-5l3 2v6M14 9c-1-6 6-7 7 0s-2 11-5 9q-3-2 0-5l-3 2v6',
-'M6 4h12v14H6zM9 4V2h6v2M6 9h12m-6 9v4h6M12 11v4m-2-2h4',
-'M2 17h20M5 20h14M6 17a6 6 0 1 1 12 0M12 3v4M3 8l3 3m15-3-3 3']
-function mount(done){
- const w=$('welcome')
- $('homeTrajectory').innerHTML='<div id="skyHero" class="weather"><button id="skyOpen" onclick="roundUI.open(3)" aria-label="Open disease trajectory"><strong>Disease trajectory</strong><small>Illustrative trends · Adult ICU</small><div class="ribbons">'+roundUI.trend.map((r,i)=>'<div><span>'+['Temp','HCT','Platelets','Leakage','Volume','Urine','Overload risk'][i]+'</span>'+svg(i)+'</div>').join('')+'</div><div class="seasons">'+phases.map(p=>'<b>'+p+'</b>').join('')+'</div></button><button class="hold" aria-label="Pause animation"></button></div>'
- w.querySelectorAll('.paths33 button').forEach((b,i)=>{
- b.style.setProperty('--tone',['#eb8800','#fa6024','#ed234e','#8a4bdb','#c80e42','#5554cf','#008ab9','#049577'][i])
- b.querySelector('svg').outerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="'+art[i]+'"/></svg>'
- })
+const names=['Temperature','HCT','Platelets','Plasma leakage','Circulating volume','Urine output','Overload risk']
+function mount(){
+ $('homeTrajectory').innerHTML='<div id="skyHero" class="weather"><button id="skyOpen" onclick="roundUI.open(3)" aria-label="Open disease trajectory"><strong>Disease trajectory</strong><small>Illustrative trends. Not this patient’s data.</small><div class="chart"><div class="seasons">'+phases.map(p=>'<b>'+p+'</b>').join('')+'</div><div class="ribbons">'+roundUI.trend.map((r,i)=>'<div><span>'+names[i]+'</span>'+svg(i)+'</div>').join('')+'</div></div></button><button class="hold" aria-label="Pause animation"></button></div>'
  $('skyHero').querySelector('.hold').onclick=()=>{homePause=paused=!paused;run()}
- size();run()
+ slow=performance.now()+250;run()
 }
-function size(){
- let h=$('skyHero')
- if(!h||document.body.dataset.view!=='home')return
- h.style.height=Math.max(205,Math.min(245,innerHeight*.29))+'px'
- h.style.top='auto';h.style.marginBottom='0';h.classList.remove('tiny')
- slow=performance.now()+250
-}
-addEventListener('scroll',size,{passive:true});addEventListener('resize',size)
 function run(){cancelAnimationFrame(frame);last=0;draw(performance.now())}
 function draw(now){
  const full=$('full34'),panel=$('roundPanel'),big=full&&panel.open,el=big?full:document.body.dataset.view==='home'&&!document.querySelector('dialog[open]')?$('skyHero'):null
@@ -44,7 +23,7 @@ function draw(now){
  if(!paused&&last)t=(t+(now-last)/(now<slow?35000:15000))%1
  last=now
  let p=Math.min(2,Math.floor(t*3))
- const changed=el.dataset.phase!==String(p);el.dataset.phase=p;el.style.setProperty('--x',t*100+'%')
+ const changed=el.dataset.phase!==String(p);el.dataset.phase=p;el.style.setProperty('--x',t*100+'%');el.style.setProperty('--p',t)
  el.classList.toggle('still',paused)
  if(changed)el.querySelectorAll('.seasons>*').forEach((b,i)=>b.setAttribute('aria-pressed',i===p))
  el.querySelectorAll('svg').forEach((s,i)=>{
@@ -59,14 +38,14 @@ function draw(now){
  if(big&&s.parentNode.querySelector('em').textContent!==roundUI.trend[i][p+1])s.parentNode.querySelector('em').textContent=roundUI.trend[i][p+1]
  })
  let b=el.querySelector('.hold')
- const label=big?(paused?'Play':'Pause'):(paused?'▶':'Ⅱ')
+ const label=big?(paused?'Play':'Pause'):(paused?'Play':'Pause')
  if(b.textContent!==label)b.textContent=label
  if(b.getAttribute('aria-label')!==(paused?'Play animation':'Pause animation'))b.setAttribute('aria-label',paused?'Play animation':'Pause animation')
  if(big){el.querySelector('input').value=t*1000;el.querySelectorAll('.phaseNote').forEach((n,i)=>n.hidden=i!==p)}
  if(!paused)frame=requestAnimationFrame(draw)
 }
 function fullHTML(notes){
- return '<section class="weather" id="full34"><div class="seasons">'+phases.map(a=>'<button>'+a+'</button>').join('')+'</div><div class="transport"><button class="hold">Pause</button><input aria-label="Explore trajectory" type="range" max="1000"><button id="again34">Replay</button></div><small>Illustrative trends · Separate scales · Phase lengths vary</small><div id="rows34">'+roundUI.trend.map(([name,a,b,c],i)=>'<button aria-expanded="false"><b>'+name+'</b><em></em>'+svg(i)+'<small hidden>Febrile · '+a+'<br>Critical · '+b+'<br>Reabsorption · '+c+'</small></button>').join('')+'</div>'+notes.map(n=>'<p class="phaseNote">'+n+'</p>').join('')+'</section>'
+ return '<section class="weather" id="full34"><p class="notPatient"><b>Illustrative trends, not this patient’s data.</b> Each row has its own scale. Phase lengths vary.</p><div class="transport"><button class="hold">Pause</button><input aria-label="Explore trajectory" type="range" max="1000"><button id="again34">Replay</button></div><div class="chart"><div class="seasons">'+phases.map(a=>'<button>'+a+'</button>').join('')+'</div><div id="rows34">'+roundUI.trend.map(([name,a,b,c],i)=>'<button aria-expanded="false"><b>'+name+'</b><em></em>'+svg(i)+'<span class="phaseWords" aria-hidden="true"><i>'+a+'</i><i>'+b+'</i><i>'+c+'</i></span><small hidden>Febrile · '+a+'<br>Critical · '+b+'<br>Reabsorption · '+c+'</small></button>').join('')+'</div></div>'+notes.map(n=>'<p class="phaseNote">'+n+'</p>').join('')+'</section>'
 }
 function bind(){
  let f=$('full34'),d=$('roundPanel')
@@ -88,11 +67,10 @@ function bind(){
  let sy
  d.ontouchstart=e=>sy=d.scrollTop<2&&!e.target.closest('input,#rows34')?e.touches[0].clientY:null
  d.ontouchend=e=>{if(sy!=null&&e.changedTouches[0].clientY-sy>100)d.close()}
- if(!reduce.matches)d.animate([{transform:'translateY(10%) scale(.9)',opacity:.6},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'})
- run()
+  run()
 }
 document.addEventListener('visibilitychange',run)
 document.addEventListener('close',e=>{if(e.target.id==='roundPanel')paused=homePause;if(e.target.id==='roundPanel'||document.body.dataset.view==='home')run()},true)
 reduce.addEventListener('change',()=>{homePause=paused=reduce.matches;run()})
-return {mount,fullHTML,bind,size,run,resultTime:()=>stamp,record(){stamp=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}}
+return {mount,fullHTML,bind,run,resultTime:()=>stamp,record(){stamp=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}}
 })()

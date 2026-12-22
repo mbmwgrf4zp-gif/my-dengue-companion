@@ -19,24 +19,41 @@ const lines={
  info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 7v.2',
  person:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 21q0-8 9-8l3 1m4 1v7m-3.5-3.5h7'}
 const btn=(icon,s,fn,attr='')=>'<button type="button" '+attr+' onclick="'+fn+'"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(icon==='more'?3.4:1.85)+'"><path d="'+lines[icon]+'"/></svg><span>'+s+'</span></button>'
-let landing=false,mode='',oldKey='',oldY=0,reverse=false,photo=''
+let landing=false,mode='',oldKey='',reverse=false
 const done=()=>current.startsWith('@')&&path.length>1
-const tools=['tools','Tools','libraryOpen()'],drugs=['meds','Medications','meds.open()']
+const tools=['tools','Tools','libraryOpen()']
 function animate(el,x='0',scale=1){
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)el?.animate?.([{opacity:.62,transform:'translateX('+x+') scale('+scale+')'},{opacity:1,transform:'none'}],{duration:175,easing:'ease-out'})
 }
+// Home is the first clinical question. Labels and hints reuse the wording of the protected questionnaire.
+const pathways=[
+ ['Warning signs without shock','','Algorithm 1'],
+ ['Compensated shock','Reduced perfusion with maintained systolic pressure','Algorithm 2'],
+ ['Decompensated shock','Hypotension with reduced perfusion','Algorithm 3'],
+ ['Persistent or recurrent shock','More than one mechanism may be present','Algorithm 4'],
+ ['Suspected bleeding'],['Organ dysfunction'],['Further fluid?'],['Recovery']]
+const pathway=i=>{
+ const [name,hint,ref]=pathways[i]
+ return '<button type="button" onclick="shell33.start('+i+')"><span>'+name+(hint?'<small>'+hint+'</small>':'')+'</span>'+(ref?'<em>'+ref+'</em>':'')+'</button>'
+}
+const link=(label,fn)=>'<button type="button" onclick="'+fn+'">'+label+'</button>'
 function home(){
  leaveFocus();reference='';reviewing=editing=false;landing=true
  document.body.classList.add('home')
- $('scene').style.setProperty('--photo','url(team.webp)')
- const paths=['Warning signs','Compensated shock','Decompensated shock','Persistent shock','Bleeding','Organ dysfunction','Fluid assessment','Recovery']
  const hasSession=current!=='start',finished=done()
  const primary=finished?btn('repeat','Reassess patient','shell33.reassess()','class="primary33"'):hasSession?btn('list','Resume assessment','shell33.resume()','class="primary33"'):btn('plus','Start assessment','shell33.start(8)','class="primary33"')
+ const topic=hasSession&&typeof shown==='function'&&answers.start?shown('start'):''
  const secondary=hasSession?'<div class="home-session-actions">'+(finished?btn('list','View previous result'+(sky.resultTime()?' · '+textSafe(sky.resultTime()):''),'shell33.resume()'):'')+btn('plus','Start new assessment','shell33.start(8)')+'</div>':''
- $('companion').innerHTML='<section id="welcome" class="home31"><h1 tabindex="-1">MY Dengue Companion</h1><div class="v3-hero home-assessment"><div><h2>Assess your patient.</h2>'+primary+secondary+'</div></div>'+
- '<section class="home-section"><div class="home-section-head"><h2>Clinical pathways</h2>'+btn('book','CPG','showInfo(\'sourcesApp\')','class="home-cpg"')+'</div><div class="paths33 home-pathways">'+paths.map((s,i)=>btn(['signs','pulse','down','repeat','drop','organ','fluid','check'][i],s,'shell33.start('+i+')')).join('')+'</div></section>'+
+ $('companion').innerHTML='<section id="welcome">'+
+ '<div class="home-lead"><div><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'What are you managing?')+'</h1><p>'+(hasSession?(topic?textSafe(topic)+(finished?'. Result ready.':'. Assessment in progress.'):''):'Choose a pathway, or start with the most urgent finding.')+'</p></div><div class="home-go">'+primary+secondary+'</div></div>'+
+ '<div class="home-cols"><div class="home-paths">'+
+ '<section class="shockSet"><h2>Shock</h2>'+[1,2,3].map(pathway).join('')+'</section>'+
+ '<section class="otherSet"><h2>Other problems</h2>'+[0,4,5,6,7].map(pathway).join('')+'</section></div>'+
+ '<div class="home-side"><section class="home-tools"><h2>Calculators</h2><div class="linkGrid">'+[['Fluid maths',1],['HCT change',2],['Urine output',3],['Blood products',7],['HLH screen',4],['ICU measures',6]].map(([t,i])=>link(t,'tool('+i+')')).join('')+'</div></section>'+
  '<div id="homeTrajectory"></div>'+
- '<section class="home-section home-monitor"><h2>Review & monitoring</h2><div class="home-review">'+['Consultant round','What am I missing?'].map((s,i)=>btn(['list','search'][i],s,'roundUI.open('+i+')')).join('')+btn('list','Guided assessment','walkOpen(0)')+btn('pulse','ICU assessment','walkOpen(6)')+'</div>'+previousReadings()+'</section><p class="v3-version">v3.2.0 · Adult ICU clinical preview</p></section>'
+ '<section class="home-review"><h2>Review and monitoring</h2><div class="linkGrid">'+link('Consultant round','roundUI.open(0)')+link('What am I missing?','roundUI.open(1)')+link('Guided assessment','walkOpen(0)')+link('ICU assessment','walkOpen(6)')+'</div></section>'+
+ '<section class="home-cpg"><h2>Guideline</h2><div class="linkGrid">'+link('CPG and references','showInfo(\'sourcesApp\')')+'</div></section>'+previousReadings()+'</div></div>'+
+ '<p class="home-foot">Adult ICU clinical preview, v4.0. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0);sky.mount(done())
  $('welcome').querySelector('h1').focus({preventScroll:true})
 }
@@ -70,23 +87,23 @@ function basis(){
 function weight(){
  const box=$('weight33'),m=basis()
  if(box)box.innerHTML=m?'<button class="pill33" onclick="editWeight()">'+(m[0]&&+m[1]?(m[0]==='Adjusted'?'Adj':m[0])+' '+fmt(+m[1],2)+' kg':'Set weight')+' ⌄</button>':''
+ if(typeof workspace!=='undefined')workspace.patient()
 }
 function render(next){
  mode=next;document.body.dataset.view=next
  const root=next==='home',q=next==='question',res=next==='result'
  const title=res&&$('companion').querySelector('h1')?$('companion').querySelector('h1').textContent:next==='tool'?(shortMode?shortNames[tab]:namesQuick[tab]):reviewing?'Reassessment':reference?'Clinical guide':current==='@mixed'||path.includes('mechanism')?'Persistent shock':path.includes('dStage')?'Decompensated shock':path.includes('cStage')?'Compensated shock':path.includes('cRepeat')&&answers.cRepeat?.[0]===3?'Decompensated shock':answers.start?shown('start'):'Clinical result'
  $('top33').innerHTML=(root?'<img src="icon.svg" width="30" height="36" alt=""><strong><span>MY</span> Dengue Companion</strong>':'<button onclick="shell33.back()">‹ Back</button><strong>'+textSafe(title)+'</strong>')+'<div id="weight33"></div>'
- $('step33').textContent='Question '+Math.max(1,path.length)
+ $('step33').innerHTML=(q&&answers.start?textSafe(shown('start')):'')+'<small>Question '+Math.max(1,path.length)+'</small>'
  const foot=$('appFoot')
- foot.hidden=!(root||res&&!reference&&done())
- foot.innerHTML=foot.hidden?'':(root?[['home','Home','shell33.home()','aria-current="page"'],tools,['meds','Meds','meds.open()','aria-label="Medications"'],['book','Learn','learnV3.open()','aria-label="Learn dengue"'],['more','More','shell33.more()']]:[['repeat','Reassess','shell33.reassess()'],tools,drugs]).map(a=>btn(...a)).join('')
+ foot.hidden=!(root||next==='tool'||res&&!reference&&done())
+ foot.innerHTML=foot.hidden?'':(root||next==='tool'?[['home','Home','shell33.home()',root?'aria-current="page"':''],[...tools,root?'':'aria-current="page"'],['meds','Meds','meds.open()','aria-label="Medications"'],['book','Learn','learnV3.open()','aria-label="Learn dengue"'],['more','More','shell33.more()']]:[['home','Home','shell33.home()'],['repeat','Reassess','shell33.reassess()'],tools,['meds','Meds','meds.open()','aria-label="Medications"']]).map(a=>btn(...a)).join('')
  foot.classList.remove('compact');weight()
+ if(typeof workspace!=='undefined')workspace.render(next)
  const key=next+current+reference+reviewing,fast=[1,2,3,4].includes(choose('start'))||/shock|major|occult|deterior/i.test(current)
  if(key!==oldKey&&!fast&&q)animate($('companion').firstElementChild,reverse?'-12px':'12px')
  if(next==='tool'&&key!==oldKey)animate(document.querySelector('main'),'0',.985)
- const pic=$('scene').style.getPropertyValue('--photo')
- if(photo&&pic!==photo&&!fast)animate($('scene'))
- photo=pic;reverse=false;oldKey=key
+ reverse=false;oldKey=key
 }
 function sync(){
  landing=current==='start'&&!reference
@@ -161,12 +178,12 @@ function sheet(el){
  },{passive:true})
 }
 function init(){
+ // Starting an assessment must not push a shared workstation browser into full screen.
+ const native=Object.getOwnPropertyDescriptor(Document.prototype,'fullscreenEnabled')
+ if(native)Object.defineProperty(document,'fullscreenEnabled',{configurable:true,get:()=>innerWidth<1024&&native.get.call(document)})
+ if(typeof workspace!=='undefined')workspace.init()
  $('moreList').innerHTML=['Clinical resources','Application','Session'].map((s,j)=>'<h3>'+s+'</h3><div class="list33">'+[[0,1],[2,6,3,4],[5]][j].map(i=>btn(['book','chart','share','repeat','info','person','list'][i],['CPG and references','Visual guides','Share app','Check for updates','About','New patient','Copy message'][i],'shell33.action('+i+')')).join('')+'</div>').join('')
  sheet($('sheet33'));sheet($('setup'))
- window.addEventListener('scroll',()=>{
- const y=Math.max(0,window.scrollY)
- if(Math.abs(oldY-y)>8||y===0){$('appFoot').classList.toggle('compact',y>60&&y>oldY);oldY=y}
- },{passive:true})
 }
-return {init,home,start,back,resume,reassess,sync,render,weight,prepare,apply,medPill,more,action,animate,refresh:()=>landing?home():bedsideHome()}
+return {init,view:()=>mode,done,home,start,back,resume,reassess,sync,render,weight,prepare,apply,medPill,more,action,animate,refresh:()=>landing?home():bedsideHome()}
 })()
