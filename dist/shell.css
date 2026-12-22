@@ -1,0 +1,83 @@
+:root{--claret:#90183a;--ink33:#241e2c;--glass33:rgba(254,251,253,.91);--safe33:max(12px,env(safe-area-inset-bottom))}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--ink33);-webkit-text-size-adjust:100%}
+body[data-view=home],body[data-view=result]{padding-bottom:calc(96px + var(--safe33))}
+body #dock,body:not(.home) #backGuide,body.home #backGuide,#appFoot[hidden],#drugBasis33[hidden],#custom33[hidden],#companion .topline,#companion .resultActions .primary,#companion .resultActions button:last-child{display:none!important}
+body header,body.home header,body.home .focusBar{position:sticky;top:0;border:0;box-shadow:0 1px 0 #472c4317;z-index:6;background:var(--glass33);backdrop-filter:blur(25px) saturate(1.35);-webkit-backdrop-filter:blur(25px) saturate(1.35);padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-left)) 0}
+body:not([data-view=question]).home header{display:flex}
+body[data-view=question] header{display:none}
+body.home[data-view=question] .focusBar{display:flex;align-items:center;justify-content:space-between;min-height:calc(52px + env(safe-area-inset-top));padding-inline:12px}
+body:not([data-view=question]) .focusBar{display:none!important}
+body .focusBar button,#top33 button,.sheetTitle button{color:var(--claret);font-size:16px;font-weight:550;background:none;border:none;min-height:44px;padding:6px;white-space:nowrap}
+#step33{font-size:15px}
+#top33{display:flex;gap:8px;margin:auto;align-items:center;justify-content:space-between;width:min(100%,850px);min-height:56px;padding:4px 0}
+#top33 strong{flex:1;min-width:0;font-size:16px;letter-spacing:-.035em;text-align:center;line-height:1.18;color:var(--ink33)}
+[data-view=home] #top33 strong{text-align:left}
+#top33 small{display:block;font-size:12px;color:#6a5d68;letter-spacing:0;font-weight:500;margin-top:3px}
+#top33 .pill33,#medPanel #drugBasis33{width:auto;background:#f3e5eb;color:#811334;font-size:14px;border-radius:24px;max-width:38vw;white-space:normal;line-height:1.22;padding:7px 11px;min-height:44px;font-weight:650;text-align:center}
+#weight33:empty{display:none}
+body.home #companion{width:min(94%,610px);margin:auto;padding:16px 0}
+body.home #companion .newScreen{width:100%;padding:clamp(15px,4vw,25px);border-radius:22px;background:#fffcfdf7;min-height:0}
+body.home[data-view=question] #companion{display:flex;align-items:center;min-height:calc(100dvh - 54px - env(safe-area-inset-top));padding-bottom:var(--safe33)}
+body.home[data-view=question] #companion .choice{min-height:58px;text-align:left;font-size:17px}
+#companion #welcome{background:#fffdfdf5;padding:clamp(14px,4vw,23px);border-radius:25px;box-shadow:0 10px 40px #0e122328}
+#companion #welcome h1{font-size:clamp(24px,6.2vw,31px);letter-spacing:-.04em;margin:0 0 12px}
+#companion #welcome h2{font-size:19px;letter-spacing:-.03em;margin:16px 0 8px}
+.pair33{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#companion #welcome button,.list33 button{margin:0;padding:10px 11px;min-height:48px;color:var(--ink33);background:#fff;font:560 15px/1.26 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;border-radius:15px;border:1px solid #ece5ea;display:flex;align-items:center;gap:9px;width:100%;text-align:left;overflow-wrap:anywhere;white-space:normal;height:auto;letter-spacing:-.02em}
+#companion #welcome .pair33 button{min-height:60px}
+#welcome svg,.list33 svg{flex:none;width:21px;height:21px;color:var(--claret)}
+#companion #welcome .primary33{background:var(--claret);color:white;border-color:transparent}
+#welcome .primary33 svg{color:white}
+#companion #welcome .resume33{margin-top:9px;color:var(--claret)}
+#companion #welcome button:disabled{opacity:1;background:#eeeaf0;color:#746d79}
+#welcome button:disabled svg{color:inherit}
+#companion #welcome button:active:not(:disabled),.list33 button:active,#companion .choice:active{background:#f2dde6;color:#80173a}
+.list33{border-radius:17px;overflow:hidden;background:#fff}
+#companion #welcome .list33 button,.list33 button{border:0;border-radius:0;border-bottom:1px solid #eee8ed;min-height:44px;padding:7px 12px}
+.list33 button:after{content:"›";margin-left:auto;color:#857982;font-size:21px;font-weight:400}
+#companion #welcome details{margin:10px 0 0}
+body #appFoot{display:flex;position:fixed;z-index:8;bottom:var(--safe33);left:50%;transform:translateX(-50%);width:min(94%,485px);margin:0;padding:5px;border-radius:40px;box-shadow:0 4px 25px #12142635,inset 0 1px 0 white;background:var(--glass33);backdrop-filter:blur(24px) saturate(1.35);-webkit-backdrop-filter:blur(24px) saturate(1.35);border:1px solid #ffffffbd;transition:width .18s}
+body #appFoot button{flex:1;min-height:53px;min-width:0;color:#403843;font-size:12px;gap:3px;border-radius:30px;padding:5px 2px;line-height:1.2;transition:padding .16s,min-height .16s}
+body #appFoot button[onclick^="meds"]{flex:1.42}
+body #appFoot button[aria-current],body #appFoot button:active{background:#f0dbe4;color:#861337}
+body #appFoot.compact{width:min(91%,452px)}
+body #appFoot.compact button{min-height:46px;padding:2px}
+body #appFoot.compact svg{height:19px}
+body #sheet33,body #setup{position:fixed;inset:auto 0 0;width:min(100%,575px);max-width:none;max-height:90dvh;margin:0 auto;background:#f8f5f8f7;border:0;color:var(--ink33);border-radius:27px 27px 0 0;box-shadow:0 -5px 30px #190d2326;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:8px 18px var(--safe33);overscroll-behavior:contain;overflow:auto}
+body #sheet33{max-height:min(72dvh,540px)}
+body #sheet33.expanded{max-height:94dvh}
+#sheet33::backdrop,#setup::backdrop{background:#17132666}
+.grab33{width:70px;height:16px;touch-action:none;margin:auto;display:grid;place-items:center}
+.grab33:after{content:'';width:40px;height:5px;border-radius:4px;background:#bcb5bc}
+.sheetTitle{display:flex;align-items:center;justify-content:space-between}
+.sheetTitle h2{margin:0;font-size:22px}
+#moreList h3{font-size:14px;margin:9px 0 6px 9px;color:#655b65}
+#moreList .list33:last-child button{color:#962436}
+#sheet33 #footNote,#sheet33 .build33{text-align:center;color:#665e68;font-size:13px;margin:12px 0 4px;display:block}
+#sheet33 #footNote:empty{display:none}
+#medPanel .medNav{gap:6px}
+#medPanel #drug33{font-size:15px;line-height:1.2;flex:1;text-align:center}
+#medPanel .medNav:has(#drug33)+h2{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%)}
+#medPanel .medWeight{display:none}
+#medPanel .medBlock,#medPanel .medCalc,#medPanel details{border:1px solid #eee7ed}
+#medPanel .medNav{padding-top:max(6px,env(safe-area-inset-top))}
+body[data-view=tool] main section,body[data-view=tool] #shortCard{border-radius:20px}
+body[data-view=tool] #shortResult{font-variant-numeric:tabular-nums}
+body[data-view=tool] #shortResult strong{letter-spacing:-.04em}
+body .teaching svg{border-radius:16px}
+#library #matches .arrow{flex:none;width:auto}
+@media(max-width:429px){
+ #companion #welcome .paths33 button{flex-direction:column;justify-content:center;text-align:center;gap:4px;min-height:66px;padding:5px 3px;font-size:14px}
+ #companion #welcome .paths33 svg{width:18px;height:18px}
+ #companion #welcome .pair33:not(.paths33) button{font-size:14px;padding-inline:7px;gap:5px}
+}
+@media(max-width:370px){
+ #companion #welcome .pair33 button{flex-direction:column;justify-content:center;gap:5px;text-align:center;padding:9px 3px;font-size:14px}
+ #top33 strong,#medPanel #drug33{font-size:14px}
+ body #appFoot button{font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #setup[open],#sheet33[open]{animation:rise33 .19s ease-out}
+ @keyframes rise33{from{transform:translateY(25px);opacity:.3}}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,25 @@
+{
+  "name": "MY Dengue Companion",
+  "short_name": "MY Dengue Companion",
+  "display": "standalone",
+  "start_url": "./",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "theme_color": "#731A37",
+  "background_color": "#FFF8F5"
+}
