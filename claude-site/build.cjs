@@ -1,0 +1,18 @@
+// Builds claude-site/out from dist. Needs pdftoppm (poppler) and cwebp or Python Pillow for the guideline pages.
+const fs=require('fs'),path=require('path'),cp=require('child_process'),assert=require('assert')
+const root=path.join(__dirname,'..'),dist=path.join(root,'dist'),out=path.join(__dirname,'out')
+fs.mkdirSync(path.join(out,'cpg'),{recursive:true})
+let html=fs.readFileSync(path.join(dist,'index.html'),'utf8')
+const used=new Set(['v3-learn.webp','effusion41.webp','ascites41.webp','icon.svg','icon-32.png','icon-180.png'])
+for(const m of html.matchAll(/(?:src|href)="([\w-]+\.(?:js|css|svg|png|webp))/g))used.add(m[1])
+used.delete('offline.js')
+for(const f of fs.readdirSync(dist))if(/\.(webp|png|svg)$/.test(f)&&[...used].some(u=>/\.(js|css)$/.test(u)&&fs.readFileSync(path.join(dist,u),'utf8').includes(f)))used.add(f)
+for(const f of used)fs.copyFileSync(path.join(dist,f),path.join(out,f))
+fs.copyFileSync(path.join(__dirname,'hosted.js'),path.join(out,'hosted.js'))
+const n=html.length
+html=html.replace(/<!doctype html>/i,'<!DOCTYPE html>').replace(/<link rel="manifest"[^>]*>/,'').replace(/<script src="offline\.js[^"]*"><\/script>/,'<script src="hosted.js"></script>')
+html=html.replace(/(<title>[^<]*<\/title>)/,'$1<meta name="claude:search" content="Adult dengue reference and bedside calculator for clinicians, based on the Malaysian clinical practice guideline. Pick a pathway, answer short questions, and work out fluids, haematocrit change, urine output, blood products and medication doses. Includes lessons, visual guides and a guideline reader. Crimson and white, with a side menu on desktop.">')
+assert(html.includes('hosted.js')&&!html.includes('offline.js')&&html.length>n)
+fs.writeFileSync(path.join(out,'index.html'),html)
+if(fs.readdirSync(path.join(out,'cpg')).length<144)cp.execFileSync('python3',['-I',path.join(__dirname,'pages.py'),path.join(dist,'cpg-2026.pdf'),path.join(out,'cpg')],{stdio:'inherit'})
+console.log(fs.readdirSync(out).length-1+' files, '+fs.readdirSync(path.join(out,'cpg')).length+' guideline pages')
