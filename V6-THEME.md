@@ -1,4 +1,4 @@
-# v6 theme (awaiting the owner's approval, 23 Dec 2026)
+# v6 theme (approved by the owner, 23 Dec 2026)
 
 Replaces v5, which the owner rejected. Chosen by the owner from three sketched directions: B (Night shift) for the app, A (Patient card) for Learn.
 
