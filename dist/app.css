@@ -44,6 +44,7 @@ body.home main,body:not(.home) #companion,body[data-view=question]>header,body:n
 .note,#caution .note{position:relative;background:var(--care);color:var(--care-ink);border-left:6px solid var(--care-line);border-radius:4px;padding:12px 14px 12px 44px;margin:12px 0}
 :is(.alert,.note,.clinicalFinding,#companion .urgent)::before{content:"";position:absolute;left:13px;top:13px;width:20px;height:20px;background:currentColor;-webkit-mask:var(--sign) center/contain no-repeat;mask:var(--sign) center/contain no-repeat}
 .alert p,.note p{margin:6px 0 0}.alert .action{margin-top:12px}
+.reading41{border-left:4px solid var(--line);padding:4px 0 4px 14px;font-variant-numeric:tabular-nums}
 .tip{background:var(--calm);border-radius:4px;padding:12px 14px;margin:12px 0;font-size:15px}
 
 /* ---- Source badges ---- */

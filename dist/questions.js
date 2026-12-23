@@ -136,7 +136,8 @@ steps.bShock.next=()=>['cStage','dStage','mechanism',answers.bHigh?'@bReview':'@
 plan('bIncrease','B2 · No improvement',19,'Check FBC, VBG and lactate. The algorithm increases crystalloid while awaiting results. Titrate on review.',quotaNote,[5,7,'until results and reassessment'],'bHigh')
 plan('bStep','B2 · Reduce crystalloid',19,'Reassess after 1–2 hours or earlier if the condition changes.',quotaNote,[2,3,'1–2 h'],'bSecond')
 plan('bLow','B2 · Continued improvement',19,'Reduce to maintenance or the rate below. Stop IV fluid if oral intake is adequate.',quotaNote,[1,2,'review with oral intake'])
-const baseline='Before resuscitation where feasible, obtain FBC/HCT, renal and liver profiles, glucose, coagulation, CK, lactate, bicarbonate and crossmatch. Reassess clinical response after each intervention.'
+const bloods41='FBC/HCT, renal and liver profiles, glucose, coagulation, CK, lactate, bicarbonate and crossmatch.',after41='Reassess clinical response after each intervention.'
+const baseline='Before resuscitation where feasible, obtain '+bloods41+' '+after41
 for(const [x,p] of [['c',20],['d',21]]){
  const c=x==='c',name=c?'Compensated':'Decompensated'
  ask(x+'Stage',name+' shock · treatment stage?',c?'Not started|First crystalloid underway|After first crystalloid|After second crystalloid|After colloid|Persistent or recurrent shock|Other or unclear':'Not started|First bolus underway|After first bolus|After second bolus|Persistent or recurrent shock|Other or unclear',
@@ -784,12 +785,13 @@ function inlineClinical43(k){
 
 function vitals44(){
  const {pp,u}=facts(),sbp=n('sbp'),dbp=n('dbp'),hr=n('hr')
- const out=[]
+ // Warnings: CPG pulse pressure <20 mmHg, urine <0.5 mL/kg/h, pulse rate above SBP. Other values are plain readings.
+ const out=[],plain=[]
  if(Number.isFinite(sbp)&&Number.isFinite(dbp)&&(!Number.isFinite(pp)||sbp<=0||dbp<=0))out.push('Invalid BP: repeat measurement before interpreting pressure. Treat clinical hypoperfusion urgently.')
- else if(Number.isFinite(pp))out.push('Pulse pressure '+fmt(pp,0)+' mmHg'+(pp<20?' · narrowed':''))
- if(sbp>0&&hr>0&&Number.isFinite(pp))out.push('Shock index '+fmt(hr/sbp,2)+' (adjunct only)')
- if(Number.isFinite(u))out.push('Urine '+fmt(u,2)+' mL/kg/h')
- return out.length?'<div class="note">'+out.join(' · ')+'</div>':''
+ else if(Number.isFinite(pp))(pp<20?out:plain).push('Pulse pressure '+fmt(pp,0)+' mmHg'+(pp<20?' · narrowed':''))
+ if(sbp>0&&hr>0&&Number.isFinite(pp))(hr>sbp?out:plain).push('Shock index '+fmt(hr/sbp,2)+(hr>sbp?' · above 1':'')+' (adjunct only)')
+ if(Number.isFinite(u))(u<.5?out:plain).push('Urine '+fmt(u,2)+' mL/kg/h'+(u<.5?' · low (below 0.5)':''))
+ return (out.length?'<div class="note">'+out.join('<br>')+'</div>':'')+(plain.length?'<p class="reading41">'+plain.join('<br>')+'</p>':'')
 }
 function risk44(k){
  const flags=[]
@@ -857,6 +859,8 @@ function findings(k){
  action=minor?'Adult pathway unavailable. Use paediatric guidance.':fall38?'HCT has fallen at least 20% from baseline. Assess for significant occult or overt bleeding now. Review the bleeding pathway before further fluid.':'Check the HCT comparison against your selection. For shock, compare with baseline using relative percentage change.'
  note=extra=''
  }
+ // Untreated decompensated shock: the bolus leads and the bloods follow it.
+ if(k==='dInitial'&&!blocked){action=action.replace(baseline,after41);extra='<b>Send before the bolus if this causes no delay</b><br>'+bloods41}
  let html='<h1 tabindex="-1">'+(minor?'Adult pathway unavailable':blocked?'Check inputs':title)+'</h1><div id="routeGuard44" aria-live="polite">'+(!minor?guardHtml44(conflict):'')+'</div><div id="routeTreatment44" data-was-blocked="'+(blocked?1:0)+'"><div class=summaryBox><b>Next step</b>'+(blocked?'':'<small class="icu37">ICU bedside suggestion</small>')+'<p>'+action+'</p>'+(!blocked&&plan?regimen(plan):'')+(extra?'<p>'+extra+'</p>':'')+walkAlerts()+(!minor?vitals44()+risk44(k):'')+'</div>'
  if(show41&&!blocked){
   html='<h1 tabindex="-1">Persistent or recurrent shock</h1><div id="routeGuard44" aria-live="polite"></div><div id="routeTreatment44" data-was-blocked="0"><div class=summaryBox><p>'+action+'</p>'+walkAlerts()+vitals44()+risk44(k)+'</div>'
