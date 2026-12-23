@@ -3,7 +3,7 @@ const workspace=(()=>{
  const wide=matchMedia('(min-width:1024px)')
  const panes=['library','medPanel','learnV3','roundPanel','walk','lesson','sourcesApp']
  const behind=()=>[document.querySelector('header'),document.querySelector('.focusBar'),$('companion'),document.querySelector('main'),$('casePane'),$('appFoot')]
- let depth=20,ready=false
+ let depth=20,ready=false,skipped=''
  const item=(key,label,fn)=>'<button type="button" data-key="'+key+'" onclick="workspace.go(()=>'+fn+')">'+label+'</button>'
  const railGroups=[
   ['Calculators',[['t1','Fluid maths','tool(1)'],['t2','HCT change','tool(2)'],['t3','Urine output','tool(3)'],['t7','Blood products','tool(7)'],['t4','HLH screen','tool(4)'],['t6','ICU measures','tool(6)'],['medPanel','Medications','meds.open()']]],
@@ -29,7 +29,9 @@ const workspace=(()=>{
   }
   document.addEventListener('close',settle,true)
   document.addEventListener('keydown',keys)
-  for(const type of ['input','change','click'])document.addEventListener(type,()=>setTimeout(patient,0))
+  for(const type of ['input','change','click'])document.addEventListener(type,()=>setTimeout(()=>{patient();markEstimated()},0))
+  document.addEventListener('input',e=>{if(e.target.closest?.('#form')&&['kg','height'].includes(e.target.id)){v.measured='';shell33.weight()}})
+  $('bodyInputs').addEventListener('input',e=>{if(['kg','height'].includes(e.target.id))$('measured33').checked=false})
   new MutationObserver(groupLibrary).observe($('library'),{childList:true,subtree:true})
   new MutationObserver(markMed).observe($('medPanel'),{childList:true})
   const pdf=$('sourcesApp');pdf.addEventListener('click',readPdf)
@@ -62,7 +64,7 @@ const workspace=(()=>{
   if(!ready)return // The protected app draws once before start-up finishes; init() draws again.
   const v=shell33.view()
   $('railResume').hidden=current==='start'||v==='home'||v==='question'||v==='review'||v==='result'&&!reference
-  layout();patient();mark()
+  layout();weightStep();patient();mark();markEstimated()
  }
  // Place supporting material beside the question or treatment on wide screens. Order in the page is unchanged.
  function layout(){
@@ -93,6 +95,39 @@ const workspace=(()=>{
    sync();new MutationObserver(sync).observe(guard,{childList:true})
   }
  }
+ // Shock: ask for weight before the dose, with a one-tap way past it. A skip covers this treatment page only.
+ function weightStep(){
+  const page=$('companion').querySelector('.newScreen'),dose=page?.querySelector('[data-dose44]')
+  if(reference||reviewing||!dose||page.querySelector('.weightStep')||plans[dose.dataset.dose44]?.page===19)return
+  const here=path.join()+JSON.stringify(answers)+current
+  if(Number.isFinite(quotaWeight44())||skipped===here)return
+  const rest=[...page.children],step=document.createElement('section'),title=page.querySelector('h1').textContent
+  step.className='weightStep'
+  step.innerHTML='<h1 tabindex="-1">Weight for fluid volume</h1><p>'+textSafe(title)+'. Do not delay treatment to find a weight. An estimate is accepted.</p>'+fluidWeightFields44()+'<p class="stepNeed" role="status"></p><button type="button" class="action stepShow">Show treatment</button><button type="button" class="stepSkip">Treat now, skip weight<small>Shows mL/kg without a volume</small></button>'
+  for(const el of rest)el.hidden=true
+  page.prepend(step)
+  const show=step.querySelector('.stepShow'),need=step.querySelector('.stepNeed')
+  const check=()=>{
+   const m=bodyMass(+v.kg,+v.height,+v.sex),ok=Number.isFinite(quotaWeight44())
+   show.disabled=!ok
+   need.textContent=ok||!v.kg&&!v.height?'':!Number.isFinite(m.Actual)?'Enter a weight from 10 to 500 kg.':!(m.bmi>0)?'Enter height as well. It decides whether adjusted weight is needed.':'BMI is above 27.5. Select the IBW coefficient.'
+  }
+  const reveal=()=>{step.remove();for(const el of rest)el.hidden=false;markEstimated();scrollTo(0,0);page.querySelector('h1').focus({preventScroll:true})}
+  step.addEventListener('input',()=>setTimeout(check,0));step.addEventListener('change',()=>setTimeout(check,0))
+  show.onclick=()=>{bedsideHome();scrollTo(0,0);$('companion').querySelector('h1').focus({preventScroll:true})}
+  step.querySelector('.stepSkip').onclick=()=>{skipped=here;reveal()}
+  check();step.querySelector('h1').focus({preventScroll:true})
+ }
+ // Every other output that draws on the shared weight carries the same label.
+ function markEstimated(){
+  if(!ready)return
+  const est=estimated44(),manual=$('mdBasis')?.value==='4'
+  for(const el of document.querySelectorAll('.prbc42 output,#ffp44,#quota43,#urine43,#btBody .btNote strong,#shortResult,main article,#mdOutput')){
+   const t=el.textContent.trim(),tool=el.id==='shortResult'||el.tagName==='ARTICLE',med=el.id==='mdOutput'
+   const uses=tool?[1,3].includes(tab)&&/\d/.test(t):med?!!$('mdBasis')&&!manual:true
+   el.toggleAttribute('data-est',est&&uses&&/\d\s*(mL|mg|micrograms|units|mmol)/.test(t)&&!/^(Enter|Confirm|Select|Check)/.test(t)||est&&tool&&uses)
+  }
+ }
  const tooYoung=()=>v.age!==''&&v.age!=null&&+v.age<18
  function patient(){
   const el=$('casePane')
@@ -105,7 +140,7 @@ const workspace=(()=>{
   if(Number.isFinite(d))read.push(row('HCT',fmt(b)+' to '+fmt(c)+'%'),row('HCT change',fmt(d/b*100)+'% relative'))
   if(Number.isFinite(u))read.push(row('Urine',fmt(u,2)+' mL/kg/h'))
   const steps_=path.filter(k=>answers[k])
-  const html='<section><h2>Weight</h2>'+(+v.kg>0?'<dl>'+row('Actual',fmt(+v.kg,2)+' kg')+row('Fluid',v.dose>0?textSafe(v.fb)+' '+fmt(+v.dose,2)+' kg':'Not set')+row('Urine',v.uw>0?textSafe(v.ub||'')+' '+fmt(+v.uw,2)+' kg':'Not set')+'</dl>':'<p>Not entered. Needed for volumes and rates.</p>')+'<button type="button" onclick="editWeight()">'+(+v.kg>0?'Edit weight':'Set weight')+'</button></section>'+
+  const html='<section><h2>Weight</h2>'+(+v.kg>0?'<dl>'+row(estimated44()?'Actual (estimated)':'Actual (measured)',fmt(+v.kg,2)+' kg')+row('Fluid',v.dose>0?textSafe(v.fb)+' '+fmt(+v.dose,2)+' kg':'Not set')+row('Urine',v.uw>0?textSafe(v.ub||'')+' '+fmt(+v.uw,2)+' kg':'Not set')+'</dl>':'<p>Not entered. Needed for volumes and rates.</p>')+'<button type="button" onclick="editWeight()">'+(+v.kg>0?'Edit weight':'Set weight')+'</button></section>'+
    '<section><h2>Assessment</h2>'+(steps_.length?'<ol>'+steps_.map(k=>'<li>'+textSafe(steps[k].title)+'<b>'+textSafe(shown(k))+'</b></li>').join('')+'</ol>'+(shell33.done()&&!reviewing?'<button type="button" onclick="workspace.go(()=>reviewAnswers(true))">Edit answers</button>':''):'<p>Not started.</p>')+'</section>'+
    (read.length?'<section><h2>Entered readings</h2><dl>'+read.join('')+'</dl></section>':'')+
    '<section class="caseEnd"><button type="button" onclick="shell33.action(5)">New patient</button><p>Kept in this window only. Reloading clears everything.</p></section>'

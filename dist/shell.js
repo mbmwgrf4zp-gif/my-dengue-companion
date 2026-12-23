@@ -53,7 +53,7 @@ function home(){
  '<div id="homeTrajectory"></div>'+
  '<section class="home-review"><h2>Review and monitoring</h2><div class="linkGrid">'+link('Consultant round','roundUI.open(0)')+link('What am I missing?','roundUI.open(1)')+link('Guided assessment','walkOpen(0)')+link('ICU assessment','walkOpen(6)')+'</div></section>'+
  '<section class="home-cpg"><h2>Guideline</h2><div class="linkGrid">'+link('CPG and references','showInfo(\'sourcesApp\')')+'</div></section>'+previousReadings()+'</div></div>'+
- '<p class="home-foot">Adult ICU clinical preview, v4.1. Check results against the Malaysian CPG before use.</p></section>'
+ '<p class="home-foot">Adult ICU clinical preview, v4.2. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0);sky.mount(done())
  $('welcome').querySelector('h1').focus({preventScroll:true})
 }
@@ -86,7 +86,7 @@ function basis(){
 }
 function weight(){
  const box=$('weight33'),m=basis()
- if(box)box.innerHTML=m?'<button class="pill33" onclick="editWeight()">'+(m[0]&&+m[1]?(m[0]==='Adjusted'?'Adj':m[0])+' '+fmt(+m[1],2)+' kg':'Set weight')+' ⌄</button>':''
+ if(box)box.innerHTML=m?'<button class="pill33" onclick="editWeight()">'+(m[0]&&+m[1]?(m[0]==='Adjusted'?'Adj':m[0])+' '+fmt(+m[1],2)+' kg'+(typeof estimated44==='function'&&estimated44()?' <small>Est.</small>':''):'Set weight')+' ⌄</button>':''
  if(typeof workspace!=='undefined')workspace.patient()
 }
 function render(next){
@@ -122,6 +122,7 @@ function medPill(id,m){
  b.textContent=bsa?(m.Actual&&+v.height?'BSA '+Math.sqrt(m.Actual*v.height/3600).toFixed(2)+' m²':'Set BSA'):x?(key==='Adjusted'?'Adj':key)+' '+fmt(x,2)+' kg':'Set weight'
 }
 function prepare(){
+ if($('measured33'))$('measured33').checked=v.measured==='1'
  const el=$('basis33'),med=$('medPanel').open&&$('mdBasis'),blood=!$('medPanel').open&&mode==='tool'&&tab===7&&basis()
  el.innerHTML=''
  if(!med&&!blood)return
@@ -131,6 +132,7 @@ function prepare(){
  if(med){const toggle=()=>$('custom33').hidden=$('select33').value!=='4';$('select33').onchange=toggle;toggle()}
 }
 function apply(){
+ if($('measured33'))v.measured=$('measured33').checked?'1':''
  if(!$('select33'))return
  const i=+$('select33').value
  if($('medPanel').open&&$('mdBasis')){

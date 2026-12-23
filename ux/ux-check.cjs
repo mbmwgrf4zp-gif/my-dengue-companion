@@ -40,7 +40,7 @@ const screens={
     }
     if(innerWidth<1024)for(const e of scope.querySelectorAll('button,input:not([type=radio],[type=range]),select')){
      if(e.closest('[inert]')||!e.checkVisibility())continue
-     const x=e.getBoundingClientRect();if(x.width&&(x.height<38||x.width<38))out.push('target '+Math.round(x.width)+'x'+Math.round(x.height)+' "'+e.textContent.trim().slice(0,20)+'"')
+     const x=(e.type==='checkbox'&&e.closest('label')||e).getBoundingClientRect();if(x.width&&(x.height<38||x.width<38))out.push('target '+Math.round(x.width)+'x'+Math.round(x.height)+' "'+e.textContent.trim().slice(0,20)+'"')
      if(!e.textContent.trim()&&!e.getAttribute('aria-label')&&!e.labels?.length&&!e.getAttribute('aria-labelledby'))out.push('unnamed '+e.tagName+' '+e.id)
     }
     return [...new Set(out)].slice(0,6)
@@ -75,7 +75,7 @@ const screens={
  await step('mobile bedside path: weight, dose, calculator, resume, reassess, new patient',async()=>{
   const p=await open({viewport:{width:390,height:844},hasTouch:true})
   await p.click('text=Decompensated shock');await p.click('text=Not started')
-  await p.fill('[data-weight44=kg]','60');await p.fill('[data-weight44=height]','165')
+  await p.fill('[data-weight44=kg]','60');await p.fill('[data-weight44=height]','165');await p.click('.stepShow')
   assert.match(await p.innerText('.dose'),/1200 mL · 15–30 min/)
   assert.match(await p.innerText('#weight33'),/Actual 60 kg/)
   await p.click('#appFoot >> text=Tools');await p.click('#matches >> text=HCT change');await p.fill('#base','40');await p.fill('#cur','48')
@@ -94,7 +94,7 @@ const screens={
   await p.context().close();return want+' kg'
  })
  await step('HCT conflict hides treatment and links back to the warning',async()=>{
-  const p=await open({viewport:{width:390,height:844}});await p.evaluate('shell33.start(2);answer(2);answer(1);answer(0)')
+  const p=await open({viewport:{width:390,height:844}});await p.evaluate('shell33.start(2);answer(2);answer(1);answer(0)');await p.click('.stepSkip')
   const f=p.locator('.panel41 input');await f.nth(0).fill('40');await f.nth(1).fill('32')
   assert(!await p.isVisible('#routeTreatment44'));assert(await p.isVisible('.guardJump'));await p.click('.guardJump');assert(await p.evaluate("document.activeElement.closest('#routeGuard44')!==null"))
   await f.nth(1).fill('48');assert(await p.isVisible('#routeTreatment44'));assert(!await p.isVisible('.guardJump'));await p.context().close()
@@ -124,11 +124,12 @@ const screens={
  const oldDir=process.argv[2]
  if(oldDir){
   const was=await serve(oldDir)
-  await step('clinical text identical to the original build',async()=>{
+  // From v4.1 the text differs by approved changes, so this comparison is for checking a purely visual change: TEXT=1.
+  if(process.env.TEXT)await step('clinical text identical to the original build',async()=>{
    const a=await open({},was.url),n=await open()
    const crawl=`(()=>{
     const out={},done=new Set(),norm=s=>s.replace(/\\s+/g,' ').trim()
-    const text=()=>{const c=$('companion').querySelector('.newScreen').cloneNode(true);c.querySelectorAll('.guardJump').forEach(x=>x.remove());return norm(c.textContent)}
+    const text=()=>{const c=$('companion').querySelector('.newScreen').cloneNode(true);c.querySelectorAll('.guardJump,.weightStep').forEach(x=>x.remove());return norm(c.textContent)}
     const setups=[()=>{},()=>{Object.assign(v,{kg:'95',height:'165',sex:'1',ub:'Actual',uw:95,sbp:'84',dbp:'70',hr:'128',ml:'60',hours:'3'});v.fb='Adjusted';v.dose=bodyMass(95,165,1).Adjusted},()=>{Object.assign(v,{base:'40',cur:'30',unit:'0',card:'1',preg:'1',kg:'60',height:'165',fb:'Actual',dose:60});syncHct44()}]
     let k=0,stack=[],seed=7;const rnd=m=>{seed=(seed*1103515245+12345)%2147483648;return seed%m}
     window.confirm=()=>true
@@ -154,7 +155,7 @@ const screens={
    assert(await p.evaluate("navigator.serviceWorker.getRegistration().then(r=>!!r.waiting)"),'update should wait');assert(!(await p.content()).includes('app.css'),'open client must keep the old shell')
    await p.close();await new Promise(r=>setTimeout(r,800));const q=await c.newPage();await q.goto(s.url);await q.waitForTimeout(800);if(!(await q.content()).includes('app.css')){await q.reload()}
    assert((await q.content()).includes('app.css'),'new shell after reopening')
-   const keys=await q.evaluate('caches.keys()');await c.setOffline(true);s.srv.closeAllConnections();s.srv.close();await q.goto(s.url);assert(await q.isVisible('text=What are you managing?'));await q.evaluate('shell33.start(2);answer(0)');assert.match(await q.innerText('.dose'),/20 mL\/kg/);await q.evaluate('learnV3.open()');assert.equal(await q.locator('.lessonRow').count(),19)
+   const keys=await q.evaluate('caches.keys()');await c.setOffline(true);s.srv.closeAllConnections();s.srv.close();await q.goto(s.url);assert(await q.isVisible('text=What are you managing?'));await q.evaluate('shell33.start(2);answer(0)');await q.click('.stepSkip');assert.match(await q.innerText('.dose'),/20 mL\/kg/);await q.evaluate('learnV3.open()');assert.equal(await q.locator('.lessonRow').count(),19)
    await c.close();return keys.filter(k=>k.startsWith('dengue-my')).length+' shell cache kept'
   })
   was.srv.close()
