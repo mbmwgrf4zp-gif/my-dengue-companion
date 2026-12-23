@@ -44,16 +44,15 @@ function home(){
  const primary=finished?btn('repeat','Reassess patient','shell33.reassess()','class="primary33"'):hasSession?btn('list','Resume assessment','shell33.resume()','class="primary33"'):btn('plus','Start assessment','shell33.start(8)','class="primary33"')
  const topic=hasSession&&typeof shown==='function'&&answers.start?shown('start'):''
  const secondary=hasSession?'<div class="home-session-actions">'+(finished?btn('list','View previous result'+(sky.resultTime()?' · '+textSafe(sky.resultTime()):''),'shell33.resume()'):'')+btn('plus','Start new assessment','shell33.start(8)')+'</div>':''
- $('companion').innerHTML='<section id="welcome">'+
+ $('companion').innerHTML='<section id="welcome"><div id="homeTrajectory"></div>'+
  '<div class="home-lead"><div><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'What are you managing?')+'</h1><p>'+(hasSession?(topic?textSafe(topic)+(finished?'. Result ready.':'. Assessment in progress.'):''):'Choose a pathway, or start with the most urgent finding.')+'</p></div><div class="home-go">'+primary+secondary+'</div></div>'+
  '<div class="home-cols"><div class="home-paths">'+
  '<section class="shockSet"><h2>Shock</h2>'+[1,2,3].map(pathway).join('')+'</section>'+
  '<section class="otherSet"><h2>Other problems</h2>'+[0,4,5,6,7].map(pathway).join('')+'</section></div>'+
  '<div class="home-side"><section class="home-tools"><h2>Calculators</h2><div class="linkGrid">'+[['Fluid maths',1],['HCT change',2],['Urine output',3],['Blood products',7],['HLH screen',4],['ICU measures',6]].map(([t,i])=>link(t,'tool('+i+')')).join('')+'</div></section>'+
- '<div id="homeTrajectory"></div>'+
  '<section class="home-review"><h2>Review and monitoring</h2><div class="linkGrid">'+link('Consultant round','roundUI.open(0)')+link('What am I missing?','roundUI.open(1)')+link('Guided assessment','walkOpen(0)')+link('ICU assessment','walkOpen(6)')+'</div></section>'+
  '<section class="home-cpg"><h2>Guideline</h2><div class="linkGrid">'+link('CPG and references','showInfo(\'sourcesApp\')')+'</div></section>'+previousReadings()+'</div></div>'+
- '<p class="home-foot">Adult ICU clinical preview, v4.3. Check results against the Malaysian CPG before use.</p></section>'
+ '<p class="home-foot">Adult ICU clinical preview, v5.0. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0);sky.mount(done())
  $('welcome').querySelector('h1').focus({preventScroll:true})
 }

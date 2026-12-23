@@ -18,6 +18,8 @@ const learnV3=(()=>{
   place(restore)
  }
  function place(restore){
+  // A still, close-up frame of the same capillary that runs on Home.
+  if($('learnVessel')&&typeof vessel!=='undefined')vessel.draw($('learnVessel'),.5,4)
   const l=scroller('list'),r=scroller('read')
   if(wide()){if(l)l.scrollTop=listY;if(r)r.scrollTop=restore?readY:0}
   else dialog().scrollTop=active===null?(view==='lessons'?listY:restore?readY:0):restore?readY:0
@@ -41,7 +43,7 @@ const learnV3=(()=>{
  const note='<p class="learnNote">Original teaching summaries based on the Malaysian adult dengue CPG, 4th edition (2026). MaHTAS, Ministry of Health Malaysia. Adult clinical preview; use alongside the full guideline and local protocols.</p>'
  function overview(){
   const next=topics.findIndex((_,i)=>!completed.has(i))
-  return '<div class="learnOverview"><div class="learnArt" role="img" aria-label="Illustrated mosquito, the learning mascot"></div><h3>'+topics.length+' adult dengue lessons</h3><p>Each has short sections, one fictional case question and links to the guideline pages it summarises.</p>'+progress()+
+  return '<div class="learnOverview"><canvas id="learnVessel" aria-hidden="true"></canvas><h3>'+topics.length+' adult dengue lessons</h3><p>Each has short sections, one fictional case question and links to the guideline pages it summarises.</p>'+progress()+
    (next>=0?'<button type="button" class="primary" onclick="learnV3.topic('+next+')">'+(completed.size?'Continue: ':'Start: ')+topics[next].title+'</button>':'<p><b>All lessons complete for this session.</b></p>')+note+'</div>'
  }
  function renderIndex(){
@@ -49,12 +51,12 @@ const learnV3=(()=>{
   const matched=topics.map((t,i)=>({t,i})).filter(({t})=>(filter==='All'||filter===t.group)&&(!q||[t.title,t.intro,t.group,t.sections.flat().join(' '),t.take,t.q].join(' ').toLowerCase().includes(q)))
   $('learnFilters').innerHTML=['All',...groups].map((g,i)=>'<button type="button" aria-pressed="'+(filter===g)+'" onclick="learnV3.setFilter('+i+')">'+g+'</button>').join('')
   $('learnResults').innerHTML=(q||filter!=='All'?'<p class="learnMatch">'+matched.length+' matching '+(matched.length===1?'lesson':'lessons')+'</p>':'')+
-   (matched.length?groups.map(g=>{const rows=matched.filter(({t})=>t.group===g);return rows.length?'<section><h3>'+g+'</h3>'+rows.map(({t,i})=>'<button type="button" class="lessonRow" onclick="learnV3.topic('+i+')"'+(active===i?' aria-current="true"':'')+'><span>'+t.title+'<small>'+t.intro+'</small></span>'+(completed.has(i)?'<b>Done</b>':'')+'</button>').join('')+'</section>':''}).join(''):'<div class="learnEmpty"><strong>No matching lessons</strong><p>Try another term or select All topics.</p><button type="button" onclick="learnV3.resetSearch()">Clear search</button></div>')
+   (matched.length?groups.map(g=>{const rows=matched.filter(({t})=>t.group===g);return rows.length?'<section class="tone'+groups.indexOf(g)%3+'"><h3>'+g+'</h3>'+rows.map(({t,i})=>'<button type="button" class="lessonRow" onclick="learnV3.topic('+i+')"'+(active===i?' aria-current="true"':'')+'><span>'+t.title+'<small>'+t.intro+'</small></span>'+(completed.has(i)?'<b>Done</b>':'')+'</button>').join('')+'</section>':''}).join(''):'<div class="learnEmpty"><strong>No matching lessons</strong><p>Try another term or select All topics.</p><button type="button" onclick="learnV3.resetSearch()">Clear search</button></div>')
  }
  const quiz='<p class="learnExample">Fictional teaching case</p>'
  function lesson(i){
   const t=topics[i]
-  return '<article class="learnArticle"><header><p>'+t.group+'</p><h3 tabindex="-1" id="lessonTitle">'+t.title+'</h3><p>'+t.intro+'</p></header>'+
+  return '<article class="learnArticle tone'+groups.indexOf(t.group)%3+'"><header><p>'+t.group+'</p><h3 tabindex="-1" id="lessonTitle">'+t.title+'</h3><p>'+t.intro+'</p></header>'+
    '<div class="learnText">'+t.sections.map(([title,body])=>'<section><h4>'+title+'</h4><p>'+body+'</p></section>').join('')+'<div class="learnTake"><h4>Clinical takeaway</h4><p>'+t.take+'</p></div></div>'+
    '<div class="learnAside"><section class="learnPractice"><h4>Apply it</h4>'+quiz+'<p class="learnCase">'+t.q+'</p><div id="learnOptions"></div><div id="learnFeedback" aria-live="polite"></div></section>'+
    '<section><h4>See it</h4><div class="guideLinks">'+(t.trajectory?'<button type="button" class="guideLink" onclick="learnV3.trajectory()">Animated disease trajectory</button>':'')+t.guides.map(guideLink).join('')+'</div></section>'+

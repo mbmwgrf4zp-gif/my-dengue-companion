@@ -116,6 +116,17 @@ const screens={
   const a=await at();await p.waitForTimeout(300);assert.notEqual(await at(),a);await p.click('#skyHero .hold');const c=await at();await p.waitForTimeout(300);assert.equal(await at(),c)
   const q=await open({reducedMotion:'reduce'}),d=await q.evaluate("$('skyHero').style.getPropertyValue('--p')");await q.waitForTimeout(300);assert.equal(await q.evaluate("$('skyHero').style.getPropertyValue('--p')"),d);await p.context().close();await q.context().close()
  })
+ await step('vessel: phases, drag, keyboard, all shock pathways on the first phone screen, off during treatment',async()=>{
+  const p=await open({viewport:{width:390,height:844},hasTouch:true}),at=()=>p.evaluate("+$('skyHero').style.getPropertyValue('--p')")
+  const foot=await p.locator('#appFoot').boundingBox();for(const b of await p.locator('.shockSet button').all()){const x=await b.boundingBox();assert(x.y+x.height<=foot.y+1,'pathway below the fold')}
+  await p.click('#skyHero .seasons >> text=Reabsorption');await p.waitForTimeout(1500);assert((await at())>.75);assert.match(await p.innerText('#vesselWords'),/resolves/)
+  const h=await at();await p.waitForTimeout(400);assert(Math.abs(await at()-h)<.03,'a chosen phase must hold')
+  await p.focus('#skyHero .seasons button >> nth=0');await p.keyboard.press('Enter');await p.waitForTimeout(1500);assert((await at())<.3)
+  const v=await p.locator('#vessel').boundingBox();await p.mouse.move(v.x+20,v.y+40);await p.mouse.down();await p.mouse.move(v.x+195,v.y+40);assert(Math.abs(await at()-.5)<.08);await p.mouse.up()
+  const ms=await p.evaluate(()=>{const t=performance.now();for(let i=0;i<60;i++)vessel.draw($('vessel'),.5,i/60);return (performance.now()-t)/60});assert(ms<8,'frame '+ms)
+  await p.evaluate('window.__n=0;const d=vessel.draw;vessel.draw=(...a)=>{window.__n++;d(...a)};shell33.start(2);answer(0)');await p.waitForTimeout(100);await p.evaluate('window.__n=0');await p.waitForTimeout(300);assert.equal(await p.evaluate('window.__n'),0,'must not run behind treatment')
+  assert.match(await p.evaluate("(async()=>{await document.fonts.ready;return [...document.fonts].map(f=>f.family+f.status).join()})()"),/Anton\W*loaded[\s\S]*DM Sans\W*loaded/);await p.context().close();return ms.toFixed(1)+' ms a frame'
+ })
  await step('no request leaves the app during a full session',async()=>{
   const p=await open(),out=[];p.on('request',r=>{if(!r.url().startsWith(now.url))out.push(r.url())})
   for(const js of Object.values(screens)){await p.evaluate(js);await p.evaluate("document.querySelectorAll('dialog[open]').forEach(d=>d.close())")}

@@ -3,10 +3,10 @@ const fs=require('fs'),path=require('path'),cp=require('child_process'),assert=r
 const root=path.join(__dirname,'..'),dist=path.join(root,'dist'),out=path.join(__dirname,'out')
 fs.mkdirSync(path.join(out,'cpg'),{recursive:true})
 let html=fs.readFileSync(path.join(dist,'index.html'),'utf8')
-const used=new Set(['v3-learn.webp','effusion41.webp','ascites41.webp','icon.svg','icon-32.png','icon-180.png'])
+const used=new Set(['effusion41.webp','ascites41.webp','icon.svg','icon-32.png','icon-180.png'])
 for(const m of html.matchAll(/(?:src|href)="([\w-]+\.(?:js|css|svg|png|webp))/g))used.add(m[1])
 used.delete('offline.js')
-for(const f of fs.readdirSync(dist))if(/\.(webp|png|svg)$/.test(f)&&[...used].some(u=>/\.(js|css)$/.test(u)&&fs.readFileSync(path.join(dist,u),'utf8').includes(f)))used.add(f)
+for(const f of fs.readdirSync(dist))if(/\.(webp|png|svg|woff)$/.test(f)&&[...used].some(u=>/\.(js|css)$/.test(u)&&fs.readFileSync(path.join(dist,u),'utf8').includes(f)))used.add(f)
 for(const f of used)fs.copyFileSync(path.join(dist,f),path.join(out,f))
 fs.copyFileSync(path.join(__dirname,'hosted.js'),path.join(out,'hosted.js'))
 const n=html.length
