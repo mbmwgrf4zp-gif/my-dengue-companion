@@ -76,7 +76,7 @@ const screens={
   const p=await open({viewport:{width:390,height:844},hasTouch:true})
   await p.click('text=Decompensated shock');await p.click('text=Not started')
   await p.fill('[data-weight44=kg]','60');await p.fill('[data-weight44=height]','165');await p.click('.stepShow')
-  assert.match(await p.innerText('.dose'),/1200 mL · 15–30 min/)
+  assert.match(await p.innerText('.dose strong'),/1200 mL\s+(·\s+)?15–30 min/)
   assert.match(await p.innerText('#weight33'),/Actual 60 kg/)
   await p.click('#appFoot >> text=Tools');await p.click('#matches >> text=HCT change');await p.fill('#base','40');await p.fill('#cur','48')
   assert.match(await p.innerText('#shortResult'),/8[\s\S]*20/)
@@ -112,20 +112,36 @@ const screens={
   }
  })
  await step('trajectory: labelled illustrative, pauses, and starts paused with reduced motion',async()=>{
-  const p=await open();assert.match(await p.innerText('#skyHero'),/Not this patient’s data/);const at=()=>p.evaluate("$('skyHero').style.getPropertyValue('--p')")
-  const a=await at();await p.waitForTimeout(300);assert.notEqual(await at(),a);await p.click('#skyHero .hold');const c=await at();await p.waitForTimeout(300);assert.equal(await at(),c)
-  const q=await open({reducedMotion:'reduce'}),d=await q.evaluate("$('skyHero').style.getPropertyValue('--p')");await q.waitForTimeout(300);assert.equal(await q.evaluate("$('skyHero').style.getPropertyValue('--p')"),d);await p.context().close();await q.context().close()
+  const at=p=>p.evaluate("$('full34').style.getPropertyValue('--p')")
+  const p=await open();await p.evaluate('roundUI.open(3)');assert.match(await p.innerText('#full34'),/not this patient’s data/i)
+  const a=await at(p);await p.waitForTimeout(300);assert.notEqual(await at(p),a);await p.click('#full34 .hold');const c=await at(p);await p.waitForTimeout(300);assert.equal(await at(p),c)
+  const q=await open({reducedMotion:'reduce'});await q.evaluate('roundUI.open(3)');const d=await at(q);await q.waitForTimeout(300);assert.equal(await at(q),d);await p.context().close();await q.context().close()
  })
- await step('vessel: phases, drag, keyboard, all shock pathways on the first phone screen, off during treatment',async()=>{
-  const p=await open({viewport:{width:390,height:844},hasTouch:true}),at=()=>p.evaluate("+$('skyHero').style.getPropertyValue('--p')")
-  const foot=await p.locator('#appFoot').boundingBox();for(const b of await p.locator('.shockSet button').all()){const x=await b.boundingBox();assert(x.y+x.height<=foot.y+1,'pathway below the fold')}
-  await p.click('#skyHero .seasons >> text=Reabsorption');await p.waitForTimeout(1500);assert((await at())>.75);assert.match(await p.innerText('#vesselWords'),/resolves/)
-  const h=await at();await p.waitForTimeout(400);assert(Math.abs(await at()-h)<.03,'a chosen phase must hold')
-  await p.focus('#skyHero .seasons button >> nth=0');await p.keyboard.press('Enter');await p.waitForTimeout(1500);assert((await at())<.3)
-  const v=await p.locator('#vessel').boundingBox();await p.mouse.move(v.x+20,v.y+40);await p.mouse.down();await p.mouse.move(v.x+195,v.y+40);assert(Math.abs(await at()-.5)<.08);await p.mouse.up()
-  const ms=await p.evaluate(()=>{const t=performance.now();for(let i=0;i<60;i++)vessel.draw($('vessel'),.5,i/60);return (performance.now()-t)/60});assert(ms<8,'frame '+ms)
-  await p.evaluate('window.__n=0;const d=vessel.draw;vessel.draw=(...a)=>{window.__n++;d(...a)};shell33.start(2);answer(0)');await p.waitForTimeout(100);await p.evaluate('window.__n=0');await p.waitForTimeout(300);assert.equal(await p.evaluate('window.__n'),0,'must not run behind treatment')
-  assert.match(await p.evaluate("(async()=>{await document.fonts.ready;return [...document.fonts].map(f=>f.family+f.status).join()})()"),/Anton\W*loaded[\s\S]*DM Sans\W*loaded/);await p.context().close();return ms.toFixed(1)+' ms a frame'
+ await step('home: every pathway and Start assessment fit on a 390x844 screen',async()=>{
+  const p=await open({viewport:{width:390,height:844},hasTouch:true}),foot=await p.locator('#appFoot').boundingBox()
+  for(const b of await p.locator('.shockSet button,.otherSet button,.home-go .primary33').all()){const x=await b.boundingBox();assert(x.y+x.height<=foot.y+1,await b.innerText()+' below the fold')}
+  await p.evaluate('document.fonts.ready');assert.match(await p.evaluate("[...document.fonts].map(f=>f.family+f.status).join()"),/DM Sans\W*loaded/);await p.context().close()
+ })
+ await step('dose clock: amount and time never break, arc matches the stated time, plain block otherwise',async()=>{
+  const p=await open({viewport:{width:320,height:640},hasTouch:true}),seen=[]
+  for(const [kg,h] of [[45,160],[95,165],[180,170]])for(const id of await p.evaluate("Object.keys(plans).filter(k=>plans[k].dose)")){
+   const r=await p.evaluate(([id,kg,h])=>{Object.assign(v,{kg:String(kg),height:String(h),sex:'1',ub:'Actual',uw:kg,measured:''});const m=bodyMass(kg,h,1);v.fb=m.bmi>27.5?'Adjusted':'Actual';v.dose=m[v.fb];current='@'+id;reference='';bedsideHome()
+    const box=document.querySelector('.dose'),s=box?.querySelector('strong');if(!s)return null
+    const plain=document.createElement('div');plain.innerHTML=fluidDoseDisplay44(plans[id])
+    const head=box.querySelector('p>b').textContent,ring=decodeURIComponent(box.style.getPropertyValue('--ring'))
+    return {dial:box.classList.contains('dial'),same:s.textContent===plain.querySelector('strong').textContent,head,full:/<circle[^>]*#ff6470/.test(ring),quarter:/<path[^>]*A134/.test(ring),lines:[...s.querySelectorAll('.amt,.dur')].map(x=>[x.textContent,x.getClientRects().length,x.getBoundingClientRect().width])}},[id,kg,h])
+   if(!r)continue
+   assert(r.same,id+' text changed')
+   if(r.dial){seen.push(id);assert(r.lines.length===2&&r.lines.every(l=>l[1]===1&&l[2]<=244),id+JSON.stringify(r.lines));assert.equal(r.quarter,r.head.endsWith('15–30 min'),id);assert.equal(r.full,r.head.endsWith(' 1 h'),id);assert(r.head.endsWith(r.lines[1][0].trim()),id+r.lines[1][0])}
+  }
+  // Editing the weight redraws the dose; the clock must follow.
+  await p.evaluate("Object.assign(v,{kg:'60',height:'165',fb:'Actual',dose:60});current='@dInitial';bedsideHome()");await p.evaluate("document.querySelector('[data-dose44]').innerHTML=fluidDoseDisplay44(plans.dInitial)");assert.equal(await p.innerText('.dial .amt'),'1200 mL')
+  await p.context().close();assert(seen.includes('dInitial'));return [...new Set(seen)].join(', ')
+ })
+ await step('Learn wallet: one topic open at a time, count follows, keyboard works',async()=>{
+  const p=await open({viewport:{width:390,height:844},hasTouch:true});await p.evaluate('learnV3.open()');assert.equal(await p.locator('.lessonRow:visible').count(),0)
+  await p.focus('.pocket >> nth=0');await p.keyboard.press('Enter');assert.equal(await p.locator('.lessonRow:visible').count(),4);await p.click('text=Ward care');assert.equal(await p.locator('.wallet .open').count(),1)
+  await p.click('text=Medication pitfalls in dengue');await p.evaluate('learnV3.answer(dengueLessons[7].correct)');await p.click('.learnBack');assert.match(await p.innerText('.t1 .pocket'),/1 of 4 done/);await p.context().close()
  })
  await step('no request leaves the app during a full session',async()=>{
   const p=await open(),out=[];p.on('request',r=>{if(!r.url().startsWith(now.url))out.push(r.url())})

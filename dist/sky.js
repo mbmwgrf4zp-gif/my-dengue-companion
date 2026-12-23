@@ -1,6 +1,6 @@
 const sky=(()=>{
-const colours=['#b45309','#b3112f','#5b4bb7','#0b7285','#a0307a','#75620a','#1b7a4a'],phases=['Febrile','Critical','Reabsorption'],reduce=matchMedia('(prefers-reduced-motion: reduce)')
-let homePause=reduce.matches,t=.04,last=0,frame,paused=reduce.matches,stamp='',zoom=1
+const colours=['#ffb866','#ff7d88','#b9adff','#6fd3e8','#f3a4da','#e6d266','#8fe3b6'],phases=['Febrile','Critical','Reabsorption'],reduce=matchMedia('(prefers-reduced-motion: reduce)')
+let t=.04,last=0,frame,paused=reduce.matches,stamp='',zoom=1
 function line(a){
  let d='M0 '+a[0]
  for(let i=1;i<a.length;i++){let x=i*50;d+=' C'+(x-30)+' '+a[i-1]+' '+(x-20)+' '+a[i]+' '+x+' '+a[i]}
@@ -10,35 +10,10 @@ function svg(i){
  let d=line(roundUI.trend[i][4])
  return '<svg aria-hidden="true" viewBox="0 -1 300 21" preserveAspectRatio="none" style="color:'+colours[i]+'"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="2.4" vector-effect="non-scaling-stroke"/><circle fill="currentColor" r="2.6"/></svg>'
 }
-// Home: a live capillary. The phase moves by itself until the reader picks or drags one; blood keeps flowing.
-const words=[['Plasma leakage limited.','HCT at baseline.'],['Plasma leakage may peak.','HCT may rise.'],['Leakage resolves.','HCT falls or stabilises.']]
-let clock=3,ht=.4,aim=null,seen=true,watch
-function mount(){
- $('homeTrajectory').innerHTML='<section id="skyHero" aria-label="Illustration of plasma leakage in dengue"><canvas id="vessel" aria-hidden="true"></canvas><div class="seasons" role="group" aria-label="Phase of illness">'+phases.map(p=>'<button type="button">'+p+'</button>').join('')+'</div><div class="vesselSay"><p><b id="vesselWords"></b><small>Illustration. Not this patient’s data.</small></p><button type="button" id="skyOpen" onclick="roundUI.open(3)">Full trajectory</button><button type="button" class="hold"></button></div></section>'
- const el=$('skyHero'),art=$('vessel')
- el.querySelector('.hold').onclick=()=>{homePause=!homePause;if(!homePause)aim=null;run()}
- el.querySelectorAll('.seasons button').forEach((b,i)=>b.onclick=()=>{aim=(i+.5)/3;if(homePause)ht=aim;run()})
- const drag=e=>{const r=art.getBoundingClientRect();aim=ht=Math.max(0,Math.min(.999,(e.clientX-r.left)/r.width));if(homePause)run()}
- art.onpointerdown=e=>{art.setPointerCapture(e.pointerId);drag(e)};art.onpointermove=e=>{if(e.buttons)drag(e)}
- watch?.disconnect();seen=true
- if(typeof IntersectionObserver!=='undefined'){watch=new IntersectionObserver(x=>{const was=seen;seen=x[0].isIntersecting;if(seen&&!was)run()});watch.observe(art)}
- run()
-}
-function drawHome(el,now){
- const dt=last?Math.min(.05,(now-last)/1000):0;last=now
- if(!homePause){clock+=dt;if(aim===null)ht=(ht+dt/21)%1;else ht+=(aim-ht)*Math.min(1,dt*4)}
- const p=Math.min(2,Math.floor(ht*3)),hold=el.querySelector('.hold'),label=homePause?'Play':'Pause'
- el.style.setProperty('--p',ht)
- if(el.dataset.phase!==String(p)){el.dataset.phase=p;el.querySelectorAll('.seasons>*').forEach((b,i)=>b.setAttribute('aria-pressed',i===p));$('vesselWords').textContent=words[p].join(' ')}
- if(hold.textContent!==label){hold.textContent=label;hold.setAttribute('aria-label',label+' animation')}
- vessel.draw($('vessel'),ht,clock)
- if(!homePause&&seen)frame=requestAnimationFrame(draw)
-}
 function run(){cancelAnimationFrame(frame);last=0;draw(performance.now())}
 function draw(now){
- const full=$('full34'),panel=$('roundPanel'),big=full&&panel.open,el=big?full:document.body.dataset.view==='home'&&!document.querySelector('dialog[open]')?$('skyHero'):null
- if(!el||document.hidden)return
- if(!big)return drawHome(el,now)
+ const el=$('full34')
+ if(!el||!$('roundPanel').open||document.hidden)return
  if(!paused&&last)t=(t+(now-last)/15000)%1
  last=now
  let p=Math.min(2,Math.floor(t*3))
@@ -54,13 +29,13 @@ function draw(now){
  if(!c)return
  c.setAttribute('cx',300*t);c.setAttribute('cy',a[j]+(a[j+1]-a[j])*u*u*(3-2*u))
  s.classList.toggle('lit',[[0,2],[1,3,4],[2,5,6]][p].includes(i))
- if(big&&s.parentNode.querySelector('em').textContent!==roundUI.trend[i][p+1])s.parentNode.querySelector('em').textContent=roundUI.trend[i][p+1]
+ if(s.parentNode.querySelector('em').textContent!==roundUI.trend[i][p+1])s.parentNode.querySelector('em').textContent=roundUI.trend[i][p+1]
  })
  let b=el.querySelector('.hold')
  const label=paused?'Play':'Pause'
  if(b.textContent!==label)b.textContent=label
  if(b.getAttribute('aria-label')!==(paused?'Play animation':'Pause animation'))b.setAttribute('aria-label',paused?'Play animation':'Pause animation')
- if(big){el.querySelector('input').value=t*1000;el.querySelectorAll('.phaseNote').forEach((n,i)=>n.hidden=i!==p)}
+ el.querySelector('input').value=t*1000;el.querySelectorAll('.phaseNote').forEach((n,i)=>n.hidden=i!==p)
  if(!paused)frame=requestAnimationFrame(draw)
 }
 function fullHTML(notes){
@@ -89,8 +64,7 @@ function bind(){
   run()
 }
 document.addEventListener('visibilitychange',run)
-window.addEventListener('resize',()=>{if(homePause)run()})
-document.addEventListener('close',e=>{if(e.target.id==='roundPanel')paused=reduce.matches;if(e.target.id==='roundPanel'||document.body.dataset.view==='home')run()},true)
-reduce.addEventListener('change',()=>{homePause=paused=reduce.matches;run()})
-return {mount,fullHTML,bind,run,resultTime:()=>stamp,record(){stamp=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}}
+document.addEventListener('close',e=>{if(e.target.id==='roundPanel')paused=reduce.matches},true)
+reduce.addEventListener('change',()=>{paused=reduce.matches;run()})
+return {fullHTML,bind,run,resultTime:()=>stamp,record(){stamp=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}}
 })()

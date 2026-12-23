@@ -95,7 +95,7 @@ const workspace=(()=>{
   const dose=page.querySelector('[data-dose44]')
   if(dose){
    const box=document.createElement('div');box.className='dose'
-   const head=dose.previousElementSibling;head.before(box);box.append(head,dose)
+   const head=dose.previousElementSibling;head.before(box);box.append(head,dose);dial(box,head.textContent)
   }
   const guard=$('routeGuard44'),hct=$('advice41')
   if(guard&&hct){
@@ -106,6 +106,23 @@ const workspace=(()=>{
    const sync=()=>jump.hidden=!guard.textContent
    sync();new MutationObserver(sync).observe(guard,{childList:true})
   }
+ }
+ // Draw the stated infusion time on a clock face. Any other wording keeps the plain block.
+ function dial(box,text){
+  const m=/^IV (?:crystalloid|colloid) · [^·]+ · (15–30 min|1 h)$/.exec(text.trim())
+  if(!m)return
+  const at=(x,r)=>{const a=(x*6-90)*Math.PI/180;return (150+r*Math.cos(a)).toFixed(1)+' '+(150+r*Math.sin(a)).toFixed(1)}
+  const arc=m[1]==='1 h'?'<circle cx="150" cy="150" r="134" stroke="#ff6470" stroke-width="22"/>':'<path d="M'+at(15,134)+'A134 134 0 0 1 '+at(30,134)+'" stroke="#ff6470" stroke-width="22"/>'
+  const ticks=Array.from({length:12},(_,i)=>'<path d="M'+at(i*5,143)+'L'+at(i*5,i%3?134:125)+'" stroke="#f3f6fc" stroke-width="'+(i%3?2:4)+'"/>').join('')
+  // Amount and time each keep their own line, so neither can break in the middle. The words are unchanged.
+  const out=box.querySelector('[data-dose44]'),split=()=>{
+   const strong=out.querySelector('strong'),t=strong?.lastChild,p=t?.nodeType===3&&/^([\d.,–]+ mL(?:\/h)?)( · )(.+)$/.exec(t.data.trim())
+   if(p)t.replaceWith(...[['amt',p[1]],['sep',p[2]],['dur',p[3]]].map(([c,x])=>Object.assign(document.createElement('span'),{className:c,textContent:x})))
+   const amount=strong?.querySelector('.amt')
+   box.classList.toggle('dial',!!amount);box.classList.toggle('range',amount?.textContent.length>8);box.classList.toggle('longRange',amount?.textContent.length>13)
+  }
+  split();new MutationObserver(split).observe(out,{childList:true})
+  box.style.setProperty('--ring','url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" fill="none"><circle cx="150" cy="150" r="134" stroke="#26324e" stroke-width="22"/>'+arc+ticks+'</svg>')+'")')
  }
  // Shock: ask for weight before the dose, with a one-tap way past it. A skip covers this treatment page only.
  function weightStep(){

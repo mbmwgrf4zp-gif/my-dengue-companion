@@ -2,7 +2,7 @@
 const learnV3=(()=>{
  const topics=dengueLessons,groups=[...new Set(topics.map(t=>t.group))]
  const views=[['lessons','Lessons'],['guides','Visual guides'],['cases','Case questions']]
- let returnFrom=null,view='lessons',active=null,caseAt=0,query='',filter='All',listY=0,readY=0
+ let returnFrom=null,view='lessons',active=null,caseAt=0,query='',pocket=null,listY=0,readY=0
  const completed=new Set(),answers=new Map()
  const clean=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
  const wide=()=>matchMedia('(min-width:1024px)').matches
@@ -13,13 +13,11 @@ const learnV3=(()=>{
  const scroller=part=>wide()?dialog().querySelector(part==='list'?'.learnList':'.learnRead'):dialog()
  function remember(){const l=scroller('list'),r=scroller('read');if(wide()){listY=l?.scrollTop||0;readY=r?.scrollTop||0}else if(active===null)listY=dialog().scrollTop;else readY=dialog().scrollTop}
  function open(restore=false){
-  if(!restore){view='lessons';active=null;query='';filter='All';listY=readY=0}
+  if(!restore){view='lessons';active=null;query='';pocket=null;listY=readY=0}
   draw();if(!dialog().open)dialog().showModal()
   place(restore)
  }
  function place(restore){
-  // A still, close-up frame of the same capillary that runs on Home.
-  if($('learnVessel')&&typeof vessel!=='undefined')vessel.draw($('learnVessel'),.5,4)
   const l=scroller('list'),r=scroller('read')
   if(wide()){if(l)l.scrollTop=listY;if(r)r.scrollTop=restore?readY:0}
   else dialog().scrollTop=active===null?(view==='lessons'?listY:restore?readY:0):restore?readY:0
@@ -37,26 +35,27 @@ const learnV3=(()=>{
   if(view==='cases')renderQuiz(caseAt)
  }
  function listTools(){
-  return '<label class="learnSearch">Find a topic<input type="search" id="learnSearch" placeholder="HLH, HCT, pregnancy" autocomplete="off"></label><div id="learnFilters" class="learnFilters" role="group" aria-label="Lesson topics"></div>'
+  return '<label class="learnSearch">Find a topic<input type="search" id="learnSearch" placeholder="HLH, HCT, pregnancy" autocomplete="off"></label>'
  }
  const progress=()=>'<div class="learnProgress"><span>'+completed.size+' of '+topics.length+' lessons complete this session</span><progress value="'+completed.size+'" max="'+topics.length+'" aria-label="Lessons completed"></progress></div>'
  const note='<p class="learnNote">Original teaching summaries based on the Malaysian adult dengue CPG, 4th edition (2026). MaHTAS, Ministry of Health Malaysia. Adult clinical preview; use alongside the full guideline and local protocols.</p>'
  function overview(){
   const next=topics.findIndex((_,i)=>!completed.has(i))
-  return '<div class="learnOverview"><canvas id="learnVessel" aria-hidden="true"></canvas><h3>'+topics.length+' adult dengue lessons</h3><p>Each has short sections, one fictional case question and links to the guideline pages it summarises.</p>'+progress()+
-   (next>=0?'<button type="button" class="primary" onclick="learnV3.topic('+next+')">'+(completed.size?'Continue: ':'Start: ')+topics[next].title+'</button>':'<p><b>All lessons complete for this session.</b></p>')+note+'</div>'
+  return '<div class="learnOverview"><h3>'+completed.size+' of '+topics.length+'</h3><p>lessons complete this session</p>'+
+   (next>=0?'<button type="button" class="primary nextUp" onclick="learnV3.topic('+next+')"><small>'+(completed.size?'Next lesson':'Start here')+'</small>'+topics[next].title+'</button>':'<p><b>All lessons complete for this session.</b></p>')+note+'</div>'
  }
  function renderIndex(){
   const q=query.trim().toLowerCase()
-  const matched=topics.map((t,i)=>({t,i})).filter(({t})=>(filter==='All'||filter===t.group)&&(!q||[t.title,t.intro,t.group,t.sections.flat().join(' '),t.take,t.q].join(' ').toLowerCase().includes(q)))
-  $('learnFilters').innerHTML=['All',...groups].map((g,i)=>'<button type="button" aria-pressed="'+(filter===g)+'" onclick="learnV3.setFilter('+i+')">'+g+'</button>').join('')
-  $('learnResults').innerHTML=(q||filter!=='All'?'<p class="learnMatch">'+matched.length+' matching '+(matched.length===1?'lesson':'lessons')+'</p>':'')+
-   (matched.length?groups.map(g=>{const rows=matched.filter(({t})=>t.group===g);return rows.length?'<section class="tone'+groups.indexOf(g)%3+'"><h3>'+g+'</h3>'+rows.map(({t,i})=>'<button type="button" class="lessonRow" onclick="learnV3.topic('+i+')"'+(active===i?' aria-current="true"':'')+'><span>'+t.title+'<small>'+t.intro+'</small></span>'+(completed.has(i)?'<b>Done</b>':'')+'</button>').join('')+'</section>':''}).join(''):'<div class="learnEmpty"><strong>No matching lessons</strong><p>Try another term or select All topics.</p><button type="button" onclick="learnV3.resetSearch()">Clear search</button></div>')
+  const matched=topics.map((t,i)=>({t,i})).filter(({t})=>!q||[t.title,t.intro,t.group,t.sections.flat().join(' '),t.take,t.q].join(' ').toLowerCase().includes(q))
+  $('learnResults').innerHTML=(q?'<p class="learnMatch">'+matched.length+' matching '+(matched.length===1?'lesson':'lessons')+'</p>':'')+
+   (matched.length?'<div class="wallet">'+groups.map((g,n)=>{
+    const rows=matched.filter(({t})=>t.group===g),all=topics.flatMap((t,i)=>t.group===g?[i]:[]),done=all.filter(i=>completed.has(i)).length,open=!!q||pocket===n
+    return rows.length?'<section class="t'+n+(open?' open':'')+'"><h3><button type="button" class="pocket" aria-expanded="'+open+'" onclick="learnV3.pocket('+n+')"><span>'+g+'</span><small>'+(done?done+' of '+all.length+' done':all.length+' lessons')+'</small></button></h3>'+rows.map(({t,i})=>'<button type="button" class="lessonRow" onclick="learnV3.topic('+i+')"'+(active===i?' aria-current="true"':'')+'><span>'+t.title+'<small>'+t.intro+'</small></span>'+(completed.has(i)?'<b>Done</b>':'')+'</button>').join('')+'</section>':''}).join('')+'</div>':'<div class="learnEmpty"><strong>No matching lessons</strong><p>Try another term.</p><button type="button" onclick="learnV3.resetSearch()">Clear search</button></div>')
  }
  const quiz='<p class="learnExample">Fictional teaching case</p>'
  function lesson(i){
   const t=topics[i]
-  return '<article class="learnArticle tone'+groups.indexOf(t.group)%3+'"><header><p>'+t.group+'</p><h3 tabindex="-1" id="lessonTitle">'+t.title+'</h3><p>'+t.intro+'</p></header>'+
+  return '<article class="learnArticle t'+groups.indexOf(t.group)+'"><header><p>'+t.group+'</p><h3 tabindex="-1" id="lessonTitle">'+t.title+'</h3><p>'+t.intro+'</p></header>'+
    '<div class="learnText">'+t.sections.map(([title,body])=>'<section><h4>'+title+'</h4><p>'+body+'</p></section>').join('')+'<div class="learnTake"><h4>Clinical takeaway</h4><p>'+t.take+'</p></div></div>'+
    '<div class="learnAside"><section class="learnPractice"><h4>Apply it</h4>'+quiz+'<p class="learnCase">'+t.q+'</p><div id="learnOptions"></div><div id="learnFeedback" aria-live="polite"></div></section>'+
    '<section><h4>See it</h4><div class="guideLinks">'+(t.trajectory?'<button type="button" class="guideLink" onclick="learnV3.trajectory()">Animated disease trajectory</button>':'')+t.guides.map(guideLink).join('')+'</div></section>'+
@@ -84,16 +83,17 @@ const learnV3=(()=>{
   const bar=dialog().querySelector('.learnProgress');if(bar)bar.outerHTML=progress()
   $('learnOptions').children[j].focus({preventScroll:true})
  }
- function setFilter(i){filter=['All',...groups][i]||'All';renderIndex()}
- function resetSearch(){query='';filter='All';$('learnSearch').value='';renderIndex()}
+ // One topic card is open at a time, like pulling one card out of a wallet.
+ function openPocket(n){pocket=pocket===n&&!query?null:n;renderIndex();$('learnResults').querySelector('.t'+n+' .pocket')?.focus({preventScroll:true})}
+ function resetSearch(){query='';$('learnSearch').value='';renderIndex()}
  function close(){if(dialog().open)dialog().close()}
  function show(k){remember();view=k;active=null;draw();place(false);dialog().querySelector('.learnTabs [aria-pressed=true]').focus({preventScroll:true})}
  function index(){remember();active=null;view='lessons';draw();place(false);dialog().querySelector('h2').focus({preventScroll:true})}
- function topic(i){if(!topics[i])return;if(dialog().open)remember();view='lessons';active=i;draw();if(!dialog().open)dialog().showModal();place(false);$('lessonTitle').focus({preventScroll:true})}
+ function topic(i){if(!topics[i])return;if(dialog().open)remember();view='lessons';active=i;pocket=groups.indexOf(topics[i].group);draw();if(!dialog().open)dialog().showModal();place(false);$('lessonTitle').focus({preventScroll:true})}
  function caseGo(i){if(!topics[i])return;caseAt=i;draw();place(false);$('caseText').focus({preventScroll:true})}
  function leaveTo(id,other){remember();returnFrom=id;close();other()}
  function guide(i){leaveTo('lesson',()=>guides.show(i))}
  function trajectory(){leaveTo('roundPanel',()=>roundUI.open(3))}
  document.addEventListener('close',e=>{if(e.target.id===returnFrom){returnFrom=null;open(true)}},true)
- return {open,close,index,show,topic,caseGo,answer,guide,trajectory,setFilter,resetSearch,forget:()=>{returnFrom=null}}
+ return {open,close,index,show,topic,caseGo,answer,guide,trajectory,pocket:openPocket,resetSearch,forget:()=>{returnFrom=null}}
 })()
