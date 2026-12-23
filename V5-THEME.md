@@ -1,4 +1,4 @@
-# v5 theme (owner decisions, 23 Dec 2026)
+# v5 theme (approved by the owner, 23 Dec 2026)
 
 - Signature: a leaking capillary on Home (`dist/vessel.js`). It follows the existing illustrative trajectory curves, never patient values. Tap a phase, drag, or pause. It stops off screen and behind treatment, and starts paused with reduced motion.
 - Loud on Home and Learn. Treatment pages use the colours and type, with no artwork or motion.
