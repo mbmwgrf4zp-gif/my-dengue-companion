@@ -505,7 +505,7 @@ function regimen(plan){
  const id=Object.keys(plans).find(k=>plans[k]===plan)||''
  const label=lo+(lo===hi?'':'–'+hi)+(bolus?' mL/kg':' mL/kg/h')+' · '+time
  const solution=plan.fluid==='IV colloid'?'5% human albumin is the preferred colloid in DSS. Do not use colloid for maintenance.':plan.fluid.includes('OR')?'Choose ONE: isotonic balanced crystalloid (e.g. Hartmann’s) or 0.9% saline; 5% albumin may be considered in refractory shock after adequate crystalloid.':'Use an isotonic crystalloid: Hartmann’s or another balanced crystalloid, or 0.9% saline.'
- const m=bodyMass(+v.kg,+v.height,+v.sex),valid=m.bmi>0&&v.fb===(m.bmi>27.5?'Adjusted':'Actual')&&v.dose>0&&v.dose===m[v.fb]&&Number.isFinite(v.dose)
+ const m=bodyMass(+v.kg,+v.height,+v.sex),valid=!(yn('preg')&&!v.pw)&&m.bmi>0&&v.fb===(m.bmi>27.5?'Adjusted':'Actual')&&v.dose>0&&v.dose===m[v.fb]&&Number.isFinite(v.dose)
  return '<p><b>'+plan.fluid+(plan.page===19?'':' · '+label)+'</b></p><div data-dose44="'+id+'" aria-live="polite">'+fluidDoseDisplay44(plan)+'</div>'+(!valid?fluidWeightFields44():'<details><summary>Confirm or edit fluid weight</summary>'+fluidWeightFields44()+'</details>')+'<p>'+solution+'</p>'+badge(plan.page)+(valid?badge('fluid'):'')
 }
 // Actions are a bedside synthesis. Keep CPG regimens in plans and provenance in cpgPage.
@@ -731,6 +731,7 @@ function component43(){
  return section43('Blood components · significant bleeding only','<p>Check PT, aPTT and fibrinogen in parallel with PRBC. Do not correct isolated laboratory abnormalities or thrombocytopenia routinely.</p><div class="pair41">'+input43('fib','Fibrinogen (g/L)')+input43('pt','PT / normal ratio')+input43('aptt','aPTT / normal ratio')+'</div>'+output43('component43',componentResult43())+'<p><b>Platelets:</b> consider for significant bleeding or a high-bleeding-risk procedure, not an isolated low count. General adult reference: 4–6 random donor concentrates or equivalent adult dose; confirm with blood bank. Use local major-bleeding component packs when activated.</p><p><b>If FFP indicated, calculated volume:</b> <span id="ffp44">'+ffpVolume44()+'</span></p><p>Count delivered blood and components in total intake, not planned volumes. Recheck bleeding and relevant labs after treatment.</p>'+badge(78,true)+badge('ffp')+badge('cryo')+badge('plt'))
 }
 function quotaWeight44(){
+ if(yn('preg')&&!v.pw)return NaN
  const m=bodyMass(+v.kg,+v.height,+v.sex)
  return m.bmi>0&&v.fb===(m.bmi>27.5?'Adjusted':'Actual')&&v.dose===m[v.fb]?Math.min(v.dose,70):NaN
 }
@@ -788,7 +789,7 @@ function vitals44(){
  // Warnings: CPG pulse pressure <20 mmHg, urine <0.5 mL/kg/h, pulse rate above SBP. Other values are plain readings.
  const out=[],plain=[]
  if(Number.isFinite(sbp)&&Number.isFinite(dbp)&&(!Number.isFinite(pp)||sbp<=0||dbp<=0))out.push('Invalid BP: repeat measurement before interpreting pressure. Treat clinical hypoperfusion urgently.')
- else if(Number.isFinite(pp))(pp<20?out:plain).push('Pulse pressure '+fmt(pp,0)+' mmHg'+(pp<20?' · narrowed':''))
+ else if(Number.isFinite(pp))(pp<20?out:plain).push('Pulse pressure '+fmt(pp,0)+' mmHg'+(pp<20?' · narrowed':'')+(yn('preg')?' · normally wider in pregnancy, compare with her baseline':''))
  if(sbp>0&&hr>0&&Number.isFinite(pp))(hr>sbp?out:plain).push('Shock index '+fmt(hr/sbp,2)+(hr>sbp?' · above 1':'')+' (adjunct only)')
  if(Number.isFinite(u))(u<.5?out:plain).push('Urine '+fmt(u,2)+' mL/kg/h'+(u<.5?' · low (below 0.5)':''))
  return (out.length?'<div class="note">'+out.join('<br>')+'</div>':'')+(plain.length?'<p class="reading41">'+plain.join('<br>')+'</p>':'')
@@ -803,17 +804,47 @@ function risk44(k){
 function fluidDoseDisplay44(plan){
  const [lo,hi,time,bolus]=plan.dose,b2=plan.page===19
  const m=bodyMass(+v.kg,+v.height,+v.sex)
- const valid=m.bmi>0&&v.fb===(m.bmi>27.5?'Adjusted':'Actual')&&v.dose>0&&v.dose===m[v.fb]&&Number.isFinite(v.dose)
- if(!valid&&b2)return '<p class="hold44"><strong>Rate hidden: weight and height needed</strong><br>Enter them below. Estimates are accepted. If perfusion is poor, use a shock pathway now.</p>'
- if(!valid)return '<p>Enter or confirm weight and height below for patient-specific volume. Use the stated weight-based regimen with clinical judgement if emergency treatment cannot wait.</p>'
+ const valid=!(yn('preg')&&!v.pw)&&m.bmi>0&&v.fb===(m.bmi>27.5?'Adjusted':'Actual')&&v.dose>0&&v.dose===m[v.fb]&&Number.isFinite(v.dose)
+ if(!valid&&b2)return '<p class="hold44"><strong>Rate hidden: '+(yn('preg')&&!v.pw?'choose which weight this is':'weight and height needed')+'</strong><br>Enter them below. Estimates are accepted. If perfusion is poor, use a shock pathway now.</p>'
+ if(!valid)return '<p>'+(yn('preg')&&!v.pw?'Pregnancy: choose which weight this is. ':'')+'Enter or confirm weight and height below for patient-specific volume. Use the stated weight-based regimen with clinical judgement if emergency treatment cannot wait.</p>'
  const w=b2?Math.min(v.dose,70):v.dose,range=fmt(lo*w,1)+(lo===hi?'':'–'+fmt(hi*w,1))
- return '<p><strong>'+plan.fluid+'<br>'+range+(bolus?' mL':' mL/h')+' · '+time+'</strong><br>'+(b2?lo+'–'+hi+' mL/kg/h · ':'')+v.fb+' '+fmt(v.dose,2)+' kg'+(b2&&v.dose>70?' · capped at 70 kg':'')+(estimated44()?' · <b class="est44">Estimated</b>':'')+'</p>'+(m.bmi>=50?'<p>Extreme BMI · verify adjusted weight and fluid tolerance.</p>':'')
+ return '<p><strong>'+plan.fluid+'<br>'+range+(bolus?' mL':' mL/h')+' · '+time+'</strong><br>'+(b2?lo+'–'+hi+' mL/kg/h · ':'')+weightName44(v.fb)+' '+fmt(v.dose,2)+' kg'+(b2&&v.dose>70?' · capped at 70 kg':'')+(estimated44()?' · <b class="est44">Estimated</b>':'')+(pregLabel44()?' · <b class="est44">'+pregLabel44()+'</b>':'')+'</p>'+(m.bmi>=50?'<p>Extreme BMI · verify adjusted weight and fluid tolerance.</p>':'')
 }
 function fluidWeightFields44(){
- return '<div class="pair41"><label>Actual weight (kg)<input data-weight44="kg" type="number" min="1" max="500" step="any" inputmode="decimal" value="'+textSafe(v.kg??'')+'" oninput="fluidWeightEdit44(this)"></label><label>Height (cm)<input data-weight44="height" type="number" min="80" max="250" step="any" inputmode="decimal" value="'+textSafe(v.height??'')+'" oninput="fluidWeightEdit44(this)"></label><label>IBW coefficient<select data-weight44="sex" onchange="fluidWeightEdit44(this)"><option value="">Select if obese</option><option value="1" '+(+v.sex===1?'selected':'')+'>Male</option><option value="2" '+(+v.sex===2?'selected':'')+'>Female</option></select></label></div><label class="measured44"><input type="checkbox" data-measured44 '+(v.measured==='1'?'checked':'')+' onchange="measuredEdit44(this.checked)"><span>Weight and height were measured<small>Until ticked, volumes are labelled Estimated.</small></span></label><p class="weightNote44" aria-live="polite">Actual weight for BMI ≤27.5; adjusted weight above 27.5. B2/maintenance cap 70 kg; shock is not capped.</p>'
+ const preg=!!yn('preg')
+ return '<label class="measured44"><input type="checkbox" data-preg44 '+(preg?'checked':'')+' onchange="pregEdit44(this.checked)"><span>Pregnant or recently delivered</span></label><div data-pregbox44 '+(preg?'':'hidden')+'><label>Which weight is this?<select data-pw44 onchange="pregWeight44(this.value)">'+pregOptions44()+'</select></label><p class="weightNote44">Prefer booking weight. ICU suggestion, not CPG.</p></div><div class="pair41"><label><span data-kgname44>'+kgName44()+'</span><input data-weight44="kg" type="number" min="1" max="500" step="any" inputmode="decimal" value="'+textSafe(v.kg??'')+'" oninput="fluidWeightEdit44(this)"></label><label>Height (cm)<input data-weight44="height" type="number" min="80" max="250" step="any" inputmode="decimal" value="'+textSafe(v.height??'')+'" oninput="fluidWeightEdit44(this)"></label><label>IBW coefficient<select data-weight44="sex" onchange="fluidWeightEdit44(this)"><option value="">Select if obese</option><option value="1" '+(+v.sex===1?'selected':'')+'>Male</option><option value="2" '+(+v.sex===2?'selected':'')+'>Female</option></select></label></div><label class="measured44"><input type="checkbox" data-measured44 '+(v.measured==='1'?'checked':'')+' onchange="measuredEdit44(this.checked)"><span>Weight and height were measured<small>Until ticked, volumes are labelled Estimated.</small></span></label><p class="weightNote44" aria-live="polite">Actual weight for BMI ≤27.5; adjusted weight above 27.5. B2/maintenance cap 70 kg; shock is not capped. If oedema or effusions, use pre-illness weight if known.</p>'
 }
 // Weight counts as estimated until the user confirms it was measured. Editing it withdraws that confirmation.
 function estimated44(){return +v.kg>0&&v.measured!=='1'}
+// Pregnancy or postpartum: the user states which weight was entered. No fluid volume is given until then.
+function pregOptions44(){return [['','Choose'],['booking','Booking or pre-pregnancy'],['current','Current only, booking unknown']].map(([k,s])=>'<option value="'+k+'" '+((v.pw||'')===k?'selected':'')+'>'+s+'</option>').join('')}
+function kgName44(){return !yn('preg')?'Actual weight (kg)':v.pw==='booking'?'Booking weight (kg)':v.pw==='current'?'Current weight (kg)':'Weight (kg)'}
+function weightName44(basis){return basis==='Actual'&&yn('preg')&&v.pw?(v.pw==='booking'?'Booking':'Current'):basis}
+function pregLabel44(){
+ if(!yn('preg')||!(+v.kg>0))return ''
+ if(v.pw==='booking')return 'Booking weight'
+ if(v.pw!=='current')return 'Pregnancy: weight type not chosen'
+ return bodyMass(+v.kg,+v.height,+v.sex).bmi>27.5?'Current pregnancy weight, BMI may not reflect obesity':'Current pregnancy weight, may overestimate'
+}
+function pregClear44(){Object.assign(v,{fb:'',dose:'',ub:'',uw:'',table:''});delete v.btWeight;delete v.btPrbc42}
+function pregEdit44(yes){
+ // Leaving a stated pregnancy weight behind would relabel it as an ordinary weight.
+ if(v.pw){v.kg='';v.measured=''}
+ v.preg=yes?'1':'2';v.pw='';pregClear44();pregDraw44()
+}
+function pregWeight44(x){
+ if(v.pw&&x!==v.pw){v.kg='';v.measured=''}
+ v.pw=['booking','current'].includes(x)?x:'';pregClear44();pregDraw44()
+}
+function pregDraw44(){
+ for(const e of document.querySelectorAll('[data-preg44]'))e.checked=!!yn('preg')
+ for(const e of document.querySelectorAll('[data-pregbox44]'))e.hidden=!yn('preg')
+ for(const e of document.querySelectorAll('[data-pw44]'))e.value=v.pw||''
+ for(const e of document.querySelectorAll('[data-kgname44]'))e.textContent=kgName44()
+ for(const e of document.querySelectorAll('[data-weight44="kg"]'))e.value=v.kg??''
+ for(const e of document.querySelectorAll('[data-measured44]'))e.checked=v.measured==='1'
+ weightRefresh44()
+}
 function measuredEdit44(yes){
  v.measured=yes?'1':''
  for(const box of document.querySelectorAll('[data-measured44]'))box.checked=!!yes
@@ -825,7 +856,10 @@ function fluidWeightEdit44(el){
  if(!['kg','height','sex'].includes(key))return
  v[key]=el.value
  if(key!=='sex'){v.measured='';for(const box of document.querySelectorAll('[data-measured44]'))box.checked=false}
- const m=bodyMass(+v.kg,+v.height,+v.sex)
+ weightRefresh44(el,key)
+}
+function weightRefresh44(el,key){
+ const m=yn('preg')&&!v.pw?{}:bodyMass(+v.kg,+v.height,+v.sex)
  const basis=m.bmi>0?(m.bmi>27.5?'Adjusted':'Actual'):''
  v.fb=basis;v.dose=m[basis]
  if(!(v.dose>0))v.fb=''
@@ -909,7 +943,7 @@ async function copyResult44(){
  const route=current.startsWith('@')?current.slice(1):''
  const plan=plans[route],guard=hctConflict44(route)
  const regimenText=!guard&&plan?.dose&&plan.page===19&&!Number.isFinite(quotaWeight44())?'Planned regimen: weight and height needed before a rate is given':!guard&&plan?.dose?('Planned regimen: '+plan.fluid+' · '+plan.dose[0]+(plan.dose[0]===plan.dose[1]?'':'–'+plan.dose[1])+(plan.dose[3]?' mL/kg':' mL/kg/h')+' · '+plan.dose[2]):''
- const info=['MY Dengue Companion · '+now()+' MYT',Number.isFinite(day)&&day>0?'Illness day '+fmt(day,0):'Illness day not entered',path.filter(k=>answers[k]).map(k=>steps[k].title+': '+shown(k)).join('\n'),'BP '+fmt(n('sbp'))+'/'+fmt(n('dbp'))+' mmHg; PP '+fmt(pp)+'; HR '+fmt(n('hr')),'HCT '+fmt(b)+' → '+fmt(c)+'% · '+fmt(d/b*100)+'% relative','Urine '+fmt(u,2)+' mL/kg/h; fluid weight '+fmt(v.dose,2)+' kg'+(estimated44()?' (estimated)':''),'Recorded intake '+fmt(ledger().a,0)+' mL; output '+fmt(ledger().o,0)+' mL (recorded only)',hctConflict44(route)?'HCT conflict: reconcile before further treatment.':(bedsideAction(route)?.map(x=>x.replace(/<[^>]+>/g,' ')).join('\n')||''),regimenText,'Confirm dengue notification within 24 hours of diagnosis.']
+ const info=['MY Dengue Companion · '+now()+' MYT',Number.isFinite(day)&&day>0?'Illness day '+fmt(day,0):'Illness day not entered',path.filter(k=>answers[k]).map(k=>steps[k].title+': '+shown(k)).join('\n'),'BP '+fmt(n('sbp'))+'/'+fmt(n('dbp'))+' mmHg; PP '+fmt(pp)+'; HR '+fmt(n('hr')),'HCT '+fmt(b)+' → '+fmt(c)+'% · '+fmt(d/b*100)+'% relative','Urine '+fmt(u,2)+' mL/kg/h; fluid weight '+fmt(v.dose,2)+' kg'+(estimated44()?' (estimated)':'')+(pregLabel44()?' ('+pregLabel44()+')':''),'Recorded intake '+fmt(ledger().a,0)+' mL; output '+fmt(ledger().o,0)+' mL (recorded only)',hctConflict44(route)?'HCT conflict: reconcile before further treatment.':(bedsideAction(route)?.map(x=>x.replace(/<[^>]+>/g,' ')).join('\n')||''),regimenText,'Confirm dengue notification within 24 hours of diagnosis.']
  try{await navigator.clipboard.writeText(info.join('\n'));$('handover44').textContent='Handover copied'}catch{$('handover44').textContent='Copy unavailable. Use your chart or the Review tool.'}
 }
 function bedsideHome(){
