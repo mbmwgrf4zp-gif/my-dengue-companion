@@ -10,4 +10,10 @@ File: `dist/questions.js`. Functions: `vitals44()`, the result renderer for `dIn
 
 Untreated decompensated shock: the bolus comes first; the bloods follow under "Send before the bolus if this causes no delay". Copied handover text is unchanged.
 No dose, calculation, branch or medication content changed. Across 802 compared states, only these notes and the `dInitial` page differ from v4.0.
-Status: awaiting owner sign-off. `clinical-baseline.sha256.json` is deliberately not updated, so the publishing check fails until then.
+Status: approved by the owner in chat, 23 Dec 2026. Only the `dist/questions.js` fingerprint was updated.
+
+Raised with the owner and accepted as built:
+- Pulse pressure 20 to 22 mmHg with poor perfusion shows as a plain reading.
+- Shock index is affected by fever, pain and beta-blockers; "adjunct only" is the caution shown.
+- The low-urine warning does not depend on collection time.
+- Untreated compensated shock still lists bloods before the dose.
