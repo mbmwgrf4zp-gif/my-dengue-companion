@@ -25,7 +25,7 @@ function pathways45(bleed=true,shock=true){
 // Whole page: B2 and recovery advice do not fit a patient with these findings.
 function pageStop45(k){return [...b2Pages45,...recoveryPages45].includes(k)&&signs45().stop}
 function stopCard45(k){
- const s=signs45(),what=b2Pages45.includes(k)?'B2 is for patients without shock':'Recovery needs stable perfusion and no bleeding'
+ const s=signs45(),what=b2Pages45.includes(k)?'This fluid plan is for warning signs without shock':'Recovery needs stable perfusion and no bleeding'
  return '<div class="alert safe45"><strong>Stop: this page does not fit the findings</strong><p>'+what+'. Entered now:</p><ul>'+s.all.map(([id,t])=>'<li><span>'+t+'</span>'+btn45('Old or wrong',"clear45('"+id+"')")+'</li>').join('')+'</ul><p>Recheck the patient now. Fluid advice is hidden until this is settled.</p>'+pathways45(s.bleed,s.shock)+'</div>'
 }
 function recheckNote45(k){

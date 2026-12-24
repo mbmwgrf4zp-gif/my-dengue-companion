@@ -93,6 +93,7 @@ body:has(#appFoot:not([hidden])){padding-bottom:var(--foot)}
 .home-session-actions,.home-more{display:flex;justify-content:space-between;gap:8px 20px}.home-session-actions button,.home-more button{border:0;background:none;color:var(--crimson);padding:8px 0;min-height:44px;text-align:left;font-size:16px}
 #welcome .shockNow{box-shadow:0 5px 0 #b53440}.home-more{display:grid;grid-template-columns:.84fr 1fr;gap:10px;margin-bottom:5px}@media(min-width:360px){.askHome span,.home-session-actions button{white-space:nowrap}}@media(max-width:679px){.home-more button{font-size:15.5px!important;letter-spacing:-.01em}.home-more button:first-child{padding-inline:12px 4px}}.home-more button{min-height:58px;border-radius:18px;background:var(--sheet);color:var(--ink);box-shadow:0 5px 0 var(--under);padding:6px 14px;line-height:1.25;font-size:16px}.home-more button:active{transform:translateY(4px)!important;box-shadow:0 1px 0 var(--under)}
 .home-more .askHome{display:flex;align-items:center;gap:9px;background:#eef1f5;color:#18202e;box-shadow:0 5px 0 #aab4c4;padding:4px 10px}.askHome .bug{width:46px}.home-more .askHome:active{box-shadow:0 1px 0 #aab4c4}.askHome.buzz .wing{animation:buzz .07s linear 4 alternate}@media(hover:hover){.home-more .askHome:hover{background:#fff}}
+@media(min-width:360px) and (max-width:380px){.home-more .askHome{padding-inline:8px;gap:6px}.askHome .bug{width:38px}}
 @media(max-width:359px){.home-more button{font-size:14.5px!important;padding-inline:9px}.askHome .bug{width:38px}}
 .home-foot{color:var(--soft);font-size:13.5px;line-height:1.4}
 

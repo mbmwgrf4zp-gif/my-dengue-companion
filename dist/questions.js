@@ -122,20 +122,20 @@ ask('rapid','Most urgent finding?','Poor perfusion|Respiratory distress|Major bl
 ask('bp','Systolic pressure maintained?',yesNo,['cStage','dStage','@uncertain'],71,'Assess against baseline, perfusion and current vasoactive support.','pp press')
 ask('warning','Any warning signs?',yesNo,['phase','phase','@uncertainSigns'],32,signs,'hct plt urine')
 ask('phase','Clinical phase?','Febrile|Critical|Recovery|Uncertain',()=>which('warning',0)?(which('phase',1)?'b2':'@uncertainSigns'):['@febrile','@critical','recover','@phaseUnknown'][choose('phase')],32,'Review defervescence, leakage and resolution of organ dysfunction.')
-plan('uncertainSigns','Warning sign review',32,'Review warning signs and disease phase. Recheck perfusion and assess for severe dengue before applying the critical phase B2 pathway.',signs)
+plan('uncertainSigns','Warning sign review',32,'Review warning signs and disease phase. Recheck perfusion and assess for severe dengue before applying the critical phase pathway for warning signs without shock.',signs)
 ask('b2','Critical phase with warning signs and no shock?',yesNo,['bStage','@uncertainSigns','@uncertainSigns'],19,signs)
-ask('bStage','Current B2 treatment?','Oral fluids only or IV not started|After 3–5 mL/kg/h for 1 h|After 2–3 mL/kg/h for 1–2 h|After increase to 5–7 mL/kg/h|Other or unclear',['oral','bFirst','bSecond','bHigh','@bReview'],19,'Count oral and IV intake together over the 48-hour window.')
+ask('bStage','What fluid so far?','Oral fluids only or IV not started|After 3–5 mL/kg/h for 1 h|After 2–3 mL/kg/h for 1–2 h|After increase to 5–7 mL/kg/h|Other or unclear',['oral','bFirst','bSecond','bHigh','@bReview'],19,'Count oral and IV intake together over the 48-hour window.')
 ask('oral','Drinking at least 1–2 mL/kg/h?',yesNo,['@oral','@bInitial','@bReview'],66,'Review oral intake, losses and hydration.')
 plan('oral','Oral intake',66,'Encourage oral intake as tolerated. Review hydration, warning signs and the 48-hour fluid quota.','Reassess the need for IV fluid with clinical change.')
 const quotaNote='Include oral and IV fluids in the 48-hour M+5% quota. Check FBC every 4–12 h in the critical phase.'
-plan('bReview','Review B2 stage',19,'Confirm the current regimen, fluid balance and perfusion before choosing a rate.',quotaNote)
-plan('bInitial','B2 · Initial crystalloid',19,'IV crystalloid for 1 hour. Reassess at 1 hour or sooner if deterioration occurs.',quotaNote,[3,5,'1 h'],'bFirst')
+plan('bReview','Check fluid given so far',19,'Confirm the current regimen, fluid balance and perfusion before choosing a rate.',quotaNote)
+plan('bInitial','Warning signs, no shock: first fluid',19,'IV crystalloid for 1 hour. Reassess at 1 hour or sooner if deterioration occurs.',quotaNote,[3,5,'1 h'],'bFirst')
 for(const id of ['bFirst','bSecond','bHigh'])ask(id,id==='bHigh'?'Clinical and laboratory improvement?':'Clinical improvement?',yesNo,[id==='bSecond'?'@bLow':'@bStep','bShock','@bReview'],19,perf,'pp urine hct lac')
 ask('bShock','Shock present?','Compensated|Decompensated|Persistent|No shock|Uncertain',null,19,perf,'pp lac')
 steps.bShock.next=()=>['cStage','dStage','mechanism',answers.bHigh?'@bReview':'@bIncrease','@uncertain'][choose('bShock')]
-plan('bIncrease','B2 · No improvement',19,'Check FBC, VBG and lactate. The algorithm increases crystalloid while awaiting results. Titrate on review.',quotaNote,[5,7,'until results and reassessment'],'bHigh')
-plan('bStep','B2 · Reduce crystalloid',19,'Reassess after 1–2 hours or earlier if the condition changes.',quotaNote,[2,3,'1–2 h'],'bSecond')
-plan('bLow','B2 · Continued improvement',19,'Reduce to maintenance or the rate below. Stop IV fluid if oral intake is adequate.',quotaNote,[1,2,'review with oral intake'])
+plan('bIncrease','Warning signs, no shock: not improving',19,'Check FBC, VBG and lactate. The algorithm increases crystalloid while awaiting results. Titrate on review.',quotaNote,[5,7,'until results and reassessment'],'bHigh')
+plan('bStep','Warning signs, no shock: improving, reduce fluid',19,'Reassess after 1–2 hours or earlier if the condition changes.',quotaNote,[2,3,'1–2 h'],'bSecond')
+plan('bLow','Warning signs, no shock: still improving',19,'Reduce to maintenance or the rate below. Stop IV fluid if oral intake is adequate.',quotaNote,[1,2,'review with oral intake'])
 const bloods41='FBC/HCT, renal and liver profiles, glucose, coagulation, CK, lactate, bicarbonate and crossmatch.',after41='Reassess clinical response after each intervention.'
 const baseline='Before resuscitation where feasible, obtain '+bloods41+' '+after41
 for(const [x,p] of [['c',20],['d',21]]){
@@ -431,7 +431,7 @@ function stageAnswer40(id,i){
 }
 function openReference(to){reference=to.slice(1);bedsideHome()}
 const cpgNotes={
- 19:['Algorithm 1 · B2','Count oral and IV intake together over 48 hours. Adjust IV fluid to the clinical response. If perfusion worsens, reassess for shock.'],
+ 19:['Algorithm 1 · Group B2','Group B2 is the CPG name for warning signs without shock. Count oral and IV intake together over 48 hours. Adjust IV fluid to the clinical response. If perfusion worsens, reassess for shock.'],
  20:['Algorithm 2 · Compensated shock','Systolic pressure is maintained despite reduced perfusion. Look for a weak pulse, cool extremities, refill over 3 seconds and narrowing pulse pressure.'],
  21:['Algorithm 3 · Decompensated shock','Hypotension accompanies poor perfusion. Look for cold, clammy skin, a thready pulse and prolonged capillary refill.'],
  22:['Algorithm 4 · Persistent shock','Use POCUS and haemodynamics to identify the cause and assess fluid need. More than one mechanism may be present.'],
@@ -460,7 +460,7 @@ function cpgPage(p,id=''){
  label='Warning signs · Critical phase'
  body='Usually days 3–7, as fever settles. Look for worsening symptoms, severe abdominal pain or tenderness, persistent vomiting (>3 times/day), bleeding or fluid accumulation.'
  more='<details><summary>All warning signs</summary><ul><li>No improvement or deterioration as fever settles</li><li>Severe abdominal pain or tenderness</li><li>Vomiting more than 3 times a day</li><li>Lethargy, restlessness, irritability or confusion</li><li>Fluid accumulation</li><li>Postural hypotension</li><li>Liver enlargement over 2 cm</li><li>Reduced or absent urine for 4–6 hours</li><li>Bleeding</li><li>Rising HCT with a rapid platelet fall</li></ul></details>'
- if(id==='b2')more+='<p>Group B2 requires absence of shock. Preserved systolic pressure alone does not exclude compensated shock.</p>'
+ if(id==='b2')more+='<p>This pathway requires absence of shock. Preserved systolic pressure alone does not exclude compensated shock.</p>'
  }else if(['cHct','dHct'].includes(id)){
  label='Algorithm '+(p-18)+' · HCT change'
  body='Use relative change from baseline. A fall from 40% to 32% is a 20% fall. A change of less than 20% in either direction counts as unchanged in this algorithm.'
@@ -569,12 +569,12 @@ function bedsideAction(k){
  }
  const fixed={
  uncertain:['Repeat BP against baseline, calculate pulse pressure and check refill, mentation and urine output now. Check glucose, HCT and lactate.','If perfusion is poor, use the compensated pathway when systolic pressure is maintained and the decompensated pathway when hypotensive. Check for bleeding in parallel.'],
- uncertainSigns:['Check abdominal tenderness, vomiting frequency, bleeding, urine output and fluid accumulation. Compare serial HCT and platelets as fever settles.','If perfusion is impaired, assess shock now. If critical phase and warning signs are confirmed without shock, check oral tolerance for B2.'],
+ uncertainSigns:['Check abdominal tenderness, vomiting frequency, bleeding, urine output and fluid accumulation. Compare serial HCT and platelets as fever settles.','If perfusion is impaired, assess shock now. If critical phase and warning signs are confirmed without shock, check whether oral intake is enough.'],
  febrile:['Encourage oral fluids if tolerated. Record intake and urine and establish a baseline FBC.','If admitted and stable, check observations every 4–6 h and FBC at least daily. Repeat assessment earlier for warning signs or defervescence.'],
  critical:['Compare pulse pressure, refill and urine with the previous observations. Check serial HCT and platelets and look for new leakage.',watch],
  phaseUnknown:['Establish fever onset and defervescence. Compare serial HCT, platelets, urine and oxygen needs and scan for leakage if uncertain.','Poor perfusion takes priority over phase classification. If leakage is suspected, increase monitoring now.'],
  oral:['Measure tolerated oral intake against 1–2 mL/kg/h and include it in the 48 h quota. If adequate and stable, avoid unnecessary IV fluid.',watch],
- bReview:['Reconstruct oral and IV intake, current rate and time since the last change. Repeat FBC, perfusion assessment and lactate if failing to improve.','If shock is present, leave B2 and select the shock stage. If still deteriorating after increased fluid, obtain senior bedside assessment before another increase.'],
+ bReview:['Reconstruct oral and IV intake, current rate and time since the last change. Repeat FBC, perfusion assessment and lactate if failing to improve.','If shock is present, leave this pathway and select the shock stage. If still deteriorating after increased fluid, obtain senior bedside assessment before another increase.'],
  indication:['Check oral intake, measured losses and net balance. If perfusion is adequate, avoid a bolus based only on a positive flow test.','Replace documented needs according to phase. Recheck perfusion and oxygen requirement before increasing IV fluid.'],
  plr:[plr,testEnd],eeot:[plr+' If fully passive, consider end-expiratory occlusion with direct CO monitoring to confirm.',testEnd],
  challenge:['At low tidal volume, avoid interpreting baseline PPV alone. '+plr,testEnd],
@@ -759,7 +759,7 @@ function quotaResult43(){
  return 'Quota '+fmt(q,0)+' mL · '+(q-used>=0?fmt(q-used,0)+' mL remaining':'Exceeded by '+fmt(used-q,0)+' mL. Recheck the intake record, perfusion, oxygen requirement and congestion now; reduce unnecessary IV fluid if stable.')+' Not a volume target. Review clinical response, coexisting DKA/HHS and other fluid losses; shock requires the shock pathway, not quota restriction.'
 }
 function quotaPanel43(){
- return section43('B2 · 48-hour intake limit','<p>Critical phase without shock only. Confirm the table weight (maximum 70 kg) and total oral + IV intake since critical-phase onset. DKA/HHS or additional losses may require an individual plan. If shock develops, leave B2.</p><div class="pair41">'+input43('qw','Confirmed CPG table weight (kg)',Number.isFinite(quotaWeight44())?quotaWeight44():'')+input43('qused','Total oral + IV intake (mL; include other delivered fluids)',Number.isFinite(quotaUsed44())?quotaUsed44():'')+'</div>'+output43('quota43',quotaResult43())+badge(19))
+ return section43('48-hour intake limit','<p>Critical phase without shock only. Confirm the table weight (maximum 70 kg) and total oral + IV intake since critical-phase onset. DKA/HHS or additional losses may require an individual plan. If shock develops, leave this pathway.</p><div class="pair41">'+input43('qw','Confirmed CPG table weight (kg)',Number.isFinite(quotaWeight44())?quotaWeight44():'')+input43('qused','Total oral + IV intake (mL; include other delivered fluids)',Number.isFinite(quotaUsed44())?quotaUsed44():'')+'</div>'+output43('quota43',quotaResult43())+badge(19))
 }
 function hlTreatment43(){
  const a=+v.kg,h=+v.height,bsa=a>0&&h>0?Math.sqrt(a*h/3600):NaN
@@ -823,7 +823,7 @@ function fluidDoseDisplay44(plan){
 }
 function fluidWeightFields44(){
  const preg=!!yn('preg')
- return '<label class="measured44"><input type="checkbox" data-preg44 '+(preg?'checked':'')+' onchange="pregEdit44(this.checked)"><span>Pregnant or recently delivered</span></label><div data-pregbox44 '+(preg?'':'hidden')+'><label>Which weight is this?<select data-pw44 onchange="pregWeight44(this.value)">'+pregOptions44()+'</select></label><p class="weightNote44">Prefer booking weight. ICU suggestion, not CPG.</p></div><div class="pair41"><label><span data-kgname44>'+kgName44()+'</span><input data-weight44="kg" type="number" min="1" max="500" step="any" inputmode="decimal" value="'+textSafe(v.kg??'')+'" oninput="fluidWeightEdit44(this)"></label><label>Height (cm)<input data-weight44="height" type="number" min="80" max="250" step="any" inputmode="decimal" value="'+textSafe(v.height??'')+'" oninput="fluidWeightEdit44(this)"></label><label>IBW coefficient<select data-weight44="sex" onchange="fluidWeightEdit44(this)"><option value="">Select if obese</option><option value="1" '+(+v.sex===1?'selected':'')+'>Male</option><option value="2" '+(+v.sex===2?'selected':'')+'>Female</option></select></label></div><label class="measured44"><input type="checkbox" data-measured44 '+(v.measured==='1'?'checked':'')+' onchange="measuredEdit44(this.checked)"><span>Weight and height were measured<small>Until ticked, volumes are labelled Estimated.</small></span></label><p class="weightNote44" aria-live="polite">Actual weight for BMI ≤27.5; adjusted weight above 27.5. B2/maintenance cap 70 kg; shock is not capped. If oedema or effusions, use pre-illness weight if known.</p>'
+ return '<label class="measured44"><input type="checkbox" data-preg44 '+(preg?'checked':'')+' onchange="pregEdit44(this.checked)"><span>Pregnant or recently delivered</span></label><div data-pregbox44 '+(preg?'':'hidden')+'><label>Which weight is this?<select data-pw44 onchange="pregWeight44(this.value)">'+pregOptions44()+'</select></label><p class="weightNote44">Prefer booking weight. ICU suggestion, not CPG.</p></div><div class="pair41"><label><span data-kgname44>'+kgName44()+'</span><input data-weight44="kg" type="number" min="1" max="500" step="any" inputmode="decimal" value="'+textSafe(v.kg??'')+'" oninput="fluidWeightEdit44(this)"></label><label>Height (cm)<input data-weight44="height" type="number" min="80" max="250" step="any" inputmode="decimal" value="'+textSafe(v.height??'')+'" oninput="fluidWeightEdit44(this)"></label><label>IBW coefficient<select data-weight44="sex" onchange="fluidWeightEdit44(this)"><option value="">Select if obese</option><option value="1" '+(+v.sex===1?'selected':'')+'>Male</option><option value="2" '+(+v.sex===2?'selected':'')+'>Female</option></select></label></div><label class="measured44"><input type="checkbox" data-measured44 '+(v.measured==='1'?'checked':'')+' onchange="measuredEdit44(this.checked)"><span>Weight and height were measured<small>Until ticked, volumes are labelled Estimated.</small></span></label><p class="weightNote44" aria-live="polite">Actual weight for BMI ≤27.5; adjusted weight above 27.5. Maximum 70 kg for maintenance and for warning signs without shock. Shock is not capped. If oedema or effusions, use pre-illness weight if known.</p>'
 }
 // Weight counts as estimated until the user confirms it was measured. Editing it withdraws that confirmation.
 // What is still missing before a weight can be used, in plain words.

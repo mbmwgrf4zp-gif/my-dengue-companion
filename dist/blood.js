@@ -96,7 +96,7 @@ function bloodCalculator(){
  html+='<p class="btSmall">Dose reference only · '+(bloodReasons[v.btReason]||'Indication not assessed')+'</p>'
  if([0,3,4].includes(v.btReason))html+='<details class="btRef" '+(v.btReason!==0||p===1||p===2?'open':'')+'><summary>Current indication</summary>'+bloodGuidance()+badge(v.btReason===0?78:v.btReason===1?77:v.btReason===2&&v.btProc===1?'ob':79,v.btReason===2)+'</details>'
  if(p===0)html+=prbcPanel42()
- if(p===1)html+=(weights.length?bloodButtons('btWeight','Confirm transfusion weight',weights.map(([k,x])=>k+' · '+fmt(x,2)+' kg')):'')+'<button class="btLink" onclick="editWeight()">'+(weights.length?'Edit':'Set')+' weight ›</button><small>Confirm the basis locally, especially in obesity. The fluid weight and B2 cap are not automatically applied.</small>'
+ if(p===1)html+=(weights.length?bloodButtons('btWeight','Confirm transfusion weight',weights.map(([k,x])=>k+' · '+fmt(x,2)+' kg')):'')+'<button class="btLink" onclick="editWeight()">'+(weights.length?'Edit':'Set')+' weight ›</button><small>Confirm the basis locally, especially in obesity. The fluid weight and its 70 kg cap are not automatically applied.</small>'
  html+=(p===0?'':'<div class="btNote">'+bloodDose()+'</div>')+'<h3>Record '+bloodProducts[p]+' given</h3>'+fields('btMl:Actual volume (mL)')+'<label>Time given (MYT)<input id="btAt" type="datetime-local" value="'+textSafe(v.btAt||now())+'"></label><button class="btLink" onclick="bloodLog()">Add to fluid balance</button><small id="btStatus" role="status">Enter delivered mL once, here or in Fluids.</small>'
  }
  return html+bloodTotals()

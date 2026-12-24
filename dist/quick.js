@@ -70,7 +70,7 @@ function shortStart(i,quick,index){
  if(i===5)$('shortInfo').textContent='Only mark confirmed findings. Full view includes discharge advice and follow-up.'
  if(i===3)$('shortInfo').textContent='Use a measured volume and confirm the weight above.'
  if(i===2)$('shortInfo').textContent='Use the same unit for both samples.'
- if(i===1)$('shortInfo').textContent='Planned volume only. Open Full view for the B2 quota and intake record.'
+ if(i===1)$('shortInfo').textContent='Planned volume only. Open Full view for the 48-hour quota and intake record.'
  if(i===0&&title==='Warning signs')$('shortInfo').textContent='Record only assessed findings. Open Full view for the complete assessment.'
  if(i===6)$('shortInfo').textContent=getSections()[[1,1,2,3,5,4,0,6][index]][2]
  const key=i===6?['gas','lac','drive','ppv','flow','echo','bp','urine'][index]:i===0?['bp','day',71,32][index]:({1:'fluid',2:'hct',3:'urine',5:106})[i]

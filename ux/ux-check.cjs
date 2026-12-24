@@ -192,6 +192,15 @@ const screens={
   await p.evaluate("restart();shell33.home();shell33.start(6);answer(0);answer(2);answer(1)");await p.fill('[data-input44=flowBefore]','100');await p.fill('[data-input44=flowAfter]','100');await p.click('text=Likely responsive >> nth=0');assert.equal(await p.evaluate('current'),'dynamicResult');assert(await p.isDisabled('.choice >> nth=0'));await p.click('text=Poor signal');assert(!await p.isDisabled('.choice >> nth=0'))
   await p.context().close()
  })
+ await step('plain words: the code B2 appears only where the CPG is cited, with its meaning, and the finder still knows it',async()=>{
+  const p=await open({viewport:{width:390,height:844}}),left=[];await p.evaluate("Object.assign(v,{kg:'60',height:'165'});weightRefresh44()")
+  const strip=()=>p.evaluate(()=>{const c=[...document.querySelectorAll('#companion,main,dialog[open]')].map(e=>{const x=e.cloneNode(true);x.querySelectorAll('.cpgNote,details.origin,.learnText').forEach(n=>n.remove());return x.textContent}).join(' ');return /\bB2\b/.exec(c)?c.slice(c.search(/\bB2\b/)-50,c.search(/\bB2\b/)+40):''})
+  for(const id of ['bInitial','bIncrease','bStep','bLow','oral','bReview','cInitial','uncertainSigns']){await p.evaluate(id=>{path.length=0;path.push('start');answers.start=[0];current='@'+id;reference='';bedsideHome()},id);const x=await strip();if(x)left.push(id+': '+x)}
+  for(const js of ["restart();shell33.start(0)","answer(0)","answer(0)","openTab(1,false)","v.purpose='4';openTab(1,false)","tool(1)","tool(7)","editWeight()"]){await p.evaluate(js);const x=await strip();if(x)left.push(js+': '+x)}
+  assert.deepEqual(left,[]);await p.keyboard.press('Escape')
+  await p.evaluate("restart();shell33.start(0);answer(0);answer(0);answer(1)");assert.match(await p.innerText('.cpgNote >> nth=0'),/Group B2 is the CPG name for warning signs without shock/)
+  await p.evaluate("cik.open();cik.put('b2')");assert.match(await p.innerText('#ask'),/warning signs/i);await p.context().close()
+ })
  await step('home: everything that left it is still at most two taps away',async()=>{
   const p=await open({viewport:{width:390,height:844},hasTouch:true}),at=()=>p.evaluate("(answers.start?.[0]??'')+'|'+current")
   const routes=[[1,'#companion .shockNow','.jKey >> nth=0'],[2,'#companion .shockNow','.jKey >> nth=1'],[3,'#companion .shockNow','.jKey >> nth=2'],[0,'.stop.critical','.jKey >> nth=3'],[4,'text=Bleeding or other problems','.jKey >> nth=0'],[5,'text=Bleeding or other problems','.jKey >> nth=1'],[6,'text=Bleeding or other problems','.jKey >> nth=2'],[7,'.stop.recovery','.jNext'],[8,'.askHome','.stepBy']]

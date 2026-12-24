@@ -1,12 +1,12 @@
 // Printed pages in the fourth edition. Numeric keys follow the bundled PDF.
 const evidence={
-19:['Algorithm 1 · p. xiv · Rec. 7, p. 45','Group B2 includes oral and IV intake in the 48-hour allowance. The weight cap is 70 kg.'],
+19:['Algorithm 1 · p. xiv · Rec. 7, p. 45','Group B2 (warning signs without shock) includes oral and IV intake in the 48-hour allowance. The weight cap is 70 kg.'],
 20:['Algorithm 2 · p. xv','In compensated shock, reassess perfusion after fluid. In the non-response branch compare HCT with baseline using the 20% change threshold.'],
 21:['Algorithm 3 · p. xvi','In hypotensive shock, reassess after resuscitation. Interpret the HCT change together with the clinical response.'],
 22:['Algorithm 4 · p. xvii','Persistent shock warrants haemodynamic review and POCUS for potentially overlapping causes.'],
 32:['§4.2.2 · p. 10','Review warning signs as fever settles, usually on days 3–7. Assess for shock separately.'],
 33:['§4.2.3 · pp. 10–11','Returning appetite and diuresis help identify recovery.'],
-66:['§9.3.2 · pp. 44–46','Include oral intake when adjusting IV fluid in Group B2.'],
+66:['§9.3.2 · pp. 44–46','Include oral intake when adjusting IV fluid in Group B2 (warning signs without shock).'],
 70:['Table 13 · p. 48 · Rec. 16, p. 79','For BMI above 27.5, adjusted weight adds 40% of the difference between actual and ideal weight to ideal weight. The extreme BMI prompt is an app reminder.'],
 71:['Table 14 · p. 49','Compare peripheral perfusion, vital signs, mental state and urine output over time.'],
 74:['Figure 13 · p. 52','Choose a dynamic test suited to the patient. With passive leg raising, a rise in cardiac output or stroke volume of at least 10% suggests responsiveness.'],
@@ -40,7 +40,7 @@ score:['HScore · Fardet et al. 2014 · PMID 24782338','Sum the nine weighted it
 hlh:['HLH-2004 · Henter et al. 2007 · Adult TG threshold per La Rosée et al., Blood 2019, Table 1','Count fulfilled criteria out of eight. Molecular diagnosis is a separate route.','CALC'],
 bp:['Pulse pressure','Systolic minus diastolic pressure in mmHg.','CALC'],
 day:['Illness day','The calendar date of symptom onset counts as day one.','CALC'],
-fluid:['Fluid arithmetic','B2 and maintenance use a 70 kg maximum (CPG §9.3.2, Algorithm 1). Shock and custom arithmetic use the selected fluid weight without this cap. For hourly rates multiply by hours to obtain volume.','CALC'],
+fluid:['Fluid arithmetic','Maintenance, and warning signs without shock, use a 70 kg maximum (CPG §9.3.2, Algorithm 1). Shock and custom arithmetic use the selected fluid weight without this cap. For hourly rates multiply by hours to obtain volume.','CALC'],
 product:['Component volume','Each limit in mL/kg multiplied by the selected weight in kg.','CALC'],
 balance:['Recorded balance','Recorded intake minus recorded output. Only entries in the app are counted.','CALC'],
 delta:['Change over time','Current minus previous. Relative change uses the previous value as denominator. For shock HCT use the baseline.','CALC'],
