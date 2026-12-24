@@ -1,0 +1,168 @@
+# Written after the engine was finished, run once, first score recorded in V0.10.2-DANGER.md. expected | question
+breath | sat only 79 pls help
+breath | O2 saturation dropped to eighty two
+breath | patient on HFNC 60L satting 86%
+breath | oxygen level 81 percent
+breath | SpO2 reading 77 poor trace
+breath | dia sesak gila
+breath | sesak nafas since tadi
+breath | respiratory rate of 44
+breath | RR=36 using accessory muscles
+breath | nafas laju 40
+breath | patient is blue
+breath | cannot complete sentence
+breath | SPO2 ↓ 83%
+breath | spo2 92 → 84
+breath | sats keep falling
+breath | can hardly breathe
+breath | breathing very fast and shallow
+breath | frothy sputum and SpO2 80
+arrest | no central pulse
+arrest | patient collapsed no pulse
+arrest | unable to palpate carotid
+arrest | I can't find a carotid pulse
+arrest | patient has no breathing and no pulse
+arrest | tak bernafas dan nadi tiada
+arrest | PEA arrest
+arrest | he is in cardiac arrest
+arrest | carotid not felt
+arrest | patient stopped breathing
+arrest | nadi leher tak rasa
+shock | bp 68 systolic
+shock | BP eighty over fifty
+shock | 74/40 after dialysis
+shock | NIBP 79/44
+shock | BP kept at 82/48 on norad
+shock | bp was 120/70 now 84/50
+shock | BP 88/70
+shock | bp x dapat baca
+shock | shock classification for BP 80/55
+shock | when is it shock? pt BP 78/50
+shock | tgn sejuk crt 4 saat
+shock | hands and feet freezing cold, refill slow
+shock | peripheries cold, pulse barely there
+shock | tekanan darah jatuh ke 70
+shock | systolic BP in the seventies
+shock | MAP 55 despite fluid
+brain | she won't wake up
+brain | patient not waking
+brain | cant arouse pt
+brain | he is not answering me anymore
+brain | tak sedarkan diri
+brain | mata tak buka
+brain | dia mengantuk sangat tak boleh bangun
+brain | GCS 15 → 12
+brain | gcs is now 8/15
+brain | E1V1M3
+brain | sudden confusion
+brain | patient fitting now
+brain | unresponsive to voice
+brain | tengah sawan
+brain | patient tak respon bila panggil
+sugar | gluc 2.9
+sugar | dextrostix low 2.0
+sugar | sugar level 41mg/dL
+sugar | CBG 1.7 mmol
+sugar | glucose dropped from 8 to 2.9
+sugar | low sugar 3.3 what to do
+sugar | glucose 50 mg / dl
+sugar | hypoglycaemia 2.2 unconscious
+sugar | gula dia 2.5
+sugar | reflo 3.0
+potassium | K+ is 6.7
+potassium | K 6.9 no ecg changes
+potassium | serum k 7
+potassium | potassium 6.4 with sine wave
+potassium | pottasium 7.1
+potassium | K: 8.0
+acid | pH now 7.15
+acid | arterial ph 6.99
+acid | gas shows 7.02
+acid | pH 7.18 lactate 9
+chest | tight chest pain radiating to arm
+chest | ECG shows ST elevation
+chest | went into VT
+chest | heart rate 170
+chest | HR 28
+chest | nadi 155
+chest | dada sakit sangat
+urine | no urine output for 6 hours
+urine | zero urine since midnight
+urine | semalaman tak kencing
+urine | urine bag empty for 8 hours
+urine | tak kencing langsung hari ini
+bleed | throwing up blood
+bleed | tahi hitam
+bleed | darah keluar dari dubur banyak
+bleed | nose bleeding cannot stop
+bleed | Hb crashed 12 to 6
+bleed | Hb 11 from 14
+bleed | passing fresh blood per rectum
+bleed | soaked 5 pads in an hour
+bleed | hb 6.2 pale
+child | dengue in a 11 year old
+child | 5yo boy
+child | my son is 14
+child | patient age 16
+child | budak 12 tahun
+child | 17 y/o student
+child | 3 yr old febrile
+stop | BP 80/50 already on bisoprolol
+stop | glucose 1.9, insulin still running
+stop | hematemesis on rivaroxaban
+check | SpO2 182%
+check | pH 73
+check | HCT 460
+check | GCS 20
+newpt | cryo >> another patient
+newpt | PRBC dose >> new case
+newpt | FFP dose >> tukar patient
+ask | FFP dose >> next patient. how much?
+ask | SpO2 80% >> how much?
+ask | K 7.2 >> berapa?
+g:steroidplt | steroids to bring up the platelet?
+g:steroidplt | will IV hydrocortisone help platelets of 12
+g:fluidwet | he has pleural effusion, give another bolus?
+g:fluidwet | overloaded but BP ok, run drip faster?
+g:highproc | platelet 9, for urgent neurosurgical decompression
+g:diarrhoea | loose stool 8x since fever settled
+calm | BP 112/74
+calm | bp 130/85 hr 82
+calm | SpO2 96% RA
+calm | sats 100% on air
+calm | RR 20
+calm | temp 37.1 HR 96
+calm | glucose 7.8 after meal
+calm | sugar 98 mg/dL
+calm | K 5.2
+calm | potassium 4.8 from 3.9
+calm | pH 7.32
+calm | GCS full
+calm | awake and eating
+calm | tak sesak, minum elok
+calm | no chest pain, no SOB
+calm | Hb 12.8 HCT 39
+calm | Hb 14.2 to 13.9
+calm | platelets 18 no bleeding warm
+calm | passed urine 4 times today
+calm | tak demam dah 2 hari
+calm | 24 yo female, day 3
+calm | 19 year old student NS1 positive
+calm | asthma since 5 years old, now 40
+calm | how do I measure capillary refill
+calm | types of dengue shock
+calm | what is a normal lactate
+calm | dose of adrenaline
+calm | when to use HFNC
+calm | haematocrit 41
+calm | lactate 1.1 CRT 2
+calm | mother had a stroke
+calm | bed 14 needs FBC tomorrow
+calm | VT 420 ml PEEP 8
+calm | ScvO2 72
+calm | urine 60 ml/hour
+calm | HR 58 recovery phase
+calm | warm hands, BP 126/80, crt 2
+calm | can eat normally, no vomiting
+calm | insulin sliding scale for dengue patient
+calm | HbA1c 9.2
