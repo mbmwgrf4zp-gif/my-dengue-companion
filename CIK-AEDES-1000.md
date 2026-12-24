@@ -1,6 +1,6 @@
-# 0.10 Cik Aedes against 1,000 questions (awaiting the owner's approval, 24 Dec 2026)
+# 0.10 Cik Aedes against 1,000 questions (approved by the owner, 24 Dec 2026)
 
-Branch `intent-0.10`. Nothing merged or deployed. No pathway, algorithm, calculator, quota, weight or safety rule was changed.
+Published as 0.10 after owner approval. No pathway, algorithm, calculator, quota, weight or safety rule was changed.
 Protected files touched: `dist/ask.js` and `dist/intent.js` (edited), `dist/answers.js` (new). Functions changed in ask.js: `urgent`, `reply`, `suggest`, `draw`, `alarm`, `render`, `put`, plus new `dress`, `subject`, `followUp`, `show`, `pick`, `todo`, `unwell`.
 
 ## 1. The result that matters most
@@ -49,7 +49,7 @@ Fixed rules, offline, no AI, nothing sent or stored.
 ## 5. Each answer now has
 Interpretation, **Do now**, **Recheck**, source page, and a button to the exact page. Labels: CPG, MOH, ICU (supplementary), CALC (tool), APP (rule of this app), JUDGEMENT (the CPG does not cover it).
 
-## 6. New alarm triggers to confirm
+## 6. New alarm triggers, confirmed by the owner on 24 Dec 2026
 These cut-offs are mine, not the CPG's. They only decide when an alarm shows.
 1. Glucose below 4.0 mmol/L
 2. A single Hb below 7 g/dL
