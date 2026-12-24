@@ -160,7 +160,7 @@ const screens={
    assert.equal(r.n,15);assert.deepEqual(r.cut,[]);assert(!r.over);if(w>=360)assert(r.scroll<=1,w+' scrolls '+r.scroll);assert.equal(r.bar,w<1000?'flex':'none');await p.context().close()
   }
   const p=await open({viewport:{width:390,height:844},hasTouch:true})
-  for(let i=0;i<15;i++){await p.reload();await p.click('#appFoot >> text=Tools');const b=p.locator('#matches .choice').nth(i),t=await b.innerText();await b.click();assert(await p.evaluate(landed),t);if(await p.locator('.rgNav').isVisible()){await p.click('.rgNav >> text=Back');assert.equal(await p.locator('#matches .choice').count(),15,'back to Tools from '+t)}}
+  for(let i=0;i<15;i++){await p.reload();await p.click('#appFoot >> text=Tools');const b=p.locator('#matches .choice').nth(i),t=await b.innerText();await b.click();assert(await p.evaluate(landed),t);if(await p.locator('.rgNav').isVisible()){await p.click('.rgNav >> text=Back');assert.equal(await p.locator('#matches .choice').count(),15,'back to Tools from '+t)}await p.waitForTimeout(120)}
   for(const [t,ok] of [['Meds',"$('medPanel').open"],['Learn',"$('learnV3').open"],['More',"!!document.querySelector('dialog[open]:not(#library)')"]]){await p.reload();await p.evaluate('libraryOpen()');await p.click('.footBar >> text='+t);assert(await p.evaluate(ok+"&&!$('library').open"),t)}
   await p.reload();await p.evaluate('tool(2);libraryOpen()');await p.click('.footBar .hub');assert.equal(await p.evaluate("shell33.view()+$('library').open"),'homefalse');await p.context().close()
  })
