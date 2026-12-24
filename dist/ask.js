@@ -354,7 +354,7 @@ const cik=(()=>{
  const home=()=>'<button type="button" class="askHome" onclick="cik.poke(this)">'+bug()+'<span>Not sure?<br>Ask Cik Aedes</span></button>'
  function poke(b){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return open();b.classList.add('buzz');setTimeout(()=>{b.classList.remove('buzz');open()},260)}
  // A lesson group finished. Shock, critical care and complications are completed without her.
- const done=(group,n,plain)=>plain||/shock|complication/i.test(group)?'<section class="groupDone"><h4>'+group+' complete</h4><p>All '+n+' lessons done this session.</p></section>':'<section class="groupDone">'+bug('furious')+'<h4>All '+n+' done. Rude.</h4><p>'+group+' complete.</p></section>'
+ const done=(group,n,plain)=>plain||/shock|complication/i.test(group)?'<section class="groupDone"><h4>'+group+' complete</h4><p>All '+n+' lessons done.</p></section>':'<section class="groupDone">'+bug('furious')+'<h4>All '+n+' done. Rude.</h4><p>'+group+' complete.</p></section>'
  document.getElementById('aboutBug').innerHTML=bug('smug')
  return {unwell:()=>{links.push(to.rapid);go(links.length-1)},show,pick,name,test:k=>{links.push(to[k]);go(links.length-1)},done,open,home,poke,close,all,put,go,also,anyway,bug,quiz,grave,entry,urgent,find,reply,typed,typing,suggest,quote,bank,starters,follow,facts,topics,log,cheer,chat,near}
 })()

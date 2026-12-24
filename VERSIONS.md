@@ -10,5 +10,6 @@ Shown in the app: 0.x while it is a clinical preview. 1.0 is reserved for the fi
 - 0.10: Cik Aedes checked against 1,000 written questions: more answers, next step and recheck lines, follow-up questions, wider emergency recognition.
 - 0.10.1: one Back button, top left of every page, with a small movement when tapped. The phone's own back goes one page inside the app.
 - 0.10.2: Cik Aedes reads numbers, units and danger signs before anything else. New patient ends her memory.
-- Next small fixes are 0.10.3, 0.10.4 and so on. A larger change is 0.11.
+- 0.11: Learn by doing. 23 fictional patients, quick rounds, a CPG map, and lesson progress saved on the device.
+- Next small fixes are 0.11.1, 0.11.2 and so on. A larger change is 0.12.
 - Older files and commits keep their build numbers, v4 to v15, so the history still matches.

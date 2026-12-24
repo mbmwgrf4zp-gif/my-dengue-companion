@@ -1,10 +1,11 @@
 // The learning area is isolated from patient assessment, storage and calculators.
 const learnV3=(()=>{
  const topics=dengueLessons,groups=[...new Set(topics.map(t=>t.group))]
+ const doing=['patients','quick','map'],tops=[['patients','Patients'],['quick','Quick round'],['map','CPG map'],['lessons','Library']]
  const views=[['lessons','Lessons'],['guides','Visual guides'],['cases','Case questions']]
- let returnFrom=null,view='lessons',active=null,caseAt=0,query='',pocket=null,listY=0,readY=0,fresh=-1,party=''
+ let returnFrom=null,view='patients',active=null,caseAt=0,query='',pocket=null,listY=0,readY=0,fresh=-1,party=''
  const size=g=>topics.filter(x=>x.group===g).length
- const completed=new Set(),answers=new Map()
+ const completed=new Set(play.read()),answers=new Map()
  const clean=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
  const wide=()=>matchMedia('(min-width:1024px)').matches
  const dialog=()=>$('learnV3')
@@ -14,7 +15,7 @@ const learnV3=(()=>{
  const scroller=part=>wide()?dialog().querySelector(part==='list'?'.learnList':'.learnRead'):dialog()
  function remember(){const l=scroller('list'),r=scroller('read');if(wide()){listY=l?.scrollTop||0;readY=r?.scrollTop||0}else if(active===null)listY=dialog().scrollTop;else readY=dialog().scrollTop}
  function open(restore=false){
-  if(!restore){view='lessons';active=null;query='';pocket=null;listY=readY=0}
+  if(!restore){view='patients';play.reset();active=null;query='';pocket=null;listY=readY=0}
   draw();if(!dialog().open)dialog().showModal()
   place(restore)
  }
@@ -25,8 +26,11 @@ const learnV3=(()=>{
  }
  function draw(){
   const reading=view==='lessons'&&active!==null
-  dialog().innerHTML='<div class="learnHead'+(reading?' reading':'')+'">'+backButton('learnV3.'+(reading&&!document.body.hasAttribute('data-wide')?'index':'close')+'()',{name:'learnBack'})+'<h2 tabindex="-1">Learn dengue</h2><div class="learnTabs" role="group" aria-label="Learning sections">'+views.map(([k,s])=>'<button type="button" aria-pressed="'+(k===view)+'" onclick="learnV3.show(\''+k+'\')">'+s+'</button>').join('')+'<button type="button" onclick="learnV3.trajectory()">Disease trajectory</button></div></div>'+
-   (view==='lessons'?'<div class="learnBody'+(reading?' reading':'')+'"><div class="learnList">'+listTools()+'<div id="learnResults" aria-live="polite"></div></div><div class="learnRead">'+(reading?lesson(active):overview())+'</div></div>':view==='guides'?guidePage():casePage())
+  const busy=doing.includes(view)&&play.busy(),deep=reading||busy,library=!doing.includes(view)
+  dialog().innerHTML='<div class="learnHead'+(deep?' reading':'')+'">'+backButton(busy?'play.back()':'learnV3.'+(reading&&!document.body.hasAttribute('data-wide')?'index':'close')+'()',{name:'learnBack'})+'<h2 tabindex="-1">Learn dengue</h2><div class="learnTabs" role="group" aria-label="Learning sections">'+tops.map(([k,s])=>'<button type="button" aria-pressed="'+(library?k==='lessons':view===k)+'" onclick="learnV3.show(\''+k+'\')">'+s+'</button>').join('')+'</div>'+
+   (library?'<div class="learnTabs learnSub" role="group" aria-label="Library">'+views.map(([k,s])=>'<button type="button" aria-pressed="'+(view===k)+'" onclick="learnV3.show(\''+k+'\')">'+s+'</button>').join('')+'<button type="button" onclick="learnV3.trajectory()">Disease trajectory</button></div>':'')+'</div>'+
+   (!library?play.page(view):view==='lessons'?'<div class="learnBody'+(reading?' reading':'')+'"><div class="learnList">'+listTools()+'<div id="learnResults" aria-live="polite"></div></div><div class="learnRead">'+(reading?lesson(active):overview())+'</div></div>':view==='guides'?guidePage():casePage())
+  if(!library)play.after()
   if(view==='lessons'){
    const s=$('learnSearch');s.value=query
    s.addEventListener('input',e=>{query=e.currentTarget.value;renderIndex()})
@@ -38,13 +42,13 @@ const learnV3=(()=>{
  function listTools(){
   return cik.entry()+'<label class="learnSearch">Find a topic<input type="search" id="learnSearch" placeholder="HLH, HCT, pregnancy" autocomplete="off"></label>'
  }
- const progress=()=>'<div class="learnProgress"><span>'+completed.size+' of '+topics.length+' lessons complete this session</span><progress value="'+completed.size+'" max="'+topics.length+'" aria-label="Lessons completed"></progress></div>'
+ const progress=()=>'<div class="learnProgress"><span>'+completed.size+' of '+topics.length+' lessons complete</span><progress value="'+completed.size+'" max="'+topics.length+'" aria-label="Lessons completed"></progress></div>'
  const note='<p class="learnNote">Original teaching summaries based on the Malaysian adult dengue CPG, 4th edition (2026). MaHTAS, Ministry of Health Malaysia. Adult clinical preview; use alongside the full guideline and local protocols.</p>'
  function overview(){
   const next=topics.findIndex((_,i)=>!completed.has(i))
   const card=party?cik.done(party,size(party)):'';if(active===null)party=''
-  return '<div class="learnOverview">'+card+'<h3>'+completed.size+' of '+topics.length+'</h3><p>lessons complete this session</p>'+
-   (next>=0?'<button type="button" class="primary nextUp" onclick="learnV3.topic('+next+')"><small>'+(completed.size?'Next lesson':'Start here')+'</small>'+topics[next].title+'</button>':'<p><b>All lessons complete for this session.</b></p>')+note+'</div>'
+  return '<div class="learnOverview">'+card+'<h3>'+completed.size+' of '+topics.length+'</h3><p>lessons complete</p>'+
+   (next>=0?'<button type="button" class="primary nextUp" onclick="learnV3.topic('+next+')"><small>'+(completed.size?'Next lesson':'Start here')+'</small>'+topics[next].title+'</button>':'<p><b>All lessons complete.</b></p>')+note+'</div>'
  }
  function renderIndex(){
   const q=query.trim().toLowerCase()
@@ -80,7 +84,7 @@ const learnV3=(()=>{
  function answer(j){
   const i=view==='cases'?caseAt:active
   if(i===null||!Number.isInteger(j)||j<0||j>=topics[i].options.length)return
-  answers.set(i,j);const had=completed.has(i);if(j===topics[i].correct)completed.add(i)
+  answers.set(i,j);const had=completed.has(i);if(j===topics[i].correct){completed.add(i);play.markRead(i)}
   // The group is finished by this answer, not by answering again later.
   fresh=!had&&topics.every((x,n)=>x.group!==topics[i].group||completed.has(n))?i:-1
   // Never beside a case on shock or bleeding: she waits on the lesson list instead.
@@ -92,8 +96,11 @@ const learnV3=(()=>{
  // One topic card is open at a time, like pulling one card out of a wallet.
  function openPocket(n){pocket=pocket===n&&!query?null:n;renderIndex();$('learnResults').querySelector('.t'+n+' .pocket')?.focus({preventScroll:true})}
  function resetSearch(){query='';$('learnSearch').value='';renderIndex()}
+ // The playing pages redraw themselves; keep says whether to stay at the same height.
+ function redraw(keep){const box=wide()?dialog().querySelector('.learnPage'):dialog(),y=keep&&box?box.scrollTop:0;draw();const now=wide()?dialog().querySelector('.learnPage'):dialog();if(now)now.scrollTop=y}
+ const at=k=>{view=k;active=null;if(!dialog().open)dialog().showModal()}
  function close(){if(dialog().open)dialog().close()}
- function show(k){remember();view=k;active=null;draw();place(false);dialog().querySelector('.learnTabs [aria-pressed=true]').focus({preventScroll:true})}
+ function show(k){remember();play.reset();view=k;active=null;draw();place(false);dialog().querySelector('.learnTabs [aria-pressed=true]').focus({preventScroll:true})}
  function index(){remember();active=null;view='lessons';draw();place(false);dialog().querySelector('h2').focus({preventScroll:true})}
  function topic(i){if(!topics[i])return;if(dialog().open)remember();view='lessons';active=i;pocket=groups.indexOf(topics[i].group);draw();if(!dialog().open)dialog().showModal();place(false);$('lessonTitle').focus({preventScroll:true})}
  function caseGo(i){if(!topics[i])return;caseAt=i;draw();place(false);$('caseText').focus({preventScroll:true})}
@@ -101,5 +108,5 @@ const learnV3=(()=>{
  function guide(i){leaveTo('lesson',()=>guides.show(i))}
  function trajectory(){leaveTo('roundPanel',()=>roundUI.open(3))}
  document.addEventListener('close',e=>{if(e.target.id===returnFrom){returnFrom=null;open(true)}},true)
- return {open,close,index,show,topic,caseGo,answer,guide,trajectory,pocket:openPocket,resetSearch,forget:()=>{returnFrom=null}}
+ return {redraw,at,wiped:()=>completed.clear(),open,close,index,show,topic,caseGo,answer,guide,trajectory,pocket:openPocket,resetSearch,forget:()=>{returnFrom=null}}
 })()
