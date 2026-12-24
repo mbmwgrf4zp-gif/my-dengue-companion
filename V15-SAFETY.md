@@ -1,4 +1,4 @@
-# v15 Pathway safety (rules agreed by the owner; build awaiting final approval, 24 Dec 2026)
+# v15 Pathway safety (approved by the owner, 24 Dec 2026; released as 0.9)
 
 Answers the external audit of v13.0. The findings were reproduced on v14 before any change. No fluid, blood or drug regimen changed. The rules decide whether a regimen may be shown.
 
