@@ -1,4 +1,4 @@
-# v12 Home as the centre logo (awaiting the owner's approval, 24 Dec 2026)
+# v12 Home as the centre logo (approved by the owner, 24 Dec 2026)
 
 - Bottom bar on phones: Tools, Meds, logo (Home), Learn, More. The logo has no word; screen readers still hear "Home".
 - Same centre spot on every page. On a treatment result, Reassess takes Learn's place, and More is now there too.
