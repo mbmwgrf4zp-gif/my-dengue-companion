@@ -1,0 +1,6 @@
+// Follow-up questions in one session. node ux/bank/followup.cjs [dist]
+const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),fs=require('fs'),path=require('path')
+module.exports=async dist=>{const b=await chromium.launch(),p=await b.newPage();const L=fs.readFileSync(path.join(__dirname,'conversations.txt'),'utf8').split('\n').filter(l=>l&&l[0]!=='#').map(l=>l.split(' | '));const out=[]
+ for(const [talk,want,urg] of L){await p.goto('file://'+path.resolve(dist)+'/index.html');out.push(await p.evaluate(([talk,want,urg])=>{const nm=k=>k[0]==='='?'Open '+k.slice(1)+' in Meds':k[0]==='+'?'Lesson: '+dengueLessons[+k.slice(1)].title:k==='ask'?'ask':cik.name(k);cik.open();for(const q of talk.split(' > '))cik.put(q);const r=cik.log.at(-1),t=r.to?.[0],page=r.ask?'ask':typeof t==='string'?cik.name(t):t?t[0]:r.kind||'none';const ok=want.trim().split(',').map(nm).includes(page);return {talk,want,page,ok,head:r.head||r.title||''}},[talk,want,urg]))}
+ await b.close();return out}
+if(require.main===module)module.exports(process.argv[2]||path.join(__dirname,'../../dist')).then(r=>{for(const x of r)if(!x.ok)console.log('MISS',x.talk,'|',x.want,'|',x.page,'|',x.head);console.log(r.filter(x=>x.ok).length+' of '+r.length+' follow-ups')})

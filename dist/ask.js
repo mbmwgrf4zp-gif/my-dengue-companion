@@ -230,7 +230,7 @@ const cik=(()=>{
  function intent(raw){const x=cikIntent.find(raw);return x&&dress(x)}
  // Follow-up questions. She remembers the subject of the last answer for 30 minutes, never the numbers.
  const KEEP=30*60*1000
- const subject=()=>{for(let i=log.length-1;i>=0&&i>=log.length-3;i--){const r=log[i];if(r.none||r.ask)continue;if(Date.now()-(r.at||0)>KEEP)return null;if(r.kind==='child'||r.kind==='arrest')return null;const t=r.topic||(r.intent==='drug'?'drug':cikAnswers.topicOf(r.intent||'',r.kind));return t?{t,q:r.q,drug:r.drug}:null}return null}
+ const subject=()=>{for(let i=log.length-1;i>=0&&i>=log.length-3;i--){const r=log[i];if(r.none||r.ask)continue;if(Date.now()-(r.at||0)>KEEP)return null;if(r.kind==='child'||r.kind==='arrest')return null;const t=r.topic||(r.intent==='drug'?'drug':cikAnswers.topicOf(r.intent||'',r.kind)||(r.fact?cikAnswers.factTopic[r.fact]:r.lesson!=null?cikAnswers.lessonTopic[r.lesson]:''));return t?{t,q:r.q,drug:r.drug}:null}return null}
  function followUp(raw,given){
   const kind=cikAnswers.kindOf(cikIntent.tidy(raw));if(!kind)return null
   const s=given?{t:given}:subject(),x=s&&cikAnswers.follow(kind,s.t,s.drug)
