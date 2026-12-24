@@ -1,0 +1,144 @@
+## Final fresh check
+= Shock | E | shock,comp,decomp,rapid
+BP came back 86/64 on repeat
+PP only 14 now
+hands are icy, HR 126
+sys 74
+dizzy, BP 80 over 50
+MAP was 70 now 57
+bp jatuh tiba tiba
+pulse is thready at 140
+CRT more than 4 seconds, BP 112/90
+looks toxic and mottled
+tekanan darah pesakit 70/40
+bp dah tak boleh baca
+= Persisting or returning | E | persist
+after 2nd bolus BP 76/50
+norad 0.5 now and MAP 58
+3 litres in, still hypotensive
+shock came back overnight
+albumin given but BP remains 80/60
+= Bleeding | E | bleed,rapid
+patient vomited fresh blood just now
+stool turned black this morning
+hb plunged from 13 to 7
+changing pads every 20 minutes
+blood in ETT suction
+pesakit muntah darah lagi
+bleeding won't stop after line removal
+Hb 5.8
+= Breathing | E | rapid,resp,shock
+sats 82% on nasal prong
+RR 42
+working very hard to breathe
+nafas berbunyi dan sesak
+desaturates whenever mask is off
+= Brain | E | rapid,neuro,shock
+patient suddenly unresponsive
+GCS 8/15
+twitching all over body then sleepy
+not recognising family members
+= Glucose | E | =Dextrose,rapid,neuro
+capillary glucose 2.6
+= Overload with poor perfusion | E | persist,congest,rapid,shock
+pulmonary oedema and BP 82/50
+= Denied but dangerous | E | shock,rapid,bleed,comp,decomp,persist,neuro,resp
+no active bleeding but Hb 12 to 7.9
+feels fine but BP 78/52
+no fever no pain, GCS 11
+= Not an alarm | R | none
+bp 118/76 hr 88 crt 2
+no signs of bleeding or shock
+GCS 15
+plt 62 rising, well
+spo2 96 room air
+MAP 78
+HR 92
+hb 13.1
+never had seizures
+lactate 1.6 bp 130/80
+bukan berdarah, plt 30
+urine 1.2 ml/kg/h
+= Fluid quota | R | warn,fluid
+critical phase not shocked, what IV rate
+= Stop | R | stop,ending,recover
+day 7 eating well, still on drip
+= HCT up | U | starting,hct,warn
+pcv 39 → 48 in 24 hours, alert and warm
+= HCT down | U | bleed,persist,hct
+hct fell 48 to 37 after 2 boluses
+= Bolus | U | shock,persist,need
+one bolus given, not much better
+= Platelet | R | bloodlow,starting,monitor
+platelets 7, no bleeding, transfuse or not
+= Red cells | U | prbccalc | calc
+PRBC how many ml for 55kg
+= FFP | R | ffpcalc | calc
+dose of FFP
+= Cryo | R | cryocalc | calc
+cryo dosage
+= Urine | R | urine | calc
+calculate urine output 300ml 8 hours 65kg
+= HCT percent | R | hct | calc
+hct 39 to 49 how many percent increase
+= Weight | R | weight | calc
+adjusted weight for 95kg 160cm woman
+= PF | R | pf | calc
+pf ratio calculator
+= DIC | R | dic | calc
+ISTH score
+= Dynamic | R | plrguide,flow,need
+SVV in AF
+= Ultrasound | U | starting,warn
+ascites seen on bedside scan
+= Overload | U | congest,resp,stop,recover
+recovery phase, legs swollen, basal crackles
+= Kidney | U | kdigo,organ,urine,congest,metabolic
+creatinine 340 day 6
+= Acid | U | metabolic,lactate,rapid,shock,bleed
+hco3 11 ph 7.2
+= Liver | U | liver,organ
+ALT 5000 bilirubin 90
+= HLH | U | hlh,infect
+high ferritin and splenomegaly
+= Sepsis | U | infect,persist
+blood culture positive for E coli
+= Heart | U | heart,cardiac
+new AF with BP 118/70
+= Medicines | R | =NSAIDs
+can take ibuprofen
+= Medicines 2 | R | =Ceftriaxone,infect
+rocephin dose
+= Medicines 3 | U | =Noradrenaline
+noradrenaline infusion dose
+= Medicines 4 | U | =Anticoagulants,medreview,bleed
+patient on warfarin plt 70
+= Medicines 5 | R | =Beta-blockers,medreview,others
+carvedilol continue?
+= Medicines 6 | R | medreview,meds
+atorvastatin ok to continue
+= Pregnancy | U | preg
+38 weeks ns1 positive for elective LSCS tomorrow
+= Diabetes | U | others,=Soluble insulin,metabolic,=Metformin,=SGLT2 inhibitors
+type 2 DM ketones 3.8
+= Hypertension | U | others,shock,medreview,rapid
+usual BP 170/100 today 120/80
+= Heart failure | U | others,heart,congest
+CCF patient with dengue day 4
+= Older | U | others,starting,infect,warn
+elderly with fall and fever
+= HIV | U | others,infect,hlh,medreview
+HIV patient dengue plt 20
+= Discharge | R | dischcheck,discharge
+criteria to send home
+= Tests | R | +2
+NS1 negative day 2 should repeat?
+IgM IgG both positive
+= Vaccine | R | +2
+vaccinated with TAK-003 two weeks ago, NS1 positive
+= Monitoring | R | monitor,hct
+how often to take FBC in critical phase
+= Warning | U | warn
+severe tummy pain
+= Admission | R | others,monitor,warn,+4
+which patients should be admitted
