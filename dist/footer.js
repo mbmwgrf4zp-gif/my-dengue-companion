@@ -8,7 +8,7 @@ function showInfo(id){
 async function shareApp(copyOnly=false){
  const url=new URL('./',location.href).href
  const title='MY Dengue Companion'
- const text=title+'\n\n'+document.querySelector('meta[name="description"]').content
+ const text=title+'\n\n'+document.querySelector('meta[name="description"]').content+'\n\nStuck on the ward? Ask Cik Aedes. She started it.'
  const message=text+'\n\n'+url
  const note=document.getElementById('footNote')
  try{

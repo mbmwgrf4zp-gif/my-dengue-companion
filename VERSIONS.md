@@ -4,5 +4,6 @@ Shown in the app: 0.x while it is a clinical preview. 1.0 is reserved for the fi
 
 - 0.9 (24 Dec 2026) is build 15: pathway safety checks.
 - 0.9.1: plain words in place of the code "B2". No rate or rule changed.
-- Next small fixes are 0.9.2, 0.9.3 and so on. A larger change is 0.10.
+- 0.9.2: suggested questions, five short answers, more Cik Aedes.
+- Next small fixes are 0.9.3, 0.9.4 and so on. A larger change is 0.10.
 - Older files and commits keep their build numbers, v4 to v15, so the history still matches.
