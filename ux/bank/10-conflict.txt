@@ -53,3 +53,5 @@ bleeding PR and spo2 87
 seizure with BP 75/40
 GCS 8 plt 9
 DKA pH 6.9 BP 80/40
+SBP 130 but GCS 10
+no bleeding seen, Hb 13 to 9
