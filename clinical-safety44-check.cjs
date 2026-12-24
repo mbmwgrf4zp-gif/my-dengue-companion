@@ -35,7 +35,7 @@ set('uw',80);set('uml',0);set('uh',1);assert(urineResult43().includes('0 mL/kg/h
 run([0,0,0,1]);Object.assign(v,{kg:100,height:170,sex:1,fb:'Adjusted'});v.dose=bodyMass(100,170,1).Adjusted;assert.equal(quotaWeight44(),70);assert(quotaResult43().includes('6,000')||quotaResult43().includes('6000'))
 v.start=new Date(Date.now()+28800000-3600000).toISOString().slice(0,16);v.complete=1;events.push({k:0,t:now(),a:1200,label:'Oral'},{k:1,t:now(),a:800,label:'Crystalloid'})
 assert.equal(quotaUsed44(),2000);assert(quotaResult43().includes('4,000 mL remaining')||quotaResult43().includes('4000 mL remaining'))
-events.push({k:3,t:now(),a:250,label:'PRBC'});assert(Number.isNaN(quotaUsed44()));assert(quotaResult43().includes('Enter cumulative'))
+events.push({k:3,t:now(),a:250,label:'PRBC'});assert.equal(quotaUsed44(),2250);assert(quotaResult43().replace(',','').includes('3750 mL remaining')) // blood counts, CPG p. 55
 set('qused',6500);assert(quotaResult43().includes('Exceeded by 500'));assert(quotaResult43().includes('DKA/HHS'))
 // Never reuse irrelevant test values after an upstream edit.
 clinical43={flowBefore:'100',flowAfter:'110',ppv44:'12',qused:'3000'}

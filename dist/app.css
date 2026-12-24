@@ -567,3 +567,6 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 .groupDone{text-align:center;margin-top:16px}.groupDone .bug{width:150px;margin:auto;display:block}.groupDone h4{font-size:24px;margin:8px 0 2px}.groupDone p{margin:0}
 .learnEmpty{text-align:center}.learnEmpty button{margin-inline:auto}.learnOverview .groupDone{background:var(--sheet);border-radius:18px;padding:10px 14px 16px;margin:0 0 16px}.learnOverview .groupDone p{color:var(--soft)}.learnEmpty .bug{width:110px;display:block;margin:0 auto 6px}.learnEmpty .primary{display:block;margin:12px auto 6px}
 #offCard:not(:empty),.aboutAedes{display:flex;align-items:center;gap:12px;background:#eef1f5;color:#18202e;border-radius:18px;padding:8px 14px;margin:6px 0 12px}#offCard .bug,.aboutAedes .bug{width:62px;flex:none;display:block}#offCard p,.aboutAedes p{margin:0;font-size:15px;color:#18202e}#offCard b{display:block}
+
+.prbc45{font-size:16px;margin:8px 0}.prbc45 strong{font-size:26px;line-height:1.2}
+@media(max-width:1023px){body[data-view=result] #top33 strong{font-size:17px;letter-spacing:-.01em;overflow-wrap:normal}}
