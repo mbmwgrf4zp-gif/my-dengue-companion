@@ -207,7 +207,7 @@ const cik=(()=>{
  function suggest(){
   const last=log.at(-1);if(last?.kind)return []
   // After an answer she can follow, offer the natural next questions.
-  if(last?.intent){const t=subject()?.t,next=[['fail','No improvement?'],['drop','HCT drops?'],['stop','When to stop?'],['tests','Other tests?'],['much','How much?']].filter(([k,q])=>t&&cikAnswers.follow(k,t,last.drug)&&!log.some(r=>cikAnswers.kindOf(cikIntent.tidy(r.q))===k)).map(x=>x[1]).slice(0,3);if(next.length>1)return next}
+  if(last?.intent){const t=subject()?.t,next=[['fail','No improvement?'],['drop','HCT drops?'],['stop','When to stop?'],['tests','Other tests?'],['much','How much?']].filter(([k,q])=>t&&cikAnswers.follow(k,t,last.drug)&&!log.some(r=>cikAnswers.kindOf(cikIntent.tidy(r.q))===k)).map(x=>x[1]).slice(0,2);if(next.length>1)return next}
   const at={febrile:'febrile',start:'febrile',critical:'critical',end:'recovery',recovery:'recovery'}[journey.state.at]||'',mine=last&&(last.fact||last.lesson!=null)?follow[last.fact??last.lesson]:null,asked=new Set(log.map(r=>key(r.q))),seen=new Set(last?.head?[last.head]:[])
   if(!last)return starters[at]
   return [...(mine||[]),...starters[at],...starters['']].filter(q=>{const t=find(q).topic,h=t&&quote(t[0]).head;if(asked.has(key(q))||!h||seen.has(h))return false;seen.add(h);return true}).slice(0,3)
