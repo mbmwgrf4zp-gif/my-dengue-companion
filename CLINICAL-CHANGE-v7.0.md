@@ -1,6 +1,6 @@
-# v7.0 The dengue journey: new clinical content for sign-off
+# v7.0 The dengue journey: new clinical content
 
-Status: awaiting the owner's approval. Not live. No protected clinical file changed; no dose, rate or treatment question changed. New text is in `dist/journey.js`. Page numbers are printed CPG pages (PDF page = printed + 22).
+Status: approved by the owner, 24 Dec 2026. No protected clinical file changed; no dose, rate or treatment question changed. New text is in `dist/journey.js`. Page numbers are printed CPG pages (PDF page = printed + 22).
 
 | Where | What the app now says | Source |
 |---|---|---|
