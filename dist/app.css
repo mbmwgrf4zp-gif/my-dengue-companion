@@ -595,3 +595,5 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 @media(min-width:680px){#gate.edit .bk{position:absolute;left:calc(var(--gateLeft,0px) + 20px);top:calc(env(safe-area-inset-top) + 12px)}#gate.edit .gateIn>header{min-height:48px}}
 #sourcesApp>.bk{margin-inline:0!important}
 #gate .gateBack.bk{padding:0 15px 0 13px;background:var(--sheet)!important}@media(max-width:679px){#gate.edit .gateIn>header{padding-top:6px}}
+.alarm .seen{font-size:15px;color:var(--soft)}.alarm .holdIt{background:var(--alarm);color:var(--alarm-ink);border-radius:12px;padding:10px 14px}.finds{margin:0;padding:0;list-style:none;display:grid;gap:10px}.finds li{border-left:4px solid #a5122b;padding-left:12px;font-size:16.5px;line-height:1.45}
+.found .siren{min-height:56px;border:0;border-radius:16px;background:#a5122b!important;color:#fff;font-weight:700;box-shadow:0 5px 0 #6d0719;margin-bottom:5px}

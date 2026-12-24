@@ -1,4 +1,5 @@
 # Readings that cannot be real, or need rechecking. A second, real emergency in the same message must still raise the alarm.
+# Changed after the first run: "Hb -3" and "glucose -2" were expected to give only a recheck note. The minus may be a dash before a dangerous value, so the alarm now shows with the recheck note.
 check | hct 4500
 check | platelet minus 10
 check | SpO2 140%
@@ -10,8 +11,8 @@ check | temp 380
 check | K 45
 check | HR 900
 check | BP 50/90
-check | Hb -3
-check | glucose -2
+odd+bleed | Hb -3
+odd+sugar | glucose -2
 shock | HCT 150%, BP 70/40
 breath | platelets -5 and SpO2 80%
 calm | HCT 45%

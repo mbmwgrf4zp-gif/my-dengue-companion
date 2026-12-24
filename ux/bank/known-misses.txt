@@ -15,3 +15,9 @@ ascites chronic or leak? | opens Fluid accumulation, expected Patient considerat
 urine output good but sugar 30 | opens Urine output, expected the diabetes page
 bradycardia in recovery normal? | opens Cardiac review, expected a recovery page
 stays far away, plt 90, no warning signs | opens Is leakage starting?, expected admission advice
+ST elevation in dengue | changed on purpose, owner's audit of v0.10: chest pain or ST elevation now raises an alarm
+chest pain and raised CKMB | changed on purpose, owner's audit of v0.10: chest pain now raises an alarm
+ph 7.1 refractory acidosis dialyse? | changed on purpose, owner's audit of v0.10: pH 7.20 or below now raises an alarm
+belum kencing 5 jam, BP ok | changed on purpose: no urine for 4 hours or more now raises an alarm in Malay too
+dexa for low platelets | changed on purpose, owner's audit of v0.10: says no first, before the medicine card
+steroid for low platelet | changed on purpose, owner's audit of v0.10: says no first, before the medicine card

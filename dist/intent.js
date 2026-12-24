@@ -242,14 +242,14 @@ const cikIntent=(()=>{
   ['feveroff',[/\bfever\b/,/\bsettle\b/,q=>day(q)>=3],['starting','warn'],['Fever settling: the risky time','Leakage often begins as fever settles, around days 3–7. Feeling cooler is not recovery. Check perfusion, HCT, platelets and warning signs now.','§4.2.2 · p. 10']],
   ['bpurine',[/\burine\b/,/\blow\b/,/\bbp\b|\btekanan\b/],['rapid','urine','warn'],['A normal BP does not exclude shock','Systolic pressure can hold while perfusion falls. Check pulse pressure, refill, pulse, skin and heart rate now. Reduced or absent urine for 4–6 hours is a warning sign.','Algorithm 2 · p. xv · §4.2.2, p. 10']]]
  const A=typeof cikAnswers!=='undefined'?cikAnswers:require('./answers.js')
- const every=[...A.first,...rules,...A.last]
+ const every=[...A.guard,...A.first,...rules,...A.last]
  // An older, more exact rule keeps its place in front of a newer general one.
  const exact='alg1 alg2 alg3 alg4 lacclear dka hctfall hctrise hctsame colloid rebolus tvc eeot ppvaf ppvspont vexus cvcplt artplt epidural pltnobleed vaccine pcr igmnegns1 table5 iggonly repeattest discordant metlac sglt aceiarb furosemide hlhsteroid nac hlhcrit hscore quotaover quotaleft holliday bookwt oedemawt over48 pltpcv gallbladder postural abdo vomit liverbig crossmatch teg'.split(' ')
- const order=[...A.first.filter(r=>r[0]==='earlyvomit'),...rules.filter(r=>exact.includes(r[0])),...A.first,...rules.filter(r=>!exact.includes(r[0])),...A.last]
+ const order=[...A.guard,...A.first.filter(r=>r[0]==='earlyvomit'),...rules.filter(r=>exact.includes(r[0])),...A.first,...rules.filter(r=>!exact.includes(r[0])),...A.last]
  const fits=(q,t)=>order.filter(([,need])=>need.every(x=>typeof x==='function'?x(q,t):x.test(q)))
  const say_=(r,q)=>{const [id,,to,said]=r,[head,text,src,type='CPG']=typeof said==='function'?said(q):said,[now,check]=A.steps[id];return {id,head,text:typeof text==='function'?text(q):text,src,type,to,now,check}}
  // A medicine named on its own opens its card, unless one of these answers the question better.
- const keep='press1 press2 reqnext metlac sglt aceiarb furosemide hlhsteroid dka dm nac adjunct ddac painq antihpt oha pregx stepdown crystalloid esrd2 krtwhen lung pud blooddis immuno surg coinf lowk hlhsus colloid prbc prbcvol pregpos hf iminj'.split(' ')
+ const keep='belowusual steroidplt fluidwet highproc diarrhoea press1 press2 reqnext metlac sglt aceiarb furosemide hlhsteroid dka dm nac adjunct ddac painq antihpt oha pregx stepdown crystalloid esrd2 krtwhen lung pud blooddis immuno surg coinf lowk hlhsus colloid prbc prbcvol pregpos hf iminj'.split(' ')
  function find(raw){
   const q=norm(raw),t=clear(tidy(raw)),hits=fits(q,t),d=A.drug(t)
   // For these the lesson says more than the card, unless a dose is asked for.
@@ -274,6 +274,6 @@ const cikIntent=(()=>{
   const idf=w=>deck.df[w]?Math.log(deck.length/deck.df[w]):0,all=ws.reduce((s,w)=>s+Math.max(idf(w),1.5),0)
   return deck.map(([id,head,h,b])=>[ws.reduce((s,w)=>s+(h.has(w)?idf(w)*1.6:b.has(w)?idf(w):0),0)/all,id,head]).filter(x=>x[0]>=.45).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>[x[1],x[2]])
  }
- return {plain,tidy,clear,study,shock,rapid,aim,norm,find,byId,closest,rules:every}
+ return {plain,tidy,clear,study,shock,rapid,sugar,brain,lungs,loss,aim,norm,find,byId,closest,rules:every}
 })()
 if(typeof module!=='undefined')module.exports=cikIntent

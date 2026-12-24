@@ -138,7 +138,28 @@ const cik=(()=>{
  const spell=q=>q.replace(/[a-z]{4,}/g,w=>canon[w]||plain.has(w)||serious.includes(w)?w:serious.find(k=>near(w,k))||w)
 
  // Emergencies are checked first, on the words as typed. False alarms are cheap; a miss is not.
+ // danger.js reads the message first, in full. The older patterns below run on both the typed and the cleaned words, as a second net.
  function urgent(raw){
+  const D=cikDanger.read(raw);if(D.kind==='arrest'||D.kind==='child')return D.kind
+  const old=words_(cikDanger.light(raw))||words_(D.q)
+  return old==='child'||old==='arrest'?old:D.kind==='shock'||old==='shock'?'shock':D.kind||old
+ }
+ // One alarm for the whole message: every emergency found, the first action, and treatments to hold.
+ function alarmFor(raw,kind){
+  const D=cikDanger.read(raw),q=cikIntent.clear(spell(tidy(cikDanger.light(raw)))),base=cikIntent.aim(q,kind)||{},C=cikDanger.cards,ids=D.finds.map(x=>x.id),why=Object.fromEntries(D.finds.map(x=>[x.id,x.why]))
+  const add=id=>{if(!ids.includes(id))ids.push(id)}
+  if(kind==='shock'&&!/^Low glucose/.test(base.title||''))add('shock')
+  if(cikIntent.sugar(q))add('sugar');if(cikIntent.loss(q)||base.to?.[0]==='bleed')add('bleed');if(kind==='rapid'&&cikIntent.brain(q))add('brain')
+  if(kind==='rapid'&&!ids.length&&base.to?.includes('resp'))add('breath')
+  if(kind==='rapid'&&!ids.length&&base.to?.includes('neuro'))add('brain')
+  if(kind==='rapid'&&!ids.length&&base.to?.includes('kdigo'))add('urine')
+  ids.sort((a,b)=>cikDanger.order.indexOf(a)-cikDanger.order.indexOf(b))
+  const both=ids.includes('shock')&&ids.includes('bleed'),one=ids.length===1?C[ids[0]]:null,mine=one&&!/^(shock|bleed|breath|brain)$/.test(ids[0])
+  const first=both&&!base.to?.includes('congest')?['bleed',...(base.to||[])]:mine?one.to:base.to||one?.to||[]
+  const to=[...new Set([...first,...(ids.length>1?ids.flatMap(k=>C[k].to.slice(0,2)):[])])].slice(0,5)
+  return {kind,finds:ids.map(id=>({id,why:why[id]||''})),stop:cikDanger.hold(D.q,Object.fromEntries(ids.map(k=>[k,1]))),odd:D.odd||[],title:ids.length>1?'More than one emergency':base.title||one?.title||(kind==='shock'?'This could be shock':'This could be an emergency'),why:mine?one.act:base.why||one?.act||'Assess the patient now.',src:one?.src||'',to:to.length?to:['rapid','shock'],topic:ids.length===1&&ids[0]==='shock'?'shock':ids.length===1&&ids[0]==='bleed'?'blood':'sick'}
+ }
+ function words_(raw){
   const q=cikIntent.clear(spell(tidy(raw))),num=re=>[...q.matchAll(re)].map(m=>+m[1]),has=re=>re.test(q)
   const child=/\b(child(?! ?-?(?:pugh|[abc]\b))|children|kid|kids|baby|babies|infant|toddler|neonate|newborn|paed\w*|ped(s|iatric\w*)|budak|bayi|month\w* old|mo old)\b/
   if(has(child)&&!has(/\bbaby\b.*\b(born|delivered)\b/)||num(/\b(\d{1,2}) ?-?(?:yo\b|y\/o|y\.o|yrs?\b|years?[ -]old|tahun)/g).some(x=>x<18))return 'child'
@@ -232,21 +253,33 @@ const cik=(()=>{
  function intent(raw){const x=cikIntent.find(raw);return x&&dress(x)}
  // Follow-up questions. She remembers the subject of the last answer for 30 minutes, never the numbers.
  const KEEP=30*60*1000
- const subject=()=>{for(let i=log.length-1;i>=0&&i>=log.length-3;i--){const r=log[i];if(r.none||r.ask)continue;if(Date.now()-(r.at||0)>KEEP)return null;if(r.kind==='child'||r.kind==='arrest')return null;const t=r.topic||(r.intent==='drug'?'drug':cikAnswers.topicOf(r.intent||'',r.kind)||(r.fact?cikAnswers.factTopic[r.fact]:r.lesson!=null?cikAnswers.lessonTopic[r.lesson]:''));return t?{t,q:r.q,drug:r.drug}:null}return null}
+ const subject=()=>{for(let i=log.length-1;i>=0&&i>=log.length-3;i--){const r=log[i];if(r.newpt)return null;if((r.none||r.ask)&&!r.fresh)continue;if(Date.now()-(r.at||0)>KEEP)return null;if(r.kind==='child'||r.kind==='arrest')return null;const t=r.none||r.ask?'':r.topic||(r.intent==='drug'?'drug':cikAnswers.topicOf(r.intent||'',r.kind)||(r.fact?cikAnswers.factTopic[r.fact]:r.lesson!=null?cikAnswers.lessonTopic[r.lesson]:''));return t?{t,q:r.q,drug:r.drug}:null}return null}
+ let fresh=false
  function followUp(raw,given){
   const kind=cikAnswers.kindOf(cikIntent.tidy(raw));if(!kind)return null
-  const s=given?{t:given}:subject(),x=s&&cikAnswers.follow(kind,s.t,s.drug)
+  const s=given?{t:given}:fresh?null:subject(),x=s&&cikAnswers.follow(kind,s.t,s.drug)
   if(!x&&!given&&/\b(bolus|drip|cairan|fluids?|transfusion|dengue)\b/.test(raw.toLowerCase())&&intent(raw))return null
   if(!x){const c=cikAnswers.choose[kind];return {line:'',ask:true,head:'About what?',text:'I can’t tell what this is about, and I won’t guess.',choices:c.map(([label,t])=>[label,raw,t]),to:[]}}
   return {...dress({...x,id:'f_'+s.t+'_'+kind,also:[],now:'Recheck the patient before acting.',check:'BP and pulse pressure, refill, pulse, urine'+(s.t==='blood'||s.t==='hct'||s.t==='shock'?', HCT':'')}),topic:s.t,after:given?'':s.q,drug:s.drug}
  }
- const name=k=>links_([k])[0][0]
+ const name=k=>links_([k])[0][0],oddText=list=>list.map(([n,x,s])=>textSafe(n+' '+x)+' cannot be right.'+(s?' '+s:'')).join(' ')
  const log=[],links=[]
  let spoken=0,quiet=false,buzz=false
  const say=line=>{if(!line||quiet||spoken>=3)return '';spoken++;return line}
- function reply(raw){
+ // A new patient ends the memory. Numbers in the app itself are cleared only by the New patient button, so she says so.
+ const held=()=>v.kg||v.sbp||v.hct1||v.hct2||v.height?'The app still holds the last patient’s weight or readings. Clear them before you calculate anything.':'Nothing from the last patient is entered in the app.'
+ const clearApp=over('New patient: clear the app',()=>shell33.action(5))
+ function reply(typed_){
+  const bed=log.findLast(r=>r.bed)?.bed,P=cikDanger.patient(typed_,bed),empty=!/[a-z0-9]/i.test(P.rest.replace(/\b(please|pls|pula|now|ok|okay|then|here|today|yes|hi|hello)\b/gi,''))
+  if(P.fresh&&empty)return {line:'',newpt:true,bed:P.bed,head:'New patient',text:'I have forgotten the earlier questions. '+held(),to:[clearApp,to.rapid]}
+  fresh=P.fresh;const r=answer(P.fresh?P.rest:typed_);fresh=false
+  return {...r,bed:P.bed,...(P.fresh?{fresh:true}:{})}
+ }
+ function answer(raw){
   const kind=urgent(raw)
-  if(kind){quiet=true;return {kind,raw,...(cikIntent.aim(cikIntent.clear(spell(tidy(raw))),kind)||{})}}
+  if(kind){quiet=true;return kind==='arrest'||kind==='child'?{kind,raw}:{raw,...alarmFor(raw,kind)}}
+  const bad=cikDanger.read(raw).odd;raw=cikDanger.light(raw)
+  if(bad.length)return {line:'',check_:true,head:'Recheck this reading',text:oddText(bad)+' Check the number, the unit and the sample. If the patient looks unwell, assess now and do not wait for the repeat.',to:[to.rapid]}
   const q=tidy(raw)
   for(const [re,line,text] of chat)if(re.test(q)&&q.trim().split(' ').length<6)return {line,text,plain:true}
   const fu=followUp(raw);if(fu)return fu
@@ -261,26 +294,32 @@ const cik=(()=>{
    return {line:say(line),...said,to:[...list,...(said.fact?go_.filter(k=>k[0]==='+').map(k=>lessonLink(+k.slice(1))):[lessonLink(said.lesson)])],also:also.filter(a=>a[0]+''!==topic[0]+'').map(a=>a[0])}
   }
   const near_=cikIntent.closest(raw)
-  if(near_.length)return {line:'',ask:true,head:'Did you mean one of these?',text:'I am not sure I understood. If you are worried about the patient, start a rapid assessment.',options:near_,to:[to.rapid]}
+  const unsure=cikDanger.bedside(raw)
+  if(near_.length)return {line:'',ask:true,unsure,head:'Did you mean one of these?',text:'I am not sure I understood.'+(unsure?'':' If you are worried about the patient, start a rapid assessment.'),options:near_,to:[to.rapid]}
   const list=titles(raw)
   if(list.length)return {line:'',text:'Closest pages in this app:',plain:true,to:list}
-  return {line:say('I bite people. I don’t know everything.'),none:true,to:[to.rapid,to.cpg]}
+  return {line:unsure?'':say('I bite people. I don’t know everything.'),none:true,unsure,to:[to.rapid,to.cpg]}
  }
  dengueLessons.forEach((t,i)=>{evidence['lesson'+i]=['Printed pp. '+t.pp,'Quoted from the lesson “'+t.title+'”, a teaching summary of the CPG.']})
  for(const k in facts)evidence['fact_'+k]=[facts[k][2],'Short answer summarised from the CPG.']
  const button=(l,cls='')=>'<button type="button" class="'+cls+'" onclick="cik.go('+(links.push(l)-1)+')">'+l[0]+'</button>'
+ // What she read comes first, so a wrong reading can be seen and corrected.
+ const danger=r=>{const C=cikDanger.cards,many=r.finds.length>1,seen=r.finds.map(x=>x.why).filter(Boolean).join(' ')
+  return '<h3 tabindex="-1">'+r.title+'</h3>'+(seen&&!many?'<p class="seen">I read: '+textSafe(seen)+'</p>':'')+(r.stop.length?'<p class="holdIt"><b>Hold.</b> '+r.stop.join(' ')+'</p>':'')+
+   (many?'<ul class="finds">'+r.finds.map(x=>'<li><b>'+C[x.id].name+'.</b> '+(x.why?textSafe(x.why)+' ':'')+C[x.id].act+'</li>').join('')+'</ul>':'<p>'+r.why+'</p>')+(many&&r.why&&!r.finds.some(x=>C[x.id].act===r.why)?'<p>'+r.why+'</p>':'')+
+   (r.odd.length?'<p class="seen">'+oddText(r.odd)+' Recheck it, but do not wait for it.</p>':'')+links_(r.to).map((l,i)=>button(l,i?'':'siren')).join('')+(r.src?'<p class="seen">'+r.src+'.</p>':'')}
  const alarm={
-  shock:r=>'<h3 tabindex="-1">This could be shock</h3><p>'+(r.why||'Assess the patient now. Do not wait to work out the phase.')+'</p>'+links_(r.to||['shock']).map((l,i)=>button(l,i?'':'siren')).join(''),
-  rapid:r=>'<h3 tabindex="-1">'+(r.title||'This could be an emergency')+'</h3><p>'+(r.why||'Assess the patient now.')+'</p>'+links_(r.to||['rapid','shock']).map((l,i)=>button(l,i?'':'siren')).join(''),
+  shock:r=>danger(r),
+  rapid:r=>danger(r),
   arrest:()=>'<h3 tabindex="-1">Call your resuscitation team now</h3><p>This app has no cardiac arrest guide.</p>',
   child:()=>'<h3 tabindex="-1">This app is for adults only</h3><p>Do not use its doses for a child. If the child is unwell, call for senior or paediatric help now.</p>'}
  const todo=r=>{const s=r.now?[r.now,r.check]:r.lesson!=null&&!r.fact?cikAnswers.lesson[r.lesson]:null;return s?'<dl class="todo"><div><dt>Do now</dt><dd>'+s[0]+'</dd></div><div><dt>Recheck</dt><dd>'+s[1]+'</dd></div></dl>':''}
  function draw(r,n){
   const me='<p class="me">'+textSafe(r.q)+'</p>'
-  if(r.kind)return me+'<section class="alarm">'+alarm[r.kind](r)+'</section>'+(r.kind==='shock'||r.kind==='rapid'?'<p class="notThis">Not an emergency? <button type="button" onclick="cik.anyway('+n+')">Show the answer</button></p>':'')
+  if(r.kind)return me+(r.fresh&&held().startsWith('The app')?'<p class="notThis">New patient. '+held()+'</p>':'')+'<section class="alarm">'+alarm[r.kind](r)+'</section>'+(r.kind==='shock'||r.kind==='rapid'?'<p class="notThis">Not an emergency? <button type="button" onclick="cik.anyway('+n+')">Show the answer</button></p>':'')
   return me+(r.line?'<div class="she">'+bug()+'<p>'+r.line+'</p></div>':'')+
-   (r.none?'<section class="found"><p><b>No match in this app.</b> Try other words, or look in the full guideline. If you are worried about the patient, start a rapid assessment.</p>'+r.to.map(l=>button(l)).join('')+'</section>':
-    r.text?'<section class="found">'+(r.after?'<p class="after">Following on from: “'+textSafe(r.after)+'”. Earlier numbers are not reused.</p>':'')+(r.head?'<h3>'+r.head+'</h3>':'')+'<p>'+r.text+'</p>'+todo(r)+(r.choices?'<div class="picks">'+r.choices.map(([label],i)=>'<button type="button" onclick="cik.pick('+n+','+i+')">'+label+'</button>').join('')+'</div>':'')+(r.options?'<div class="picks">'+r.options.map(([id,h])=>'<button type="button" onclick="cik.show(\''+id+'\')">'+h+'</button>').join('')+'</div>':'')+(r.intent?badge('intent_'+r.intent)+(r.type==='CPG'?'':'<p class="suppl">'+({CALC:'A scoring or bedside tool, not dengue CPG advice.',JUDGEMENT:'The dengue CPG does not cover this. It needs clinical judgement.',APP:'A rule of this app. Not from the dengue CPG.'}[r.type]||'Not from the dengue CPG.')+'</p>'):r.fact?badge('fact_'+r.fact):r.lesson!=null?badge('lesson'+r.lesson):'')+(r.to||[]).map(l=>button(l)).join('')+(r.near?.length?'<p class="also">Also in your question: '+r.near.map(([id,h])=>'<button type="button" onclick="cik.show(\''+id+'\')">'+h+'</button>').join('')+'</p>':'')+(r.also?.length?'<p class="also">Also: '+r.also.map(a=>'<button type="button" onclick="cik.also('+(isFact(a[0])?'\'f\',\''+a[1]+'\'':a)+')">'+quote(a).head+'</button>').join('')+'</p>':'')+'</section>':'')
+   (r.none?'<section class="found">'+(r.unsure?'<p><b>Is the patient unwell now?</b></p>'+button(to.rapid,'siren'):'')+'<p><b>No match in this app.</b> Try other words, or look in the full guideline. If you are worried about the patient, start a rapid assessment.</p>'+r.to.filter(l=>!r.unsure||l!==to.rapid).map(l=>button(l)).join('')+'</section>':
+    r.text?'<section class="found">'+(r.fresh?'<p class="after">New patient. '+held()+'</p>'+button(clearApp):'')+(r.unsure?'<p><b>Is the patient unwell now?</b></p>'+button(to.rapid,'siren'):'')+(r.after?'<p class="after">Following on from: “'+textSafe(r.after)+'”. Earlier numbers are not reused.</p>':'')+(r.head?'<h3>'+r.head+'</h3>':'')+'<p>'+r.text+'</p>'+todo(r)+(r.choices?'<div class="picks">'+r.choices.map(([label],i)=>'<button type="button" onclick="cik.pick('+n+','+i+')">'+label+'</button>').join('')+'</div>':'')+(r.options?'<div class="picks">'+r.options.map(([id,h])=>'<button type="button" onclick="cik.show(\''+id+'\')">'+h+'</button>').join('')+'</div>':'')+(r.intent?badge('intent_'+r.intent)+(r.type==='CPG'?'':'<p class="suppl">'+({CALC:'A scoring or bedside tool, not dengue CPG advice.',JUDGEMENT:'The dengue CPG does not cover this. It needs clinical judgement.',APP:'A rule of this app. Not from the dengue CPG.'}[r.type]||'Not from the dengue CPG.')+'</p>'):r.fact?badge('fact_'+r.fact):r.lesson!=null?badge('lesson'+r.lesson):'')+(r.to||[]).filter(l=>!r.unsure||l!==to.rapid).map(l=>button(l)).join('')+(r.near?.length?'<p class="also">Also in your question: '+r.near.map(([id,h])=>'<button type="button" onclick="cik.show(\''+id+'\')">'+h+'</button>').join('')+'</p>':'')+(r.also?.length?'<p class="also">Also: '+r.also.map(a=>'<button type="button" onclick="cik.also('+(isFact(a[0])?'\'f\',\''+a[1]+'\'':a)+')">'+quote(a).head+'</button>').join('')+'</p>':'')+'</section>':'')
  }
  function render(focus){
   links.length=0

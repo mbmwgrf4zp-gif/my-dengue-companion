@@ -1,7 +1,8 @@
 # Follow-ups, change of subject, change of patient, change of condition. expected | messages
+# Changed after the first run: "how much blood" names its own subject, so it opens the red cell answer.
 ask | SpO2 82% >> berapa?
 ask | GCS 9 >> how much?
-ask | glucose 2.1 >> how much blood
+g:prbcvol | glucose 2.1 >> how much blood
 t:shock | BP 80/50 >> how much?
 t:blood | vomiting blood >> how much?
 t:blood | PRBC dose >> how much?
