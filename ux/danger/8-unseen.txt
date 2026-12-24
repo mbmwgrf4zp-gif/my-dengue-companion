@@ -1,0 +1,124 @@
+# Second unseen set: longer, messier ward messages. Written after the fixes, run once, first score recorded. expected | question
+breath | boss bed 6 sat 83% on HFM how
+breath | patient day 6 post fluid now RR 40 and sat 87
+breath | dengue day 5 suddenly SOB, spo2 88 under RA
+breath | lepas masuk 2L air patient sesak teruk
+breath | pt very tachypnoeic RR 38 effusion bilateral
+breath | SpO2 91% dropping
+breath | saturaton 80%
+breath | can't lie down, breathless
+breath | she's gasping
+breath | pesakit tercungap-cungap sat 84
+breath | respiratory arrest soon??
+breath | silent chest
+arrest | no output, started compressions
+arrest | patient flatlined
+arrest | carotids absent bilaterally
+arrest | pesakit tiada nadi
+arrest | he has no pulse!!
+arrest | collapsed in toilet, no pulse, not breathing
+arrest | ada asystole
+shock | bp only 72 systolic after 1 pint
+shock | nurse said bp 80/50 pt looks ok
+shock | bp 86/54 but talking
+shock | ptn BP 78/42 HR 140 CRT 5s how much fluid
+shock | bp cannot be recorded, hands cold
+shock | hypotension not responding to 2 boluses
+shock | tensi 80/50
+shock | dah bagi 2 bolus bp masih 82/50
+shock | pulse pressure only 15
+shock | bp 98/80 cold peripheries
+shock | definition aside, BP is 70/45
+shock | blood presure 74/50
+shock | mottled knees
+shock | patient looks grey and sweaty
+brain | patient suddenly not talking to me, eyes rolled up
+brain | pt keeps falling asleep, can't stay awake
+brain | dia merepek dan tak kenal isteri
+brain | GCS drop to 13/15
+brain | gcs e3v4m5
+brain | not oriented, pulling out lines
+brain | he is agitated and confused since morning
+brain | jerking movements of all limbs
+brain | patient jadi lembik tak sedar
+brain | one pupil bigger than the other
+sugar | dxt lo
+sugar | dxt reads LOW
+sugar | glucose 2.5 after insulin
+sugar | glocose 2.2
+sugar | sugar 3.2 patient sweaty
+sugar | blood glucose of 36 mg/dl in liver failure
+sugar | DXT 1.1!!!
+potassium | K 6.6 not haemolysed
+potassium | potassium came back 7.3
+potassium | k+ 6.9, creatinine 780
+potassium | hyperK 7.0
+potassium | K7.5 pls advise
+acid | ABG: pH 6.98 pCO2 60
+acid | ph 7.19 despite bicarb
+acid | severe acidosis ph 7.01 lac 11
+chest | new LBBB with chest pain
+chest | monitor shows VT
+chest | HR 200 narrow complex
+chest | bradycardia 32 bpm
+chest | ST segment elevated anterior leads
+urine | anuria 10h
+urine | no urine whole night, cbd in situ
+urine | dah 12 jam tak kencing
+urine | pt last passed urine yesterday
+bleed | pt vomit darah banyak
+bleed | coffee ground aspirate from NG
+bleed | hb turun dari 13 ke 9
+bleed | stool black and sticky
+bleed | bleeding everywhere from cannula sites
+bleed | PV bleeding soaking pads
+bleed | Hb now 7.8, was 12.1
+child | dengue baby 9 months
+child | paeds case 25 kg
+child | 14yr female 45kg shock how much bolus
+child | budak sekolah darjah 5
+child | 10 tahun BP 80/50
+stop | BP 75/40 can give lasix?
+stop | dxt 2.4 due for insulin
+stop | melena, clexane due now
+newpt | PRBC dose >> ok now new pt
+newpt | cryo >> pesakit seterusnya
+ask | FFP dose >> this one different patient. can repeat?
+ask | pH 7.0 >> how much?
+g:steroidplt | methylpred for platelet 10?
+g:steroidplt | senior asked to start dexa to boost platelets
+g:fluidwet | lungs wet, still run 100ml/h drip?
+g:highproc | need emergency op tonight plt 14 no bleeding
+g:diarrhoea | cirit birit banyak kali lepas kebah demam
+check | spo2 990
+check | platelets of -20
+calm | bp 118/70 pr 80 comfortable
+calm | patient well, no complaints, eating
+calm | sat 97 under RA
+calm | GCS 15 HR 90 BP 122/80
+calm | sleeping well overnight, no fever
+calm | dxt 6.8 pre meal
+calm | glucose 180 mg/dl
+calm | K 3.9 Na 134
+calm | ph 7.40 hco3 24
+calm | tak muntah, tak sakit perut
+calm | no more bleeding, Hb 11.9
+calm | Hb 12 from 12.4
+calm | 28yo day 2 fever
+calm | 33 years old, 60kg
+calm | asked about chest xray
+calm | HR 110 fever 39.5
+calm | RR 22
+calm | urine output 1ml/kg/hr
+calm | passed urine at 6am
+calm | peak pressure 28
+calm | platelet 45 from 60
+calm | PCV 42
+calm | child-pugh B cirrhosis
+calm | shock index formula
+calm | what causes metabolic acidosis
+calm | temperature 36.8 for 48 hours can go home
+calm | needs 40% oxygen via venturi
+calm | next FBC at 6pm
+calm | lactate cleared to 1.5
+calm | mild headache and myalgia
