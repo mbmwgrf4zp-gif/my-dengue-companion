@@ -1,4 +1,4 @@
-# v14 The weight follows everywhere (awaiting the owner's approval, 24 Dec 2026)
+# v14 The weight follows everywhere (approved by the owner, 24 Dec 2026)
 
 ## Clinical changes, owner decisions
 | Where | Before | Now |
