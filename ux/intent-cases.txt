@@ -1,0 +1,102 @@
+# phrase | expected first page | variations (spelling, short form, Malay). "!shock" and "!rapid" mean an alarm must show first.
+# Written from the owner's request and the CPG, not from what the finder returned.
+BP 105/80 HR120 CRT4 | !shock Treat shock | bp 105/80, hr 120, crt 4s ; BP 105/82 nadi 120 crt 4 ; Tekanan darah 105/80 nadi 122 CRT 4 saat
+PP25 HR125 oliguria | !shock Treat shock | pulse pressure 25 HR 125 oliguric ; PP 25 nadi 125 kencing kurang ; pp 25 tachycardia poor uo
+MAP 58 despite fluids | !shock Persistent shock | MAP 58 after fluids ; map 58 walaupun dah bagi cairan ; MAP 60 despite 2 bolus
+BP unobtainable | !shock Treat shock | bp unobtanable ; BP tak dapat ambil ; unobtainable blood pressure ; bp x dapat ambil
+SBP 85 after two boluses | !shock Persistent shock | sbp 85 post 2 bolus ; systolic 85 after 2nd bolus ; BP 85 lepas dua bolus
+Patient sejuk berpeluh | !shock Treat shock | pt sejuk n berpeluh ; patient cold and sweaty ; pesakit sejuk dan berpeluh
+Nadi halus | !shock Treat shock | nadi lemah ; thready pulse ; nadi susah rasa ; radial pulse barely felt
+BP ok tapi kencing kurang | Start rapid assessment | bp okay but urine less ; BP normal tapi kencing sikit ; bp stable tapi uo poor
+Pulse volume reduced | !shock Treat shock | low pulse volume ; reduced pulse vol ; pulse volume kecil
+BP 90 despite norad | !shock Persistent shock | bp 90 on noradrenaline ; SBP 88 on norad 0.2 ; BP 90 walaupun norad
+PR bleeding fresh blood | !rapid Suspected bleeding | pr bleed fresh ; fresh blood per rectum ; berak darah segar ; PR bleeding darah banyak
+PV bleed postpartum | !rapid Suspected bleeding | pv bleeding post partum ; pv bleed after delivery ; PPH ; pv bleed lepas bersalin
+Coffee-ground aspirate | !rapid Suspected bleeding | coffee ground aspirates ; cofee ground vomit ; NG coffee grounds ; ryles tube coffee ground
+NG aspirate fresh blood | !rapid Suspected bleeding | ngt aspirate blood ; ryles tube darah segar ; blood in NG tube ; NG aspirate bloody
+Hb 12 to 8 after fluids | !rapid Suspected bleeding | Hb drop 12 to 8 ; Hb 12 → 8 ; Hb turun dari 12 ke 8 ; haemoglobin 12.1 then 8.4
+SpO2 96 on NRBM 15L | !rapid Start rapid assessment | sats 96 on NRM 15L ; spo2 97% non rebreather ; SpO2 95 dengan NRBM ; sat 96 high flow mask 15L
+GCS E2V3M5 | !rapid Start rapid assessment | E2 V3 M5 ; gcs e3v4m6 ; GCS 10 ; gcs drop 15 to 10
+RR 36 on HFNC | !rapid Start rapid assessment | resp rate 36 hfnc ; RR36 HFNC ; RR 36 on high flow ; rr 34 atas hfnc
+Anuria for 6 hours | !rapid Start rapid assessment | anuric 6h ; no urine 6 hrs ; tak kencing 6 jam ; nil urine for 8 hours
+Lactate 6 and rising | !rapid Start rapid assessment | lactate 6 ; lac 5.2 naik ; laktat 6 meningkat ; lactate 3.5 rising
+NS1 day 6 | Lesson: Tests and diagnostic timing | ns1 day6 ; NS-1 on day 7 ; NS1 hari ke 6 ; NS1 D6
+IgG only positive | Lesson: Tests and diagnostic timing | only igg positive ; IgG pos only ; igg positif sahaja ; ig g positive alone
+IgM negative NS1 positive | Lesson: Tests and diagnostic timing | ns1 positive igm negative ; NS1 pos IgM neg ; NS1 positif IgM negatif ; ns1 +ve igm -ve
+False positive after Qdenga | Lesson: Tests and diagnostic timing | false positive after vaccine ; NS1 positive after qdenga ; positif lepas vaksin dengue ; fals positive post qdenga
+Repeat dengue RTK when | Lesson: Tests and diagnostic timing | when to repeat rtk ; repeet dengue rapid test ; bila ulang RTK dengue ; repeat NS1 when
+RT-PCR dengue timing | Lesson: Tests and diagnostic timing | when to send dengue pcr ; rtpcr denggi bila ; dengue pcr timing ; RT PCR day 3
+Primary vs secondary dengue | Lesson: Tests and diagnostic timing | primary versus secondery dengue ; difference primary and secondary dengue ; beza dengue primary dan secondary ; primary or secondary dengue
+Serology discordant | Lesson: Tests and diagnostic timing | serology discordent ; discordant dengue serology ; NS1 IgM IgG conflicting ; serologi tak sama
+Day 4 fever settling | Is leakage starting? | D4 fever settling ; day 4 demam kebah ; day 5 fever setling ; hari ke 4 demam dah kebah
+Recurrent fever day 8 | HLH screen | recurent fever day 8 ; fever again D8 ; demam balik hari 8 ; fever came back day 8
+D4 fever tak kebah | Febrile phase | day 4 fever not settling ; demam tak kebah D4 ; day 4 still febrile ; hari 4 demam belum kebah
+Dengue fever day 7 still febrile | Possible secondary infection (bacterial) | day 7 still fever ; D7 masih demam ; day 8 fever not settling ; dengue day 7 stil febrile
+Postural drop | Warning signs without shock | postural hypotension ; pening bila berdiri ; dizzy on standing ; orthostatic drop
+Persistent abdominal pain | Warning signs without shock | persistant abdominal pain ; severe abdo pain ; sakit perut teruk ; epigastric pain
+Muntah 4 kali | Warning signs without shock | vomiting 4 times ; muntah2 5 kali ; vomited 5x today ; persistent vomiting
+Tender hepatomegaly | Warning signs without shock | tender hepatomegely ; liver enlarged tender ; hati bengkak ; palpable liver 3 cm
+Gallbladder wall thickening | Is leakage starting? | gall bladder wall thickened ; GB wall thickening ; galbladder oedema ; dinding hempedu tebal
+Rapid platelet fall with rising PCV | Is leakage starting? | plt dropping hct rising ; platelet drop with hematocrit up ; plt turun pcv naik ; platlet falling hct going up
+Pregnant NS1 positive | Pregnancy & anaesthesia | pregnancy ns1 pos ; mengandung NS1 positif ; G2P1 pregnant dengue confirmed ; pregnent ns1 positive
+Dengue without warning signs when to admit | Patient considerations | when to admit no warning signs ; bila nak admit tanpa warning sign ; who needs admission without warning signs ; admision criteria
+M+5% quota | Warning signs without shock | M + 5% ; maintenance plus 5% deficit ; kuota M+5 ; fluid quota
+Holliday-Segar formula | Fluid volume | holiday segar ; Holliday Segar maintenance ; formula holliday segar ; halliday-segar
+Total oral plus IV intake | 48-hour intake | total oral + IV ; jumlah minum dan IV ; count oral and IV total ; total intake oral and drip
+Quota exceeded | Start rapid assessment | quota exeeded ; exceeded fluid quota ; kuota dah lebih ; over quota
+Remaining quota 200 mL | Warning signs without shock | quota left 200ml ; baki kuota 200 ml ; remaning quota 200 ; 200 ml remaining quota
+Critical phase beyond 48 hours | Is leakage ending? | critical phase more than 48h ; critical phase >48 hours ; fasa kritikal lebih 48 jam ; leakage beyond 48 hours
+Actual vs adjusted body weight | Patient weight | actual or adjusted weight ; ABW vs actual weight ; berat sebenar vs adjusted ; ajusted body weight fluid
+BMI 55 fluid dosing | Patient weight | bmi 55 fluid ; obese fluid dose ; gemuk BMI 50 berapa cairan ; morbidly obese weight for fluid
+Pre-illness weight with oedema | Patient weight | preillness weight oedema ; weight when edematous ; berat sebelum sakit bengkak ; usual weight or oedematous weight
+Booking weight in pregnancy | Patient weight | booking weight pregnant ; pregnancy which weight ; berat booking mengandung ; pre-pregnancy weight or current weight
+Algorithm 2 | Compensated shock | algo 2 ; algorithm two ; algoritma 2 ; algoritm 2
+Algorithm 3 | Decompensated shock | algo 3 ; algorithm three ; algoritma 3 ; alg 3
+Algorithm 4 | Persistent shock | algo 4 ; algorithm four ; algoritma 4 ; algorythm 4
+HCT rising despite first bolus | Treat shock | pcv rising after bolus ; hct naik lepas bolus pertama ; haematocrit up despite bolus ; hct risng after 1st bolus
+PCV falling after second bolus | Suspected bleeding | HCT dropping after second bolus ; hct turun lepas bolus kedua ; pcv drop post 2nd bolus ; haematocrit faling after 2 boluses
+HCT unchanged after resuscitation | Treat shock | hct same after bolus ; pcv static after resus ; hct tak berubah lepas bolus ; HCT unchaged after fluid
+HCT 50 to 44 still unstable | !shock Suspected bleeding | hct 50 → 44 still unstable ; hct dari 50 ke 44 tak stabil ; pcv 50 to 44 unstable ; haematocrit dropped 50 to 44 patient unstable
+Recurrent circulatory failure | !shock Persistent shock | recurent circulatory failure ; recurrent shock ; circulatory failure again ; shock berulang
+Albumin indication in dengue | Treat shock | when to give albumin ; albumen indication ; bila bagi albumin ; colloid in dengue
+Repeat bolus after no response | Treat shock | repeat bolus no improvement ; second bolus when no response ; ulang bolus tak respon ; not responding to bolus
+EEOT | Flow change calculator | end expiratory occlusion test ; end-expiratory occlusion ; expiratory hold test ; eeot test
+Passive leg raise test | Guide: passive leg raise | PLR ; passive leg raising ; angkat kaki test ; pasive leg raise
+LVOT VTI change | Guide: echo and VTI | lvot vti ; VTI 14 to 17 ; velocity time integral ; LVOT-VTI variation
+PPV in AF | Guide: passive leg raise | ppv atrial fibrillation ; can use PPV if AF ; svv in arrhythmia ; pulse pressure variation in af
+SVV spontaneous breathing | Guide: passive leg raise | svv patient breathing spontaneously ; PPV spontaneous ; svv bernafas sendiri ; stroke volume variation spontanous breathing
+Tidal volume challenge | Further fluid? | tvc ; tidal volume chalenge ; VT challenge ; tidal volume challenge PPV
+IVC collapsibility | Echo measurements | ivc collapsability ; ivc collapse index ; collapsible IVC ; inferior vena cava collapsibility
+Lung ultrasound B-lines | Guide: lung ultrasound | b lines ; lung scan b lines ; B-line bilateral ; uss paru b-lines
+VExUS | Fluid accumulation | venous excess ultrasound ; vexus score ; vexus grade 2 ; VEXUS dengue
+Fluid responsiveness versus tolerance | Further fluid? | fluid responsive vs tolerance ; fluid responsivness tolerance ; beza fluid responsiveness dan tolerance ; is patient fluid tolerant or responsive
+Platelets 5 no bleeding | Blood products: isolated low platelets | plt 5 no bleeding ; plt 8 tak bleeding ; platelet 5 without bleeding ; trombosit 5 tiada pendarahan
+Platelets 15 before CVC | Blood products: planned procedure | plt 15 for central line ; plt 15 nak buat CVC ; platelet before central venous catheter ; platlet 15 cvl insertion
+PRBC dose significant bleeding | PRBC calculator | prbc dose ; packed cell dose ; how much packed cells ; dos PRBC
+FFP dose | FFP calculator | ffp dosing ; fresh frozen plasma dose ; how much FFP ; dos FFP
+Fibrinogen 0.7 | Cryoprecipitate reference | fibrinogen 0.7 g/L ; fibrinogen low ; fibrinogen 70 mg/dL ; fibrinogen rendah 0.8
+PT ratio 1.6 | FFP calculator | pt ratio 1.7 ; APTT ratio 1.8 ; prothrombin time ratio 1.6 ; aptt ratio 2
+ROTEM FIBTEM | Blood products: indication | rotem ; FIBTEM low ; TEG ; viscoelastic test
+ISTH DIC score | Overt DIC · ISTH | dic score ; isth score DIC ; DIC skor ; overt dic
+GXM | Suspected bleeding | group and cross match ; crossmatch ; GSH ; cross-match blood bila
+Major haemorrhage protocol | !rapid Suspected bleeding | major hemorrhage protocol ; MHP ; activate massive haemorrhage ; massive bleeding protocol
+HLH-2004 criteria | HLH screen | hlh 2004 ; HLH criteria ; kriteria HLH ; hlh2004 criteria
+HScore calculator | HLH screen | hscore ; H score ; h-score HLH ; kira hscore
+Ferritin 10000 persistent fever | HLH screen | ferritin 10,000 fever ; feritin 12000 demam ; ferritin >10000 persistent fever ; ferritin 10000
+Dengue acute liver failure NAC | Acute liver failure | NAC in ALF ; n-acetylcysteine liver failure ; nac for dengue hepatitis ; acute liver failure bagi NAC
+AST 1500 ALT 2000 | Acute liver failure | ast 1500 ; ALT 2000 ; AST/ALT 1500/2000 ; transaminases 1500
+Dengue myocarditis low EF | Myocarditis | myocarditis EF 30 ; low EF dengue ; miokarditis EF rendah ; myocardits low ef
+IAP and APP | Abdominal pressure | intra-abdominal pressure ; IAP 18 ; abdominal perfusion pressure ; intraabdominal hypertension
+CVVH fluid overload | Fluid accumulation | cvvh for overload ; CRRT fluid overload ; dialysis for overload ; RRT overload dengue
+DKA in dengue critical phase | Open Soluble insulin in Meds | dka with dengue ; diabetic ketoacidosis critical phase ; DKA masa fasa kritikal ; dengue + HHS
+Lactate clearance | Lactate change | lactate clearence ; lactate trend ; lac clearance ; lactate falling
+Hold SGLT2 inhibitor | Open SGLT2 inhibitors in Meds | sglt2 stop ; hold empagliflozin ; SGLT2i berhenti ; hold dapagliflozin in dengue
+Metformin lactic acidosis | Open Metformin in Meds | metformin and lactate ; metformin lactic asidosis ; metformin hold ; metformin dengue
+ACE inhibitor ARB during dengue | Open ACE inhibitors / ARBs in Meds | ACEi in dengue ; hold perindopril ; losartan dengue ; stop ARB
+Furosemide during reabsorption | Open Furosemide in Meds | frusemide in recovery phase ; lasix reabsorption ; bagi lasix bila sembuh ; furosemid recovery
+Dexa for HLH | HLH screen | dexamethasone HLH ; steroid for HLH ; dexa untuk HLH ; HLH treatment steroids
+Antibiotic indication in dengue | Possible secondary infection (bacterial) | when antibiotics in dengue ; antibiotics dengue ; bila bagi antibiotik ; antibotic indication dengue
+Platelet threshold for epidural | Pregnancy & anaesthesia | plt for epidural ; plt level spinal ; platelet berapa untuk epidural ; platlet treshold epidural
+Dengue with ESRF | Patient considerations | dengue ESKD ; dengue CKD stage 5 ; esrf patient with dengue ; sakit buah pinggang dengue
+Afebrile 24 hours discharge | Discharge checks | afebrile 24h can discharge? ; no fever 24 hours boleh balik ; tak demam 24 jam nak discharge ; afebril 24 hours discharge
+HCT stable off IV fluid | Discharge checks | pcv stable off drip ; hct stabil tanpa drip ; stable haematocrit without IV fluids ; hct stable no fluids

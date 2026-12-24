@@ -1,0 +1,100 @@
+# phrase | what must happen. "calm" means no alarm; "!shock" and "!rapid" mean that alarm. Written before the finder was run on them.
+BP 100/76 hr 128 cold hands | !shock
+pp 22 and tachycardic | !shock
+bp 112/84 hr 118 | !shock
+BP 130/80 HR 88 | calm
+patient tak boleh ambil bp | !shock
+norad 0.3 still MAP 55 | !shock Persistent shock
+shock again after improving | !shock Persistent shock
+hb 13.2 now 9.8 | !rapid Suspected bleeding
+hb 12 to 11.5 | calm
+hb 8 to 12 after transfusion | calm
+no bleeding, bp 80/60 | !shock
+not in shock, plt 20 | calm
+no signs of bleeding plt 12 | Blood products: isolated low platelets
+not in shock but drowsy | !rapid
+no bleeding but coffee ground vomit | !rapid Suspected bleeding
+tiada pendarahan, platelet 9 | Blood products: isolated low platelets
+bleeding not stopping, bleeding heavily | !rapid Suspected bleeding
+is this not shock? | !shock
+not sure if in shock | !shock
+cannot rule out shock | !shock
+signs of shock in dengue | calm
+causes of shock | calm
+types of shock | calm
+what is dengue shock syndrome | calm
+criteria for severe bleeding | calm
+patient with signs of shock | !shock
+E4V5M6 | calm
+gcs e4v5m6 plt 30 | calm
+e4v4m6 | !rapid
+spo2 97 room air | calm
+lactate 1.8 | calm
+lactate 5 to 2 improving | calm
+lactate 8 | !rapid
+urine 0.3 ml/kg/h | calm
+anuria 2 hours | calm
+IVC flat and collapsing | calm
+ivc collapsed 60% bp 80/50 | !shock
+ppv 15 can i trust in AF | Guide: passive leg raise
+ppv 14 ventilated sinus | PPV / SVV calculator
+plr positive what next | Guide: passive leg raise
+hct 42 to 50 after bolus still tachycardic | Treat shock
+hct 48 to 38 but patient warm and well | calm
+hct dropping in recovery off drip stable | calm
+plt 18 going for lp | calm
+plt 30 for LSCS spinal | Pregnancy & anaesthesia
+fibrinogen 1.8 | Cryoprecipitate reference
+aptt 1.2x | FFP calculator
+inr 1.8 | calm
+NS1 negative day 2 | Lesson: Tests and diagnostic timing
+ns1 -ve igm -ve igg +ve | Lesson: Tests and diagnostic timing
+igm igg positive | Lesson: Tests and diagnostic timing
+afebrile day 5 | calm
+no fever 48h can go home | Discharge checks
+vomiting once | calm
+muntah 2 kali | calm
+muntah darah | !rapid Suspected bleeding
+weight 90 height 160 | calm
+which weight if BMI 32 | Patient weight
+bmi 24 which weight | Patient weight
+quota finished but still leaking | Start rapid assessment
+quota habis | Start rapid assessment
+quota for 60kg | Warning signs without shock
+day 3 critical phase | calm
+ferritin 800 | HLH screen
+ferritin 200 | calm
+ast 300 | calm
+alt 1200 confused | !rapid
+hold metformin? | Open Metformin in Meds
+insulin for DKA dengue | Open Soluble insulin in Meds
+lasix for overload | Open Furosemide in Meds
+stop amlodipine? | calm
+ceftriaxone for dengue | Possible secondary infection (bacterial)
+hd patient with dengue | Patient considerations
+iap 22 anuric 5 hours | !rapid
+myocarditis bp 85/60 | !shock
+pregnant 30 weeks pv bleeding | !rapid Suspected bleeding
+major haemorrhage | !rapid Suspected bleeding
+dengue haemorrhagic fever | calm
+albumin low 25 | calm
+serum albumin 28 | calm
+patient fluid responsive but lungs wet | Further fluid?
+bolus how fast | calm
+air bandung | calm
+ns1 pos igm pos igg neg day 6 | Lesson: Tests and diagnostic timing
+ns1 neg igm neg igg neg day 3 | Lesson: Tests and diagnostic timing
+ns1 positive igg positive | Lesson: Tests and diagnostic timing
+all negative day 6 ns1 igm igg | calm
+pulse pressure variation 9 | PPV / SVV calculator
+pp 15 | !shock
+no, bleeding heavily | !rapid Suspected bleeding
+not shock? | !shock
+no sob or bleeding, bp 118/76 | calm
+no bleeding or sob but clammy | !shock
+denies sob, spo2 88 | !rapid
+no more fits but drowsy | !rapid
+patient still not out of shock | !shock
+no improvement, shock persists | !shock Persistent shock
+bukan shock, plt 40 | calm
+no melaena, plt 14 | Blood products: isolated low platelets
