@@ -39,7 +39,7 @@ function home(){
  $('companion').innerHTML='<section id="welcome"'+(hasSession?' class="again"':'')+'><div class="home-lead"><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'Where is this patient?')+'</h1>'+resume+'</div>'+
  (typeof journey!=='undefined'?journey.home():'')+
  '<div class="home-more">'+link('Bleeding or other problems',"journey.open('other')")+(typeof cik!=='undefined'?cik.home():'')+'</div>'+previousReadings()+
- '<p class="home-foot">Adult ICU clinical preview, v0.11. Check results against the Malaysian CPG before use.</p></section>'
+ '<p class="home-foot">Adult ICU clinical preview, v0.11.1. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0)
  if(typeof journey!=='undefined')journey.run()
  $('welcome').querySelector('h1').focus({preventScroll:true})
@@ -164,7 +164,7 @@ async function action(i){
  }catch{note.textContent='Unable to check for updates. Session unchanged.'}
  return
  }
- if(i===5){if(confirm('New patient? Clear this session, including all measurements, weights and answers?')){exits.leave();location.reload()};return}
+ if(i===5){if(confirm('New patient? Clear this session, including all measurements, weights and answers?')){gate.forget();exits.leave();location.reload()};return}
  $('sheet33').close()
  if(i===1)learnV3.open()
  else showInfo(i===0?'sourcesApp':'aboutApp')

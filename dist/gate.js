@@ -13,6 +13,41 @@ const gate=(()=>{
   '<g clip-path="url(#bagIn)"><g class="level"><path class="wave" d="M-60 8Q-30 -4 0 8T60 8T120 8T180 8T240 8T300 8T360 8V260H-60Z" fill="#2a6496"/><path class="wave slow" d="M-60 14Q-30 24 0 14T60 14T120 14T180 14T240 14T300 14T360 14V260H-60Z" fill="#23567f"/></g></g>'+
   '<path d="M46 30H194Q210 30 210 48V176Q210 214 172 214H68Q30 214 30 176V48Q30 30 46 30Z" fill="none" stroke="#92cbff" stroke-width="4"/><path d="M44 86V150" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>'+
   '<path d="M108 214V226H132V214M120 226V236" stroke="#92cbff" stroke-width="4" fill="none"/><path class="drop" d="M120 238Q113 247 113 251A7 7 0 0 0 127 251Q127 247 120 238Z" fill="#92cbff"/></svg>'
+ // The last weight, height, sex, pregnancy setting and whether they were measured, kept in this browser for 24 hours from when they were entered. Nothing else.
+ // Owner's decision, 25 Dec 2026. It is offered with its age and never used until someone says it is the same patient.
+ const KEY='dengue-patient',DAY=864e5,held=['kg','height','sex','measured','preg','pw']
+ const forget=()=>{try{localStorage.removeItem(KEY)}catch{}}
+ function recall(){
+  let x;try{x=JSON.parse(localStorage.getItem(KEY)||'null')}catch{forget();return null}
+  if(!x)return null
+  const t=k=>typeof x[k]==='string',age=Date.now()-x.at,kg=+x.kg,cm=+x.height,preg=x.preg==='1'
+  if(x.v!==1||!Number.isFinite(x.at)||age<-6e4||age>=DAY||!held.every(t)||!(kg>=10&&kg<=500&&cm>=80&&cm<=250)||!['','1','2'].includes(x.sex)||!['','1'].includes(x.preg)||!['','1'].includes(x.measured)||!(preg?['booking','current']:['']).includes(x.pw)){forget();return null}
+  return x
+ }
+ // An unchanged weight keeps its first time, so looking at it never makes it seem newer.
+ function remember(){
+  const now={v:1,kg:String(+v.kg),height:String(+v.height),sex:String(v.sex||''),measured:v.measured==='1'?'1':'',preg:yn('preg')?'1':'',pw:yn('preg')?String(v.pw||''):''},was=recall()
+  now.at=was&&held.every(k=>was[k]===now[k])?was.at:Date.now();try{localStorage.setItem(KEY,JSON.stringify(now))}catch{}
+ }
+ const ago=at=>{const m=Math.max(0,Math.floor((Date.now()-at)/6e4)),h=Math.floor(m/60),d=new Date(at),clock=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),n=(x,w)=>x+' '+w+(x===1?'':'s')+' ago';return m<1?'just now':m<60?n(m,'minute'):n(h,'hour')+', '+(d.toDateString()===new Date().toDateString()?'today':'yesterday')+' at '+clock}
+ // First screen when a weight is still held.
+ function same(){
+  const x=recall();if(!x)return open()
+  edit=passed=false;d().classList.remove('edit','drip');const which=x.preg?x.pw==='booking'?'Booking weight':'Current pregnancy weight':'Actual weight'
+  d().innerHTML='<div class="gateIn"><header><img src="icon.svg" alt="" width="26" height="30"><strong>MY Dengue Companion</strong></header><h1 tabindex="-1" autofocus>Same patient?</h1><div class="hang held">'+bag+'<span class="hangName">'+which+'</span><b>'+fmt(+x.kg)+'<small> kg</small></b></div>'+
+   '<p class="heldFacts"><strong>'+fmt(+x.height)+' cm'+(x.sex?x.sex==='1'?', male':', female':'')+', '+(x.measured?'measured':'estimated')+'</strong><br>Entered '+ago(x.at)+'</p></div>'+
+   '<div class="gateEnd two"><p>Check the numbers against your patient.</p><button type="button" class="newOne" onclick="gate.fresh()">New patient</button><button type="button" class="go" onclick="gate.carry()">Same patient</button><button type="button" class="shockNow" onclick="gate.pass(1)">Treat shock</button><button type="button" class="look" onclick="gate.look()">No patient, just looking</button></div>'
+  d().style.setProperty('--fill',Math.max(.08,Math.min(.94,(+x.kg-20)/100)));if(!d().open)d().showModal();d().querySelector('h1').focus({preventScroll:true})
+ }
+ function fresh(){forget();open()}
+ // Goes back through the same handlers and the same checks as typing it. If anything does not fit, the weight screen stays open.
+ function carry(){
+  const x=recall();if(!x)return open()
+  open();const g=d(),set=(k,n)=>{const el=g.querySelector('[data-weight44='+k+']');el.value=n;fluidWeightEdit44(el)}
+  if(x.preg){g.querySelector('[data-preg44]').checked=true;pregEdit44(true);g.querySelector('[data-pw44]').value=x.pw;pregWeight44(x.pw)}
+  set('kg',x.kg);set('height',x.height);if(x.sex)fluidWeightEdit44({dataset:{weight44:'sex'},value:x.sex});if(x.measured){g.querySelector('[data-measured44]').checked=true;measuredEdit44(true)}
+  check();pass()
+ }
  // open() asks for a new patient. open(true) is every weight button in the app: same screen, numbers already in it.
  function open(change=false){
   edit=change;passed=change;before=change?kept.map(k=>[k,k in v,v[k]]):null;d().classList.toggle('edit',edit)
@@ -46,7 +81,8 @@ const gate=(()=>{
   if(edit)g.querySelector('.howNow').textContent=m.bmi>0?'BMI '+fmt(m.bmi)+(m.Ideal>0?'. Ideal '+fmt(m.Ideal,2)+' kg. Adjusted '+fmt(m.Adjusted,2)+' kg':'')+(m.bmi>=50?'. BMI 50 or more: confirm the weight independently.':'.'):'Add a height to work out BMI.'
  }
  function pass(shock){
-  check();if(d().querySelector(shock?'.shockNow':'.go')?.disabled&&!shock)return
+  if(d().querySelector('.hang input'))check();if(d().querySelector(shock?'.shockNow':'.go')?.disabled&&!shock)return
+  if(d().querySelector('.hang input')&&!d().querySelector('.go').disabled)remember()
   if(edit){shell33.apply();if(+before.find(x=>x[0]==='dose')[2]!==+v.dose)v.rate=v.dur='';return finish()}
   passed=true
   const leave=()=>{d().close();d().innerHTML='';d().classList.remove('bye','drip');if(shock)journey.open('shock');else shell33.refresh()}
@@ -72,7 +108,7 @@ const gate=(()=>{
  }
  // Escape and the phone's back button must not slip past it.
  d().addEventListener('cancel',e=>{e.preventDefault();cancel()});d().addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();cancel()}if(e.key==='Enter'&&e.target.matches('input[type=number]')){e.preventDefault();pass()}})
- d().addEventListener('close',()=>{if(!passed)setTimeout(open,0)})
- if(!(+v.kg>0))open()
- return {open,type,guess,sex,check,pass,look,cancel}
+ d().addEventListener('close',()=>{if(!passed)setTimeout(same,0)})
+ if(!(+v.kg>0))same()
+ return {forget,fresh,carry,open,type,guess,sex,check,pass,look,cancel}
 })()

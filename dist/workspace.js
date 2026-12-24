@@ -161,7 +161,7 @@ const workspace=(()=>{
    (journey.state.at?'<section><h2>Journey</h2>'+journey.summary()+'</section>':'')+
    '<section><h2>Assessment</h2>'+(steps_.length?'<ol>'+steps_.map(k=>'<li>'+textSafe(steps[k].title)+'<b>'+textSafe(shown(k))+'</b></li>').join('')+'</ol>'+(shell33.done()&&!reviewing?'<button type="button" onclick="workspace.go(()=>reviewAnswers(true))">Edit answers</button>':''):'<p>Not started.</p>')+'</section>'+
    (read.length?'<section><h2>Entered readings</h2><dl>'+read.join('')+'</dl></section>':'')+
-   '<section class="caseEnd"><button type="button" onclick="shell33.action(5)">New patient</button><p>Kept in this window only. Reloading clears everything.</p></section>'
+   '<section class="caseEnd"><button type="button" onclick="shell33.action(5)">New patient</button><p>Readings are kept in this window only. Weight and height stay on this device for 24 hours, or until New patient.</p></section>'
   if(el.dataset.html!==html){el.dataset.html=html;el.innerHTML=html}
  }
  // Search results arrive as one long list; add headings that match what each entry opens.

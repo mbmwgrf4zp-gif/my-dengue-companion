@@ -644,3 +644,7 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.track i.now,.gap.in{animation:none}.hero:active{transform:none}}
 .playing #qSay{scroll-margin:70px 0 20px}
+/* Same patient? */
+#gate .held{margin-top:14px;cursor:default}.held b{position:absolute;left:0;right:0;top:35%;text-align:center;font:700 58px/1.1 var(--show);letter-spacing:-.03em;color:#fff;text-shadow:0 1px 6px #0b101c}.held b small{font-size:20px;letter-spacing:0}
+.heldFacts{text-align:center;font-size:17px;line-height:1.5;margin:14px 0 0}.heldFacts strong{font:600 24px/1.4 var(--show)}
+.gateEnd.two{grid-template-columns:1fr 1fr}.gateEnd .newOne{background:var(--rose);color:var(--ink);box-shadow:0 5px 0 var(--under);margin-bottom:5px}.gateEnd.two .shockNow{grid-column:1/-1;margin-top:4px}
