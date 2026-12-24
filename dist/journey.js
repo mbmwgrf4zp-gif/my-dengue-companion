@@ -10,7 +10,7 @@ const journey=(()=>{
   jBetween:['App suggestion','The CPG does not define a period between phases. Using the closer schedule early is a cautious reading of Table 10.','ICU']
  })
  const names={febrile:'Febrile',start:'Between febrile and critical',critical:'Critical',end:'Between critical and recovery',recovery:'Recovery'}
- const heads={febrile:'Febrile phase',start:'Is leakage starting?',critical:'Critical phase',end:'Is leakage ending?',recovery:'Recovery phase',shock:'Which shock?'}
+ const heads={febrile:'Febrile phase',start:'Is leakage starting?',critical:'Critical phase',end:'Is leakage ending?',recovery:'Recovery phase',shock:'Which shock?',other:'Other problems'}
  const spans={febrile:[-.1,.26],start:[.13,.45],critical:[.29,.71],end:[.55,.87],recovery:[.74,1.1]}
  const signs={
   start:[['temp','Rapid drop in temperature','Low-grade fever can persist early in leakage.'],['hct','HCT up 20% or more','Compared with baseline.'],['plt','Platelets below 100 × 10⁹/L','Earliest and most useful indicator.'],['us','Fluid on ultrasound','Around the gallbladder, ascites or pleural effusion. A thickened gallbladder wall also counts.']],
@@ -48,10 +48,10 @@ const journey=(()=>{
  // Home: the path itself.
  function path_(){
   const phase=(k,danger)=>btn('stop '+k,'<b>'+names[k]+(state.at===k?'<i>Patient is here</i>':'')+'</b><small>'+danger+'</small>',"journey.set('"+k+"')",state.at===k?'aria-current="step"':'')
-  const turn=k=>btn('turn','<b>In between'+(state.at===k?'<i>Patient is here</i>':'')+'</b><small>'+heads[k]+'</small>',"journey.open('"+k+"')",state.at===k?'aria-current="step"':'')
+  const turn=k=>btn('turn','<b>'+heads[k]+(state.at===k?'<i>Patient is here</i>':'')+'</b>',"journey.open('"+k+"')",state.at===k?'aria-current="step"':'')
   return '<section class="path" aria-label="Dengue journey"><div class="stream">'+canvas('tall','Illustration of a blood vessel along the illness. Leakage is small when febrile, greatest in the critical phase and small again in recovery.')+
-   btn('flow',paused?'Play':'Pause','journey.toggle(this)','aria-label="'+(paused?'Play':'Pause')+' animation"')+'</div><div class="stops">'+
-   phase('febrile','Danger ahead: missing the turn')+turn('start')+phase('critical','Danger: plasma leakage and shock')+turn('end')+phase('recovery','Danger: too much fluid')+'</div></section>'+shockBar()
+   btn('flow'+(paused?' off':''),'','journey.toggle(this)','aria-label="'+(paused?'Play':'Pause')+' animation"')+'</div><div class="stops">'+
+   phase('febrile','Don’t miss the turn')+turn('start')+phase('critical','Risk: leakage and shock')+turn('end')+phase('recovery','Risk: too much fluid')+'</div></section>'+shockBar()
  }
 
  const strip=()=>'<div class="strip">'+canvas('wide','Illustration of the illness, showing this part of the journey')+'<div aria-hidden="true"><span>Febrile</span><span>Critical</span><span>Recovery</span></div></div>'
@@ -96,11 +96,12 @@ const journey=(()=>{
    '<div class="jCard">'+line('Vital signs','Every 4–6 h.')+line('Urine output','Every 6–8 h.')+line('FBC','Daily.')+badge('jRecovery')+'</div>'+
    tools([['Reduce or stop IV?','roundsGuide.show(1)'],['Fluid accumulation','roundsGuide.show(8)'],['Discharge review','tool(5)']])+
    btn('back_','Not sure leakage has ended?',"journey.open('end')"),
+  other:()=>'<p>These can happen at any stage.</p><div class="jKeys">'+key(4,'Suspected bleeding')+key(5,'Organ dysfunction')+key(6,'Further fluid?')+'</div>',
   shock:()=>'<div class="jKeys">'+key(1,'Compensated shock',2,'Reduced perfusion with maintained systolic pressure')+key(2,'Decompensated shock',3,'Hypotension with reduced perfusion')+key(3,'Persistent or recurrent shock',4,'More than one mechanism may be present')+'</div>'+btn('jNext','Not sure, guide me','shell33.start(8)')
  }
  function show(keep){
   const y=scrollY
-  $('companion').innerHTML='<section class="jPage j-'+page+'"><h1 tabindex="-1">'+heads[page]+'</h1>'+(page==='shock'?'':strip())+bodies[page]()+(['critical','shock'].includes(page)?'':shockBar())+'</section>'
+  $('companion').innerHTML='<section class="jPage j-'+page+'"><h1 tabindex="-1">'+heads[page]+'</h1>'+(['shock','other'].includes(page)?'':strip())+bodies[page]()+(['critical','shock'].includes(page)?'':shockBar())+'</section>'
   shell33.journey(heads[page]);vessel.run()
   if(keep)scrollTo(0,y);else{scrollTo(0,0);$('companion').querySelector('h1').focus({preventScroll:true})}
  }
@@ -114,7 +115,7 @@ const journey=(()=>{
  function mark(id,i){state.seen[id]=i;$('companion').querySelector('.readout').innerHTML=readout(page);workspace.patient()}
  function onset(i){const [,lo,hi]=asks[i];state.onset=lo==null?{unknown:true}:{lo,hi,when:Date.now()};show(true);workspace.patient();const h=$('jTime');h.tabIndex=-1;h.focus({preventScroll:true})}
  function back(){if(from){const k=from;from='';page=k;show()}else shell33.home()}
- function toggle(b){paused=!paused;b.textContent=paused?'Play':'Pause';b.setAttribute('aria-label',b.textContent+' animation');vessel.run()}
+ function toggle(b){paused=!paused;b.classList.toggle('off',paused);b.setAttribute('aria-label',(paused?'Play':'Pause')+' animation');vessel.run()}
  setInterval(()=>{const t=timing();if(t&&$('jTime')){$('jTime').textContent=t[0];$('jTimeNote').textContent=t[1]}},60000)
 
  // The vessel keeps one width. What changes along it is the leak around it and how tightly the red cells pack.

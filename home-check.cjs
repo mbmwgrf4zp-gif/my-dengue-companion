@@ -7,14 +7,18 @@ const ctx={$,document:{body:{classList:{add(){}},dataset:{}}},window:{scrollTo()
 vm.createContext(ctx);vm.runInContext(src,ctx);
 function home(current,path){ctx.current=current;ctx.path=path;vm.runInContext('shell33.home()',ctx);return els.companion.innerHTML}
 let h=home('start',[]);
-assert.match(h,/class="primary33" onclick="shell33.start\(8\)"/);
-for(let i=0;i<8;i++) assert(h.includes('onclick="shell33.start('+i+')"'));
-assert(h.includes('onclick="showInfo(\'sourcesApp\')"'));
-assert(h.includes('onclick="walkOpen(0)"')&&h.includes('onclick="walkOpen(6)"'));
+// v9: Home is one question on one screen. The owner approved moving the eight pathways behind the path, Treat shock and Other problems.
+assert(h.includes('onclick="shell33.start(8)"')&&h.includes('Not sure? Guide me')&&h.includes("journey.open('other')"));
+const trip=fs.readFileSync('dist/journey.js','utf8');
+for(let i=0;i<7;i++) assert(trip.includes('key('+i+',')||i===7,'pathway '+i);
+assert(trip.includes('shell33.start(7)')&&trip.includes("journey.open('shock')"));
+const side=fs.readFileSync('dist/workspace.js','utf8');
+assert(side.includes("['Guided assessment',0],['ICU assessment',6]"));
+assert(src.includes("showInfo(i===0?'sourcesApp':'aboutApp')"));
 assert(els.appFoot.innerHTML.includes('onclick="learnV3.open()"'));
 assert(els.appFoot.innerHTML.includes('onclick="libraryOpen()"'));
 assert(els.appFoot.innerHTML.includes('onclick="meds.open()"'));
 h=home('dStage',['start']);assert.match(h,/class="primary33" onclick="shell33.resume\(\)"/);assert(h.includes('Start new assessment'));
-h=home('@major',['start','dStage']);assert.match(h,/class="primary33" onclick="shell33.reassess\(\)"/);assert(h.includes('View previous result · 12:20')&&h.includes('Start new assessment'));
+h=home('@major',['start','dStage']);assert.match(h,/class="primary33" onclick="shell33.reassess\(\)"/);assert(h.includes('Previous result · 12:20')&&h.includes('Start new assessment'));
 assert(!h.includes('v3-quick'));
-console.log('Home: eight one-tap pathways; all three session states; CPG, monitoring and five persistent navigation entries verified.');
+console.log('Home: one screen; all eight pathways behind the path, shock bar and Other problems; all three session states; CPG, monitoring and five persistent navigation entries verified.');

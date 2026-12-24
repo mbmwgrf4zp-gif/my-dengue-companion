@@ -6,7 +6,7 @@ let failed=0
 const step=async(name,fn)=>{try{const r=await fn();console.log('PASS',name,r?'· '+r:'')}catch(e){failed++;console.log('FAIL',name,'·',e.message.split('\n').slice(0,6).join(' | '))}}
 function serve(dir){const s={dir};s.srv=http.createServer((q,r)=>{const u=q.url.split('?')[0],f=path.join(s.dir,u==='/'?'index.html':u);if(!fs.existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('Content-Type',T[f.split('.').pop()]||'');fs.createReadStream(f).pipe(r)});return new Promise(ok=>s.srv.listen(0,()=>{s.url='http://localhost:'+s.srv.address().port+'/';ok(s)}))}
 const screens={
- home:'0',askOpen:'cik.open()',askTalk:"cik.open();cik.put('can give NSAID?');cik.put('hct falling')",askShock:"cik.open();cik.put('bp 70')",askNone:"cik.open();cik.put('durian')",quizFace:'learnV3.open();learnV3.topic(6);learnV3.answer(1)',jFebrile:"journey.set('febrile')",jStart:"journey.open('start');journey.mark('temp',0);journey.decide('start')",jCritical:"journey.set('critical')",jTime:"journey.set('critical');journey.onset(2)",jEnd:"journey.open('end');journey.decide('end')",jRecovery:"journey.open('end');journey.mark('rising',1);journey.decide('recovery')",jShock:"journey.open('shock')",homeHere:"journey.set('critical');shell33.home()",homeResult:'shell33.start(2);answer(0);shell33.home()',question:'shell33.start(2)',mechanisms:'shell33.start(3)',hctQuestion:'shell33.start(2);answer(2);answer(1)',result:'shell33.start(2);answer(0)',bleeding:'shell33.start(4);answer(0)',hlhResult:'shell33.start(5);answer(4);answer(0)',b2:'shell33.start(0);answer(0);answer(0);answer(1)',
+ home:'0',askOpen:'cik.open()',askTalk:"cik.open();cik.put('can give NSAID?');cik.put('hct falling')",askShock:"cik.open();cik.put('bp 70')",askNone:"cik.open();cik.put('durian')",quizFace:'learnV3.open();learnV3.topic(6);learnV3.answer(1)',jFebrile:"journey.set('febrile')",jStart:"journey.open('start');journey.mark('temp',0);journey.decide('start')",jCritical:"journey.set('critical')",jTime:"journey.set('critical');journey.onset(2)",jEnd:"journey.open('end');journey.decide('end')",jRecovery:"journey.open('end');journey.mark('rising',1);journey.decide('recovery')",jShock:"journey.open('shock')",jOther:"journey.open('other')",homeHere:"journey.set('critical');shell33.home()",homeResult:'shell33.start(2);answer(0);shell33.home()',question:'shell33.start(2)',mechanisms:'shell33.start(3)',hctQuestion:'shell33.start(2);answer(2);answer(1)',result:'shell33.start(2);answer(0)',bleeding:'shell33.start(4);answer(0)',hlhResult:'shell33.start(5);answer(4);answer(0)',b2:'shell33.start(0);answer(0);answer(0);answer(1)',
  fluid:'tool(1)',hct:'tool(2)',urine:'tool(3)',hlh:'tool(4)',icu:'tool(6)',discharge:'tool(5)',assessment:'openTab(0,false)',icuFull:'openTab(6,false)',fluidFull:'openTab(1,false)',blood:"tool(7);bloodPick('btReason',0)",bloodCalc:"tool(7);bloodPick('btPage',1);bloodPick('btProduct',0)",
  tools:'libraryOpen()',schedule:'roundsGuide.show(0)',meds:'meds.open()',medCard:'meds.open();meds.card(3)',dexa:'meds.open();meds.card(8)',learn:'learnV3.open()',lesson:'learnV3.open();learnV3.topic(1)',cases:"learnV3.open();learnV3.show('cases')",guides:"learnV3.open();learnV3.show('guides')",guide:'guides.show(3)',trajectory:'roundUI.open(3)',round:'roundUI.open(0)',missing:'roundUI.open(1)',guided:'walkOpen(0)',guidedStep:'walkOpen(6,0)',sources:"showInfo('sourcesApp')",about:"showInfo('aboutApp')",more:'shell33.more()',weight:'editWeight()'}
 ;(async()=>{
@@ -69,18 +69,18 @@ const screens={
   await p.keyboard.press('Escape');assert(await p.evaluate("!$('medPanel').open&&!$('companion').inert"))
   assert.equal(await p.evaluate('document.activeElement.dataset.key'),'medPanel')
   await p.evaluate('shell33.home()');await p.focus('#rail [data-key=walk0]');await p.keyboard.press('Enter');await p.keyboard.press('Escape');assert.equal(await p.evaluate("$('walk').open"),false);await p.evaluate('shell33.home()')
-  const outline=await p.evaluate(()=>{const e=document.querySelector('#welcome .primary33');e.focus({focusVisible:true});return getComputedStyle(e).outlineStyle+getComputedStyle(e).outlineWidth});assert.equal(outline,'solid3px')
+  const outline=await p.evaluate(()=>{const e=document.querySelector('#welcome .shockNow');e.focus({focusVisible:true});return getComputedStyle(e).outlineStyle+getComputedStyle(e).outlineWidth});assert.equal(outline,'solid3px')
   await p.context().close()
  })
  await step('mobile bedside path: weight, dose, calculator, resume, reassess, new patient',async()=>{
   const p=await open({viewport:{width:390,height:844},hasTouch:true})
-  await p.click('text=Decompensated shock');await p.click('text=Not started')
+  await p.click('.shockNow');await p.click('.jKey >> nth=1');await p.click('text=Not started')
   await p.fill('[data-weight44=kg]','60');await p.fill('[data-weight44=height]','165');await p.click('.stepShow')
   assert.match(await p.innerText('.dose strong'),/1200 mL\s+(·\s+)?15–30 min/)
   assert.match(await p.innerText('#weight33'),/Actual 60 kg/)
   await p.click('#appFoot >> text=Tools');await p.click('#matches >> text=HCT change');await p.fill('#base','40');await p.fill('#cur','48')
   assert.match(await p.innerText('#shortResult'),/8[\s\S]*20/)
-  await p.click('#appFoot >> text=Home');assert(await p.isVisible('text=Reassess patient'));await p.click('text=View previous result')
+  await p.click('#appFoot >> text=Home');assert(await p.isVisible('text=Reassess patient'));await p.click('text=Previous result')
   assert.match(await p.innerText('.dose'),/1200 mL/)
   await p.click('#appFoot >> text=Home');await p.click('#appFoot >> text=More')
   await Promise.all([p.waitForNavigation(),p.click('#moreList >> text=New patient')]);assert.equal(await p.evaluate("v.kg===undefined&&current==='start'&&!v.base"),true)
@@ -117,10 +117,25 @@ const screens={
   const a=await at(p);await p.waitForTimeout(300);assert.notEqual(await at(p),a);await p.click('#full34 .hold');const c=await at(p);await p.waitForTimeout(300);assert.equal(await at(p),c)
   const q=await open({reducedMotion:'reduce'});await q.evaluate('roundUI.open(3)');const d=await at(q);await q.waitForTimeout(300);assert.equal(await at(q),d);await p.context().close();await q.context().close()
  })
- await step('home: the whole path, the shock bar, anytime problems and Start assessment fit on a 390x844 screen',async()=>{
-  const p=await open({viewport:{width:390,height:844},hasTouch:true}),foot=await p.locator('#appFoot').boundingBox()
-  for(const b of await p.locator('.stops button,.shockNow,.anySet button,.home-go .primary33').all()){const x=await b.boundingBox();assert(x.y+x.height<=foot.y+1,await b.innerText()+' below the fold')}
-  await p.evaluate('document.fonts.ready');assert.match(await p.evaluate("[...document.fonts].map(f=>f.family+f.status).join()"),/DM Sans\W*loaded/);await p.context().close()
+ await step('home: one screen, no scrolling, at most 15 things to tap',async()=>{
+  const sizes=[]
+  for(const [w,h] of [[390,844],[412,915],[360,740],[1366,768],[1920,1080]]){
+   const p=await open({viewport:{width:w,height:h},hasTouch:w<1024});await p.evaluate('document.fonts.ready')
+   const r=await p.evaluate(()=>({over:document.documentElement.scrollHeight-innerHeight,n:[...document.querySelectorAll('#companion button,#top33 button,#appFoot button')].filter(e=>e.checkVisibility()).length,words:$('companion').innerText.trim().split(/\s+/).length}))
+   assert(r.over<=0,w+'x'+h+' scrolls by '+r.over);assert(r.n<=15,r.n+' controls');sizes.push(w+': '+r.n+' controls, '+r.words+' words');assert.match(await p.evaluate("[...document.fonts].map(f=>f.family+f.status).join()"),/DM Sans\W*loaded/);await p.context().close()
+  }
+  return sizes.join('; ')
+ })
+ await step('home: everything that left it is still at most two taps away',async()=>{
+  const p=await open({viewport:{width:390,height:844},hasTouch:true}),at=()=>p.evaluate("(answers.start?.[0]??'')+'|'+current")
+  const routes=[[1,'.shockNow','.jKey >> nth=0'],[2,'.shockNow','.jKey >> nth=1'],[3,'.shockNow','.jKey >> nth=2'],[0,'.stop.critical','.jKey >> nth=3'],[4,'text=Other problems','.jKey >> nth=0'],[5,'text=Other problems','.jKey >> nth=1'],[6,'text=Other problems','.jKey >> nth=2'],[7,'.stop.recovery','.jNext'],[8,'text=Not sure? Guide me']]
+  for(const [i,...taps] of routes){await p.evaluate('restart();shell33.home()');for(const t of taps)await p.click(t);assert.equal((await at()).split('|')[0],String(i),taps.join(' then '))}
+  await p.evaluate('restart();shell33.home()');const names=['Fluid maths','HCT change','Urine output','Blood products','HLH screen','ICU measures','Consultant round','What am I missing?','Guided assessment','ICU assessment','Disease trajectory']
+  for(const n of names){await p.reload();await p.click('#appFoot >> text=Tools');await p.locator('#matches .choice',{hasText:n}).first().click();assert(await p.evaluate("shell33.view()==='tool'||!!document.querySelector('dialog[open]:not(#library)')||!!$('library').querySelector('.rg')||!!$('walk').open"),n)}
+  await p.reload();await p.click('#appFoot >> text=More');await p.click('text=CPG and references');assert(await p.evaluate("$('sourcesApp').open"));await p.context().close()
+ })
+ await step('home: no weight button until a weight is set',async()=>{
+  const p=await open({viewport:{width:390,height:844},hasTouch:true});assert.equal(await p.locator('#weight33 button').count(),0);await p.evaluate("journey.set('critical')");assert.equal(await p.locator('#weight33 button').count(),1);await p.evaluate("Object.assign(v,{kg:'60'});shell33.home()");assert.match(await p.innerText('#weight33'),/60 kg/);await p.context().close()
  })
  await step('journey: shock is one tap from every stop and on screen at every size',async()=>{
   for(const [w,h] of [[320,640],[360,740],[390,844],[768,1024],[1366,768]]){
@@ -164,7 +179,7 @@ const screens={
  await step('vessel: flows, pauses, rests off screen and behind panels, still with reduced motion',async()=>{
   const t=p=>p.evaluate('journey.clock()'),moves=async p=>{const a=await t(p);await p.waitForTimeout(300);return await t(p)>a},p=await open({viewport:{width:390,height:844}})
   assert(await moves(p));await p.click('.flow');assert(!await moves(p));await p.click('.flow');assert(await moves(p));await p.evaluate('libraryOpen()');await p.waitForTimeout(60);assert(!await moves(p));await p.evaluate('closeLibrary()');await p.waitForTimeout(60);assert(await moves(p))
-  await p.evaluate('scrollTo(0,9999)');await p.waitForTimeout(80);assert(!await moves(p));await p.evaluate('shell33.start(2)');assert(!await moves(p))
+  await p.setViewportSize({width:390,height:200});await p.evaluate('scrollTo(0,9999)');await p.waitForTimeout(80);assert(!await moves(p));await p.evaluate('shell33.start(2)');assert(!await moves(p))
   const cost=await p.evaluate("new Promise(ok=>{shell33.home();const a=performance.now();for(let i=0;i<200;i++)journey.run();ok((performance.now()-a)/200)})")
   const q=await open({viewport:{width:390,height:844},reducedMotion:'reduce'});assert(!await moves(q));assert(await q.evaluate("[...document.querySelector('.vessel').getContext('2d').getImageData(0,0,80,200).data].some(x=>x)"),'still frame is drawn');await p.context().close();await q.context().close();return cost.toFixed(2)+' ms a frame'
  })

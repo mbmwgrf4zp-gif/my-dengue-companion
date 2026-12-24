@@ -25,37 +25,21 @@ const tools=['tools','Tools','libraryOpen()']
 function animate(el,x='0',scale=1){
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)el?.animate?.([{opacity:.62,transform:'translateX('+x+') scale('+scale+')'},{opacity:1,transform:'none'}],{duration:175,easing:'ease-out'})
 }
-// Home is the first clinical question. Labels and hints reuse the wording of the protected questionnaire.
-const pathways=[
- ['Warning signs without shock','','Algorithm 1'],
- ['Compensated shock','Reduced perfusion with maintained systolic pressure','Algorithm 2'],
- ['Decompensated shock','Hypotension with reduced perfusion','Algorithm 3'],
- ['Persistent or recurrent shock','More than one mechanism may be present','Algorithm 4'],
- ['Suspected bleeding'],['Organ dysfunction'],['Further fluid?'],['Recovery']]
-const pathway=i=>{
- const [name,hint,ref]=pathways[i]
- return '<button type="button" onclick="shell33.start('+i+')"><span>'+name+(hint?'<small>'+hint+'</small>':'')+'</span>'+(ref?'<em>'+ref.replace('Algorithm ','<i>Algorithm </i>')+'</em>':'')+'</button>'
-}
 const link=(label,fn)=>'<button type="button" onclick="'+fn+'">'+label+'</button>'
 function home(){
  if(typeof journey!=='undefined')journey.leave()
  leaveFocus();reference='';reviewing=editing=false;landing=true
  document.body.classList.add('home')
  const hasSession=current!=='start',finished=done()
- const primary=finished?btn('repeat','Reassess patient','shell33.reassess()','class="primary33"'):hasSession?btn('list','Resume assessment','shell33.resume()','class="primary33"'):btn('plus','Start assessment','shell33.start(8)','class="primary33"')
  const topic=hasSession&&typeof shown==='function'&&answers.start?shown('start'):''
- const secondary=hasSession?'<div class="home-session-actions">'+(finished?btn('list','View previous result'+(sky.resultTime()?' · '+textSafe(sky.resultTime()):''),'shell33.resume()'):'')+btn('plus','Start new assessment','shell33.start(8)')+'</div>':''
- const go='<div class="home-go">'+primary+secondary+'</div>'
- $('companion').innerHTML='<section id="welcome">'+
- '<div class="home-lead"><div><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'Where is this patient?')+'</h1><p>'+(hasSession?(topic?textSafe(topic)+(finished?'. Result ready.':'. Assessment in progress.'):''):'The borders between phases are not sharp. Pick the closest.')+'</p></div>'+(hasSession?go:'')+'</div>'+
- '<div class="home-cols">'+(typeof journey!=='undefined'?'<div class="home-journey">'+journey.home()+'</div>':'')+'<div class="home-rest">'+
- '<section class="anySet"><h2>Can happen anytime</h2>'+[4,5,6].map(pathway).join('')+'</section>'+(hasSession?'':go)+'<div class="home-paths">'+
- '<section class="shockSet"><h2>Straight to treatment</h2>'+[1,2,3].map(pathway).join('')+'<p class="keyNote">Numbers match the CPG algorithms.</p></section>'+
- '<section class="otherSet">'+[0,7].map(pathway).join('')+'</section></div></div>'+
- '<div class="home-side"><section class="home-tools"><h2>Calculators</h2><div class="linkGrid">'+[['Fluid maths',1],['HCT change',2],['Urine output',3],['Blood products',7],['HLH screen',4],['ICU measures',6]].map(([t,i])=>link(t,'tool('+i+')')).join('')+'</div></section>'+
- '<section class="home-review"><h2>Review and monitoring</h2><div class="linkGrid">'+link('Consultant round','roundUI.open(0)')+link('What am I missing?','roundUI.open(1)')+link('Guided assessment','walkOpen(0)')+link('ICU assessment','walkOpen(6)')+link('Disease trajectory','roundUI.open(3)')+'</div></section>'+
- '<section class="home-cpg"><h2>Guideline</h2><div class="linkGrid">'+link('CPG and references','showInfo(\'sourcesApp\')')+'</div></section>'+previousReadings()+'</div></div>'+
- '<p class="home-foot">Adult ICU clinical preview, v8.0. Check results against the Malaysian CPG before use.</p></section>'
+ // One question, one screen. Calculators and reviews are in Tools, the guideline is in More, treatments sit behind the path and the shock bar.
+ const resume=!hasSession?'':'<p>'+(topic?textSafe(topic)+(finished?'. Result ready.':'. Assessment in progress.'):'')+'</p><div class="home-go">'+
+  (finished?btn('repeat','Reassess patient','shell33.reassess()','class="primary33"'):btn('list','Resume assessment','shell33.resume()','class="primary33"'))+
+  '<div class="home-session-actions">'+(finished?link('Previous result'+(sky.resultTime()?' · '+textSafe(sky.resultTime()):''),'shell33.resume()'):'')+link('Start new assessment','shell33.start(8)')+'</div></div>'
+ $('companion').innerHTML='<section id="welcome"'+(hasSession?' class="again"':'')+'><div class="home-lead"><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'Where is this patient?')+'</h1>'+resume+'</div>'+
+ (typeof journey!=='undefined'?journey.home():'')+
+ '<div class="home-more">'+link('Other problems',"journey.open('other')")+(hasSession?'':link('Not sure? Guide me','shell33.start(8)'))+'</div>'+previousReadings()+
+ '<p class="home-foot">Adult ICU clinical preview, v9.0. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0)
  if(typeof journey!=='undefined')journey.run()
  $('welcome').querySelector('h1').focus({preventScroll:true})
@@ -90,7 +74,7 @@ function basis(){
 }
 function weight(){
  const box=$('weight33'),m=basis()
- if(box)box.innerHTML=m?'<button class="pill33" onclick="editWeight()">'+(m[0]&&+m[1]?(m[0]==='Adjusted'?'Adj':typeof weightName44==='function'?weightName44(m[0]):m[0])+' '+fmt(+m[1],2)+' kg'+(typeof estimated44==='function'&&estimated44()?' <small>Est.</small>':''):'Set weight')+' ⌄</button>':''
+ if(box)box.innerHTML=m&&(mode!=='home'||+v.kg)?'<button class="pill33" onclick="editWeight()">'+(m[0]&&+m[1]?(m[0]==='Adjusted'?'Adj':typeof weightName44==='function'?weightName44(m[0]):m[0])+' '+fmt(+m[1],2)+' kg'+(typeof estimated44==='function'&&estimated44()?' <small>Est.</small>':''):'Set weight')+' ⌄</button>':''
  if(typeof workspace!=='undefined')workspace.patient()
 }
 function render(next){

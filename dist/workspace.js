@@ -177,12 +177,14 @@ const workspace=(()=>{
   if(el.dataset.html!==html){el.dataset.html=html;el.innerHTML=html}
  }
  // Search results arrive as one long list; add headings that match what each entry opens.
- const kinds=[[/^tool\(|meds\.open/,'Calculators and medications'],[/roundUI\./,'Bedside review'],[/roundsGuide\./,'Monitoring and care guides'],[/openReference/,'Clinical references'],[/guides\.show/,'Visual guides']]
+ const kinds=[[/^tool\(|meds\.open/,'Calculators and medications'],[/roundUI\.|walkOpen/,'Bedside review'],[/roundsGuide\./,'Monitoring and care guides'],[/openReference/,'Clinical references'],[/guides\.show/,'Visual guides']]
  function groupLibrary(){
   // Asking replaces the old search box. The full list stays.
   const look=$('look');if(look&&!look.hidden){look.hidden=true;look.insertAdjacentHTML('beforebegin',cik.entry())}
   const box=$('matches')
   if(!box||box.querySelector('h3'))return
+  // The step-by-step assessments used to be on Home.
+  if(!$('look')?.value)[...box.querySelectorAll('[data-round]')].at(-1)?.insertAdjacentHTML('afterend',[['Guided assessment',0],['ICU assessment',6]].map(([t,i])=>'<button class="choice" onclick="closeLibrary();walkOpen('+i+')">'+t+'<span class=arrow>›</span></button>').join(''))
   let last=''
   for(const b of [...box.querySelectorAll(':scope > .choice')]){
    const kind=kinds.find(([re])=>re.test(b.getAttribute('onclick')))?.[1]
