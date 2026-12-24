@@ -36,6 +36,7 @@ const cik=(()=>{
   persist:page('Persistent shock',()=>shell33.start(3)),comp:page('Compensated shock',()=>shell33.start(1)),decomp:page('Decompensated shock',()=>shell33.start(2)),neuro:page('Altered consciousness',()=>ref('@neuro')),cardiac:page('Cardiac review',()=>ref('@cardiac')),metabolic:page('Metabolic review',()=>ref('@metabolic')),
   lactate:page('Lactate change',()=>openTab(6,true,1)),ppvcalc:page('PPV / SVV calculator',()=>openTab(6,true,3)),flow:page('Flow change calculator',()=>openTab(6,true,4)),echocalc:page('Echo measurements',()=>{openTab(6,false);const d=document.getElementById('ivcmax')?.closest('details.icu');if(d){for(const x of document.querySelectorAll('details.icu'))x.open=x===d;d.scrollIntoView()}}),intakelog:page('48-hour intake',()=>{openTab(1,false);[...document.querySelectorAll('main h2,main h3')].find(h=>/48-hour intake/.test(h.textContent))?.scrollIntoView()}),dischcheck:page('Discharge checks',()=>openTab(5,true,0)),
   prbccalc:page('PRBC calculator',()=>bloodTo(1,0)),ffpcalc:page('FFP calculator',()=>bloodTo(1,1)),cryocalc:page('Cryoprecipitate reference',()=>bloodTo(1,2)),pltcalc:page('Platelet reference',()=>bloodTo(1,3)),bloodind:page('Blood products: indication',()=>bloodTo(0)),bloodproc:page('Blood products: planned procedure',()=>bloodTo(0,2)),bloodlow:page('Blood products: isolated low platelets',()=>bloodTo(0,3)),
+  hacor:over('HACOR · NIV',()=>roundsGuide.show(10)),pf:page('P/F ratio',()=>openTab(6,true,0)),driving:page('Driving pressure',()=>openTab(6,true,2)),vent:over('Guide: ventilator',()=>guides.show(2)),arterial:over('Guide: arterial line',()=>guides.show(0)),muscle:page('Muscle injury review',()=>ref('@muscle')),
   rox:over('ROX · HFNC',()=>roundsGuide.show(9)),kdigo:over('KDIGO · AKI',()=>roundsGuide.show(11)),iapcalc:over('Abdominal pressure',()=>roundsGuide.show(12)),medreview:over('Medication review',()=>roundsGuide.show(4)),plrguide:over('Guide: passive leg raise',()=>guides.show(5)),ppvguide:over('Guide: PPV',()=>guides.show(3)),lungguide:over('Guide: lung ultrasound',()=>guides.show(4)),echoguide:over('Guide: echo and VTI',()=>guides.show(12)),weight:over('Patient weight',()=>editWeight()),
   curve:over('Disease trajectory',()=>roundUI.open(3)),miss:over('What am I missing?',()=>roundUI.open(1)),meds:over('Medications',()=>meds.open()),cpg:over('Open the CPG',()=>showInfo('sourcesApp'))}
  const drug=name=>{const r=meds.rows.find(r=>r.name===name);return over('Open '+name+' in Meds',()=>workspace.med(r.id))}
@@ -139,7 +140,7 @@ const cik=(()=>{
  // Emergencies are checked first, on the words as typed. False alarms are cheap; a miss is not.
  function urgent(raw){
   const q=cikIntent.clear(spell(tidy(raw))),num=re=>[...q.matchAll(re)].map(m=>+m[1]),has=re=>re.test(q)
-  const child=/\b(child|children|kid|kids|baby|babies|infant|toddler|neonate|newborn|paed\w*|ped(s|iatric\w*)|budak|bayi|month\w* old|mo old)\b/
+  const child=/\b(child(?! ?-?(?:pugh|[abc]\b))|children|kid|kids|baby|babies|infant|toddler|neonate|newborn|paed\w*|ped(s|iatric\w*)|budak|bayi|month\w* old|mo old)\b/
   if(has(child)&&!has(/\bbaby\b.*\b(born|delivered)\b/)||num(/\b(\d{1,2}) ?-?(?:yo\b|y\/o|y\.o|yrs?\b|years?[ -]old|tahun)/g).some(x=>x<18))return 'child'
   if(has(/\b(cardiac arrest|arrest(ed|ing)?|no pulse|pulseless|asystole|cpr|vf|pea|not breathing|stopped breathing|apnoe\w*|apne\w*)\b/))return 'arrest'
   const study=cikIntent.study(q)||has(/^ (what is|what's|whats|define|explain|meaning of|difference between|teach me|why (does|do|is|can) (dengue|shock|plasma))\b/)&&!has(/\d|\b(patient|my|now|pt|he|she)\b/)
@@ -220,10 +221,22 @@ const cik=(()=>{
 
  const links_=list=>list.map(k=>k[0]==='='?drug(k.slice(1)):k[0]==='+'?lessonLink(+k.slice(1)):to[k])
  // An answer to the particular question. No joke on any of them.
- function intent(raw){
-  const x=cikIntent.find(raw);if(!x)return null
-  evidence['intent_'+x.id]=[x.src,x.type==='CPG'?'Short answer summarised from the CPG.':'Supplementary to the dengue CPG.',x.type]
-  return {...x,intent:x.id,line:'',to:links_(x.to)}
+ const TYPES={CPG:'Short answer summarised from the CPG.',MOH:'MOH reference, not the dengue CPG.',ICU:'Supplementary critical care guidance.',CALC:'A scoring or bedside tool.',APP:'A rule of this app.',JUDGE:'Needs individual clinical judgement.'}
+ function dress(x){
+  if(x.id==='drug'){const m=meds.rows.find(m=>m.name===x.drug),cpg=m.tags.includes('CPG');Object.assign(x,{text:'Listed for: '+m.why+'.',src:cpg&&m.pages?'CPG p. '+m.pages:'Listed in Meds with its source',type:cpg?'CPG':m.tags.includes('MOH')?'MOH':'ICU'})}
+  evidence['intent_'+x.id]=[x.src,TYPES[x.type],x.type]
+  return {...x,intent:x.id,line:'',to:links_(x.to),near:x.also||[],also:null}
+ }
+ function intent(raw){const x=cikIntent.find(raw);return x&&dress(x)}
+ // Follow-up questions. She remembers the subject of the last answer for 30 minutes, never the numbers.
+ const KEEP=30*60*1000
+ const subject=()=>{for(let i=log.length-1;i>=0&&i>=log.length-3;i--){const r=log[i];if(r.none||r.ask)continue;if(Date.now()-(r.at||0)>KEEP)return null;if(r.kind==='child'||r.kind==='arrest')return null;const t=r.topic||(r.intent==='drug'?'drug':cikAnswers.topicOf(r.intent||'',r.kind));return t?{t,q:r.q,drug:r.drug}:null}return null}
+ function followUp(raw,given){
+  const kind=cikAnswers.kindOf(cikIntent.tidy(raw));if(!kind)return null
+  const s=given?{t:given}:subject(),x=s&&cikAnswers.follow(kind,s.t,s.drug)
+  if(!x&&!given&&/\b(bolus|drip|cairan|fluids?|transfusion|dengue)\b/.test(raw.toLowerCase())&&intent(raw))return null
+  if(!x){const c=cikAnswers.choose[kind];return {line:'',ask:true,head:'About what?',text:'I can’t tell what this is about, and I won’t guess.',choices:c.map(([label,t])=>[label,raw,t]),to:[]}}
+  return {...dress({...x,id:'f_'+s.t+'_'+kind,also:[],now:'Recheck the patient before acting.',check:'BP and pulse pressure, refill, pulse, urine'+(s.t==='blood'||s.t==='hct'||s.t==='shock'?', HCT':'')}),topic:s.t,after:given?'':s.q,drug:s.drug}
  }
  const name=k=>links_([k])[0][0]
  const log=[],links=[]
@@ -234,6 +247,7 @@ const cik=(()=>{
   if(kind){quiet=true;return {kind,raw,...(cikIntent.aim(cikIntent.clear(spell(tidy(raw))),kind)||{})}}
   const q=tidy(raw)
   for(const [re,line,text] of chat)if(re.test(q)&&q.trim().split(' ').length<6)return {line,text,plain:true}
+  const fu=followUp(raw);if(fu)return fu
   const asked=intent(raw);if(asked)return asked
   const {set,topic,also}=find(raw),named=drugs().filter(([w])=>q.split(/[^a-z0-9-]+/).includes(w)||w.length>5&&q.split(/[^a-z0-9-]+/).some(x=>x.length>5&&near(x,w))).map(x=>x[1])
   const wantsDose=/\b(dose|doses|dosage|dosing|how much|how many|berapa|rate|ml\/kg|mcg|mg|bolus)\b/.test(q),med=named[0]
@@ -243,6 +257,8 @@ const cik=(()=>{
    const [at,,go_,line]=topic,said=quote(at),list=go_.map(k=>k[0]==='='?drug(k.slice(1)):k[0]==='+'?null:to[k]).filter(Boolean)
    return {line:say(line),...said,to:[...list,...(said.fact?go_.filter(k=>k[0]==='+').map(k=>lessonLink(+k.slice(1))):[lessonLink(said.lesson)])],also:also.filter(a=>a[0]+''!==topic[0]+'').map(a=>a[0])}
   }
+  const near_=cikIntent.closest(raw)
+  if(near_.length)return {line:'',ask:true,head:'Did you mean one of these?',text:'I am not sure I understood. If you are worried about the patient, start a rapid assessment.',options:near_,to:[to.rapid]}
   const list=titles(raw)
   if(list.length)return {line:'',text:'Closest pages in this app:',plain:true,to:list}
   return {line:say('I bite people. I don’t know everything.'),none:true,to:[to.rapid,to.cpg]}
@@ -255,12 +271,13 @@ const cik=(()=>{
   rapid:r=>'<h3 tabindex="-1">'+(r.title||'This could be an emergency')+'</h3><p>'+(r.why||'Assess the patient now.')+'</p>'+links_(r.to||['rapid','shock']).map((l,i)=>button(l,i?'':'siren')).join(''),
   arrest:()=>'<h3 tabindex="-1">Call your resuscitation team now</h3><p>This app has no cardiac arrest guide.</p>',
   child:()=>'<h3 tabindex="-1">This app is for adults only</h3><p>Do not use its doses for a child. If the child is unwell, call for senior or paediatric help now.</p>'}
+ const todo=r=>{const s=r.now?[r.now,r.check]:r.lesson!=null&&!r.fact?cikAnswers.lesson[r.lesson]:null;return s?'<dl class="todo"><div><dt>Do now</dt><dd>'+s[0]+'</dd></div><div><dt>Recheck</dt><dd>'+s[1]+'</dd></div></dl>':''}
  function draw(r,n){
   const me='<p class="me">'+textSafe(r.q)+'</p>'
   if(r.kind)return me+'<section class="alarm">'+alarm[r.kind](r)+'</section>'+(r.kind==='shock'||r.kind==='rapid'?'<p class="notThis">Not an emergency? <button type="button" onclick="cik.anyway('+n+')">Show the answer</button></p>':'')
   return me+(r.line?'<div class="she">'+bug()+'<p>'+r.line+'</p></div>':'')+
    (r.none?'<section class="found"><p><b>No match in this app.</b> Try other words, or look in the full guideline. If you are worried about the patient, start a rapid assessment.</p>'+r.to.map(l=>button(l)).join('')+'</section>':
-    r.text?'<section class="found">'+(r.head?'<h3>'+r.head+'</h3>':'')+'<p>'+r.text+'</p>'+(r.intent?badge('intent_'+r.intent)+(r.type==='CPG'?'':'<p class="suppl">'+(r.type==='CALC'?'A scoring or bedside tool, not dengue CPG advice.':'Not from the dengue CPG.')+'</p>'):r.fact?badge('fact_'+r.fact):r.lesson!=null?badge('lesson'+r.lesson):'')+(r.to||[]).map(l=>button(l)).join('')+(r.also?.length?'<p class="also">Also: '+r.also.map(a=>'<button type="button" onclick="cik.also('+(isFact(a[0])?'\'f\',\''+a[1]+'\'':a)+')">'+quote(a).head+'</button>').join('')+'</p>':'')+'</section>':'')
+    r.text?'<section class="found">'+(r.after?'<p class="after">Following on from: “'+textSafe(r.after)+'”. Earlier numbers are not reused.</p>':'')+(r.head?'<h3>'+r.head+'</h3>':'')+'<p>'+r.text+'</p>'+todo(r)+(r.choices?'<div class="picks">'+r.choices.map(([label],i)=>'<button type="button" onclick="cik.pick('+n+','+i+')">'+label+'</button>').join('')+'</div>':'')+(r.options?'<div class="picks">'+r.options.map(([id,h])=>'<button type="button" onclick="cik.show(\''+id+'\')">'+h+'</button>').join('')+'</div>':'')+(r.intent?badge('intent_'+r.intent)+(r.type==='CPG'?'':'<p class="suppl">'+({CALC:'A scoring or bedside tool, not dengue CPG advice.',JUDGE:'The dengue CPG does not cover this. It needs clinical judgement.',APP:'A rule of this app. Not from the dengue CPG.'}[r.type]||'Not from the dengue CPG.')+'</p>'):r.fact?badge('fact_'+r.fact):r.lesson!=null?badge('lesson'+r.lesson):'')+(r.to||[]).map(l=>button(l)).join('')+(r.near?.length?'<p class="also">Also in your question: '+r.near.map(([id,h])=>'<button type="button" onclick="cik.show(\''+id+'\')">'+h+'</button>').join('')+'</p>':'')+(r.also?.length?'<p class="also">Also: '+r.also.map(a=>'<button type="button" onclick="cik.also('+(isFact(a[0])?'\'f\',\''+a[1]+'\'':a)+')">'+quote(a).head+'</button>').join('')+'</p>':'')+'</section>':'')
  }
  function render(focus){
   links.length=0
@@ -274,7 +291,9 @@ const cik=(()=>{
    if(last?.kind)d.querySelector('.askLog>.alarm:last-of-type h3')?.focus({preventScroll:true});else if(matchMedia('(min-width:1024px)').matches)$('askQ').focus({preventScroll:true})
   }
  }
- function put(q){q=String(q).trim();if(!q)return;log.push({q,...reply(q)});render(true)}
+ function put(q){q=String(q).trim();if(!q)return;log.push({q,at:Date.now(),...reply(q)});render(true)}
+ function show(id){const x=cikIntent.byId(id);if(x){log.push({q:x.head,at:Date.now(),...dress(x)});render(true)}}
+ function pick(n,i){const [label,q,t]=log[n].choices[i];log.push({q:label+': '+q,at:Date.now(),...followUp(q,t)});render(true)}
  function anyway(n){const q=log[n].q,{topic}=find(q),x=intent(q),r=x?{...x,to:[to.shock,...x.to.filter(t=>t!==to.shock)]}:topic?(x=>({...x,to:[to.shock,...(x.fact?[]:[lessonLink(x.lesson)])]}))(quote(topic[0])):{none:true,to:[to.shock,to.cpg]};log.push({q,...r});render(true)}
  function also(i,j){const x=quote([i,j]);log.push({q:x.head,...x,to:x.fact?[to.blood]:[lessonLink(i)]});render(true)}
  function go(n){const [,fn,leaves]=links[n];if(leaves){for(const id of ['ask','library','learnV3'])if($(id).open)$(id).close()}fn()}
@@ -294,5 +313,5 @@ const cik=(()=>{
  // A lesson group finished. Shock, critical care and complications are completed without her.
  const done=(group,n,plain)=>plain||/shock|complication/i.test(group)?'<section class="groupDone"><h4>'+group+' complete</h4><p>All '+n+' lessons done this session.</p></section>':'<section class="groupDone">'+bug('furious')+'<h4>All '+n+' done. Rude.</h4><p>'+group+' complete.</p></section>'
  document.getElementById('aboutBug').innerHTML=bug('smug')
- return {name,test:k=>{links.push(to[k]);go(links.length-1)},done,open,home,poke,close,all,put,go,also,anyway,bug,quiz,grave,entry,urgent,find,reply,typed,typing,suggest,quote,bank,starters,follow,facts,topics,log,cheer,chat,near}
+ return {show,pick,name,test:k=>{links.push(to[k]);go(links.length-1)},done,open,home,poke,close,all,put,go,also,anyway,bug,quiz,grave,entry,urgent,find,reply,typed,typing,suggest,quote,bank,starters,follow,facts,topics,log,cheer,chat,near}
 })()
