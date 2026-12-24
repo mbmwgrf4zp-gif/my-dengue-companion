@@ -80,9 +80,9 @@ const screens={
   assert.match(await p.innerText('#weight33'),/Actual 60 kg/)
   await p.click('#appFoot >> text=Tools');await p.click('#matches >> text=HCT change');await p.fill('#base','40');await p.fill('#cur','48')
   assert.match(await p.innerText('#shortResult'),/8[\s\S]*20/)
-  await p.click('#appFoot >> text=Home');assert(await p.isVisible('text=Reassess patient'));await p.click('text=Previous result')
+  await p.click('#appFoot .hub');assert(await p.isVisible('text=Reassess patient'));await p.click('text=Previous result')
   assert.match(await p.innerText('.dose'),/1200 mL/)
-  await p.click('#appFoot >> text=Home');await p.click('#appFoot >> text=More')
+  await p.click('#appFoot .hub');await p.click('#appFoot >> text=More')
   await Promise.all([p.waitForNavigation(),p.click('#moreList >> text=New patient')]);assert.equal(await p.evaluate("v.kg===undefined&&current==='start'&&!v.base"),true)
   await p.context().close()
  })
@@ -131,6 +131,25 @@ const screens={
    const p=await open({viewport:{width:w,height:h},hasTouch:w<1024});await p.evaluate("Object.assign(v,{kg:'60',height:'160',fb:'Actual',dose:60});"+js);await p.waitForTimeout(60)
    const r=await p.evaluate(()=>{const b=s=>document.querySelector(s).getBoundingClientRect(),o=[],a=b('.vessel'),c=b('.stops');if(Math.abs(a.top-c.top)>1||Math.abs(a.bottom-c.bottom)>1)o.push('vessel '+a.top+'-'+a.bottom+' stops '+c.top+'-'+c.bottom);if(a.bottom>b('.shockNow').top)o.push('vessel under the bar');if(b('.shockNow').bottom+5>b('.home-more').top)o.push('bar touches buttons');const t=document.querySelector('#top33 strong');if(innerWidth>=390&&innerWidth<1024&&t.getClientRects().length&&t.offsetHeight>30)o.push('title wraps '+t.offsetHeight);if(b('.askHome').height>70)o.push('ask wraps');return o})
    assert.deepEqual(r,[],w+' '+js);await p.context().close()
+  }
+ })
+ await step('bottom bar: Home is the centre logo, in the same place on every page, named for screen readers, covering nothing',async()=>{
+  for(const w of [320,390,430]){
+   const p=await open({viewport:{width:w,height:844},hasTouch:true});let spot
+   for(const js of ['shell33.home()',"journey.set('critical')","journey.set('febrile')",'tool(2)','shell33.start(2);answer(0)']){
+    await p.evaluate(js);await p.waitForTimeout(30);assert.equal(await p.locator('#appFoot button').count(),5,js);assert.equal(await p.locator('#appFoot button').nth(2).getAttribute('aria-label'),'Home');assert.equal((await p.innerText('#appFoot .hub')).trim(),'')
+    const b=await p.locator('.hub').boundingBox(),mid=Math.round(b.x+b.width/2);assert(Math.abs(mid-w/2)<=1,js+' off centre '+mid);spot??=mid;assert.equal(mid,spot)
+    if(await p.locator('#companion .shockNow').isVisible()){const s=await p.locator('#companion .shockNow').boundingBox();assert(s.y+s.height+5<=b.y-12+1||s.y>844,js+' logo touches Treat shock')}
+    if(js!=='shell33.home()'){await p.click('.hub');assert.equal(await p.evaluate('shell33.view()'),'home');await p.evaluate('restart()')}
+   }
+   assert.equal(await p.locator('.hub[aria-current]').count(),1);await p.context().close()
+  }
+ })
+ await step('red bar never hides what the keyboard moves to',async()=>{
+  for(const js of ["journey.open('start')","journey.open('end')","journey.set('febrile')","journey.set('recovery')"]){
+   const p=await open({viewport:{width:390,height:844}});await p.evaluate(js+";document.querySelector('.jPage h1').focus()")
+   for(let i=0;i<24;i++){await p.keyboard.press('Tab');const r=await p.evaluate(()=>{const e=document.activeElement,b=document.querySelector('.jPage>.shockNow');if(!e.closest('.jPage')||e===b)return 0;const x=(e.closest('label')||e).getBoundingClientRect(),y=b.getBoundingClientRect();return x.bottom>y.top+2&&x.top<y.bottom?Math.round(x.bottom-y.top)+' '+(e.closest('label')||e).textContent.slice(0,30):0});assert(!r,js+' hidden by '+r)}
+   await p.context().close()
   }
  })
  await step('home: everything that left it is still at most two taps away',async()=>{

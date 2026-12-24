@@ -39,7 +39,7 @@ function home(){
  $('companion').innerHTML='<section id="welcome"'+(hasSession?' class="again"':'')+'><div class="home-lead"><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'Where is this patient?')+'</h1>'+resume+'</div>'+
  (typeof journey!=='undefined'?journey.home():'')+
  '<div class="home-more">'+link('Bleeding or other problems',"journey.open('other')")+(typeof cik!=='undefined'?cik.home():'')+'</div>'+previousReadings()+
- '<p class="home-foot">Adult ICU clinical preview, v11.0. Check results against the Malaysian CPG before use.</p></section>'
+ '<p class="home-foot">Adult ICU clinical preview, v12.0. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0)
  if(typeof journey!=='undefined')journey.run()
  $('welcome').querySelector('h1').focus({preventScroll:true})
@@ -81,11 +81,14 @@ function render(next){
  mode=next;document.body.dataset.view=next
  const root=next==='home',trip=next==='journey',q=next==='question',res=next==='result'
  const title=trip?journeyTitle:res&&$('companion').querySelector('h1')?$('companion').querySelector('h1').textContent:next==='tool'?(shortMode?shortNames[tab]:namesQuick[tab]):reviewing?'Reassessment':reference?'Clinical guide':current==='@mixed'||path.includes('mechanism')?'Persistent shock':path.includes('dStage')?'Decompensated shock':path.includes('cStage')?'Compensated shock':path.includes('cRepeat')&&answers.cRepeat?.[0]===3?'Decompensated shock':answers.start?shown('start'):'Clinical result'
- $('top33').innerHTML=(root?'<img src="icon.svg" width="30" height="36" alt=""><strong><span>MY</span> Dengue Companion</strong>':'<button onclick="shell33.back()">‹ Back</button><strong>'+textSafe(title)+'</strong>')+'<div id="weight33"></div>'
+ $('top33').innerHTML=(root?'<strong><span>MY</span> Dengue Companion</strong>':'<button onclick="shell33.back()">‹ Back</button><strong>'+textSafe(title)+'</strong>')+'<div id="weight33"></div>'
  $('step33').innerHTML=(q&&answers.start?textSafe(shown('start')):'')+'<small>Question '+Math.max(1,path.length)+'</small>'
  const foot=$('appFoot')
  foot.hidden=!(root||trip||next==='tool'||res&&!reference&&done())
- foot.innerHTML=foot.hidden?'':(root||trip||next==='tool'?[['home','Home','shell33.home()',root?'aria-current="page"':''],[...tools,root||trip?'':'aria-current="page"'],['meds','Meds','meds.open()','aria-label="Medications"'],['book','Learn','learnV3.open()','aria-label="Learn dengue"'],['more','More','shell33.more()']]:[['home','Home','shell33.home()'],['repeat','Reassess','shell33.reassess()'],tools,['meds','Meds','meds.open()','aria-label="Medications"']]).map(a=>btn(...a)).join('')
+ // Home is the logo in the middle, in the same place on every page. Its name is kept for screen readers.
+ const hub='<button type="button" class="hub" aria-label="Home"'+(root?' aria-current="page"':'')+' onclick="shell33.home()"><img src="icon.svg" alt=""></button>'
+ const [left,right]=[[[...tools,next==='tool'?'aria-current="page"':''],['meds','Meds','meds.open()','aria-label="Medications"']],[res?['repeat','Reassess','shell33.reassess()']:['book','Learn','learnV3.open()','aria-label="Learn dengue"'],['more','More','shell33.more()']]]
+ foot.innerHTML=foot.hidden?'':left.map(a=>btn(...a)).join('')+hub+right.map(a=>btn(...a)).join('')
  foot.classList.remove('compact');weight()
  if(typeof workspace!=='undefined')workspace.render(next)
  const key=next+current+reference+reviewing,fast=[1,2,3,4].includes(choose('start'))||/shock|major|occult|deterior/i.test(current)
