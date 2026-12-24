@@ -55,7 +55,7 @@ function home(){
  '<div class="home-side"><section class="home-tools"><h2>Calculators</h2><div class="linkGrid">'+[['Fluid maths',1],['HCT change',2],['Urine output',3],['Blood products',7],['HLH screen',4],['ICU measures',6]].map(([t,i])=>link(t,'tool('+i+')')).join('')+'</div></section>'+
  '<section class="home-review"><h2>Review and monitoring</h2><div class="linkGrid">'+link('Consultant round','roundUI.open(0)')+link('What am I missing?','roundUI.open(1)')+link('Guided assessment','walkOpen(0)')+link('ICU assessment','walkOpen(6)')+link('Disease trajectory','roundUI.open(3)')+'</div></section>'+
  '<section class="home-cpg"><h2>Guideline</h2><div class="linkGrid">'+link('CPG and references','showInfo(\'sourcesApp\')')+'</div></section>'+previousReadings()+'</div></div>'+
- '<p class="home-foot">Adult ICU clinical preview, v7.0. Check results against the Malaysian CPG before use.</p></section>'
+ '<p class="home-foot">Adult ICU clinical preview, v8.0. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0)
  if(typeof journey!=='undefined')journey.run()
  $('welcome').querySelector('h1').focus({preventScroll:true})

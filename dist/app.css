@@ -297,7 +297,7 @@ aside .tip{font-size:14px;color:var(--soft);background:none;padding:0}
 /* ---- Panes and sheets ---- */
 dialog{border:0;padding:0;color:inherit;background:var(--sheet)}
 dialog::backdrop{background:#04070dcc}
-:is(#library,#medPanel,#learnV3,#roundPanel,#walk,#lesson,#sourcesApp){position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;overflow:auto;overscroll-behavior:contain;padding:0 max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:var(--page)}
+:is(#library,#medPanel,#learnV3,#roundPanel,#walk,#lesson,#sourcesApp,#ask){position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;overflow:auto;overscroll-behavior:contain;padding:0 max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:var(--page)}
 :is(#library,#medPanel,#roundPanel,#lesson,#sourcesApp) p{margin:10px 0}
 body:has(dialog:modal),body.docked{overflow:hidden}
 #library>.row,.rgNav,.medNav,.walkBar,.lessonBar:first-child{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:calc(var(--bar) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 16px 0;margin:0 -16px 14px;background:var(--page);color:var(--ink);border-bottom:1px solid var(--line)}
@@ -367,7 +367,7 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 #hlExactDialog h2{margin:12px 0}#hlInput{font-size:28px!important;text-align:center}#hlPrev{color:var(--soft);margin-top:8px}
 
 /* ---- Learn: light, a wallet of topics ---- */
-#learnV3{
+#learnV3,#ask{
  --crimson:#a5122b;--ruby:#a5122b;--on:#fff;--hover:#860d21;--burgundy:#18202e;--rose:#fff;--rose-line:#8d99ad;--pink:#dfe5ee;
  --page:#eef1f5;--sheet:#fff;--well:#fff;--ink:#18202e;--soft:#505c70;--line:#d3dae4;--field:#6f7c92;--calm:#e0e5ed;--good:#17633f;--good-wash:#def2e6;--r:16px;
  color:var(--ink);color-scheme:light;accent-color:var(--crimson)}
@@ -407,6 +407,30 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 .learnNext{display:flex;gap:8px;margin-top:32px}.learnNext button{flex:1}
 .learnPage{padding-top:12px}.learnPage h3{font-size:20px}.learnPage>p{margin-bottom:16px}.caseNav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:18px}.learnCases .guideLink{margin-top:18px}
 .learnCases .learnCase{font-size:22px;margin:10px 0 18px}
+
+/* ---- Ask Cik Aedes ---- */
+.bug{display:block;flex:none;height:auto}
+.askEntry{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 16px;padding:8px 14px;border:0;border-radius:18px;background:var(--sheet);text-align:left;box-shadow:0 4px 0 #c3ccd9}#library .askEntry{box-shadow:0 5px 0 var(--under);margin:14px 0 4px}
+.askEntry .bug{width:52px}.askEntry b{display:block;font-size:17px}.askEntry small{color:var(--soft);font-weight:400}.askEntry:active{transform:translateY(3px)!important}
+#ask[open]{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0;background:var(--page)}
+.askHead{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:0 -16px;padding:env(safe-area-inset-top) 16px 0;min-height:var(--bar)}.askHead h2{font-size:17px}.askHead button{justify-self:start;background:none!important;border:0;padding:8px 0;text-align:left}.askHead button:last-child{justify-self:end}
+.askLog{flex:1;min-height:0;overflow-y:auto;margin:0 -16px;padding:4px 16px 20px;overscroll-behavior:contain}.askLog>*{max-width:680px;margin-inline:auto}
+.caught{display:grid;justify-items:center;text-align:center;gap:4px;padding-top:4px}.caught .bug{width:min(250px,60vw,34dvh)}.caught h3{font-size:28px;line-height:1.2;margin-top:8px}.caught p{font-size:17px;color:var(--soft);max-width:32ch}
+.hints{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}.hints button{border:0;border-radius:23px;background:#fff;padding:9px 16px}
+.askLog .me{width:fit-content;max-width:min(82%,680px);margin:18px 0 12px auto;background:var(--burgundy);color:#fff;border-radius:18px 18px 4px 18px;padding:10px 15px;overflow-wrap:anywhere;scroll-margin-top:8px}
+@media(min-width:760px){.askLog .me{margin-right:max(0px,calc((100% - 680px)/2))}}
+.she{display:flex;align-items:flex-end;gap:8px;margin-bottom:12px}.she .bug{width:62px}.she p{margin:0;background:#fff;border-radius:18px 18px 18px 4px;padding:10px 14px}
+.found,.alarm{display:grid;gap:11px;background:#fff;border-radius:18px;padding:16px}.found h3{font-size:18px}.found p,.alarm p{margin:0;font-size:16.5px;line-height:1.5}.found>button{border:0;background:var(--calm);text-align:left;min-height:48px;padding:9px 16px}.found .origin{justify-self:start}
+.also{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:15px!important;color:var(--soft)}.also button,.notThis button{border:0;background:none;padding:6px 0;min-height:40px;color:var(--crimson);text-align:left}
+.alarm h3{font-size:26px;line-height:1.2}.alarm button{min-height:50px}.alarm .siren{min-height:64px;border:0;border-radius:18px;background:#a5122b;color:#fff;font-size:20px;font-weight:700;box-shadow:0 5px 0 #6d0719;margin-bottom:5px}.notThis{font-size:15px;color:var(--soft);margin-top:10px}
+@media(min-width:1024px){.askBar,.askLog{margin-inline:calc(var(--gap)*-1);padding-inline:var(--gap)}}
+#ask.urgent .bug,#ask.urgent .she{display:none}
+.askBar{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:0 -16px;padding:10px 16px calc(14px + env(safe-area-inset-bottom));background:#fff}.askBar p{grid-column:1/-1;margin:0;font-size:13.5px;line-height:1.35;color:var(--soft);text-align:center}.askBar label{margin:0}.askBar label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.askBar input{margin:0;min-height:50px;border-radius:16px}
+#ask .askBar .primary{background:#a5122b;border-color:#a5122b;padding-inline:22px;border-radius:16px}
+:is(#ask,#learnV3) .origin{--b:#17633f;--w:#def2e6}
+.learnFeedback .she{margin:12px 0 0}.learnFeedback .she p{background:var(--page)}
+.wing{transform-origin:0 0}#ask.buzz .caught .wing{animation:buzz .09s linear 11 alternate}@keyframes buzz{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+@media(prefers-reduced-motion:reduce){#ask.buzz .caught .wing{animation:none}}
 
 /* ---- Workstation ---- */
 @media(min-width:680px){
@@ -463,11 +487,11 @@ body:has(dialog:modal),body.docked{overflow:hidden}
  main.hlMode #form{grid-column:1;grid-row:1/span 4}main.hlMode :is(#result,#flags,aside>.tip){grid-column:2;order:0}main.hlMode #result{top:64px}
  .hlScore b{font-size:32px}
  /* Panes sit beside the rail */
- :is(#library,#medPanel,#learnV3,#roundPanel,#walk,#lesson,#sourcesApp){left:var(--rail);width:auto;padding-inline:var(--gap)}
- :is(#library>.row,.rgNav,.medNav,.walkBar,.lessonBar:first-child,.learnHead){border-bottom:1px solid var(--line);margin-inline:calc(var(--gap)*-1);padding-inline:var(--gap);min-height:52px;--bar:52px}
- :is(#library>.row,.rgNav,.medNav,.walkBar,.lessonBar:first-child,.learnHead)>button{color:var(--ruby)}
+ :is(#library,#medPanel,#learnV3,#roundPanel,#walk,#lesson,#sourcesApp,#ask){left:var(--rail);width:auto;padding-inline:var(--gap)}
+ :is(#library>.row,.rgNav,.medNav,.walkBar,.lessonBar:first-child,.learnHead,.askHead){border-bottom:1px solid var(--line);margin-inline:calc(var(--gap)*-1);padding-inline:var(--gap);min-height:52px;--bar:52px}
+ :is(#library>.row,.rgNav,.medNav,.walkBar,.lessonBar:first-child,.learnHead,.askHead)>button{color:var(--ruby)}
  .medNav #drugBasis33{border-color:var(--field);color:var(--ink)}
- :is(#library>.row,.rgNav,.medNav,.walkBar,.lessonBar:first-child,.learnHead) :focus-visible{outline-color:var(--ink)}
+ :is(#library>.row,.rgNav,.medNav,.walkBar,.lessonBar:first-child,.learnHead,.askHead) :focus-visible{outline-color:var(--ink)}
  .rg>.rgNav{margin-inline:calc(var(--gap)*-1)}
  :is(#library,#medPanel,#roundPanel,#lesson)>*:not(.row,.rgNav,.medNav,.lessonBar:first-child,#full34){margin-inline:0;max-width:1000px}
  .teaching,.lessonBar:not(:first-child){margin-inline:0!important;max-width:660px!important}.walkBody{margin-inline:0}#library>.rg{max-width:none!important}#library>.rg>*:not(.rgNav){max-width:1000px}

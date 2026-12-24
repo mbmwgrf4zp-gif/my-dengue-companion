@@ -35,7 +35,7 @@ const learnV3=(()=>{
   if(view==='cases')renderQuiz(caseAt)
  }
  function listTools(){
-  return '<label class="learnSearch">Find a topic<input type="search" id="learnSearch" placeholder="HLH, HCT, pregnancy" autocomplete="off"></label>'
+  return cik.entry()+'<label class="learnSearch">Find a topic<input type="search" id="learnSearch" placeholder="HLH, HCT, pregnancy" autocomplete="off"></label>'
  }
  const progress=()=>'<div class="learnProgress"><span>'+completed.size+' of '+topics.length+' lessons complete this session</span><progress value="'+completed.size+'" max="'+topics.length+'" aria-label="Lessons completed"></progress></div>'
  const note='<p class="learnNote">Original teaching summaries based on the Malaysian adult dengue CPG, 4th edition (2026). MaHTAS, Ministry of Health Malaysia. Adult clinical preview; use alongside the full guideline and local protocols.</p>'
@@ -73,7 +73,7 @@ const learnV3=(()=>{
  function renderQuiz(i){
   const t=topics[i],picked=answers.get(i)
   $('learnOptions').innerHTML=t.options.map((s,j)=>'<button type="button" class="learnAnswer'+(picked!==undefined&&j===t.correct?' right':picked===j?' wrong':'')+'" aria-pressed="'+(picked===j)+'" onclick="learnV3.answer('+j+')"><span>'+clean(s)+'</span>'+(picked!==undefined&&j===t.correct?'<b>Correct</b>':picked===j?'<b>Your answer</b>':'')+'</button>').join('')
-  $('learnFeedback').innerHTML=picked===undefined?'':'<div class="learnFeedback"><strong>'+(picked===t.correct?'Correct. Lesson complete.':'Not quite. Review the reasoning and try again.')+'</strong><p>'+t.why+'</p></div>'
+  $('learnFeedback').innerHTML=picked===undefined?'':'<div class="learnFeedback"><strong>'+(picked===t.correct?'Correct. Lesson complete.':'Not quite. Review the reasoning and try again.')+'</strong><p>'+t.why+'</p>'+cik.quiz(picked===t.correct,t)+'</div>'
  }
  function answer(j){
   const i=view==='cases'?caseAt:active

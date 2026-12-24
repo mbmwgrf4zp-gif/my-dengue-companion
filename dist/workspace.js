@@ -1,7 +1,7 @@
 // Presentation layer only. Reads the existing session state; never writes clinical values.
 const workspace=(()=>{
  const wide=matchMedia('(min-width:1024px)')
- const panes=['library','medPanel','learnV3','roundPanel','walk','lesson','sourcesApp']
+ const panes=['library','medPanel','learnV3','roundPanel','walk','lesson','sourcesApp','ask']
  const behind=()=>[document.querySelector('header'),document.querySelector('.focusBar'),$('companion'),document.querySelector('main'),$('casePane'),$('appFoot')]
  let depth=20,ready=false,skipped=''
  const item=(key,label,fn)=>'<button type="button" data-key="'+key+'" onclick="workspace.go(()=>'+fn+')">'+label+'</button>'
@@ -15,7 +15,7 @@ const workspace=(()=>{
  function init(){
   $('rail').innerHTML='<div class="railBrand"><img src="icon.svg" alt="" width="30" height="36"><strong>MY Dengue Companion</strong></div>'+
    '<button type="button" id="railResume" class="primary" hidden onclick="workspace.go(()=>shell33.resume())">Resume assessment</button>'+
-   '<div class="railTop">'+item('home','Home','shell33.home()')+item('library','Search tools and guides','libraryOpen()')+'</div>'+
+   '<div class="railTop">'+item('home','Home','shell33.home()')+item('ask','Ask Cik Aedes','cik.open()')+item('library','All tools and guides','libraryOpen()')+'</div>'+
    railGroups.map(([title,list])=>'<h2>'+title+'</h2>'+list.map(x=>item(...x)).join('')).join('')+
    '<div class="railEnd">'+'<button type="button" onclick="shell33.more()">More</button></div>'
   // On a workstation these panels sit beside the rail instead of covering the page.
@@ -179,6 +179,8 @@ const workspace=(()=>{
  // Search results arrive as one long list; add headings that match what each entry opens.
  const kinds=[[/^tool\(|meds\.open/,'Calculators and medications'],[/roundUI\./,'Bedside review'],[/roundsGuide\./,'Monitoring and care guides'],[/openReference/,'Clinical references'],[/guides\.show/,'Visual guides']]
  function groupLibrary(){
+  // Asking replaces the old search box. The full list stays.
+  const look=$('look');if(look&&!look.hidden){look.hidden=true;look.insertAdjacentHTML('beforebegin',cik.entry())}
   const box=$('matches')
   if(!box||box.querySelector('h3'))return
   let last=''
@@ -219,7 +221,7 @@ const workspace=(()=>{
    if(top){e.preventDefault();top.id==='walk'?walkClose():top.close();settle()}
    return
   }
-  if(e.key==='/'&&!typing&&wide.matches&&!document.querySelector('dialog:modal')){e.preventDefault();go(()=>libraryOpen());$('look')?.focus();return}
+  if(e.key==='/'&&!typing&&wide.matches&&!document.querySelector('dialog:modal')){e.preventDefault();go(()=>cik.open());return}
   // Arrow keys move between answers. Enter still confirms, so a stray key cannot change the pathway.
   if(!typing&&(e.key==='ArrowDown'||e.key==='ArrowUp')&&document.body.dataset.view==='question'&&!document.querySelector('dialog[open]')){
    const list=[...$('companion').querySelectorAll('.choice')],at=list.indexOf(document.activeElement)
