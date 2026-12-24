@@ -6,7 +6,7 @@ let failed=0
 const step=async(name,fn)=>{try{const r=await fn();console.log('PASS',name,r?'· '+r:'')}catch(e){failed++;console.log('FAIL',name,'·',e.message.split('\n').slice(0,6).join(' | '))}}
 function serve(dir){const s={dir};s.srv=http.createServer((q,r)=>{const u=q.url.split('?')[0],f=path.join(s.dir,u==='/'?'index.html':u);if(!fs.existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('Content-Type',T[f.split('.').pop()]||'');fs.createReadStream(f).pipe(r)});return new Promise(ok=>s.srv.listen(0,()=>{s.url='http://localhost:'+s.srv.address().port+'/';ok(s)}))}
 const screens={
- home:'0',question:'shell33.start(2)',mechanisms:'shell33.start(3)',hctQuestion:'shell33.start(2);answer(2);answer(1)',result:'shell33.start(2);answer(0)',bleeding:'shell33.start(4);answer(0)',hlhResult:'shell33.start(5);answer(4);answer(0)',b2:'shell33.start(0);answer(0);answer(0);answer(1)',
+ home:'0',jFebrile:"journey.set('febrile')",jStart:"journey.open('start');journey.mark('temp',0);journey.decide('start')",jCritical:"journey.set('critical')",jTime:"journey.set('critical');journey.onset(2)",jEnd:"journey.open('end');journey.decide('end')",jRecovery:"journey.open('end');journey.mark('rising',1);journey.decide('recovery')",jShock:"journey.open('shock')",homeHere:"journey.set('critical');shell33.home()",homeResult:'shell33.start(2);answer(0);shell33.home()',question:'shell33.start(2)',mechanisms:'shell33.start(3)',hctQuestion:'shell33.start(2);answer(2);answer(1)',result:'shell33.start(2);answer(0)',bleeding:'shell33.start(4);answer(0)',hlhResult:'shell33.start(5);answer(4);answer(0)',b2:'shell33.start(0);answer(0);answer(0);answer(1)',
  fluid:'tool(1)',hct:'tool(2)',urine:'tool(3)',hlh:'tool(4)',icu:'tool(6)',discharge:'tool(5)',assessment:'openTab(0,false)',icuFull:'openTab(6,false)',fluidFull:'openTab(1,false)',blood:"tool(7);bloodPick('btReason',0)",bloodCalc:"tool(7);bloodPick('btPage',1);bloodPick('btProduct',0)",
  tools:'libraryOpen()',schedule:'roundsGuide.show(0)',meds:'meds.open()',medCard:'meds.open();meds.card(3)',dexa:'meds.open();meds.card(8)',learn:'learnV3.open()',lesson:'learnV3.open();learnV3.topic(1)',cases:"learnV3.open();learnV3.show('cases')",guides:"learnV3.open();learnV3.show('guides')",guide:'guides.show(3)',trajectory:'roundUI.open(3)',round:'roundUI.open(0)',missing:'roundUI.open(1)',guided:'walkOpen(0)',guidedStep:'walkOpen(6,0)',sources:"showInfo('sourcesApp')",about:"showInfo('aboutApp')",more:'shell33.more()',weight:'editWeight()'}
 ;(async()=>{
@@ -117,10 +117,56 @@ const screens={
   const a=await at(p);await p.waitForTimeout(300);assert.notEqual(await at(p),a);await p.click('#full34 .hold');const c=await at(p);await p.waitForTimeout(300);assert.equal(await at(p),c)
   const q=await open({reducedMotion:'reduce'});await q.evaluate('roundUI.open(3)');const d=await at(q);await q.waitForTimeout(300);assert.equal(await at(q),d);await p.context().close();await q.context().close()
  })
- await step('home: every pathway and Start assessment fit on a 390x844 screen',async()=>{
+ await step('home: the whole path, the shock bar, anytime problems and Start assessment fit on a 390x844 screen',async()=>{
   const p=await open({viewport:{width:390,height:844},hasTouch:true}),foot=await p.locator('#appFoot').boundingBox()
-  for(const b of await p.locator('.shockSet button,.otherSet button,.home-go .primary33').all()){const x=await b.boundingBox();assert(x.y+x.height<=foot.y+1,await b.innerText()+' below the fold')}
+  for(const b of await p.locator('.stops button,.shockNow,.anySet button,.home-go .primary33').all()){const x=await b.boundingBox();assert(x.y+x.height<=foot.y+1,await b.innerText()+' below the fold')}
   await p.evaluate('document.fonts.ready');assert.match(await p.evaluate("[...document.fonts].map(f=>f.family+f.status).join()"),/DM Sans\W*loaded/);await p.context().close()
+ })
+ await step('journey: shock is one tap from every stop and on screen at every size',async()=>{
+  for(const [w,h] of [[320,640],[360,740],[390,844],[768,1024],[1366,768]]){
+   const p=await open({viewport:{width:w,height:h},hasTouch:w<1024})
+   for(const js of ['shell33.home()',"journey.set('febrile')","journey.open('start')","journey.set('critical')","journey.open('end')","journey.set('recovery')"]){
+    await p.evaluate(js);await p.waitForTimeout(30);const crit=js.includes("'critical'"),x=await p.locator(crit?'.jKey.shock >> nth=0':'.shockNow').boundingBox(),limit=w<1024?h-64:h
+    if(w<1024&&!crit)assert(x.y>=0&&x.y+x.height<=limit+1,w+' '+js+' shock bar at '+Math.round(x.y+x.height))
+    if(!crit){await p.click('.shockNow');assert.equal(await p.locator('.jKey.shock').count(),3)}
+    await p.click('.jKey.shock >> nth=1');assert.equal(await p.evaluate("answers.start[0]+current"),'2dStage');await p.evaluate('restart()')
+   }
+   await p.context().close()
+  }
+ })
+ await step('journey: only the doctor sets the phase; nothing clinical is written',async()=>{
+  const p=await open({viewport:{width:390,height:844}}),snap=()=>p.evaluate("JSON.stringify([v,answers,path,current,reference])"),before=await snap()
+  await p.click('.turn >> nth=0');assert.equal(await p.evaluate('journey.state.at'),'')
+  for(const id of ['temp','hct','plt','us'])await p.locator('.signs input[name=j-'+id+'] >> nth=0').check({force:true})
+  assert.match(await p.innerText('.readout'),/Present:.*temperature.*HCT.*platelets.*ultrasound/i);assert.equal(await p.evaluate('journey.state.at'),'','four signs must not choose a phase')
+  await p.click('.decide >> text=In between');assert.equal(await p.evaluate('journey.state.at'),'start');assert.match(await p.innerText('.between'),/monitor as if critical[\s\S]*2–4 h[\s\S]*2–4 h[\s\S]*4–12 h/i)
+  await p.click('.decide >> text=Critical');await p.click('.jNext');assert.equal(await p.evaluate('journey.state.at'),'critical','looking at the next border must not move the patient')
+  await p.click('#top33 >> text=Back');assert.match(await p.innerText('h1'),/Critical phase/);await p.click('#top33 >> text=Back');assert.match(await p.innerText('.stops [aria-current]'),/Critical[\s\S]*Patient is here/)
+  assert.equal(await snap(),before);await p.reload();assert.equal(await p.evaluate('journey.state.at'),'');await p.context().close()
+ })
+ await step('journey: a patient who never leaks can go from Febrile straight to Recovery',async()=>{
+  const p=await open({viewport:{width:390,height:844}});await p.click('.stop.febrile');await p.click('text=Go to Recovery');assert.equal(await p.evaluate('journey.state.at'),'recovery');assert.equal(await p.locator('.jNote').count(),0);await p.context().close()
+ })
+ await step('journey time: a range, always estimated, moves with the clock, never counts down',async()=>{
+  const p=await open({viewport:{width:390,height:844}});await p.evaluate("journey.set('critical')")
+  const at=async(i,h)=>p.evaluate(([i,h])=>{journey.onset(i);if(journey.state.onset.when)journey.state.onset.when-=h*3600000;journey.show();return [$('jTime').textContent,$('jTimeNote').textContent,!!document.querySelector('.onset .est44')]},[i,h])
+  const want=[[0,0,'About 0–6 h in'],[1,0,'About 6–12 h in'],[2,0,'About 12–24 h in'],[2,8,'About 20–32 h in'],[3,0,'More than 24 h in'],[3,30,'More than 48 h in'],[1,60,'More than 48 h in'],[4,0,'Start of leakage not known']]
+  for(const [i,h,t] of want){const r=await at(i,h);assert.equal(r[0],t);assert.equal(r[2],i!==4);assert.doesNotMatch(r.join(),/left|remaining|to go/)}
+  assert.match((await at(2,30))[1],/Check whether it is ending/);assert.match((await at(2,0))[1],/Patients vary/);await p.context().close()
+ })
+ await step('journey: weight edits, tools and guides return to the same stop; shared readings are shown, not ticked',async()=>{
+  const p=await open({viewport:{width:390,height:844}});await p.evaluate("Object.assign(v,{base:'40',cur:'50',unit:'0',plt:'80'});journey.open('start')")
+  assert.match(await p.innerText('.signs'),/Entered: 25% relative[\s\S]*Entered: 80/);assert.equal(await p.locator('.signs input:checked').evaluateAll(a=>a.filter(x=>x.parentNode.textContent==='Not checked').length),4)
+  await p.evaluate("journey.set('critical')");await p.click('text=Critical phase review');await p.click('#top33 >> text=Back');assert.match(await p.innerText('h1'),/Critical phase/)
+  await p.click('.jTools >> text=HCT change');await p.click('#top33 >> text=Back');assert.match(await p.innerText('h1'),/Critical phase/)
+  await p.click('#weight33 button');await p.fill('#kg','60');await p.fill('#height','165');await p.click('#fluidBasisChoices >> text=Actual');await p.click('#urineBasisChoices >> text=Actual');await p.click('#apply');assert.match(await p.innerText('h1'),/Critical phase/);assert.match(await p.innerText('#weight33'),/60 kg/);await p.context().close()
+ })
+ await step('vessel: flows, pauses, rests off screen and behind panels, still with reduced motion',async()=>{
+  const t=p=>p.evaluate('journey.clock()'),moves=async p=>{const a=await t(p);await p.waitForTimeout(300);return await t(p)>a},p=await open({viewport:{width:390,height:844}})
+  assert(await moves(p));await p.click('.flow');assert(!await moves(p));await p.click('.flow');assert(await moves(p));await p.evaluate('libraryOpen()');await p.waitForTimeout(60);assert(!await moves(p));await p.evaluate('closeLibrary()');await p.waitForTimeout(60);assert(await moves(p))
+  await p.evaluate('scrollTo(0,9999)');await p.waitForTimeout(80);assert(!await moves(p));await p.evaluate('shell33.start(2)');assert(!await moves(p))
+  const cost=await p.evaluate("new Promise(ok=>{shell33.home();const a=performance.now();for(let i=0;i<200;i++)journey.run();ok((performance.now()-a)/200)})")
+  const q=await open({viewport:{width:390,height:844},reducedMotion:'reduce'});assert(!await moves(q));assert(await q.evaluate("[...document.querySelector('.vessel').getContext('2d').getImageData(0,0,80,200).data].some(x=>x)"),'still frame is drawn');await p.context().close();await q.context().close();return cost.toFixed(2)+' ms a frame'
  })
  await step('dose clock: amount and time never break, arc matches the stated time, plain block otherwise',async()=>{
   const p=await open({viewport:{width:320,height:640},hasTouch:true}),seen=[]
@@ -182,7 +228,7 @@ const screens={
    assert(await p.evaluate("navigator.serviceWorker.getRegistration().then(r=>!!r.waiting)"),'update should wait');assert(!(await p.content()).includes('app.css'),'open client must keep the old shell')
    await p.close();await new Promise(r=>setTimeout(r,800));const q=await c.newPage();await q.goto(s.url);await q.waitForTimeout(800);if(!(await q.content()).includes('app.css')){await q.reload()}
    assert((await q.content()).includes('app.css'),'new shell after reopening')
-   const keys=await q.evaluate('caches.keys()');await c.setOffline(true);s.srv.closeAllConnections();s.srv.close();await q.goto(s.url);assert(await q.isVisible('text=What are you managing?'));await q.evaluate('shell33.start(2);answer(0)');await q.click('.stepSkip');assert.match(await q.innerText('.dose'),/20 mL\/kg/);await q.evaluate('learnV3.open()');assert.equal(await q.locator('.lessonRow').count(),19)
+   const keys=await q.evaluate('caches.keys()');await c.setOffline(true);s.srv.closeAllConnections();s.srv.close();await q.goto(s.url);assert(await q.isVisible('text=Where is this patient?'));await q.evaluate('shell33.start(2);answer(0)');await q.click('.stepSkip');assert.match(await q.innerText('.dose'),/20 mL\/kg/);await q.evaluate('learnV3.open()');assert.equal(await q.locator('.lessonRow').count(),19)
    await c.close();return keys.filter(k=>k.startsWith('dengue-my')).length+' shell cache kept'
   })
   was.srv.close()

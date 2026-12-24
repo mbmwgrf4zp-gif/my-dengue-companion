@@ -68,14 +68,14 @@ const workspace=(()=>{
  }
  function mark(){
   const top=openPanes().sort((a,b)=>(+a.style.zIndex)-(+b.style.zIndex)).at(-1)
-  let key=shell33.view()==='tool'?'t'+tab:shell33.view()==='home'?'home':''
+  let key=shell33.view()==='tool'?'t'+tab:['home','journey'].includes(shell33.view())?'home':''
   if(top)key=top.id==='walk'?'walk'+tab:top.id==='roundPanel'?'round'+['Consultant round','What am I missing?','','Disease trajectory'].indexOf(top.querySelector('h2')?.textContent):top.id==='lesson'?'learnV3':top.id
   for(const b of $('rail').querySelectorAll('[data-key]'))b.dataset.key===key?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')
  }
  function render(){
   if(!ready)return // The protected app draws once before start-up finishes; init() draws again.
   const v=shell33.view()
-  $('railResume').hidden=current==='start'||v==='home'||v==='question'||v==='review'||v==='result'&&!reference
+  $('railResume').hidden=current==='start'||v==='home'||v==='journey'||v==='question'||v==='review'||v==='result'&&!reference
   layout();weightStep();patient();mark();markEstimated()
  }
  // Place supporting material beside the question or treatment on wide screens. Order in the page is unchanged.
@@ -170,6 +170,7 @@ const workspace=(()=>{
   if(Number.isFinite(u))read.push(row('Urine',fmt(u,2)+' mL/kg/h'))
   const steps_=path.filter(k=>answers[k])
   const html='<section><h2>Weight</h2>'+(+v.kg>0?'<dl>'+row(weightName44('Actual')+(estimated44()?' (estimated)':' (measured)'),fmt(+v.kg,2)+' kg')+row('Fluid',v.dose>0?textSafe(weightName44(v.fb))+' '+fmt(+v.dose,2)+' kg':'Not set')+row('Urine',v.uw>0?textSafe(weightName44(v.ub||''))+' '+fmt(+v.uw,2)+' kg':'Not set')+'</dl>':'<p>Not entered. Needed for volumes and rates.</p>')+'<button type="button" onclick="editWeight()">'+(+v.kg>0?'Edit weight':'Set weight')+'</button></section>'+
+   (journey.state.at?'<section><h2>Journey</h2>'+journey.summary()+'</section>':'')+
    '<section><h2>Assessment</h2>'+(steps_.length?'<ol>'+steps_.map(k=>'<li>'+textSafe(steps[k].title)+'<b>'+textSafe(shown(k))+'</b></li>').join('')+'</ol>'+(shell33.done()&&!reviewing?'<button type="button" onclick="workspace.go(()=>reviewAnswers(true))">Edit answers</button>':''):'<p>Not started.</p>')+'</section>'+
    (read.length?'<section><h2>Entered readings</h2><dl>'+read.join('')+'</dl></section>':'')+
    '<section class="caseEnd"><button type="button" onclick="shell33.action(5)">New patient</button><p>Kept in this window only. Reloading clears everything.</p></section>'

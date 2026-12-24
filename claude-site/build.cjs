@@ -11,7 +11,7 @@ for(const f of used)fs.copyFileSync(path.join(dist,f),path.join(out,f))
 fs.copyFileSync(path.join(__dirname,'hosted.js'),path.join(out,'hosted.js'))
 const n=html.length
 html=html.replace(/<!doctype html>/i,'<!DOCTYPE html>').replace(/<link rel="manifest"[^>]*>/,'').replace(/<script src="offline\.js[^"]*"><\/script>/,'<script src="hosted.js"></script>')
-html=html.replace(/(<title>[^<]*<\/title>)/,'$1<meta name="claude:search" content="Adult dengue reference and bedside calculator for clinicians, based on the Malaysian clinical practice guideline. Pick a pathway, answer short questions, and work out fluids, haematocrit change, urine output, blood products and medication doses. Includes lessons, visual guides and a guideline reader. Dark, with a light learning area and a side menu on desktop.">')
+html=html.replace(/(<title>[^<]*<\/title>)/,'$1<meta name="claude:search" content="Adult dengue reference and bedside calculator for clinicians, based on the Malaysian clinical practice guideline. Follow the illness from febrile to critical to recovery, answer short questions, and work out fluids, haematocrit change, urine output, blood products and medication doses. Includes lessons, visual guides and a guideline reader. Dark, with a light learning area and a side menu on desktop.">')
 assert(html.includes('hosted.js')&&!html.includes('offline.js')&&html.length>n)
 fs.writeFileSync(path.join(out,'index.html'),html)
 if(fs.readdirSync(path.join(out,'cpg')).length<144)cp.execFileSync('python3',['-I',path.join(__dirname,'pages.py'),path.join(dist,'cpg-2026.pdf'),path.join(out,'cpg')],{stdio:'inherit'})

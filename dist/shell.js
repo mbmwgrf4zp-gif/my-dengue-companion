@@ -19,7 +19,7 @@ const lines={
  info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 7v.2',
  person:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 21q0-8 9-8l3 1m4 1v7m-3.5-3.5h7'}
 const btn=(icon,s,fn,attr='')=>'<button type="button" '+attr+' onclick="'+fn+'"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(icon==='more'?3.4:1.85)+'"><path d="'+lines[icon]+'"/></svg><span>'+s+'</span></button>'
-let landing=false,mode='',oldKey='',reverse=false
+let landing=false,journeyTitle='',mode='',oldKey='',reverse=false
 const done=()=>current.startsWith('@')&&path.length>1
 const tools=['tools','Tools','libraryOpen()']
 function animate(el,x='0',scale=1){
@@ -38,6 +38,7 @@ const pathway=i=>{
 }
 const link=(label,fn)=>'<button type="button" onclick="'+fn+'">'+label+'</button>'
 function home(){
+ if(typeof journey!=='undefined')journey.leave()
  leaveFocus();reference='';reviewing=editing=false;landing=true
  document.body.classList.add('home')
  const hasSession=current!=='start',finished=done()
@@ -46,15 +47,17 @@ function home(){
  const secondary=hasSession?'<div class="home-session-actions">'+(finished?btn('list','View previous result'+(sky.resultTime()?' · '+textSafe(sky.resultTime()):''),'shell33.resume()'):'')+btn('plus','Start new assessment','shell33.start(8)')+'</div>':''
  const go='<div class="home-go">'+primary+secondary+'</div>'
  $('companion').innerHTML='<section id="welcome">'+
- '<div class="home-lead"><div><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'What are you managing?')+'</h1><p>'+(hasSession?(topic?textSafe(topic)+(finished?'. Result ready.':'. Assessment in progress.'):''):'Choose a pathway, or start with the most urgent finding.')+'</p></div>'+(hasSession?go:'')+'</div>'+
- '<div class="home-cols"><div class="home-paths">'+
- '<section class="shockSet"><h2>Shock</h2>'+[1,2,3].map(pathway).join('')+'<p class="keyNote">Numbers match the CPG algorithms.</p></section>'+
- '<section class="otherSet"><h2>Other problems</h2>'+[0,4,5,6,7].map(pathway).join('')+'</section></div>'+(hasSession?'':go)+
+ '<div class="home-lead"><div><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'Where is this patient?')+'</h1><p>'+(hasSession?(topic?textSafe(topic)+(finished?'. Result ready.':'. Assessment in progress.'):''):'The borders between phases are not sharp. Pick the closest.')+'</p></div>'+(hasSession?go:'')+'</div>'+
+ '<div class="home-cols">'+(typeof journey!=='undefined'?'<div class="home-journey">'+journey.home()+'</div>':'')+'<div class="home-rest">'+
+ '<section class="anySet"><h2>Can happen anytime</h2>'+[4,5,6].map(pathway).join('')+'</section>'+(hasSession?'':go)+'<div class="home-paths">'+
+ '<section class="shockSet"><h2>Straight to treatment</h2>'+[1,2,3].map(pathway).join('')+'<p class="keyNote">Numbers match the CPG algorithms.</p></section>'+
+ '<section class="otherSet">'+[0,7].map(pathway).join('')+'</section></div></div>'+
  '<div class="home-side"><section class="home-tools"><h2>Calculators</h2><div class="linkGrid">'+[['Fluid maths',1],['HCT change',2],['Urine output',3],['Blood products',7],['HLH screen',4],['ICU measures',6]].map(([t,i])=>link(t,'tool('+i+')')).join('')+'</div></section>'+
  '<section class="home-review"><h2>Review and monitoring</h2><div class="linkGrid">'+link('Consultant round','roundUI.open(0)')+link('What am I missing?','roundUI.open(1)')+link('Guided assessment','walkOpen(0)')+link('ICU assessment','walkOpen(6)')+link('Disease trajectory','roundUI.open(3)')+'</div></section>'+
  '<section class="home-cpg"><h2>Guideline</h2><div class="linkGrid">'+link('CPG and references','showInfo(\'sourcesApp\')')+'</div></section>'+previousReadings()+'</div></div>'+
- '<p class="home-foot">Adult ICU clinical preview, v6.0. Check results against the Malaysian CPG before use.</p></section>'
+ '<p class="home-foot">Adult ICU clinical preview, v7.0. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0)
+ if(typeof journey!=='undefined')journey.run()
  $('welcome').querySelector('h1').focus({preventScroll:true})
 }
 function start(i){
@@ -67,12 +70,13 @@ function start(i){
 function resume(){landing=false;if(steps[current]&&current!=='start'&&!reference)enterFocus();bedsideHome()}
 function reassess(){if(done()){landing=false;reference='';reviewAnswers(false)}}
 function back(){
- if(mode==='tool')return landing?home():resume()
+ if(mode==='journey')return journey.back()
+ if(mode==='tool')return landing?sync():resume()
  if(mode==='result'&&!reference)return home()
  reverse=true;backQ()
 }
 function basis(){
- if(mode==='home')return ['Actual',v.kg]
+ if(mode==='home'||mode==='journey')return ['Actual',v.kg]
  if(mode==='tool'){
  if(tab===1)return [v.fb,v.dose]
  if(tab===3||tab===6&&(!shortMode||shortIndex===7))return [v.ub,v.uw]
@@ -91,13 +95,13 @@ function weight(){
 }
 function render(next){
  mode=next;document.body.dataset.view=next
- const root=next==='home',q=next==='question',res=next==='result'
- const title=res&&$('companion').querySelector('h1')?$('companion').querySelector('h1').textContent:next==='tool'?(shortMode?shortNames[tab]:namesQuick[tab]):reviewing?'Reassessment':reference?'Clinical guide':current==='@mixed'||path.includes('mechanism')?'Persistent shock':path.includes('dStage')?'Decompensated shock':path.includes('cStage')?'Compensated shock':path.includes('cRepeat')&&answers.cRepeat?.[0]===3?'Decompensated shock':answers.start?shown('start'):'Clinical result'
+ const root=next==='home',trip=next==='journey',q=next==='question',res=next==='result'
+ const title=trip?journeyTitle:res&&$('companion').querySelector('h1')?$('companion').querySelector('h1').textContent:next==='tool'?(shortMode?shortNames[tab]:namesQuick[tab]):reviewing?'Reassessment':reference?'Clinical guide':current==='@mixed'||path.includes('mechanism')?'Persistent shock':path.includes('dStage')?'Decompensated shock':path.includes('cStage')?'Compensated shock':path.includes('cRepeat')&&answers.cRepeat?.[0]===3?'Decompensated shock':answers.start?shown('start'):'Clinical result'
  $('top33').innerHTML=(root?'<img src="icon.svg" width="30" height="36" alt=""><strong><span>MY</span> Dengue Companion</strong>':'<button onclick="shell33.back()">‹ Back</button><strong>'+textSafe(title)+'</strong>')+'<div id="weight33"></div>'
  $('step33').innerHTML=(q&&answers.start?textSafe(shown('start')):'')+'<small>Question '+Math.max(1,path.length)+'</small>'
  const foot=$('appFoot')
- foot.hidden=!(root||next==='tool'||res&&!reference&&done())
- foot.innerHTML=foot.hidden?'':(root||next==='tool'?[['home','Home','shell33.home()',root?'aria-current="page"':''],[...tools,root?'':'aria-current="page"'],['meds','Meds','meds.open()','aria-label="Medications"'],['book','Learn','learnV3.open()','aria-label="Learn dengue"'],['more','More','shell33.more()']]:[['home','Home','shell33.home()'],['repeat','Reassess','shell33.reassess()'],tools,['meds','Meds','meds.open()','aria-label="Medications"']]).map(a=>btn(...a)).join('')
+ foot.hidden=!(root||trip||next==='tool'||res&&!reference&&done())
+ foot.innerHTML=foot.hidden?'':(root||trip||next==='tool'?[['home','Home','shell33.home()',root?'aria-current="page"':''],[...tools,root||trip?'':'aria-current="page"'],['meds','Meds','meds.open()','aria-label="Medications"'],['book','Learn','learnV3.open()','aria-label="Learn dengue"'],['more','More','shell33.more()']]:[['home','Home','shell33.home()'],['repeat','Reassess','shell33.reassess()'],tools,['meds','Meds','meds.open()','aria-label="Medications"']]).map(a=>btn(...a)).join('')
  foot.classList.remove('compact');weight()
  if(typeof workspace!=='undefined')workspace.render(next)
  const key=next+current+reference+reviewing,fast=[1,2,3,4].includes(choose('start'))||/shock|major|occult|deterior/i.test(current)
@@ -107,7 +111,7 @@ function render(next){
 }
 function sync(){
  landing=current==='start'&&!reference
- if(landing)return home()
+ if(landing)return typeof journey!=='undefined'&&journey.page()?journey.show(true):home()
  if(done()&&!reviewing&&!reference&&mode!=='result'&&mode!=='tool')sky.record()
  render(reviewing?'review':reference||!steps[current]?'result':'question')
 }
@@ -189,5 +193,5 @@ function init(){
  $('moreList').innerHTML=['Clinical resources','Application','Session'].map((s,j)=>'<h3>'+s+'</h3><div class="list33">'+[[0,1],[2,6,3,4],[5]][j].map(i=>btn(['book','chart','share','repeat','info','person','list'][i],['CPG and references','Visual guides','Share app','Check for updates','About','New patient','Copy message'][i],'shell33.action('+i+')')).join('')+'</div>').join('')
  sheet($('sheet33'));sheet($('setup'))
 }
-return {init,view:()=>mode,done,home,start,back,resume,reassess,sync,render,weight,prepare,apply,medPill,more,action,animate,refresh:()=>landing?home():bedsideHome()}
+return {init,view:()=>mode,done,home,start,back,resume,reassess,sync,render,weight,prepare,apply,medPill,more,action,animate,refresh:()=>landing?sync():bedsideHome(),journey:t=>{leaveFocus();reference='';reviewing=editing=false;landing=current==='start';document.body.classList.add('home');journeyTitle=t;render('journey')}}
 })()
