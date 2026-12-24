@@ -34,12 +34,24 @@ const cik=(()=>{
  const drug=name=>{const r=meds.rows.find(r=>r.name===name);return over('Open '+name+' in Meds',()=>workspace.med(r.id))}
  const lessonLink=i=>page('Lesson: '+dengueLessons[i].title,()=>learnV3.topic(i))
 
+ // Short answers the lessons do not give directly. Wording checked against the CPG page shown with each one (V0.9.2-CIK-AEDES.md).
+ const facts={
+  serology:['When to send dengue tests','Send the combined rapid test (NS1, IgM and IgG) when you suspect dengue. It is the CPG’s first-line test in adults. NS1 appears early, IgM from about days 3–5, and IgG later. If fever is under 5 days and the test is negative but the story still fits, repeat it. In secondary infection NS1 can clear by days 6–7, so read all three results together.','§7.2 · pp. 17–21 · Table 5 · Recommendation 1'],
+  aspirin:['Aspirin and other antiplatelets','Do not use aspirin for fever or pain in dengue. If the patient already takes it for heart disease or stroke, continuing or stopping is a clinical decision. After a recent stent, discuss it with the cardiologist, neurologist or vascular surgeon: weigh stent thrombosis against bleeding. In heart failure, the CPG suggests a temporary stop if platelets are below 100 ×10⁹/L, if bleeding occurs, or for a few days in the critical phase.','Antiplatelet, p. 32 · Heart failure, §10.2, p. 74'],
+  cryo:['Cryoprecipitate','For clinically significant bleeding with fibrinogen below 1 g/L. Do not correct a laboratory result alone when there is no significant bleeding.','§9.4.2(e) · p. 56'],
+  ffp:['Fresh frozen plasma','May be considered for clinically significant bleeding when fibrinogen is at least 1 g/L but PT or aPTT is more than 1.5 times normal. Do not correct a laboratory result alone when there is no significant bleeding.','§9.4.2(e) · p. 56'],
+  teg:['TEG and ROTEM','An adjunct to guide targeted transfusion in selected patients with significant or refractory bleeding. Not for routine use: evidence in dengue is limited.','§9.4.2(d) · pp. 55–56']}
  // [lesson, section], word groups that must all be present, buttons, her line (none on grave topics).
  const topics=[
+  [['f','serology'],['serology when','serology','test when','ns1 when'],['+2'],'Test too early and I may hide.'],
+  [['f','aspirin'],['aspirin','aspirin give','aspirin stop','aspirin platelet low','aspirin bleed'],['=Aspirin']],
+  [['f','cryo'],['cryo','cryo transfuse','cryo when','cryo give','fibrinogen low'],['blood','bleed']],
+  [['f','ffp'],['ffp','ffp transfuse','ffp when','ffp give'],['blood','bleed']],
+  [['f','teg'],['teg','teg when','teg bleed'],['blood','bleed']],
   [[5,1],['hct low','hct bleed','hct stable'],['bleed','hct'],'Good news or bad news? Look at the patient, not just the number.'],
   [[5,0],['hct high','hct','hct calc','haemoconcentration'],['hct','starting'],'That can be plasma escaping. My work.'],
   [[5,2],['platelet low','platelet','platelet high','platelet nadir'],['starting','monitor'],'Watch it. Don’t panic over it alone.'],
-  [[11,2],['platelet transfuse','ffp','plasma transfuse','cryo transfuse','prophylactic transfuse'],['blood','bleed'],'Not just for a number.'],
+  [[11,2],['platelet transfuse','plasma transfuse','prophylactic transfuse'],['blood','bleed'],'Not just for a number.'],
   [[11,1],['transfuse','redcell','redcell transfuse','bleed transfuse'],['bleed','blood']],
   [[11,0],['bleed','occult bleed','gum bleed','menses','petechiae','haematuria','hb','hb low'],['bleed','blood']],
   [[16,0],['urine low','urine','catheter'],['urine','warn','shock']],
@@ -53,7 +65,7 @@ const cik=(()=>{
   [[1,2],['fluid stop','recovery','recovery phase','reabsorption','fluid stop when'],['stop','ending','recover'],'I’m leaving. Go easy on the drip.'],
   [[6,0],['fluid oral','fluid maintenance','fluid febrile','oral','fluid','maintenance','holliday'],['febrile','fluid'],'If they can drink, let them drink. I do.'],
   [[6,1],['quota','fluid quota','fluid critical','b2','fluid limit','deficit'],['warn','fluid'],'A limit, not a target. Even I can count.'],
-  [[2,1],['test negative','ns1','igm','igg','test when','pcr','serology','ns1 negative'],['+2'],'Test too early and I may hide.'],
+  [[2,1],['test negative','ns1','igm','igg','pcr','ns1 negative'],['+2'],'Test too early and I may hide.'],
   [[2,0],['test','test which','rapid test','diagnosis'],['+2'],'Which day is it? That changes everything.'],
   [[2,2],['vaccine test','vaccine ns1','vaccine igm'],['+2']],
   [[0,0],['serotype','virus','second infection','immune'],['+0'],'Four kinds. Try not to collect them.'],
@@ -99,12 +111,12 @@ const cik=(()=>{
   [/\bfresh frozen plasma\b/g,' ffp '],[/\b(day )?\bbody weight\b/g,' weight '],[/\bfollow ?up\b/g,' followup '],[/\bsend (him |her |them |patient )?home\b|\bbalik rumah\b/g,' send home '],[/\bgo(ing)? home\b/g,' discharge '],[/\bdizz\w*\b.{0,12}\bstand\w*\b|\bpostural (drop|dizz\w*)\b/g,' postural '],[/\bkidney injury\b/g,' aki '],[/\bplasma leak\w*\b/g,' leak '],
   [/\b(third|3rd) space\b/g,' leak '],[/\bheart failure\b/g,' heart disease '],[/\b(ckd|eskd|esrf|kidney failure|renal failure)\b/g,' esrd ']]
  const same={hct:'pcv haematocrit hematocrit',platelet:'plt plts platelets platlet trombosit',urine:'uo u/o pee kencing oliguria',fluid:'fluids ivf ivd drip drips iv saline hartmann hartmanns crystalloid air',low:'drop drops dropping dropped fall falls falling fell down decrease decreasing decreased turun rendah reducing',high:'rise rises rising rose up increase increasing increased naik raised tinggi elevated',
-  stop:'off taper wean tapering weaning reduce cut discontinue berhenti',transfuse:'transfusion transfusing',nsaid:'nsaids ibuprofen brufen diclofenac voltaren ponstan mefenamic naproxen celecoxib ketorolac aspirin arcoxia',steroid:'steroids dexa dexamethasone hydrocort hydrocortisone prednisolone pred methylpred',paracetamol:'pcm panadol acetaminophen paracetemol perfalgan',medicine:'medication meds med drug drugs ubat',pain:'myalgia sakit',headache:'kepala',diarrhoea:'cirit diarrhea loose',nausea:'nauseous loya',sepsis:'septic pneumonia procalcitonin pct',crp:'esr',antibiotic:'antibiotics abx',inr:'aptt',coagulopathy:'coagulopathic',triglyceride:'triglycerides tg',spleen:'splenomegaly',haematuria:'hematuria',
+  stop:'off taper wean tapering weaning reduce cut discontinue berhenti',transfuse:'transfusion transfusing',nsaid:'nsaids ibuprofen brufen diclofenac voltaren ponstan mefenamic naproxen celecoxib ketorolac arcoxia',aspirin:'cardiprin asa antiplatelet antiplatelets dapt clopidogrel plavix ticagrelor',teg:'rotem viscoelastic',steroid:'steroids dexa dexamethasone hydrocort hydrocortisone prednisolone pred methylpred',paracetamol:'pcm panadol acetaminophen paracetemol perfalgan',medicine:'medication meds med drug drugs ubat',pain:'myalgia sakit',headache:'kepala',diarrhoea:'cirit diarrhea loose',nausea:'nauseous loya',sepsis:'septic pneumonia procalcitonin pct',crp:'esr',antibiotic:'antibiotics abx',inr:'aptt',coagulopathy:'coagulopathic',triglyceride:'triglycerides tg',spleen:'splenomegaly',haematuria:'hematuria',
   bleed:'bleeding bleeds blood darah haemorrhage hemorrhage berdarah',fever:'demam temperature temp',settle:'settling',test:'tests testing kit rtk dx rdt',negative:'neg',admit:'admission ward masuk',discharge:'dc d/c',vomit:'vomiting muntah',abdominal:'abdo abdomen perut tummy',lethargy:'lethargic lemah',
   pregnant:'pregnancy mengandung antenatal obstetric',postpartum:'postnatal delivered',caesarean:'lscs caesar cesarean',epidural:'neuraxial',obese:'obesity bmi fat gemuk',elderly:'older geriatric tua',hypertension:'htn hypertensive',diabetes:'dm diabetic dka metformin',sugar:'glucose dxt hypoglycaemia hypoglycemia gula',heart:'cardiac trop troponins arrhythmia',disease:'failure',
   noradrenaline:'norad norepinephrine nora',vasopressor:'vasopressors',overload:'overloaded congested creps crepts crackles crepitations',effusion:'effusions pleural',oedema:'edema',oxygen:'o2 spo2',liver:'hepatic hepatitis transaminitis',ast:'alt lft lfts transaminase transaminases',ck:'cpk rhabdo rhabdomyolysis myositis',brain:'neuro',weakness:'weak',hlh:'hemophagocytic haemophagocytic macrophage',
   dialysis:'crrt rrt sled haemodialysis',aki:'renal',creatinine:'creat',potassium:'k k+ hyperkalaemia hyperkalemia',lactate:'lac lact lactic',acidosis:'acidotic',monitor:'monitoring',often:'frequency frequent hourly',leak:'gallbladder leaking leakage leaks leaked',critical:'crit',recovery:'recover recovering convalescent sembuh',quota:'allowance',
-  vaccine:'vaccination vaccinated qdenga dengvaxia vaksin',ventilation:'ventilator ventilated',intubate:'intubation tube',persistent:'refractory ongoing',mechanism:'cause causes',why:'how',serotype:'serotypes denv',petechiae:'epistaxis',hb:'haemoglobin hemoglobin',sodium:'na hyponatraemia hyponatremia electrolyte electrolytes',menses:'period menstruation menorrhagia',cryo:'cryoprecipitate',classification:'classify class',refer:'referral',more:'extra further tambah',need:'needs',calc:'calculate calculator',plr:'legraise',echo:'pocus ultrasound scan',tolerance:'tolerate',responsive:'responsiveness',oral:'drink drinking minum orally makan eat eating intake'}
+  vaccine:'vaccination vaccinated qdenga dengvaxia vaksin',ventilation:'ventilator ventilated',intubate:'intubation tube',persistent:'refractory ongoing',mechanism:'cause causes',why:'how',serotype:'serotypes denv',petechiae:'epistaxis',hb:'haemoglobin hemoglobin',sodium:'na hyponatraemia hyponatremia electrolyte electrolytes',menses:'period menstruation menorrhagia',cryo:'cryoprecipitate',ffp:'',classification:'classify class',refer:'referral',more:'extra further tambah',need:'needs',calc:'calculate calculator',plr:'legraise',echo:'pocus ultrasound scan',tolerance:'tolerate',responsive:'responsiveness',oral:'drink drinking minum orally makan eat eating intake'}
  const canon={};for(const [k,list] of Object.entries(same)){canon[k]=k;for(const w of list.split(' '))if(w)canon[w]=k}
  for(const [,groups] of topics)for(const w of groups.join(' ').split(' '))canon[w]??=w
  const serious='shock hypotension hypotensive collapse collapsed clammy mottled thready bleeding haematemesis malaena unconscious unresponsive drowsy confused seizure restless breathless'.split(' ')
@@ -170,6 +182,35 @@ const cik=(()=>{
   [/\b(who|what) are you\b|\bare you (ai|real|a bot|human)\b|\bchatgpt\b/,'A mosquito. Not AI, and not a doctor.','This finds pages in the app and quotes them. It does not generate answers.'],
   [/^ (thanks?|thank you|tq|terima kasih|ty)\b/,'Don’t tell the others.','']]
 
+ const isFact=i=>i==='f'
+ // The exact words shown, and their source, for a lesson section or a short answer.
+ const quote=([i,j])=>isFact(i)?{fact:j,head:facts[j][0],text:facts[j][1]}:{lesson:i,head:dengueLessons[i].sections[j][0],text:dengueLessons[i].sections[j][1]}
+ // Suggested questions. Every one is tested: it must have an answer here and must not be an emergency.
+ const starters={'':['plt low','blood transfusion','cryo','TEG','FFP','aspirin','when to send dengue serology'],
+  febrile:['when to send dengue serology','warning signs','PCM for fever','when to admit','aspirin'],
+  critical:['HCT rising','no urine','plt low','how often to monitor','fluid quota'],
+  recovery:['when to stop drip','when to discharge','overload','fever came back','HCT falling']}
+ const follow={0:['why plasma leak','critical phase','warning signs'],1:['warning signs','when to stop drip','HCT rising'],2:['when to send dengue serology','NS1 negative','vaccine and NS1'],3:['when to admit','how often to monitor','HCT rising'],4:['warning signs','when to discharge','HCT rising'],
+  5:['HCT rising','HCT falling','plt low','blood transfusion'],6:['when to stop drip','no urine','fluid quota','overload'],7:['PCM for fever','can give steroid?','aspirin','can give NSAID?'],8:['lactate high','HCT rising','PPV'],9:['lactate high','CRP high','blood transfusion'],10:['overload','PPV','more fluid?'],
+  11:['cryo','FFP','TEG','plt low','blood transfusion'],12:['lactate high','echo','more fluid?'],13:['when to stop drip','HFNC','more fluid?'],14:['liver high','ferritin','creatinine high'],15:['ferritin','HScore','can give steroid?'],16:['no urine','lactate high','creatinine high','overload'],17:['obese','epidural','kidney disease','when to admit'],18:['when to stop drip','when to discharge','overload'],
+  serology:['NS1 negative','vaccine and NS1','warning signs'],aspirin:['plt low','can give NSAID?','PCM for fever'],cryo:['FFP','TEG','blood transfusion'],ffp:['cryo','TEG','plt low'],teg:['cryo','FFP','blood transfusion']}
+ const bank=[...new Set([...Object.values(starters),...Object.values(follow),['urine dropping','DIC','HLH','dengue in pregnancy','second dengue','can send home?','platelet transfusion','potassium','diabetes','discharge advice']].flat())]
+ const key=q=>tidy(q).trim()
+ function suggest(){
+  const last=log.at(-1);if(last?.kind)return []
+  const at={febrile:'febrile',start:'febrile',critical:'critical',end:'recovery',recovery:'recovery'}[journey.state.at]||'',mine=last&&(last.fact||last.lesson!=null)?follow[last.fact??last.lesson]:null,asked=new Set(log.map(r=>key(r.q))),seen=new Set(last?.head?[last.head]:[])
+  if(!last)return starters[at]
+  return [...(mine||[]),...starters[at],...starters['']].filter(q=>{const t=find(q).topic,h=t&&quote(t[0]).head;if(asked.has(key(q))||!h||seen.has(h))return false;seen.add(h);return true}).slice(0,3)
+ }
+ // While typing: match whole words from the start, or a ward word that means the same.
+ function typing(raw){
+  if(raw.trim().length<2||urgent(raw))return []
+  const ts=key(raw).split(' ').filter(Boolean)
+  return bank.filter(q=>{const ws=key(q).split(' ');return key(q)!==key(raw)&&ts.every(t=>ws.some(w=>w.startsWith(t)||t.length>2&&canon[t]&&canon[t]===canon[w]))}).slice(0,3)
+ }
+ const chips=list=>list.map(q=>'<button type="button" onclick="cik.put(this.textContent)">'+q+'</button>').join('')
+ function typed(el){const box=$('askTips'),list=typing(el.value),on=el.value.trim().length>1;box.classList.toggle('list',on);box.innerHTML=chips(on?list:log.length?suggest():[]);box.hidden=!box.innerHTML}
+
  const log=[],links=[]
  let spoken=0,quiet=false,buzz=false
  const say=line=>{if(!line||quiet||spoken>=3)return '';spoken++;return line}
@@ -183,14 +224,15 @@ const cik=(()=>{
   if(med&&!['NSAIDs','Aspirin','Dexamethasone','Hydrocortisone','Paracetamol','Platelets','Fresh frozen plasma','Cryoprecipitate','Packed red cells','Potassium chloride'].includes(med.name)&&(wantsDose||!topic||topic[0][0]!==12))return {line:'',text:'<b>'+med.name+'</b> is listed for: '+med.why+'.',plain:true,to:[drug(med.name)]}
   if(wantsDose&&!(topic&&/paracetamol|nsaid|steroid|quota/.test(topic[1][0]))){return {line:say('I don’t do doses. The app does, with a weight.'),text:'Doses are calculated inside each pathway or medicine page, using the patient’s weight.',plain:true,to:[to.shock,to.warn,to.fluid,to.meds]}}
   if(topic){
-   const [[i,j],,go_,line]=topic,t=dengueLessons[i],list=go_.map(k=>k[0]==='='?drug(k.slice(1)):k[0]==='+'?null:to[k]).filter(Boolean)
-   return {line:say(line),lesson:i,head:t.sections[j][0],text:t.sections[j][1],to:[...list,lessonLink(i)],also:also.filter(a=>a[0]+''!==topic[0]+'').map(a=>a[0])}
+   const [at,,go_,line]=topic,said=quote(at),list=go_.map(k=>k[0]==='='?drug(k.slice(1)):k[0]==='+'?null:to[k]).filter(Boolean)
+   return {line:say(line),...said,to:[...list,...(said.fact?go_.filter(k=>k[0]==='+').map(k=>lessonLink(+k.slice(1))):[lessonLink(said.lesson)])],also:also.filter(a=>a[0]+''!==topic[0]+'').map(a=>a[0])}
   }
   const list=titles(raw)
   if(list.length)return {line:'',text:'Closest pages in this app:',plain:true,to:list}
   return {line:say('I bite people. I don’t know everything.'),none:true,to:[to.rapid,to.cpg]}
  }
  dengueLessons.forEach((t,i)=>{evidence['lesson'+i]=['Printed pp. '+t.pp,'Quoted from the lesson “'+t.title+'”, a teaching summary of the CPG.']})
+ for(const k in facts)evidence['fact_'+k]=[facts[k][2],'Short answer summarised from the CPG.']
  const button=(l,cls='')=>'<button type="button" class="'+cls+'" onclick="cik.go('+(links.push(l)-1)+')">'+l[0]+'</button>'
  const alarm={
   shock:r=>'<h3 tabindex="-1">This could be shock</h3><p>Assess the patient now. Do not wait to work out the phase.</p>'+button(to.shock,'siren'),
@@ -202,24 +244,23 @@ const cik=(()=>{
   if(r.kind)return me+'<section class="alarm">'+alarm[r.kind](r)+'</section>'+(r.kind==='shock'||r.kind==='rapid'?'<p class="notThis">Not an emergency? <button type="button" onclick="cik.anyway('+n+')">Show the answer</button></p>':'')
   return me+(r.line?'<div class="she">'+bug()+'<p>'+r.line+'</p></div>':'')+
    (r.none?'<section class="found"><p><b>No match in this app.</b> Try other words, or look in the full guideline. If you are worried about the patient, start a rapid assessment.</p>'+r.to.map(l=>button(l)).join('')+'</section>':
-    r.text?'<section class="found">'+(r.head?'<h3>'+r.head+'</h3>':'')+'<p>'+r.text+'</p>'+(r.lesson!=null?badge('lesson'+r.lesson):'')+(r.to||[]).map(l=>button(l)).join('')+(r.also?.length?'<p class="also">Also: '+r.also.map(([i,j])=>'<button type="button" onclick="cik.also('+i+','+j+')">'+dengueLessons[i].sections[j][0]+'</button>').join('')+'</p>':'')+'</section>':'')
+    r.text?'<section class="found">'+(r.head?'<h3>'+r.head+'</h3>':'')+'<p>'+r.text+'</p>'+(r.fact?badge('fact_'+r.fact):r.lesson!=null?badge('lesson'+r.lesson):'')+(r.to||[]).map(l=>button(l)).join('')+(r.also?.length?'<p class="also">Also: '+r.also.map(a=>'<button type="button" onclick="cik.also('+(isFact(a[0])?'\'f\',\''+a[1]+'\'':a)+')">'+quote(a).head+'</button>').join('')+'</p>':'')+'</section>':'')
  }
- const hints=['plt drop','no urine','can give NSAID?','when to stop drip','HCT falling']
  function render(focus){
   links.length=0
   const d=$('ask'),last=log.at(-1)
   d.classList.toggle('urgent',!!last?.kind);d.classList.toggle('buzz',buzz&&!log.length)
   d.innerHTML='<div class="askHead"><button type="button" onclick="cik.close()">‹ Back</button><h2>Ask Cik Aedes</h2><button type="button" onclick="cik.all()">All tools</button></div>'+
-   '<div class="askLog" role="log" aria-live="polite">'+(log.length?log.map(draw).join(''):'<div class="caught">'+bug('caught','Cik Aedes, a mosquito trapped under a glass')+'<h3>Fine. You caught me.</h3><p>I started this mess, so I know where everything is. Ask.</p><div class="hints">'+hints.map(h=>'<button type="button" onclick="cik.put(this.textContent)">'+h+'</button>').join('')+'</div>'+button(page('Guide me step by step instead',()=>shell33.start(8)),'stepBy')+'</div>')+'</div>'+
-   '<form class="askBar" onsubmit="event.preventDefault();cik.put(this.q.value)"><p>Finds pages in this app. Not AI. Works offline, and nothing you type leaves this device.</p><label><span>Your question</span><input name="q" id="askQ" type="text" maxlength="160" autocomplete="off" autocapitalize="off" enterkeyhint="search" placeholder="Ask in ward language"></label><button class="primary">Ask</button></form>'
+   '<div class="askLog" role="log" aria-live="polite">'+(log.length?log.map(draw).join(''):'<div class="caught">'+bug('caught','Cik Aedes, a mosquito trapped under a glass')+'<h3>Fine. You caught me.</h3><p>I started this mess, so I know where everything is. Ask.</p><div class="hints">'+chips(suggest())+'</div>'+button(page('Guide me step by step instead',()=>shell33.start(8)),'stepBy')+'</div>')+'</div>'+
+   '<form class="askBar" onsubmit="event.preventDefault();cik.put(this.q.value)"><div id="askTips" class="hints" role="group" aria-label="Suggested questions"'+(log.length&&suggest().length?'':' hidden')+'>'+(log.length?chips(suggest()):'')+'</div><label><span>Your question</span><input name="q" id="askQ" type="text" maxlength="160" autocomplete="off" autocapitalize="off" enterkeyhint="search" placeholder="Ask in ward language" oninput="cik.typed(this)"></label><button class="primary">Ask</button><p>Not AI. Works offline. Nothing you type is sent.</p></form>'
   if(focus){
    const asked=[...d.querySelectorAll('.me')].at(-1);asked?.scrollIntoView({block:'start'})
    if(last?.kind)d.querySelector('.askLog>.alarm:last-of-type h3')?.focus({preventScroll:true});else if(matchMedia('(min-width:1024px)').matches)$('askQ').focus({preventScroll:true})
   }
  }
  function put(q){q=String(q).trim();if(!q)return;log.push({q,...reply(q)});render(true)}
- function anyway(n){const q=log[n].q,{topic}=find(q),r=topic?(([[i,j],,go_])=>({lesson:i,head:dengueLessons[i].sections[j][0],text:dengueLessons[i].sections[j][1],to:[to.shock,lessonLink(i)]}))(topic):{none:true,to:[to.shock,to.cpg]};log.push({q,...r});render(true)}
- function also(i,j){const t=dengueLessons[i];log.push({q:t.sections[j][0],lesson:i,head:t.sections[j][0],text:t.sections[j][1],to:[lessonLink(i)]});render(true)}
+ function anyway(n){const q=log[n].q,{topic}=find(q),r=topic?(x=>({...x,to:[to.shock,...(x.fact?[]:[lessonLink(x.lesson)])]}))(quote(topic[0])):{none:true,to:[to.shock,to.cpg]};log.push({q,...r});render(true)}
+ function also(i,j){const x=quote([i,j]);log.push({q:x.head,...x,to:x.fact?[to.blood]:[lessonLink(i)]});render(true)}
  function go(n){const [,fn,leaves]=links[n];if(leaves){for(const id of ['ask','library','learnV3'])if($(id).open)$(id).close()}fn()}
  function open(){buzz=!log.length;render();if(!$('ask').open)$('ask').showModal();const l=$('ask').querySelector('.askLog');l.scrollTop=log.length?l.scrollHeight:0;if(matchMedia('(min-width:1024px)').matches)$('askQ').focus({preventScroll:true})}
  function close(){$('ask').close()}
@@ -234,5 +275,8 @@ const cik=(()=>{
  // Home: still until tapped, then her wings buzz and the page opens.
  const home=()=>'<button type="button" class="askHome" onclick="cik.poke(this)">'+bug()+'<span>Not sure?<br>Ask Cik Aedes</span></button>'
  function poke(b){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return open();b.classList.add('buzz');setTimeout(()=>{b.classList.remove('buzz');open()},260)}
- return {open,home,poke,close,all,put,go,also,anyway,bug,quiz,grave,entry,urgent,find,reply,topics,log,cheer,chat,near}
+ // A lesson group finished. Shock, critical care and complications are completed without her.
+ const done=(group,n,plain)=>plain||/shock|complication/i.test(group)?'<section class="groupDone"><h4>'+group+' complete</h4><p>All '+n+' lessons done this session.</p></section>':'<section class="groupDone">'+bug('furious')+'<h4>All '+n+' done. Rude.</h4><p>'+group+' complete.</p></section>'
+ document.getElementById('aboutBug').innerHTML=bug('smug')
+ return {done,open,home,poke,close,all,put,go,also,anyway,bug,quiz,grave,entry,urgent,find,reply,typed,typing,suggest,quote,bank,starters,follow,facts,topics,log,cheer,chat,near}
 })()

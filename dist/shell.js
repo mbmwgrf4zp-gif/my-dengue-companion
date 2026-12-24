@@ -39,7 +39,7 @@ function home(){
  $('companion').innerHTML='<section id="welcome"'+(hasSession?' class="again"':'')+'><div class="home-lead"><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'Where is this patient?')+'</h1>'+resume+'</div>'+
  (typeof journey!=='undefined'?journey.home():'')+
  '<div class="home-more">'+link('Bleeding or other problems',"journey.open('other')")+(typeof cik!=='undefined'?cik.home():'')+'</div>'+previousReadings()+
- '<p class="home-foot">Adult ICU clinical preview, v0.9.1. Check results against the Malaysian CPG before use.</p></section>'
+ '<p class="home-foot">Adult ICU clinical preview, v0.9.2. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0)
  if(typeof journey!=='undefined')journey.run()
  $('welcome').querySelector('h1').focus({preventScroll:true})
@@ -146,6 +146,7 @@ function apply(){
  }
 }
 function more(){
+ $('offCard').innerHTML=navigator.onLine===false?cik.bug()+'<p><b>You’re offline. I still work.</b>Pathways, calculators and lessons are here. The full CPG PDF needs its own download.</p>':''
  $('footNote').textContent='';$('sheet33').classList.remove('expanded');$('sheet33').showModal();$('sheet33').scrollTop=0
 }
 async function action(i){

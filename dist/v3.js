@@ -2,7 +2,8 @@
 const learnV3=(()=>{
  const topics=dengueLessons,groups=[...new Set(topics.map(t=>t.group))]
  const views=[['lessons','Lessons'],['guides','Visual guides'],['cases','Case questions']]
- let returnFrom=null,view='lessons',active=null,caseAt=0,query='',pocket=null,listY=0,readY=0
+ let returnFrom=null,view='lessons',active=null,caseAt=0,query='',pocket=null,listY=0,readY=0,fresh=-1,party=''
+ const size=g=>topics.filter(x=>x.group===g).length
  const completed=new Set(),answers=new Map()
  const clean=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
  const wide=()=>matchMedia('(min-width:1024px)').matches
@@ -41,7 +42,8 @@ const learnV3=(()=>{
  const note='<p class="learnNote">Original teaching summaries based on the Malaysian adult dengue CPG, 4th edition (2026). MaHTAS, Ministry of Health Malaysia. Adult clinical preview; use alongside the full guideline and local protocols.</p>'
  function overview(){
   const next=topics.findIndex((_,i)=>!completed.has(i))
-  return '<div class="learnOverview"><h3>'+completed.size+' of '+topics.length+'</h3><p>lessons complete this session</p>'+
+  const card=party?cik.done(party,size(party)):'';if(active===null)party=''
+  return '<div class="learnOverview">'+card+'<h3>'+completed.size+' of '+topics.length+'</h3><p>lessons complete this session</p>'+
    (next>=0?'<button type="button" class="primary nextUp" onclick="learnV3.topic('+next+')"><small>'+(completed.size?'Next lesson':'Start here')+'</small>'+topics[next].title+'</button>':'<p><b>All lessons complete for this session.</b></p>')+note+'</div>'
  }
  function renderIndex(){
@@ -50,7 +52,7 @@ const learnV3=(()=>{
   $('learnResults').innerHTML=(q?'<p class="learnMatch">'+matched.length+' matching '+(matched.length===1?'lesson':'lessons')+'</p>':'')+
    (matched.length?'<div class="wallet">'+groups.map((g,n)=>{
     const rows=matched.filter(({t})=>t.group===g),all=topics.flatMap((t,i)=>t.group===g?[i]:[]),done=all.filter(i=>completed.has(i)).length,open=!!q||pocket===n
-    return rows.length?'<section class="t'+n+(open?' open':'')+'"><h3><button type="button" class="pocket" aria-expanded="'+open+'" onclick="learnV3.pocket('+n+')"><span>'+g+'</span><small>'+(done?done+' of '+all.length+' done':all.length+' lessons')+'</small></button></h3>'+rows.map(({t,i})=>'<button type="button" class="lessonRow" onclick="learnV3.topic('+i+')"'+(active===i?' aria-current="true"':'')+'><span>'+t.title+'<small>'+t.intro+'</small></span>'+(completed.has(i)?'<b>Done</b>':'')+'</button>').join('')+'</section>':''}).join('')+'</div>':'<div class="learnEmpty"><strong>No matching lessons</strong><p>Try another term.</p><button type="button" onclick="learnV3.resetSearch()">Clear search</button></div>')
+    return rows.length?'<section class="t'+n+(open?' open':'')+'"><h3><button type="button" class="pocket" aria-expanded="'+open+'" onclick="learnV3.pocket('+n+')"><span>'+g+'</span><small>'+(done?done+' of '+all.length+' done':all.length+' lessons')+'</small></button></h3>'+rows.map(({t,i})=>'<button type="button" class="lessonRow" onclick="learnV3.topic('+i+')"'+(active===i?' aria-current="true"':'')+'><span>'+t.title+'<small>'+t.intro+'</small></span>'+(completed.has(i)?'<b>Done</b>':'')+'</button>').join('')+'</section>':''}).join('')+'</div>':'<div class="learnEmpty">'+cik.bug()+'<strong>No lesson on that.</strong><p>Try another word, or ask me.</p><button type="button" class="primary" onclick="cik.open();cik.put(document.getElementById(\'learnSearch\').value)">Ask Cik Aedes</button><button type="button" onclick="learnV3.resetSearch()">Clear search</button></div>')
  }
  const quiz='<p class="learnExample">Fictional teaching case</p>'
  function lesson(i){
@@ -73,12 +75,16 @@ const learnV3=(()=>{
  function renderQuiz(i){
   const t=topics[i],picked=answers.get(i)
   $('learnOptions').innerHTML=t.options.map((s,j)=>'<button type="button" class="learnAnswer'+(picked!==undefined&&j===t.correct?' right':picked===j?' wrong':'')+'" aria-pressed="'+(picked===j)+'" onclick="learnV3.answer('+j+')"><span>'+clean(s)+'</span>'+(picked!==undefined&&j===t.correct?'<b>Correct</b>':picked===j?'<b>Your answer</b>':'')+'</button>').join('')
-  $('learnFeedback').innerHTML=picked===undefined?'':'<div class="learnFeedback"><strong>'+(picked===t.correct?'Correct. Lesson complete.':'Not quite. Review the reasoning and try again.')+'</strong><p>'+t.why+'</p>'+cik.quiz(picked===t.correct,t)+'</div>'
+  $('learnFeedback').innerHTML=picked===undefined?'':'<div class="learnFeedback"><strong>'+(picked===t.correct?'Correct. Lesson complete.':'Not quite. Review the reasoning and try again.')+'</strong><p>'+t.why+'</p>'+(picked===t.correct&&fresh===i&&view==='lessons'?cik.done(t.group,size(t.group),cik.grave(t)):cik.quiz(picked===t.correct,t))+'</div>'
  }
  function answer(j){
   const i=view==='cases'?caseAt:active
   if(i===null||!Number.isInteger(j)||j<0||j>=topics[i].options.length)return
-  answers.set(i,j);if(j===topics[i].correct)completed.add(i)
+  answers.set(i,j);const had=completed.has(i);if(j===topics[i].correct)completed.add(i)
+  // The group is finished by this answer, not by answering again later.
+  fresh=!had&&topics.every((x,n)=>x.group!==topics[i].group||completed.has(n))?i:-1
+  // Never beside a case on shock or bleeding: she waits on the lesson list instead.
+  if(fresh>=0&&cik.grave(topics[i])&&!/shock|complication/i.test(topics[i].group))party=topics[i].group
   renderQuiz(i);if(view==='lessons')renderIndex()
   const bar=dialog().querySelector('.learnProgress');if(bar)bar.outerHTML=progress()
   $('learnOptions').children[j].focus({preventScroll:true})
