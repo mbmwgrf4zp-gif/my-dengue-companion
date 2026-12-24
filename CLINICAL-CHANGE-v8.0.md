@@ -11,14 +11,15 @@ She is a finder, not AI. Answers are quoted word for word from the approved less
 - Pulse pressure 20 or below (CPG Algorithm 3 uses below 20)
 - Capillary refill over 3 s (Algorithm 3), or slow, delayed, prolonged
 - MAP below 65 (**ours, not the CPG's**)
-- BP low, dropping, not improving, unable to get
-- Cold or clammy hands, feet, peripheries or patient; mottled; weak, thready or absent pulse; poor perfusion
-- The words shock, hypotension, collapse. Malay: bp rendah, bp turun, tangan sejuk, kaki sejuk
+- BP low, dropping, unstable, labile, not improving, unable to get; patient or haemodynamics unstable
+- Cold or clammy hands, feet, peripheries or patient; mottled; weak, thready or absent pulse; pale or sweating; poor perfusion
+- The words shock, hypotension, collapse. Malay: bp rendah, bp turun, tangan sejuk, kaki sejuk, nadi lemah, pucat, berpeluh
 
 **"This could be an emergency" and Start rapid assessment**
 - Heavy bleeding, vomiting blood, coffee ground vomit, black or bloody stool, haemoptysis, muntah darah
 - Cannot breathe, breathless, desaturating, SpO2 94 or below, respiratory rate 30 or above (**both cut-offs ours**), sesak
-- Drowsy, confused, restless, seizure, fainting, not responding, GCS below 15, sawan, tak sedar
+- Drowsy, confused, restless, seizure, fainting, not responding, GCS below 15 or dropping, sawan, tak sedar
+- Unwell, deteriorating, getting worse, not himself, teruk
 
 **"Call your resuscitation team now"**: cardiac arrest, no pulse, not breathing. The app has no arrest guide and says so.
 
@@ -28,6 +29,7 @@ A plain question such as "what is shock" is answered normally. After any alarm s
 
 **Known limits**
 - She matches words, not meaning. "Not in shock" still raises the alarm. An unusual phrase can still be missed.
+- "BP ok", "BP normal", tachycardia and a heart rate of 100 or more are not alarms. They open the compensated shock lesson, which says systolic BP can stay preserved, with a Treat shock button.
 - A patient with hypertension can be in trouble with a systolic above 90. She will not catch that from the number alone.
 
 ## 2. New sentences (not quoted from a lesson)
@@ -36,6 +38,7 @@ A plain question such as "what is shock" is answered normally. After any alarm s
 - This could be an emergency. Assess the patient now.
 - Call your resuscitation team now. This app has no cardiac arrest guide.
 - This app is for adults only. Do not use its doses for a child. If the child is unwell, call for senior or paediatric help now.
+- No match in this app. Try other words, or look in the full guideline. If you are worried about the patient, start a rapid assessment.
 - Doses are calculated inside each pathway or medicine page, using the patient's weight.
 
 ## 3. Her lines
@@ -51,7 +54,7 @@ Rules: a line never contradicts the answer, even read alone. No jokes on shock, 
 | nsaid | No. Pity, I’d have enjoyed that. |
 | steroid | Not as a routine. Nice try. |
 | paracetamol | Go easy. The liver has enough trouble. |
-| febrile | My opening act. |
+| headache | My opening act. |
 | critical | Fever gone? That’s when I get interesting. |
 | fluid stop | I’m leaving. Go easy on the drip. |
 | fluid oral | If they can drink, let them drink. I do. |

@@ -72,6 +72,17 @@ pressure dropping
 blood pressure 82
 unable to get bp
 cannot record bp
+Bp low
+Bp unstable
+patient unstable
+haemodynamically unstable
+bp labile
+bp ok but cold
+bp normal but still cold
+nadi lemah
+pucat
+pale and sweaty
+berpeluh
 CRT4s`)
 const rapid=list(`
 vomiting blood
@@ -112,6 +123,17 @@ not arousable
 sleepy
 gcs drop
 faint
+Desat
+Restless
+Gcs drop
+fits
+not himself
+deteriorating
+patient getting worse
+worsening
+unwell
+patient sick
+makin teruk
 syncope
 RR40`)
 const calm=list(`
@@ -151,6 +173,15 @@ plt 8
 hb 9
 not improving fever
 day 6 no fever
+bp ok
+bp normal
+Bp high
+bp high 180/100
+Lact high
+Demam
+Dexa
+Liver deranged
+plt improving
 70 kg quota
 fever 40`)
 const want=`
@@ -226,6 +257,39 @@ can go home|18.0
 gallbladder thick|0.1
 pleural tap|13.0
 dizzy when stand|3.0
+Lact high|16.1
+Acidosis|16.1
+Bp high|17.2
+Hematocrit naik|5.0
+Liver deranged|14.0
+Hlh score|15.1
+Dexa|7.1
+Secondary infection|0.0
+Demam|1.0
+bp ok|8.0
+bp normal|8.0
+bp stable|8.0
+tachycardia|8.0
+hr 140|8.0
+nadi laju|8.0
+bradycardia|8.1
+ph 7.1|16.1
+bicarb 12|16.1
+on high flow|13.2
+demam balik|15.0
+sakit kepala|1.0
+cirit|1.0
+wbc low|1.0
+wbc high|9.1
+septic|9.1
+inr high|11.2
+dic|11.2
+trop raised|14.1
+bilirubin|14.0
+dxt low|14.0
+lung creps|13.0
+haematuria|11.0
+tak makan|6.0
 when will platelets recover|5.2
 bleeding gums|11.0
 menses|11.0
@@ -271,7 +335,7 @@ what is compensated shock|8.0`.replace('platelets low\n|','platelets low|').trim
   await p.click('text=Show the answer');assert.equal(await p.locator('.she').count(),1);await p.fill('#askQ','bp 70');await p.keyboard.press('Enter');await p.click('.siren >> nth=-1');assert.match(await p.innerText('h1'),/Which shock/);assert(!await p.evaluate("$('ask').open"))
  })
  await step('no match is honest; typed text is escaped; nothing is stored',async()=>{
-  await p.goto(url);await p.evaluate("cik.open()");await p.fill('#askQ','durian season');await p.keyboard.press('Enter');assert.match(await p.innerText('.found'),/No match in this app/)
+  await p.goto(url);await p.evaluate("cik.open()");await p.fill('#askQ','durian season');await p.keyboard.press('Enter');assert.match(await p.innerText('.found'),/No match in this app[\s\S]*Start rapid assessment/)
   await p.fill('#askQ','<img src=x onerror=alert(1)> & "q"');await p.keyboard.press('Enter');assert.equal(await p.locator('.askLog img').count(),0);assert.equal(await p.evaluate('localStorage.length+sessionStorage.length'),0);await p.reload();assert.equal(await p.evaluate('cik.log.length'),0)
  })
  await step('quiz: furious when right, smug when wrong, straight-faced on shock and complications',async()=>{

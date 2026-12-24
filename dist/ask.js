@@ -28,6 +28,7 @@ const cik=(()=>{
   shock:page('Treat shock',()=>journey.open('shock')),rapid:page('Start rapid assessment',()=>shell33.start(8)),warn:page('Warning signs without shock',()=>shell33.start(0)),bleed:page('Suspected bleeding',()=>shell33.start(4)),organ:page('Organ dysfunction',()=>shell33.start(5)),need:page('Further fluid?',()=>shell33.start(6)),recover:page('Recovery assessment',()=>shell33.start(7)),
   starting:page('Is leakage starting?',()=>journey.open('start')),ending:page('Is leakage ending?',()=>journey.open('end')),febrile:page('Febrile phase',()=>journey.open('febrile')),critical:page('Critical phase',()=>journey.open('critical')),
   fluid:page('Fluid maths',()=>tool(1)),hct:page('HCT change',()=>tool(2)),urine:page('Urine output',()=>tool(3)),hlh:page('HLH screen',()=>tool(4)),discharge:page('Discharge review',()=>tool(5)),icu:page('ICU measures',()=>tool(6)),blood:page('Blood products',()=>tool(7)),
+  dic:over('Overt DIC · ISTH',()=>roundsGuide.show(13)),infect:page('Possible secondary infection (bacterial)',()=>{$('ask').close();openReference('@infection')}),
   monitor:over('Monitoring schedule',()=>roundsGuide.show(0)),stop:over('Reduce or stop IV?',()=>roundsGuide.show(1)),preg:over('Pregnancy & anaesthesia',()=>roundsGuide.show(2)),others:over('Patient considerations',()=>roundsGuide.show(3)),resp:over('Respiratory support',()=>roundsGuide.show(5)),liver:over('Acute liver failure',()=>roundsGuide.show(6)),heart:over('Myocarditis',()=>roundsGuide.show(7)),congest:over('Fluid accumulation',()=>roundsGuide.show(8)),
   curve:over('Disease trajectory',()=>roundUI.open(3)),miss:over('What am I missing?',()=>roundUI.open(1)),meds:over('Medications',()=>meds.open()),cpg:over('Open the CPG',()=>showInfo('sourcesApp'))}
  const drug=name=>{const r=meds.rows.find(r=>r.name===name);return over('Open '+name+' in Meds',()=>workspace.med(r.id))}
@@ -40,14 +41,14 @@ const cik=(()=>{
   [[5,2],['platelet low','platelet','platelet high','platelet nadir'],['starting','monitor'],'Watch it. Don’t panic over it alone.'],
   [[11,2],['platelet transfuse','ffp','plasma transfuse','cryo transfuse','prophylactic transfuse'],['blood','bleed'],'Not just for a number.'],
   [[11,1],['transfuse','redcell','redcell transfuse','bleed transfuse'],['bleed','blood']],
-  [[11,0],['bleed','occult bleed','gum bleed','menses','petechiae','hb','hb low'],['bleed','blood']],
+  [[11,0],['bleed','occult bleed','gum bleed','menses','petechiae','haematuria','hb','hb low'],['bleed','blood']],
   [[16,0],['urine low','urine','catheter'],['urine','warn','shock']],
   [[16,1],['lactate','acidosis','abg','lactate high','bicarbonate'],['shock','miss']],
   [[16,2],['dialysis','aki','creatinine','potassium','sodium','renal injury'],['organ','urine']],
   [[7,1],['nsaid','nsaid give'],['=NSAIDs'],'No. Pity, I’d have enjoyed that.'],
-  [[7,1],['steroid','steroid give'],['=Dexamethasone'],'Not as a routine. Nice try.'],
+  [[7,1],['steroid','steroid give'],['=Dexamethasone','hlh'],'Not as a routine. Nice try.'],
   [[7,0],['paracetamol','fever medicine','pain medicine','fever high medicine'],['=Paracetamol'],'Go easy. The liver has enough trouble.'],
-  [[1,0],['febrile','fever','febrile phase','day early'],['febrile','starting'],'My opening act.'],
+  [[1,0],['headache','diarrhoea','leucopenia','nausea','febrile','fever','febrile phase','day early'],['febrile','starting'],'My opening act.'],
   [[1,1],['critical','fever settle','critical phase','fever low','defervescence','when leak'],['starting','critical'],'Fever gone? That’s when I get interesting.'],
   [[1,2],['fluid stop','recovery','recovery phase','reabsorption','fluid stop when'],['stop','ending','recover'],'I’m leaving. Go easy on the drip.'],
   [[6,0],['fluid oral','fluid maintenance','fluid febrile','oral','fluid','maintenance','holliday'],['febrile','fluid'],'If they can drink, let them drink. I do.'],
@@ -55,12 +56,15 @@ const cik=(()=>{
   [[2,1],['test negative','ns1','igm','igg','test when','pcr','serology','ns1 negative'],['+2'],'Test too early and I may hide.'],
   [[2,0],['test','test which','rapid test','diagnosis'],['+2'],'Which day is it? That changes everything.'],
   [[2,2],['vaccine test','vaccine ns1','vaccine igm'],['+2']],
-  [[0,0],['serotype','virus','second infection','secondary infection','immune'],['+0'],'Four kinds. Try not to collect them.'],
+  [[0,0],['serotype','virus','second infection','immune'],['+0'],'Four kinds. Try not to collect them.'],
+  [[0,0],['secondary infection','secondary infection what'],['infect']],
   [[0,1],['leak','plasma leak','leak why','leak what','effusion what','haemoconcentration why'],['starting','curve'],'Yes. That was me.'],
   [[0,2],['shock why','shock what','shock mechanism'],['shock','+0']],
-  [[8,0],['compensated','shock compensated','shock compensated what','pulsepressure'],['shock','+8']],
-  [[8,1],['decompensated','shock decompensated','shock decompensated what'],['shock','+8']],
-  [[9,1],['shock persistent','refractory','tamponade','sepsis','shock mechanism persistent'],['shock','miss']],
+  [[8,0],['normalbp','fastheart','compensated','shock compensated','shock compensated what','pulsepressure'],['shock','+8']],
+  [[8,1],['slowheart','decompensated','shock decompensated','shock decompensated what'],['shock','+8']],
+  [[9,1],['shock persistent','refractory','tamponade','shock mechanism persistent'],['shock','miss']],
+  [[9,1],['sepsis','crp','antibiotic'],['infect','shock']],
+  [[11,2],['inr','dic','fibrinogen','coagulopathy'],['dic','blood','bleed']],
   [[3,0],['warningsign','abdominal','vomit','lethargy','warningsign what','liver enlarge','postural'],['warn','starting']],
   [[3,1],['severe what','classification','severe dengue','severity'],['+3']],
   [[4,0],['admit','outpatient','send home','admit when','clinic'],['monitor','+4'],'Daily review. I’m persistent too.'],
@@ -73,17 +77,21 @@ const cik=(()=>{
   [[12,0],['noradrenaline','vasopressor','inotrope','pressor'],['shock','=Noradrenaline']],
   [[13,0],['overload','fluid overload','effusion','oedema','congestion','ascites','oxygen'],['congest','resp','stop']],
   [[13,2],['ventilation','niv','hfnc','intubate'],['resp','icu']],
-  [[14,0],['liver','ast','liver high','jaundice','liver failure'],['liver','organ']],
+  [[14,0],['sugar','bilirubin','liver','ast','liver high','jaundice','liver failure'],['liver','organ']],
   [[14,1],['heart','myocarditis','echo','troponin','ecg'],['heart','organ']],
   [[14,2],['brain','muscle','ck','encephalitis','weakness'],['organ']],
-  [[15,0],['hlh','fever return','ferritin','fever persistent','hscore'],['hlh','+15']],
+  [[15,1],['triglyceride','spleen','hscore','hlh score','hlh test','hlh calc'],['hlh','+15']],
+  [[15,0],['hlh','fever return','ferritin','fever persistent'],['hlh','+15']],
   [[17,0],['pregnant','pregnant dengue','postpartum','caesarean','epidural','spinal'],['preg']],
   [[17,1],['kidney disease','heart disease','cirrhosis','esrd'],['others']],
   [[17,2],['obese','elderly','hypertension','weight','obese weight'],['others','fluid']],
-  [[17,1],['diabetes','sugar'],['others']]]
+  [[17,1],['diabetes'],['others']]]
  // Ward words, short forms and common Malay, in the order they are replaced.
  const words=[
   [/\b(no|poor|low|less|tak|minimal|reduced|drop\w*) (urine|pee|uo|u\/o|kencing)( output)?\b|\b(urine|uo|u\/o)( output)? (is )?(poor|less|minimal|nil|reduced)\b|\b(oliguri\w*|anuri\w*)\b|\bnot passing urine\b/g,' urine low '],
+  [/\b(bp|blood pressure|sbp|systolic) (is |still |now )?(ok|okay|normal|stable|fine|good|maintain\w*|preserved|holding)\b|\b(normal|stable|good|ok) (bp|blood pressure)\b/g,' normalbp '],[/\btachy\w*\b|\bnadi laju\b|\b(hr|heart rate|pulse|pulse rate) (is )?(high|fast|up|naik|laju|rapid)\b|\b(hr|heart rate|pulse rate) ?(1[0-9]\d|2\d\d)\b/g,' fastheart '],[/\bbrady\w*\b/g,' slowheart '],
+  [/\b(ph|hco3|bicarb|be) ?-?\d[\d.]*\b|\bbase (excess|deficit)\b/g,' acidosis '],[/\bhigh flow\b/g,' hfnc '],[/\bdemam (balik|semula|datang balik)\b/g,' fever return '],[/\bthird spac\w*\b/g,' leak '],[/\b(wbc|twc|white cells?) (is )?(high|up|raised|naik)\b/g,' sepsis '],[/\b(wbc|twc|white cells?)( count)?( (is )?(low|drop\w*|turun))?\b/g,' leucopenia '],
+  [/\b(high|raised|elevated|uncontrolled|naik|tinggi) (bp|blood pressure)\b|\b(bp|blood pressure|sbp) (is |very |so )?(high|raised|elevated|up|naik|tinggi|uncontrolled)\b/g,' hypertension '],[/\b(secondary|superimposed|bacterial|super) ?(bacterial )?infections?\b|\bsuperinfection\b/g,' secondary infection '],
   [/\bfever (is )?(gone|settl\w*|subsid\w*|resolv\w*|down|stopp?ed|touching)\b|\b(no more|no) fever\b|\bafebrile\b|\bdeferv\w*\b|\btemp\w* (is )?(settl\w*|drop\w*|down|fall\w*)\b|\bdemam (hilang|kebah|turun)\b/g,' fever settle '],
   [/\bfever (again|is back|came back|comes back|back|recur\w*|return\w*)\b|\b(recurrent|second|new) fever\b/g,' fever return '],
   [/\b(second|2nd|another|repeat) (dengue|infection|time)\b|\bdengue (again|twice)\b/g,' second infection '],
@@ -91,12 +99,12 @@ const cik=(()=>{
   [/\bfresh frozen plasma\b/g,' ffp '],[/\b(day )?\bbody weight\b/g,' weight '],[/\bfollow ?up\b/g,' followup '],[/\bsend (him |her |them |patient )?home\b|\bbalik rumah\b/g,' send home '],[/\bgo(ing)? home\b/g,' discharge '],[/\bdizz\w*\b.{0,12}\bstand\w*\b|\bpostural (drop|dizz\w*)\b/g,' postural '],[/\bkidney injury\b/g,' aki '],[/\bplasma leak\w*\b/g,' leak '],
   [/\b(third|3rd) space\b/g,' leak '],[/\bheart failure\b/g,' heart disease '],[/\b(ckd|eskd|esrf|kidney failure|renal failure)\b/g,' esrd ']]
  const same={hct:'pcv haematocrit hematocrit',platelet:'plt plts platelets platlet trombosit',urine:'uo u/o pee kencing oliguria',fluid:'fluids ivf ivd drip drips iv saline hartmann hartmanns crystalloid air',low:'drop drops dropping dropped fall falls falling fell down decrease decreasing decreased turun rendah reducing',high:'rise rises rising rose up increase increasing increased naik raised tinggi elevated',
-  stop:'off taper wean tapering weaning reduce cut discontinue berhenti',transfuse:'transfusion transfusing',nsaid:'nsaids ibuprofen brufen diclofenac voltaren ponstan mefenamic naproxen celecoxib ketorolac aspirin arcoxia',steroid:'steroids dexa dexamethasone hydrocort hydrocortisone prednisolone pred methylpred',paracetamol:'pcm panadol acetaminophen paracetemol perfalgan',medicine:'medication meds med drug drugs ubat',pain:'headache myalgia sakit',
+  stop:'off taper wean tapering weaning reduce cut discontinue berhenti',transfuse:'transfusion transfusing',nsaid:'nsaids ibuprofen brufen diclofenac voltaren ponstan mefenamic naproxen celecoxib ketorolac aspirin arcoxia',steroid:'steroids dexa dexamethasone hydrocort hydrocortisone prednisolone pred methylpred',paracetamol:'pcm panadol acetaminophen paracetemol perfalgan',medicine:'medication meds med drug drugs ubat',pain:'myalgia sakit',headache:'kepala',diarrhoea:'cirit diarrhea loose',nausea:'nauseous loya',sepsis:'septic pneumonia procalcitonin pct',crp:'esr',antibiotic:'antibiotics abx',inr:'aptt',coagulopathy:'coagulopathic',triglyceride:'triglycerides tg',spleen:'splenomegaly',haematuria:'hematuria',
   bleed:'bleeding bleeds blood darah haemorrhage hemorrhage berdarah',fever:'demam temperature temp',settle:'settling',test:'tests testing kit rtk dx rdt',negative:'neg',admit:'admission ward masuk',discharge:'dc d/c',vomit:'vomiting muntah',abdominal:'abdo abdomen perut tummy',lethargy:'lethargic lemah',
-  pregnant:'pregnancy mengandung antenatal obstetric',postpartum:'postnatal delivered',caesarean:'lscs caesar cesarean',epidural:'neuraxial',obese:'obesity bmi fat gemuk',elderly:'older geriatric tua',hypertension:'htn hypertensive',diabetes:'dm diabetic dka metformin',sugar:'glucose dxt hypoglycaemia',heart:'cardiac',disease:'failure',
-  noradrenaline:'norad norepinephrine nora',vasopressor:'vasopressors',overload:'overloaded congested',effusion:'effusions pleural',oedema:'edema',oxygen:'o2 spo2',liver:'hepatic hepatitis',ast:'alt lft lfts transaminase transaminases',ck:'cpk rhabdo rhabdomyolysis myositis',brain:'neuro',weakness:'weak',hlh:'hemophagocytic haemophagocytic macrophage',
-  dialysis:'crrt rrt sled haemodialysis',aki:'renal',creatinine:'creat',potassium:'k k+ hyperkalaemia hyperkalemia',lactate:'lac',acidosis:'acidotic',monitor:'monitoring',often:'frequency frequent hourly',leak:'gallbladder leaking leakage leaks leaked',critical:'crit',recovery:'recover recovering convalescent sembuh',quota:'allowance',
-  vaccine:'vaccination vaccinated qdenga dengvaxia vaksin',ventilation:'ventilator ventilated',intubate:'intubation tube',persistent:'refractory ongoing',mechanism:'cause causes',why:'how',serotype:'serotypes denv',petechiae:'epistaxis',hb:'haemoglobin hemoglobin',sodium:'na hyponatraemia hyponatremia electrolyte electrolytes',menses:'period menstruation menorrhagia',cryo:'cryoprecipitate',classification:'classify class',refer:'referral',more:'extra further tambah',need:'needs',calc:'calculate calculator',plr:'legraise',echo:'pocus ultrasound scan',tolerance:'tolerate',responsive:'responsiveness',oral:'drink drinking minum orally'}
+  pregnant:'pregnancy mengandung antenatal obstetric',postpartum:'postnatal delivered',caesarean:'lscs caesar cesarean',epidural:'neuraxial',obese:'obesity bmi fat gemuk',elderly:'older geriatric tua',hypertension:'htn hypertensive',diabetes:'dm diabetic dka metformin',sugar:'glucose dxt hypoglycaemia hypoglycemia gula',heart:'cardiac trop troponins arrhythmia',disease:'failure',
+  noradrenaline:'norad norepinephrine nora',vasopressor:'vasopressors',overload:'overloaded congested creps crepts crackles crepitations',effusion:'effusions pleural',oedema:'edema',oxygen:'o2 spo2',liver:'hepatic hepatitis transaminitis',ast:'alt lft lfts transaminase transaminases',ck:'cpk rhabdo rhabdomyolysis myositis',brain:'neuro',weakness:'weak',hlh:'hemophagocytic haemophagocytic macrophage',
+  dialysis:'crrt rrt sled haemodialysis',aki:'renal',creatinine:'creat',potassium:'k k+ hyperkalaemia hyperkalemia',lactate:'lac lact lactic',acidosis:'acidotic',monitor:'monitoring',often:'frequency frequent hourly',leak:'gallbladder leaking leakage leaks leaked',critical:'crit',recovery:'recover recovering convalescent sembuh',quota:'allowance',
+  vaccine:'vaccination vaccinated qdenga dengvaxia vaksin',ventilation:'ventilator ventilated',intubate:'intubation tube',persistent:'refractory ongoing',mechanism:'cause causes',why:'how',serotype:'serotypes denv',petechiae:'epistaxis',hb:'haemoglobin hemoglobin',sodium:'na hyponatraemia hyponatremia electrolyte electrolytes',menses:'period menstruation menorrhagia',cryo:'cryoprecipitate',classification:'classify class',refer:'referral',more:'extra further tambah',need:'needs',calc:'calculate calculator',plr:'legraise',echo:'pocus ultrasound scan',tolerance:'tolerate',responsive:'responsiveness',oral:'drink drinking minum orally makan eat eating intake'}
  const canon={};for(const [k,list] of Object.entries(same)){canon[k]=k;for(const w of list.split(' '))if(w)canon[w]=k}
  for(const [,groups] of topics)for(const w of groups.join(' ').split(' '))canon[w]??=w
  const serious='shock hypotension hypotensive collapse collapsed clammy mottled thready bleeding haematemesis malaena unconscious unresponsive drowsy confused seizure restless breathless'.split(' ')
@@ -116,15 +124,15 @@ const cik=(()=>{
   if(has(child)&&!has(/\bbaby\b.*\b(born|delivered)\b/)||num(/\b(\d{1,2}) ?-?(?:yo\b|y\/o|y\.o|yrs?\b|years?[ -]old|tahun)/g).some(x=>x<18))return 'child'
   if(has(/\b(cardiac arrest|arrest(ed|ing)?|no pulse|pulseless|asystole|cpr|vf|pea|not breathing|stopped breathing|apnoe\w*|apne\w*)\b/))return 'arrest'
   const study=has(/^ (what is|what's|whats|define|explain|meaning of|difference between|teach me|why (does|do|is|can) (dengue|shock|plasma))\b/)&&!has(/\d|\b(patient|my|now|pt|he|she)\b/)
-  const bp='(?:s?bp|systolic|sys|(?<!(?:abdominal|abdo|pulse|airway|plateau|driving|venous|peak) )pressure|tekanan darah)',bad='(?:low|drop\\w*|fall\\w*|fell|crash\\w*|unrecord\\w*|soft|down|rendah|turun|jatuh|borderline|no reading|tak dapat|(?:can\'?t|cannot|unable to|not able to|could not|couldn\'?t) (?:get|record|measure|read|hear|feel)|not (?:recordable|picking|reading|coming|responding|improving)|keeps? going|worse\\w*|undetect\\w*)'
+  const bp='(?:s?bp|systolic|sys|(?<!(?:abdominal|abdo|pulse|airway|plateau|driving|venous|peak) )pressure|tekanan darah)',bad='(?:low|drop\\w*|fall\\w*|fell|crash\\w*|unrecord\\w*|soft|down|rendah|turun|jatuh|borderline|no reading|tak dapat|(?:can\'?t|cannot|unable to|not able to|could not|couldn\'?t) (?:get|record|measure|read|hear|feel)|not (?:recordable|picking|reading|coming|responding|improving)|keeps? going|worse\\w*|unstable|labile|swinging|not stable|tak stabil|undetect\\w*)'
   const pair=[...q.matchAll(/(\S*\s\S*\s)?\b(\d{2,3}) ?\/ ?(\d{2,3})\b/g)].some(m=>{const s=+m[2],d=+m[3];return !/hct|pcv|crit|\bplt/.test(m[1]||'')&&s>d&&d>=20&&s>=40&&s<=260&&(s<=90||s-d<=20)})
-  if(!study&&(has(/\b(shock\w*|dss|collaps\w*|hypotens\w*|clammy|mottl\w*|thready|poor(ly)? perfus\w*|hypoperfus\w*|underperfus\w*)\b/)||has(new RegExp('\\b'+bp+'\\b.{0,18}\\b'+bad+'\\b'))||has(new RegExp('\\b'+bad+' '+bp+'\\b'))||pair||
+  if(!study&&(has(/\b(shock\w*|dss|collaps\w*|hypotens\w*|clammy|mottl\w*|thready|poor(ly)? perfus\w*|hypoperfus\w*|underperfus\w*|(ha?emodynamic\w*|patient|pt|he|she|very|now) (is )?(very )?(unstable|not stable|instability|crashing|collapsing)|tak stabil)\b/)||has(new RegExp('\\b'+bp+'\\b.{0,18}\\b'+bad+'\\b'))||has(new RegExp('\\b'+bad+' '+bp+'\\b'))||pair||
    num(new RegExp('\\b'+bp+'\\D{0,10}(\\d{2,3})\\b(?! ?\\/)','g')).some(x=>x>=30&&x<=90)||num(/\bmap\D{0,8}(\d{2,3})\b/g).some(x=>x<65)||num(/\b(?:pp|pulse pressure)\D{0,8}(\d{1,3})\b/g).some(x=>x<=20)||has(/\b(narrow\w*) (pp|pulse pressure)\b|\b(pp|pulse pressure) (is )?(narrow\w*)/)||
-   has(/\btachy\w*\b.{0,12}\bcold\b|\bcold\b.{0,12}\btachy\w*\b|\b(patient|pt|he|she|very) (is )?(cold|clammy)\b/)||has(/\b(cold|cool|sejuk|pale)\b.{0,14}\b(hands?|feet|foot|limbs?|legs?|extremit\w*|peripher\w*|skin|sweat\w*|tangan|kaki)\b|\b(hands?|feet|limbs?|extremit\w*|peripher\w*|tangan|kaki)\b.{0,10}\b(cold|cool|sejuk)\b/)||
-   num(/\b(?:crt|cap(?:illary)? refill(?: time)?)\D{0,6}(\d+(?:\.\d)?)/g).some(x=>x>3)||has(/\b(crt|cap(illary)? refill( time)?) ?(>|more than|over) ?[23]/)||has(/\b(crt|cap(illary)? refill( time)?)\b.{0,8}\b(slow|delay\w*|prolong\w*|long|poor)\b|\b(slow|delay\w*|prolong\w*|poor) (crt|cap(illary)? refill)\b/)||has(/\b(weak|absent|feeble|no) (radial )?pulses?\b|\bno radial\b|\bpulses? (is |are )?(weak|absent|feeble)\b/)))return 'shock'
+   has(/\btachy\w*\b.{0,12}\bcold\b|\bcold\b.{0,12}\btachy\w*\b|\b(patient|pt|he|she|very|but|still) (is )?(cold|clammy)\b|\bbp\b.*\bcold\b/)||has(/\b(cold|cool|sejuk|pale)\b.{0,14}\b(hands?|feet|foot|limbs?|legs?|extremit\w*|peripher\w*|skin|sweat\w*|tangan|kaki)\b|\b(hands?|feet|limbs?|extremit\w*|peripher\w*|tangan|kaki)\b.{0,10}\b(cold|cool|sejuk)\b/)||
+   num(/\b(?:crt|cap(?:illary)? refill(?: time)?)\D{0,6}(\d+(?:\.\d)?)/g).some(x=>x>3)||has(/\b(crt|cap(illary)? refill( time)?) ?(>|more than|over) ?[23]/)||has(/\b(crt|cap(illary)? refill( time)?)\b.{0,8}\b(slow|delay\w*|prolong\w*|long|poor)\b|\b(slow|delay\w*|prolong\w*|poor) (crt|cap(illary)? refill)\b/)||has(/\b(pale|pallor|pucat|berpeluh|diaphor\w*|sweating|sweaty|nadi lemah|nadi tak rasa)\b/)||has(/\b(weak|absent|feeble|no) (radial )?pulses?\b|\bno radial\b|\bpulses? (is |are )?(weak|absent|feeble)\b/)))return 'shock'
   if(!study&&(has(/\b(massive\w*|major|torrential|heavy|heavily|severe|profuse\w*|uncontrolled|active\w*|a lot of|lots of|banyak) (\w+ )?(bleed\w*|blood|darah|haemorrh\w*|hemorrh\w*)\b|\b(ha?ematemesis|mal?a?ena|melena|melaena|haemoptysis|hemoptysis|coffee ground\w*|(black|tarry|bloody) stools?|(blood|darah) in (the )?(stools?|vomit\w*)|ugib|ich|intracranial\w*)\b|\b(vomit\w*|cough\w*|muntah) (up )?(fresh )?(blood|darah)\b|\bbleed\w* (out|a lot|heavily|everywhere|non ?stop)\b|\b(pr|pv|rectal|gi) bleed\w*/)||
    has(/\b(can'?t|cannot|can not|unable to|difficult\w*|hard to|struggling to|trouble) (breath\w*)\b|\b(gasping|respiratory distress|sob|breathless\w*|short(ness)? of breath|tachypn\w*|desat\w*|sesak|cyanos\w*)\b|\b(spo2|sats?|saturation|oxygen|o2) (is )?(low|drop\w*|fall\w*|down|poor)\b/)||num(/\b(?:spo2|sp02|sats?|saturation)\D{0,8}(\d{2,3})\b/g).some(x=>x>=40&&x<=94)||num(/\brr\D{0,6}(\d{2})\b/g).some(x=>x>=30)||
-   has(/\b(unconscious|unresponsive|drowsy|drowsiness|confus\w*|fitting|fitted|having fits?|seiz\w*|convuls\w*|sawan|restless\w*|agitat\w*|irritab\w*|altered|deliri\w*|sleepy|somnolen\w*|faint\w*|syncop\w*|black ?out|passed out|pengsan|obtunded|comatose|coma|not (waking|respond\w*|a?rous\w*|talking|opening)|unrous\w*|gcs (is )?(low|drop\w*|fall\w*|down)|tak sedar|encephalopath\w*)\b/)||num(/\bgcs\D{0,6}(\d{1,2})\b/g).some(x=>x>=3&&x<15)))return 'rapid'
+   has(/\b(unconscious|unresponsive|drowsy|drowsiness|confus\w*|fitting|fitted|having fits?|seiz\w*|convuls\w*|sawan|restless\w*|agitat\w*|irritab\w*|altered|deliri\w*|sleepy|somnolen\w*|faint\w*|syncop\w*|black ?out|passed out|pengsan|not (himself|herself|ok|okay)|deteriorat\w*|worsening|(getting|got|looks?|looking|gone) (worse|bad|off|sick|unwell|ill)|(patient|pt) (very |is )?(sick|unwell|ill|bad)|unwell|fits|makin teruk|teruk|obtunded|comatose|coma|not (waking|respond\w*|a?rous\w*|talking|opening)|unrous\w*|gcs (is )?(low|drop\w*|fall\w*|down)|tak sedar|encephalopath\w*)\b/)||num(/\bgcs\D{0,6}(\d{1,2})\b/g).some(x=>x>=3&&x<15)))return 'rapid'
   return ''
  }
 
@@ -180,7 +188,7 @@ const cik=(()=>{
   }
   const list=titles(raw)
   if(list.length)return {line:'',text:'Closest pages in this app:',plain:true,to:list}
-  return {line:say('I bite people. I don’t know everything.'),none:true,to:[to.cpg]}
+  return {line:say('I bite people. I don’t know everything.'),none:true,to:[to.rapid,to.cpg]}
  }
  dengueLessons.forEach((t,i)=>{evidence['lesson'+i]=['Printed pp. '+t.pp,'Quoted from the lesson “'+t.title+'”, a teaching summary of the CPG.']})
  const button=(l,cls='')=>'<button type="button" class="'+cls+'" onclick="cik.go('+(links.push(l)-1)+')">'+l[0]+'</button>'
@@ -193,7 +201,7 @@ const cik=(()=>{
   const me='<p class="me">'+textSafe(r.q)+'</p>'
   if(r.kind)return me+'<section class="alarm">'+alarm[r.kind](r)+'</section>'+(r.kind==='shock'||r.kind==='rapid'?'<p class="notThis">Not an emergency? <button type="button" onclick="cik.anyway('+n+')">Show the answer</button></p>':'')
   return me+(r.line?'<div class="she">'+bug()+'<p>'+r.line+'</p></div>':'')+
-   (r.none?'<section class="found"><p><b>No match in this app.</b> Try other words, or look in the full guideline.</p>'+r.to.map(l=>button(l)).join('')+'</section>':
+   (r.none?'<section class="found"><p><b>No match in this app.</b> Try other words, or look in the full guideline. If you are worried about the patient, start a rapid assessment.</p>'+r.to.map(l=>button(l)).join('')+'</section>':
     r.text?'<section class="found">'+(r.head?'<h3>'+r.head+'</h3>':'')+'<p>'+r.text+'</p>'+(r.lesson!=null?badge('lesson'+r.lesson):'')+(r.to||[]).map(l=>button(l)).join('')+(r.also?.length?'<p class="also">Also: '+r.also.map(([i,j])=>'<button type="button" onclick="cik.also('+i+','+j+')">'+dengueLessons[i].sections[j][0]+'</button>').join('')+'</p>':'')+'</section>':'')
  }
  const hints=['plt drop','no urine','can give NSAID?','when to stop drip','HCT falling']
