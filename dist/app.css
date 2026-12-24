@@ -87,7 +87,7 @@ body:has(#appFoot:not([hidden])){padding-bottom:var(--foot)}
 #welcome{display:flex;flex-direction:column;gap:12px;min-height:calc(100dvh - var(--bar) - var(--foot) - env(safe-area-inset-top) - 36px)}
 .home-lead p{color:var(--soft);margin-top:2px}
 .home-go{margin-top:12px}.home-go .primary33{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;font-size:17px;font-weight:700;border-radius:18px;margin-bottom:5px}.home-go svg{width:20px;height:20px;flex:none}
-.home-session-actions,.home-more{display:flex;justify-content:space-between;gap:8px 20px}.home-session-actions button,.home-more button{border:0;background:none;color:var(--crimson);padding:8px 2px;min-height:44px;text-align:left;font-size:16px}
+.home-session-actions,.home-more{display:flex;justify-content:space-between;gap:8px 20px}.home-session-actions button,.home-more button{border:0;background:none;color:var(--crimson);padding:8px 0;min-height:44px;text-align:left;font-size:16px}@media(max-width:679px){.home-more{gap:8px}.home-more button{font-size:15px;letter-spacing:-.01em}}
 .home-foot{color:var(--soft);font-size:13.5px;line-height:1.4}
 
 /* The path: a vessel with its leak, beside the stops it passes */

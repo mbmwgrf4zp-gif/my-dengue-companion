@@ -10,7 +10,7 @@ const journey=(()=>{
   jBetween:['App suggestion','The CPG does not define a period between phases. Using the closer schedule early is a cautious reading of Table 10.','ICU']
  })
  const names={febrile:'Febrile',start:'Between febrile and critical',critical:'Critical',end:'Between critical and recovery',recovery:'Recovery'}
- const heads={febrile:'Febrile phase',start:'Is leakage starting?',critical:'Critical phase',end:'Is leakage ending?',recovery:'Recovery phase',shock:'Which shock?',other:'Other problems'}
+ const heads={febrile:'Febrile phase',start:'Is leakage starting?',critical:'Critical phase',end:'Is leakage ending?',recovery:'Recovery phase',shock:'Which shock?',other:'Bleeding or other problems'}
  const spans={febrile:[-.1,.26],start:[.13,.45],critical:[.29,.71],end:[.55,.87],recovery:[.74,1.1]}
  const signs={
   start:[['temp','Rapid drop in temperature','Low-grade fever can persist early in leakage.'],['hct','HCT up 20% or more','Compared with baseline.'],['plt','Platelets below 100 × 10⁹/L','Earliest and most useful indicator.'],['us','Fluid on ultrasound','Around the gallbladder, ascites or pleural effusion. A thickened gallbladder wall also counts.']],

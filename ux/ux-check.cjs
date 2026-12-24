@@ -128,7 +128,7 @@ const screens={
  })
  await step('home: everything that left it is still at most two taps away',async()=>{
   const p=await open({viewport:{width:390,height:844},hasTouch:true}),at=()=>p.evaluate("(answers.start?.[0]??'')+'|'+current")
-  const routes=[[1,'.shockNow','.jKey >> nth=0'],[2,'.shockNow','.jKey >> nth=1'],[3,'.shockNow','.jKey >> nth=2'],[0,'.stop.critical','.jKey >> nth=3'],[4,'text=Other problems','.jKey >> nth=0'],[5,'text=Other problems','.jKey >> nth=1'],[6,'text=Other problems','.jKey >> nth=2'],[7,'.stop.recovery','.jNext'],[8,'text=Not sure? Guide me']]
+  const routes=[[1,'.shockNow','.jKey >> nth=0'],[2,'.shockNow','.jKey >> nth=1'],[3,'.shockNow','.jKey >> nth=2'],[0,'.stop.critical','.jKey >> nth=3'],[4,'text=Bleeding or other problems','.jKey >> nth=0'],[5,'text=Bleeding or other problems','.jKey >> nth=1'],[6,'text=Bleeding or other problems','.jKey >> nth=2'],[7,'.stop.recovery','.jNext'],[8,'text=Not sure? Guide me']]
   for(const [i,...taps] of routes){await p.evaluate('restart();shell33.home()');for(const t of taps)await p.click(t);assert.equal((await at()).split('|')[0],String(i),taps.join(' then '))}
   await p.evaluate('restart();shell33.home()');const names=['Fluid maths','HCT change','Urine output','Blood products','HLH screen','ICU measures','Consultant round','What am I missing?','Guided assessment','ICU assessment','Disease trajectory']
   for(const n of names){await p.reload();await p.click('#appFoot >> text=Tools');await p.locator('#matches .choice',{hasText:n}).first().click();assert(await p.evaluate("shell33.view()==='tool'||!!document.querySelector('dialog[open]:not(#library)')||!!$('library').querySelector('.rg')||!!$('walk').open"),n)}
