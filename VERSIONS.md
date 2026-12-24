@@ -12,5 +12,6 @@ Shown in the app: 0.x while it is a clinical preview. 1.0 is reserved for the fi
 - 0.10.2: Cik Aedes reads numbers, units and danger signs before anything else. New patient ends her memory.
 - 0.11: Learn by doing. 23 fictional patients, quick rounds, a CPG map, and lesson progress saved on the device.
 - 0.11.1: asks "Same patient?" and offers the last weight and height for 24 hours.
-- Next small fixes are 0.11.2, 0.11.3 and so on. A larger change is 0.12.
+- 0.12: coloured Tools and Meds cards with pictures, and Cik Aedes at every calculator. Published together with 0.11.1.
+- Next small fixes are 0.12.1, 0.12.2 and so on. A larger change is 0.13.
 - Older files and commits keep their build numbers, v4 to v15, so the history still matches.

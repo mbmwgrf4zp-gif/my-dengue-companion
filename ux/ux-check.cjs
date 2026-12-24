@@ -90,7 +90,7 @@ const screens={
   const p=await open();await p.click('#casePane >> text=Set weight');await p.fill('#gate [data-weight44=kg]','95');await p.fill('#gate [data-weight44=height]','165');await p.click('#gate [data-sex="2"]')
   await p.click('#gate .go')
   const t=await p.innerText('#casePane'),want=await p.evaluate("v.fb+' '+fmt(v.dose,2)");assert(t.includes(want)&&t.includes('95 kg'),t)
-  assert.equal(await p.evaluate('localStorage.length+sessionStorage.length'),0);await p.reload();assert.match(await p.innerText('#casePane'),/Not entered/)
+  assert.equal(await p.evaluate("[...Object.keys(localStorage).filter(k=>k!=='dengue-patient'),...Object.keys(sessionStorage)].join()"),'');assert.doesNotMatch(await p.evaluate("localStorage.getItem('dengue-patient')||''"),/sbp|dbp|hct|hr"|plt/);await p.reload();assert.match(await p.innerText('#casePane'),/Not entered/)
   await p.context().close();return want+' kg'
  })
  await step('HCT conflict hides treatment and links back to the warning',async()=>{

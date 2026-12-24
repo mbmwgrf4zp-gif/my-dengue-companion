@@ -167,9 +167,9 @@ const workspace=(()=>{
  // Search results arrive as one long list; add headings that match what each entry opens.
  // Tools: only what turns a number into an answer, or a short bedside check. Name, plain-words hint, action.
  const toolbox=[
-  ['Most used',[['Fluid volume','mL/kg to mL/h','tool(1)'],['HCT change','Rise or fall','tool(2)'],['Urine output','mL/kg/h','tool(3)'],['Blood products','Cells, plasma, platelets','tool(7)']]],
+  ['Most used',[['Fluid volume','mL/kg to mL/h','tool(1)'],['HCT change','Rise or fall','tool(2)'],['Urine output','mL/kg/h','tool(3)'],['Blood products','Cells, plasma','tool(7)']]],
   ['ICU scores',[['ROX','Is HFNC failing?','roundsGuide.show(9)'],['HACOR','Is NIV failing?','roundsGuide.show(10)'],['AKI stage','KDIGO','roundsGuide.show(11)'],['Abdominal pressure','IAP and perfusion','roundsGuide.show(12)'],['DIC score','Overt DIC, ISTH','roundsGuide.show(13)'],['HLH screen','HScore','tool(4)']]],
-  ['Checks',[['Pulse pressure','And illness day','tool(0)'],['Reduce or stop IV?','Leakage and overload','roundsGuide.show(1)'],['Fluid accumulation','Total in against out','roundsGuide.show(8)'],['ICU measures','Gas, ventilator, echo','tool(6)'],['Discharge','Ready to go home?','tool(5)']]]]
+  ['Checks',[['Pulse pressure','And illness day','tool(0)'],['Reduce or stop IV?','Leak, overload','roundsGuide.show(1)'],['Fluid accumulation','In against out','roundsGuide.show(8)'],['ICU measures','Gas, vent, echo','tool(6)'],['Discharge','Ready to go?','tool(5)']]]]
  // Everything that is read rather than calculated. Shown on "Bleeding or other problems".
  const ref=(...ks)=>ks.map(k=>[refs[k][0],"openReference('@"+k+"')"])
  const rounds=(...xs)=>xs.map(([t,i])=>[t,'roundsGuide.show('+i+')'])

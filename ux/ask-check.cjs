@@ -364,10 +364,12 @@ what is compensated shock|8.0`.replace('platelets low\n|','platelets low|').trim
   await p.goto(url);await p.evaluate("learnV3.open();learnV3.topic(6);learnV3.answer(dengueLessons[6].correct)");assert(await p.isVisible('.learnFeedback .cross'));await p.evaluate("learnV3.answer((dengueLessons[6].correct+1)%3)");assert(await p.isVisible('.learnFeedback .smug'))
   await p.evaluate("learnV3.topic(8);learnV3.answer(0)");assert.equal(await p.locator('.learnFeedback .bug').count(),0);await p.evaluate("learnV3.topic(5);learnV3.answer(0)");assert.equal(await p.locator('.learnFeedback .bug').count(),0,'bleeding case');await p.evaluate("learnV3.topic(15);learnV3.answer(0)");assert.equal(await p.locator('.learnFeedback .bug').count(),0)
  })
- await step('Tools keeps its full list, and she is on Home once, and never on journey, shock, dose or medicines',async()=>{
+ await step('Tools keeps its full list, and she is on Home once, and never on journey, shock, dose or a medicine without a calculator',async()=>{
   await p.goto(url);await p.evaluate('libraryOpen()');assert.equal(await p.locator('#matches .choice:visible').count(),15);assert(!await p.isVisible('#look'));assert.equal(await p.locator('#library .askEntry').count(),0);await p.evaluate('closeLibrary();cik.open()');assert(await p.isVisible('.caught'));await p.click('.askHead >> text=All tools');assert(await p.isVisible('#matches'))
   await p.goto(url);assert.equal(await p.locator('#welcome .bug:visible').count(),1);await p.click('.askHome');await p.waitForTimeout(400);assert(await p.isVisible('.caught'));await p.click('.stepBy');assert.equal(await p.evaluate("answers.start[0]+current"),'8rapid')
-  for(const js of ["journey.set('critical')","journey.open('shock')","shell33.start(2);answer(0)",'meds.open()']){await p.goto(url);await p.evaluate(js);assert.equal(await p.locator(js==='meds.open()'?'#medPanel .bug':'.bug:visible').count(),0,js)}
+  for(const js of ["journey.set('critical')","journey.open('shock')","shell33.start(2);answer(0)",'meds.open()']){await p.goto(url);await p.evaluate(js);await p.waitForTimeout(600);assert.equal(await p.locator(js==='meds.open()'?'#medPanel .bug':'.bug:visible').count(),js==='meds.open()'?1:0,js)}
+  // Owner's decision, 24 Dec 2026: one Ask strip on the Meds list, and beside the medicine calculators only.
+  await p.goto(url);assert.equal(await p.evaluate("(async()=>{let n=0;for(let i=0;i<46;i++){meds.open();meds.card(i);await new Promise(r=>setTimeout(r,20));mate.sync();if(!$('mdOutput'))n+=document.querySelectorAll('#medPanel .bug').length}return n})()"),0)
  })
  await step('no script errors',async()=>assert.deepEqual(err,[]))
  await b.close();console.log(bad?bad+' check(s) failed':'All finder checks passed');process.exitCode=bad?1:0

@@ -648,3 +648,22 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 #gate .held{margin-top:14px;cursor:default}.held b{position:absolute;left:0;right:0;top:35%;text-align:center;font:700 58px/1.1 var(--show);letter-spacing:-.03em;color:#fff;text-shadow:0 1px 6px #0b101c}.held b small{font-size:20px;letter-spacing:0}
 .heldFacts{text-align:center;font-size:17px;line-height:1.5;margin:14px 0 0}.heldFacts strong{font:600 24px/1.4 var(--show)}
 .gateEnd.two{grid-template-columns:1fr 1fr}.gateEnd .newOne{background:var(--rose);color:var(--ink);box-shadow:0 5px 0 var(--under);margin-bottom:5px}.gateEnd.two .shockNow{grid-column:1/-1;margin-top:4px}
+
+/* ---- Coloured tool and medicine cards, and Cik Aedes at the calculators ---- */
+:root{--tint1:#0f5f6b;--tint2:#54448a;--tint3:#33597f;--tint4:#4a5468}
+:is(#matches,#mdList .medPair) :is(.tint1,.tint2,.tint3,.tint4){display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;text-align:left;color:#fff;border:0;padding:7px 10px!important;min-height:56px;font-size:15px;font-weight:650;line-height:1.2}
+#matches .tint1,#mdList .tint1{background:var(--tint1)!important;box-shadow:0 4px 0 #083a42}#matches .tint2,#mdList .tint2{background:var(--tint2)!important;box-shadow:0 4px 0 #332957}#matches .tint3,#mdList .tint3{background:var(--tint3)!important;box-shadow:0 4px 0 #1d3650}#mdList .tint4{background:var(--tint4)!important;box-shadow:0 4px 0 #2b3242}
+:is(#matches,#mdList) [class*=tint] span{min-width:0}#matches [class*=tint] small{color:#e6eefb!important}
+.ico{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#mdList .medPair h3{grid-column:1/-1;margin:8px 0 0}
+.askStrip{grid-column:1/-1;display:flex;align-items:center;gap:12px;width:100%;margin:8px 0 0;padding:5px 14px;min-height:58px;border:0;border-radius:18px;background:#eef1f6;color:#18202e;text-align:left;box-shadow:0 4px 0 #aab5c6}.askStrip .bug{width:46px;flex:none}.askStrip b,.askStrip small{display:block;color:#18202e}.askStrip small{font-weight:400;font-size:14px;color:#46536a}.askStrip:hover{background:#fff}
+body.tooled main,body.tooled #library>.rg{border-top:5px solid var(--tool);transition:border-color .2s}
+.perch{display:flex;align-items:flex-end;gap:8px;margin:14px 0;min-height:66px;cursor:pointer;-webkit-tap-highlight-color:transparent}.perch.right{flex-direction:row-reverse}
+.mateBug{width:66px;flex:none;position:relative;z-index:40}.mateBug .bug{display:block;width:100%;filter:drop-shadow(1.5px 0 0 #eef1f6) drop-shadow(-1.5px 0 0 #eef1f6) drop-shadow(0 1.5px 0 #eef1f6) drop-shadow(0 -1.5px 0 #eef1f6)}.mateBug.up .wing{animation:buzz .09s linear infinite alternate}@keyframes buzz{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
+.perch p{margin:0;background:#eef1f6;color:#18202e;border-radius:18px 18px 18px 4px;padding:10px 14px;font-size:15.500px;line-height:1.4;max-width:min(30em,calc(100% - 76px));overflow-wrap:anywhere}.perch.right p{border-radius:18px 18px 4px 18px}.perch b{font-weight:700}.perch.plain p{background:var(--sheet);color:var(--ink);border:1px solid var(--field)}
+@media(max-width:359px){:is(#matches,#mdList .medPair) :is(.tint1,.tint2,.tint3,.tint4){gap:6px!important;padding:6px 7px!important;font-size:14px}.ico{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){.mateBug.up .wing{animation:none}}
+@media print{.perch,.askStrip{display:none}}
+#matches .askStrip{grid-column:auto;margin:0;gap:7px;padding:3px 8px;min-height:56px;border-radius:14px}#matches .askStrip .bug{width:40px}#matches .askStrip b{font-size:14.500px;line-height:1.2}#matches .askStrip small{font-size:13px}
+#matches [class*=tint] small{font-size:13px;line-height:1.15;letter-spacing:-.015em}#matches .ico{width:22px;height:22px}#matches [class*=tint]{gap:8px!important;padding:5px 8px!important;letter-spacing:-.01em}
+@media(max-width:389px){#matches .ico{width:19px;height:19px}#matches [class*=tint]{gap:6px!important;padding:3px 6px!important;min-height:52px}#matches .askStrip{min-height:52px;padding:2px 6px}#matches .askStrip .bug{width:36px}}
