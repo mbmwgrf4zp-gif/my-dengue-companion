@@ -342,9 +342,10 @@ what is compensated shock|8.0`.replace('platelets low\n|','platelets low|').trim
   await p.goto(url);await p.evaluate("learnV3.open();learnV3.topic(6);learnV3.answer(dengueLessons[6].correct)");assert(await p.isVisible('.learnFeedback .cross'));await p.evaluate("learnV3.answer((dengueLessons[6].correct+1)%3)");assert(await p.isVisible('.learnFeedback .smug'))
   await p.evaluate("learnV3.topic(8);learnV3.answer(0)");assert.equal(await p.locator('.learnFeedback .bug').count(),0);await p.evaluate("learnV3.topic(5);learnV3.answer(0)");assert.equal(await p.locator('.learnFeedback .bug').count(),0,'bleeding case');await p.evaluate("learnV3.topic(15);learnV3.answer(0)");assert.equal(await p.locator('.learnFeedback .bug').count(),0)
  })
- await step('Tools keeps its full list, and she never appears on Home, journey, shock, dose or medicines',async()=>{
+ await step('Tools keeps its full list, and she is on Home once, and never on journey, shock, dose or medicines',async()=>{
   await p.goto(url);await p.evaluate('libraryOpen()');assert((await p.locator('#matches .choice:visible').count())>30);assert(!await p.isVisible('#look'));await p.click('.askEntry');assert(await p.isVisible('.caught'));await p.click('.askHead >> text=All tools');assert(await p.isVisible('#matches'))
-  for(const js of ['0',"journey.set('critical')","journey.open('shock')","shell33.start(2);answer(0)",'meds.open()']){await p.goto(url);await p.evaluate(js);assert.equal(await p.locator('.bug:visible').count(),0,js)}
+  await p.goto(url);assert.equal(await p.locator('#welcome .bug:visible').count(),1);await p.click('.askHome');await p.waitForTimeout(400);assert(await p.isVisible('.caught'));await p.click('.stepBy');assert.equal(await p.evaluate("answers.start[0]+current"),'8rapid')
+  for(const js of ["journey.set('critical')","journey.open('shock')","shell33.start(2);answer(0)",'meds.open()']){await p.goto(url);await p.evaluate(js);assert.equal(await p.locator(js==='meds.open()'?'#medPanel .bug':'.bug:visible').count(),0,js)}
  })
  await step('no script errors',async()=>assert.deepEqual(err,[]))
  await b.close();console.log(bad?bad+' check(s) failed':'All finder checks passed');process.exitCode=bad?1:0

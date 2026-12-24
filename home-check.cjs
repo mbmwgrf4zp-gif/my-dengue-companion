@@ -8,7 +8,9 @@ vm.createContext(ctx);vm.runInContext(src,ctx);
 function home(current,path){ctx.current=current;ctx.path=path;vm.runInContext('shell33.home()',ctx);return els.companion.innerHTML}
 let h=home('start',[]);
 // v9: Home is one question on one screen. The owner approved moving the eight pathways behind the path, Treat shock and Other problems.
-assert(h.includes('onclick="shell33.start(8)"')&&h.includes('Not sure? Guide me')&&h.includes("journey.open('other')"));
+assert(h.includes("journey.open('other')")&&src.includes('cik.home()'));
+// v11: Not sure? opens Cik Aedes, whose page carries the step-by-step guide.
+assert(fs.readFileSync('dist/ask.js','utf8').includes("page('Guide me step by step instead',()=>shell33.start(8))"));
 const trip=fs.readFileSync('dist/journey.js','utf8');
 for(let i=0;i<7;i++) assert(trip.includes('key('+i+',')||i===7,'pathway '+i);
 assert(trip.includes('shell33.start(7)')&&trip.includes("journey.open('shock')"));

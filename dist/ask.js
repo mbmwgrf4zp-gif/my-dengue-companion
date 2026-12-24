@@ -210,7 +210,7 @@ const cik=(()=>{
   const d=$('ask'),last=log.at(-1)
   d.classList.toggle('urgent',!!last?.kind);d.classList.toggle('buzz',buzz&&!log.length)
   d.innerHTML='<div class="askHead"><button type="button" onclick="cik.close()">‹ Back</button><h2>Ask Cik Aedes</h2><button type="button" onclick="cik.all()">All tools</button></div>'+
-   '<div class="askLog" role="log" aria-live="polite">'+(log.length?log.map(draw).join(''):'<div class="caught">'+bug('caught','Cik Aedes, a mosquito trapped under a glass')+'<h3>Fine. You caught me.</h3><p>I started this mess, so I know where everything is. Ask.</p><div class="hints">'+hints.map(h=>'<button type="button" onclick="cik.put(this.textContent)">'+h+'</button>').join('')+'</div></div>')+'</div>'+
+   '<div class="askLog" role="log" aria-live="polite">'+(log.length?log.map(draw).join(''):'<div class="caught">'+bug('caught','Cik Aedes, a mosquito trapped under a glass')+'<h3>Fine. You caught me.</h3><p>I started this mess, so I know where everything is. Ask.</p><div class="hints">'+hints.map(h=>'<button type="button" onclick="cik.put(this.textContent)">'+h+'</button>').join('')+'</div>'+button(page('Guide me step by step instead',()=>shell33.start(8)),'stepBy')+'</div>')+'</div>'+
    '<form class="askBar" onsubmit="event.preventDefault();cik.put(this.q.value)"><p>Finds pages in this app. Not AI. Works offline, and nothing you type leaves this device.</p><label><span>Your question</span><input name="q" id="askQ" type="text" maxlength="160" autocomplete="off" autocapitalize="off" enterkeyhint="search" placeholder="Ask in ward language"></label><button class="primary">Ask</button></form>'
   if(focus){
    const asked=[...d.querySelectorAll('.me')].at(-1);asked?.scrollIntoView({block:'start'})
@@ -231,5 +231,8 @@ const cik=(()=>{
  const grave=t=>/shock|complication/i.test(t.group)||/shock|bleed|haemorrh|perfusion|hypotens|cool extrem|collaps|pregnan/i.test(t.q+t.options[t.correct])
  const quiz=(ok,t)=>grave(t)?'':'<div class="she '+(ok?'cross':'smug')+'">'+bug(ok?'furious':'smug')+(turns<8?'<p>'+cheer[ok?'right':'wrong'][(turns++>>1)%4]+'</p>':'')+'</div>'
  const entry=(cls='')=>'<button type="button" class="askEntry '+cls+'" onclick="cik.open()">'+bug()+'<span><b>Ask Cik Aedes</b><small>Type it the way you’d say it on the ward</small></span></button>'
- return {open,close,all,put,go,also,anyway,bug,quiz,grave,entry,urgent,find,reply,topics,log,cheer,chat,near}
+ // Home: still until tapped, then her wings buzz and the page opens.
+ const home=()=>'<button type="button" class="askHome" onclick="cik.poke(this)">'+bug()+'<span>Not sure?<br>Ask Cik Aedes</span></button>'
+ function poke(b){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return open();b.classList.add('buzz');setTimeout(()=>{b.classList.remove('buzz');open()},260)}
+ return {open,home,poke,close,all,put,go,also,anyway,bug,quiz,grave,entry,urgent,find,reply,topics,log,cheer,chat,near}
 })()

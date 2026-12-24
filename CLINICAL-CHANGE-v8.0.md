@@ -78,4 +78,4 @@ She appears only in these quizzes: The three phases of dengue; Tests and diagnos
 
 ## 4. Where she appears
 
-Ask, Learn and Tools (the desktop side menu has a text link only). Never on Home, the journey, shock, dose or medicine pages.
+Ask, Learn, Tools and, from v11, Home (the desktop side menu has a text link only). Never on the journey, shock, dose or medicine pages.

@@ -126,9 +126,16 @@ const screens={
   }
   return sizes.join('; ')
  })
+ await step('home: vessel lines up with its stops; nothing overlaps; title stays on one line with a weight set',async()=>{
+  for(const [w,h] of [[390,844],[360,740],[1366,768]])for(const js of ["shell33.home()","shell33.start(2);answer(0);shell33.home()"]){
+   const p=await open({viewport:{width:w,height:h},hasTouch:w<1024});await p.evaluate("Object.assign(v,{kg:'60',height:'160',fb:'Actual',dose:60});"+js);await p.waitForTimeout(60)
+   const r=await p.evaluate(()=>{const b=s=>document.querySelector(s).getBoundingClientRect(),o=[],a=b('.vessel'),c=b('.stops');if(Math.abs(a.top-c.top)>1||Math.abs(a.bottom-c.bottom)>1)o.push('vessel '+a.top+'-'+a.bottom+' stops '+c.top+'-'+c.bottom);if(a.bottom>b('.shockNow').top)o.push('vessel under the bar');if(b('.shockNow').bottom+5>b('.home-more').top)o.push('bar touches buttons');const t=document.querySelector('#top33 strong');if(innerWidth>=390&&innerWidth<1024&&t.getClientRects().length&&t.offsetHeight>30)o.push('title wraps '+t.offsetHeight);if(b('.askHome').height>70)o.push('ask wraps');return o})
+   assert.deepEqual(r,[],w+' '+js);await p.context().close()
+  }
+ })
  await step('home: everything that left it is still at most two taps away',async()=>{
   const p=await open({viewport:{width:390,height:844},hasTouch:true}),at=()=>p.evaluate("(answers.start?.[0]??'')+'|'+current")
-  const routes=[[1,'#companion .shockNow','.jKey >> nth=0'],[2,'#companion .shockNow','.jKey >> nth=1'],[3,'#companion .shockNow','.jKey >> nth=2'],[0,'.stop.critical','.jKey >> nth=3'],[4,'text=Bleeding or other problems','.jKey >> nth=0'],[5,'text=Bleeding or other problems','.jKey >> nth=1'],[6,'text=Bleeding or other problems','.jKey >> nth=2'],[7,'.stop.recovery','.jNext'],[8,'text=Not sure? Guide me']]
+  const routes=[[1,'#companion .shockNow','.jKey >> nth=0'],[2,'#companion .shockNow','.jKey >> nth=1'],[3,'#companion .shockNow','.jKey >> nth=2'],[0,'.stop.critical','.jKey >> nth=3'],[4,'text=Bleeding or other problems','.jKey >> nth=0'],[5,'text=Bleeding or other problems','.jKey >> nth=1'],[6,'text=Bleeding or other problems','.jKey >> nth=2'],[7,'.stop.recovery','.jNext'],[8,'.askHome','.stepBy']]
   for(const [i,...taps] of routes){await p.evaluate('restart();shell33.home()');for(const t of taps)await p.click(t);assert.equal((await at()).split('|')[0],String(i),taps.join(' then '))}
   await p.evaluate('restart();shell33.home()');const names=['Fluid maths','HCT change','Urine output','Blood products','HLH screen','ICU measures','Consultant round','What am I missing?','Guided assessment','ICU assessment','Disease trajectory']
   for(const n of names){await p.reload();await p.click('#appFoot >> text=Tools');await p.locator('#matches .choice',{hasText:n}).first().click();assert(await p.evaluate("shell33.view()==='tool'||!!document.querySelector('dialog[open]:not(#library)')||!!$('library').querySelector('.rg')||!!$('walk').open"),n)}

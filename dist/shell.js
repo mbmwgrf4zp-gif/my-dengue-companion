@@ -38,8 +38,8 @@ function home(){
   '<div class="home-session-actions">'+(finished?link('Previous result'+(sky.resultTime()?' · '+textSafe(sky.resultTime()):''),'shell33.resume()'):'')+link('Start new assessment','shell33.start(8)')+'</div></div>'
  $('companion').innerHTML='<section id="welcome"'+(hasSession?' class="again"':'')+'><div class="home-lead"><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'Where is this patient?')+'</h1>'+resume+'</div>'+
  (typeof journey!=='undefined'?journey.home():'')+
- '<div class="home-more">'+link('Bleeding or other problems',"journey.open('other')")+(hasSession?'':link('Not sure? Guide me','shell33.start(8)'))+'</div>'+previousReadings()+
- '<p class="home-foot">Adult ICU clinical preview, v10.0. Check results against the Malaysian CPG before use.</p></section>'
+ '<div class="home-more">'+link('Bleeding or other problems',"journey.open('other')")+(typeof cik!=='undefined'?cik.home():'')+'</div>'+previousReadings()+
+ '<p class="home-foot">Adult ICU clinical preview, v11.0. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0)
  if(typeof journey!=='undefined')journey.run()
  $('welcome').querySelector('h1').focus({preventScroll:true})
