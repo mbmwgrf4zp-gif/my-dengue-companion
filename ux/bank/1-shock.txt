@@ -1,0 +1,180 @@
+## Shock and fluid resuscitation
+= Possible compensated shock | E | shock,comp,rapid
+BP 118/92, cool to elbows, HR 124
+systolic 110 but PP only 18
+looks ok but CRT 4 sec, tangan sejuk
+BP 100/80 HR 115 tak kencing sejak pagi
+day 5, afebrile since morning, now cold feet and HR 130
+bp maintain 112/90 tapi nadi laju 128
+pulse pressure dah sempit 20, bp still 104
+patient sitting up talking, PP 15
+peripheries cool, pulse weak, SBP 108
+CRT 5s HR 118 BP 120/95
+kaki sejuk nadi laju bp ok
+PP narrowing 40 → 30 → 22, HR going up
+Bp 106/88 crt >3 in yellow zone
+warm trunk cold hands sbp 115
+mottled knees with BP 125/80
+= Decompensated shock | E | shock,decomp,rapid
+BP 74/40 barely rousable
+sbp 78 crt 6
+bp 60 palpable
+82/50 clammy
+hypotensive 85/55 HR 140
+BP tak dapat, nadi tak rasa
+systolic dropped from 120 to 80 in an hour
+MAP 48
+bradycardic 48 and hypotensive
+patient collapsed in toilet BP 70 systolic
+bp 88/70 thready pulse
+tekanan darah 75/50 pesakit lemah
+= Shock persisting after treatment | E | persist
+SBP 82 after 40 ml/kg crystalloid
+still hypotensive after 3 boluses
+MAP 55 on norad 0.4 mcg
+bp 85/60 lepas 2 pint
+2 boluses given, colloid given, still cold and clammy
+persistent shock despite albumin
+refractory shock what else
+norad dah naik 0.5, map still 58
+bp not picking up after 2nd bolus, HR 140
+remains in shock after fluid resuscitation
+bp 88 post colloid
+shock tak resolve lepas cairan
+on 2 inotropes, MAP 52
+despite adequate fluids BP 80/60 CRT 5
+= Shock that comes back | E | persist
+shock recurred 6 hours after stabilising
+back in shock after stepping down fluids
+BP was fine post bolus, now dropping again 84/60
+second episode of shock today
+shock lagi sekali malam ni
+recurrent hypotension after resuscitation
+= Shock with fluid overload | E | persist,congest,rapid,shock
+BP 85/60 and bilateral crackles
+shock with pulmonary oedema
+hypotensive but lungs wet, 5L positive
+SBP 80, spo2 88, creps up to midzones
+bp low with massive pleural effusion after 6 litres
+cold peripheries, frothy sputum
+overloaded but still in shock
+BP 78 tapi dah overload macam mana
+= Shock with a particular mechanism | E | persist,shock,rapid,bleed
+shock with new AF 160
+hypotensive with pericardial effusion on echo
+tamponade in dengue BP 80
+hypotension, warm peripheries, WCC 25
+BP 75, distended abdomen, HCT 32
+bp 80/50 and melena
+shock with HCT 55
+shock but HCT only 38
+hypotensive with EF 25%
+= General deterioration | E | rapid,shock
+patient not looking good, restless
+suddenly worse after fever settled
+nurse worried, patient lethargic and cool
+patient tak larat, makin lemah, sejuk
+deteriorating overnight
+patient collapsed
+= Bolus given, little or no response | U | shock,persist,need
+first bolus done, CRT still 3
+no improvement after one hour of fluid
+lepas 1 bolus HR masih 125
+partial response to first bolus
+transient responder to fluid
+HR 130 → 126 after bolus, worth another?
+= Question about the next bolus | U | shock,persist,need
+can I give another bolus
+third bolus or start norad
+nak repeat bolus ke tak
+how many boluses before calling ICU
+when to give second bolus
+ulang bolus bila
+bolus kedua colloid or crystalloid
+= Improving, step down | U | shock,comp,decomp,stop,ending
+shock improved after bolus, next rate?
+BP up to 110/70 after 1 bolus, what now
+bila boleh turunkan drip lepas shock
+how to wean fluid after resuscitation
+perfusion better, CRT 2, reduce fluids?
+= First fluid for shock | U | shock,comp,decomp
+initial bolus for decompensated shock
+how fast to run first bolus in DSS
+fluid resus dengue shock berapa
+starting fluid for compensated shock
+first hour fluid in shock
+= Colloid or albumin | U | shock,persist
+albumin 5% when
+gelafundin boleh ke
+albumin 20% for refractory shock
+switch back to crystalloid after colloid?
+voluven in dengue shock
+= Type of crystalloid | R | shock,fluid,febrile,warn
+normal saline or hartmann
+sterofundin for dengue
+which crystalloid best
+dextrose saline maintenance ok?
+= Starting a vasopressor | U | =Noradrenaline,persist,shock
+when to start norad
+norad peripheral line
+noradrenaline or dopamine first
+nak start inotrope bila
+vasopressor before more fluids?
+= Adding a second agent | U | =Vasopressin,=Dobutamine,=Adrenaline,=Milrinone,persist
+norad 0.3 add vasopressin
+second vasopressor choice
+dobutamine for low output in dengue
+adrenaline infusion as second agent
+milrinone in dengue myocarditis
+= Warning signs without shock, fluid | R | warn,fluid
+critical phase, not in shock, vomiting, what fluid
+warning signs no shock IV rate
+B2 fluid regime
+tak boleh minum, critical phase, stable, berapa drip
+maintenance plus five percent deficit for 58 kg
+kuota 48 jam untuk 65kg
+algorithm 1 fluid
+= Quota used up or running out | U | rapid,warn,congest,stop
+dah bagi 5.5 litre, quota 5.7
+quota finished at 30 hours
+given more than M+5 already
+cairan dah lebih kuota tapi HCT masih tinggi
+500ml left of quota with 18 hours to go
+= Febrile phase fluid | R | febrile,fluid
+day 2 dengue poor oral intake fluid
+maintenance fluid for febrile phase
+4-2-1 rule adult dengue
+demam hari 3 muntah tak boleh minum, drip berapa
+= Reduce or stop fluid | R | stop,ending,recover
+drinking well now, off drip?
+when to off IVD
+48 hours done, can stop fluids?
+diuresing 3L, still on 3 ml/kg/h
+bila nak stop drip
+taper fluids in recovery
+= Intake record | R | intakelog,warn,congest
+fluid given at klinik kesihatan before transfer count or not
+include oral intake in quota?
+does PRBC count in fluid total
+total in 4L out 1.2L
+= Weight to use | R | weight
+120 kg patient bolus weight
+adjusted body weight formula
+which weight for shock bolus in obese
+no weight available, estimate?
+berat patient tak tahu macam mana nak kira
+= Learning about shock | R | shock,comp,decomp,persist,+0,+8,+9
+difference between compensated and decompensated shock
+why does pulse pressure narrow
+definition of dengue shock syndrome
+types of shock in dengue
+explain capillary refill time
+= One worrying sign alone | U | shock,rapid,comp
+HR 125 only
+tachycardic but BP good
+pulse volume slightly low?
+urine 0.3 ml/kg/h BP 120/80
+= Falsely reassured by one normal value | U | rapid,shock,warn,comp
+BP normal so not shock right?
+bp cantik 120/80 tapi crt lambat sikit
+lactate normal, can I ignore the tachycardia

@@ -1,0 +1,128 @@
+## Bleeding and transfusion
+= Major visible bleeding | E | bleed
+haematemesis 500ml
+muntah darah banyak plt 12
+malaena x3 BP 90/60
+passing fresh clots per rectum
+torrential epistaxis not stopping with packing
+pv bleed soaking 3 pads an hour
+haemoptysis on ventilator
+bleeding from all line sites
+berak hitam HR 130
+hematochezia with tachycardia
+massive transfusion activate
+abdominal wall haematoma expanding
+UGIB in dengue
+spontaneous retroperitoneal haematoma Hb 5
+= Possible hidden bleeding | E | bleed,persist
+Hb 11 → 6.8 no visible bleed
+hb drop 3 g and abdomen distended
+acidosis worsening despite fluids, HCT 34
+shock out of proportion, HCT not high
+haemoglobin 13 jadi 9 semalam
+Hb fell from 125 to 88 g/L
+= Suspect hidden bleeding, clues only | U | bleed,persist
+how to detect occult bleeding
+occult bleed signs in dengue
+when to suspect concealed haemorrhage
+bila syak internal bleeding
+HCT not as high as expected for shock
+= Intracranial or neurological bleeding | E | rapid,bleed,neuro
+sudden headache then GCS 9 plt 14
+ICH in dengue
+unequal pupils platelets 20
+subdural on CT, plt 30
+= Minor bleeding | U | bleed,blood,bloodlow,warn,bloodind
+gum bleeding when brushing teeth
+mild epistaxis resolved
+petechiae on legs
+microscopic haematuria
+spotting pv day 4
+gusi berdarah sikit
+= Red cell volume | U | prbccalc | calc
+how many pints to transfuse for GI bleed
+PRBC volume for 60 kg
+packed cells ml per kg
+berapa pint darah nak bagi
+calculate PRBC
+rbc transfusion dose bleeding patient
+= FFP dose | R | ffpcalc | calc
+how many units FFP
+FFP ml/kg
+ffp volume calculator
+berapa unit FFP untuk 70kg
+= Cryo dose | R | cryocalc | calc
+cryo how many units
+cryoprecipitate dose adult
+berapa unit cryo
+= Platelet dose | R | pltcalc | calc
+platelet transfusion how many units
+dose of platelets adult
+apheresis platelet one unit enough?
+= Red cell indication | U | bleed,prbccalc,blood,bloodind
+when to transfuse blood in dengue
+transfuse before HCT drops?
+hb target dengue bleeding
+whole blood or packed cells
+blood transfusion trigger
+= Low fibrinogen, bleeding | U | cryocalc,bleed,bloodind
+fibrinogen 0.6 with melaena
+fib 0.8 bleeding gums heavily
+fibrinogen 90 mg/dl actively bleeding
+= Abnormal clotting, not bleeding | R | bloodind,ffpcalc,cryocalc,bloodlow
+INR 1.8 no bleeding give FFP?
+aPTT 70 no bleed
+prolonged PT asymptomatic
+fibrinogen 0.9 tapi tak bleeding
+correct coagulopathy before bleeding starts?
+= Clotting results with bleeding | U | ffpcalc,bloodind,bleed
+APTT ratio 1.8 with GI bleed fibrinogen 1.6
+INR 2.5 bleeding from drain
+PT prolonged, haematemesis settled
+= DIC | R | dic | calc
+DIC score calculator
+d-dimer high fibrinogen low plt 20 DIC?
+isth criteria overt dic
+kira skor DIC
+= Procedure with low platelets | R | bloodproc,preg,=Platelets
+platelet for lumbar puncture
+plt 25 need chest drain
+OGDS with platelets 18
+plt 40 for emergency craniotomy
+arterial line platelet 12
+dialysis catheter insertion plt 16 INR 2.2
+nak masuk CVL plt 22
+dental extraction post dengue plt 60
+= After transfusion | U | blood,bleed,persist,prbccalc,bloodind
+2 pints given HCT not rising
+post transfusion hb still dropping
+hct tak naik lepas transfuse
+repeat transfusion when
+= Transfusion and overload | U | congest,blood,bleed,resp
+breathless after 3 units blood
+TACO risk
+transfusing patient already overloaded
+= TEG or ROTEM | R | bloodind,blood
+ROTEM guided transfusion dengue
+flat FIBTEM amplitude
+teg r time prolonged
+MA low on TEG
+CT extem prolonged
+= Other bleeding treatments | R | bleed,blood,bloodind,meds
+tranexamic acid in dengue
+vitamin K for prolonged INR
+eltrombopag dengue
+IVIG to raise platelets
+PPI infusion for dengue GI bleed
+OGDS urgent when
+papaya leaf for platelets
+= Warfarin, DOAC and bleeding | U | bleed,=Anticoagulants,medreview
+on warfarin INR 5 gum bleeding
+apixaban last dose this morning, melena
+= Learning about bleeding | R | bleed,blood,bloodind,+11
+why does dengue cause bleeding
+risk factors for bleeding in dengue
+significant bleeding definition
+= Crossmatch | R | bleed,bloodind,shock,blood
+GXM berapa pint standby
+crossmatch before resus or after

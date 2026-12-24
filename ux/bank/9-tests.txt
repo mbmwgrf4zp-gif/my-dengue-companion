@@ -1,0 +1,66 @@
+## Diagnostic testing
+= Which test, when | R | +2
+fever day 2 which test
+NS1 or serology day 7
+send dengue serology now or later
+test dengue hari pertama demam
+best test before day 5
+dengue PCR where to send
+viral culture dengue
+= Rapid test pattern | R | +2
+NS1 neg IgM neg IgG neg day 6
+igm pos igg pos ns1 neg day 8
+NS1+ IgG+ day 3
+ns1 pos all others neg
+only igm positive day 9
+all three negative day 2
+IgM positive 2 months ago
+= Negative test but looks like dengue | R | +2
+RTK negative but plt dropping
+NS1 negative day 3 still suspicious
+ujian negatif tapi simptom dengue
+negative test exclude dengue?
+does negative ns1 rule out
+= False positive or cross-reaction | R | +2
+zika cross reactivity
+igm false positive leptospira
+igg positive from old infection
+faint line on rtk
+= Vaccine | R | +2
+qdenga last week now fever
+ns1 positive 10 days after vaccination
+vaccinated 1 year ago ns1 positive
+IgM after TAK-003
+= Previous dengue | R | +2,+0
+second dengue how to confirm
+had dengue in 2020 now again
+high titre igg meaning
+serotype testing needed?
+= Test in sampling | R | +2,hct,monitor
+what tube for dengue test
+sample to IMR how
+= Differential diagnosis | R | +2,infect,others,miss
+fever thrombocytopenia not dengue what else
+chikungunya vs dengue
+typhoid or dengue
+rickettsia
+= Baseline bloods | R | +2,monitor,+4
+what bloods on admission
+need LFT daily?
+when to check CK
+baseline investigations dengue
+= Diagnosis does not decide severity | R | +2,+3,rapid,warn
+ns1 strongly positive means severe?
+wait for ns1 before admitting?
+does IgG positive mean worse disease
+= Notification | R | +2,cpg,+4
+notify dengue within 24 hours
+which form to notify dengue
+= Tests must not delay treatment | E | shock,rapid
+BP 80/50 but ns1 negative
+rtk pending, patient cold and clammy
+= Severity classification | R | +3,warn,rapid
+severe dengue definition
+who classification 2009
+is this DHF or DF
+dengue with warning signs vs severe dengue

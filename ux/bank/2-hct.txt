@@ -1,0 +1,122 @@
+## HCT and platelet trends
+= HCT falling, patient unstable | E | bleed,persist
+HCT 50 now 44 after second bolus, BP still low
+hct 52 → 38 and BP 85/60
+pcv turun 48 ke 36, patient sejuk
+HCT dropping, HR 140, SBP 88
+hct 45 to 34 persistent tachycardia hypotensive
+haematocrit falling but shock not resolving
+= HCT falling after fluid, perfusion not stated | U | bleed,persist,hct
+hct down from 49 to 41 after bolus
+HCT drop 10 points post resus
+pcv 50 lepas bolus jadi 42
+haematocrit falling faster than expected after fluids
+HCT 46 → 35, no visible bleeding
+hct drop but tachycardia persists
+HCT lower than baseline in critical phase
+hct jatuh mendadak
+= HCT falling and patient better | R | hct,ending,stop,recover,bleed
+HCT 48 to 42, passing urine well, warm
+hct coming down, appetite back, day 7
+pcv normalising in recovery
+hct 44 → 39 with diuresis
+HCT drop due to haemodilution or bleeding?
+= HCT high or rising, unstable | E | shock,persist,rapid
+hct 58 BP 85/70
+HCT 44 → 54 cold hands
+pcv 55 crt 4
+hct rising and drowsy
+= HCT rising after fluid | U | shock,hct,need,persist
+hct 47 to 52 after first bolus
+pcv masih naik lepas 2 bolus
+hct still climbing despite 5 ml/kg/h
+HCT up 25% after resus
+= HCT rising, no shock | U | starting,hct,warn
+HCT 40 to 47 day 4
+pcv naik 38 ke 45 tapi stable
+rising haematocrit in ward patient, BP fine
+hct 20% above baseline
+haemoconcentration what does it mean clinically
+HCT 51 male day 5 well
+= HCT unchanged | U | shock,hct,persist
+hct 46 and 46 post bolus
+pcv tak berubah after fluids still tachycardic
+hct change less than 20% what next
+no change in haematocrit after 20ml/kg
+= Calculate HCT change | R | hct | calc
+calculate hct change 40 to 48
+percentage rise pcv 38 → 46
+kira peratus hct naik 41 ke 50
+HCT calculator
+how to calculate 20% rise in hct
+hct 0.38 to 0.46 percent change
+= HCT baseline | R | hct,starting
+no baseline HCT what to use
+normal hct for malay female
+baseline pcv unknown
+hct baseline for thalassaemia trait
+hct unreliable in anaemia?
+is 48 high for a man
+hct 36 in pregnant lady normal?
+= How often to repeat | R | monitor,hct
+how often repeat hct in critical phase
+fbc berapa jam sekali
+FBC frequency in shock
+when to recheck HCT after bolus
+4 hourly or 6 hourly FBC
+= HCT machine or sampling doubt | R | hct
+capillary pcv vs lab hct
+hct from drip arm sample
+spun PCV 50 but FBC HCT 43
+= Platelets low, no bleeding | R | bloodlow,starting,monitor,blood
+plt 9 well no bleed
+platelet 3 asymptomatic transfuse?
+plt 12 tak ada bleeding nak transfuse ke
+family asking for platelets, count 15
+prophylactic platelet at 10?
+isolated thrombocytopenia day 6
+platelet 20 boss nak transfuse
+= Platelets low with bleeding | E | bleed,rapid
+plt 8 and vomiting blood
+platelet 15 heavy menses soaking pads
+plt 6 with black stools
+platelet 10 sudden severe headache and drowsy
+= Platelets low, minor bleeding | U | bleed,bloodlow,blood,warn,bloodind
+plt 25 gum bleeding only
+platelets 30 few petechiae
+plt 18 nose bleed stopped by itself
+= Platelets falling | R | starting,monitor,bloodlow,warn
+plt 150 → 90 → 45
+platelet dropping by half daily
+platelet drop how fast is dangerous
+trombosit turun hari 4
+= Platelets falling with HCT rising | U | starting,warn,hct
+plt 40 hct 50 day 5
+plt 35 hct naik 20 percent
+platelets crashing and pcv up what does it mean
+= Platelets recovering | R | recover,dischcheck,discharge,monitor,ending
+plt 28 → 35 → 52
+platelet naik sikit boleh balik?
+when do platelets recover in dengue
+platelet nadir passed
+platelet 45 and rising can discharge?
+= Platelets not recovering | U | hlh,infect,miss,bloodlow
+plt still 10 on day 10
+persistent thrombocytopenia after recovery
+platelet not improving day 9 with fever
+= Learning about trends | R | hct,starting,+0,+5,+1
+why hct rises in dengue
+relationship between platelet and leakage
+what is haemoconcentration
+absolute vs relative hct rise
+does low platelet predict bleeding
+significance of leukopenia followed by thrombocytopenia
+= Falsely reassured by HCT or platelets | U | rapid,shock,bleed,warn,starting,hct
+hct normal so no leak?
+HCT not raised but patient tachycardic and sweaty
+platelets ok so safe?
+pcv 40 but baseline 32
+= HCT and platelets together, well patient | R | starting,warn,monitor,hct,bloodlow
+hct 41 plt 88 day 4 eating well
+hct 39 plt 60 day 6 no complaint
+plt 110 wbc 2.1 hct 42 what next

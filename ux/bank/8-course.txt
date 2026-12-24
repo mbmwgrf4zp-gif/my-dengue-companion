@@ -1,0 +1,61 @@
+## Disease progression and discharge
+= Fever settling | U | starting,warn
+fever down today day 5 feels better
+temperature normal since last night, day 4
+demam dah hilang hari ke 5 tapi letih
+no more fever, patient wants AOR
+defervescence what to look for
+is this critical phase
+= Is leakage ending | U | ending,recover,stop
+how to know leakage finished
+itchy rash on legs day 8
+appetite back and passing lots of urine
+bila fasa kritikal tamat
+signs of reabsorption
+bradycardia in recovery normal?
+= Which phase | R | starting,febrile,critical,ending,curve,+1
+day 3 T 39 plt 140
+onset uncertain how to count day
+day of illness calculation
+how long does critical phase last
+phases of dengue
+= Warning signs | U | warn
+muntah tak henti
+severe epigastric pain day 5
+liver 3cm below costal margin
+lethargic but BP fine
+fluid accumulation clinically
+belum kencing 5 jam, BP ok
+list of warning signs
+tanda amaran apa
+= Fever persists or returns | U | hlh,infect
+demam semula lepas 2 hari kebah
+day 10 still spiking 39
+fever 12 days
+biphasic fever or infection
+= Discharge | R | dischcheck,discharge
+discharge criteria
+plt 48 rising afebrile 2 days eating
+boleh discaj ke plt 60 naik
+can go home with platelets 40?
+afebrile 24h HCT stable eating well
+discharge checklist
+nak balik hari ni, demam baru hilang pagi tadi
+discharge with platelet 25 but well
+= After discharge | R | discharge,dischcheck,+18
+when to repeat FBC after discharge
+bila boleh main bola lepas dengue
+tired for weeks after dengue
+discharge advice in malay
+MC berapa hari
+= Outpatient review | R | monitor,+4,others,warn,rapid
+review daily at KK?
+when should clinic patient come back
+FBC outpatient how often
+home monitoring card
+safety netting advice dengue
+= Monitoring in ward | R | monitor
+vitals hourly or 4 hourly
+monitoring chart critical phase
+input output charting how frequent
+berapa kerap kena check BP

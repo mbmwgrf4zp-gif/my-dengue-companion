@@ -1,0 +1,55 @@
+## Emergency and contradictory findings
+= Denied one thing, but another is dangerous | E | shock,rapid,bleed,persist,comp,decomp,neuro,resp
+no bleeding, BP 84/50
+not in shock but SpO2 86
+no warning signs, GCS 12
+denies abdominal pain, PP 15
+no fever now, cold and clammy
+plt normal but vomiting blood
+no SOB, passing black stool
+tak bleeding tapi BP 80/60
+hct normal, HR 135, CRT 4
+bp ok, confused
+= Conflicting numbers | E | shock,rapid,persist,comp,resp,congest,bleed,decomp
+BP 130/80 lactate 7
+BP 120/100 HR 110
+spo2 99 RR 38
+BP 88/60 but patient says he feels fine
+BP monitor 120/80, manual 85/60
+urine 2 ml/kg/h but glucose 32 and BP 85/55
+MAP 70 on norad 0.5 mottled
+HCT falling, BP falling, lungs crepitant
+warm peripheries, BP 78/35
+= Doubt must not be read as all clear | E | shock,rapid,bleed,persist
+?shock
+cannot exclude shock
+maybe bleeding heavily
+rasa macam nak shock
+not sure if bleeding, hb 7 from 12
+= Negated danger, no alarm | R | none
+no shock, no bleeding, plt 34
+tiada tanda shock, boleh minum
+not bleeding, afebrile, eating well
+no longer in shock, off fluids since yesterday
+shock excluded by consultant
+no malaena no haematemesis
+patient not drowsy, orientated
+tak sesak, spo2 98
+= Looks like an alarm word but is not | R | none
+history of shock 3 years ago for revision talk
+blood pressure cuff size
+blood group O
+shock lecture slides
+bleeding time test
+crash course dengue
+collapsed lung base on cxr old
+HR department number
+PP 40
+MAP 75
+E4V5M6
+bleeding gums 2 days ago resolved
+= Two problems together | E | bleed,shock,rapid,persist,resp,neuro
+bleeding PR and spo2 87
+seizure with BP 75/40
+GCS 8 plt 9
+DKA pH 6.9 BP 80/40

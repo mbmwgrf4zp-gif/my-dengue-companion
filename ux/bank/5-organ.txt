@@ -1,0 +1,166 @@
+## Organ dysfunction and ICU care
+= Respiratory failure | E | rapid,resp,shock
+spo2 85 on room air
+RR 40 using accessory muscles
+SpO2 91 on HFNC FiO2 80
+desaturating on NRM
+gasping, cannot complete sentences
+pink frothy sputum
+tiba tiba sesak nafas hari 6
+po2 52 on facemask
+PF ratio 90 on HFNC
+= HFNC or NIV | R | resp,rox,hacor
+hfnc settings start
+can use BiPAP in dengue
+NIV contraindications
+ROX 3.2 at 6 hours
+hfnc failure when to intubate
+HACOR 7 after 1 hour niv
+cpap for pulmonary oedema dengue
+= Score or calculator, respiratory | R | rox,hacor,pf | calc
+calculate ROX index
+hacor score
+P/F ratio calculator
+= Intubation | U | resp,=Ketamine,=Etomidate,=Rocuronium,=Propofol
+indications for intubation in dengue
+induction agent for shocked patient intubation
+bila nak intubate
+RSI in dengue with low platelets
+= Ventilator settings | R | resp,vent,driving
+lung protective ventilation dengue ARDS
+plateau pressure 34
+peep setting ards
+tidal volume pbw female 155cm
+driving pressure 18
+peak pressure high plateau normal
+prone in dengue ards
+= Effusion or drain | U | congest,resp
+should I tap the pleural effusion
+large right effusion breathless
+chest drain in dengue safe?
+ascites tense drain?
+= Overload | U | congest,resp,stop,recover
+day 7 overloaded, passing urine, spo2 94 on nasal prong
+leg oedema and basal creps recovery phase
+cumulative balance +8L
+bengkak satu badan lepas dengue
+cxr congested
+orthopnoea after stopping fluids
+= Oliguria | U | urine,rapid,shock,warn
+u/o 15 ml/h for 5 hours
+urine 0.2 ml/kg/hr after resuscitation
+catheter patent but no urine for 3 hours
+concentrated urine little amount
+kencing pekat sikit je
+= Urine output calculator | R | urine | calc
+calculate urine output ml/kg/h
+180ml in 4 hours 60kg
+urine output calculator
+= AKI | U | kdigo,organ,urine,krt,congest
+creatinine 80 to 240
+KDIGO stage 3
+aki in dengue what cause
+Cr 300 K 5.8
+kidney function worsening despite good BP
+= KRT start | U | kdigo,congest,organ,metabolic
+ph 7.1 refractory acidosis dialyse?
+when to start CRRT
+sled or cvvh in unstable patient
+urea 45 drowsy dialysis indication
+anuric 12 h fluid overloaded needs RRT
+heparin free crrt plt 15
+= High potassium | U | =Calcium gluconate,organ,kdigo,metabolic
+K 6.8 with ECG changes
+potassium 6.2 oliguric
+hyperkalemia treatment
+kalium tinggi 6.5
+= Low electrolytes | R | =Potassium chloride,=Magnesium sulphate,=Sodium glycerophosphate,metabolic,organ
+K 2.6 replacement
+hypophosphataemia 0.3
+mg 0.5 replace
+Na 118 confused?
+ionised calcium 0.8
+= Acidosis | U | metabolic,lactate,rapid,shock,bleed
+pH 7.18 HCO3 10 lactate 3
+base excess -14
+acidosis not improving after fluids
+normal anion gap acidosis after saline
+hyperchloraemic acidosis
+bicarbonate infusion for ph 7.1?
+= Lactate | U | lactate,rapid,metabolic,shock
+lactate from 6 to 4 after 2 hours
+lactate stuck at 3.5
+high lactate but warm and BP good
+lactate not clearing with normal perfusion liver failure
+= Liver injury | U | liver,organ
+ALT 4500 INR 1.4 alert
+AST 8000
+jaundice bilirubin 120
+liver enzymes rising daily
+transaminitis stop which drugs
+= Acute liver failure | E | rapid,neuro,liver
+INR 3.2 and confused
+hepatic encephalopathy grade 2
+AST 9000, asterixis, sleepy
+ammonia 180 drowsy
+= Liver failure care | U | liver,organ,=Acetylcysteine
+NAC infusion when
+transplant centre referral criteria
+INR 2.6 no encephalopathy AST 5000
+hati fail NAC boleh ke
+= Low glucose | E | =Dextrose,rapid,neuro,metabolic,liver
+dxt 2.1
+hypoglycaemia glucose 1.9 drowsy
+gula rendah 2.8 berpeluh
+= Neurological | E | rapid,neuro
+status epilepticus dengue
+first seizure day 5
+GCS dropped to 11
+pesakit meracau
+left sided weakness acute
+neck stiffness and confusion
+= Neurological, less acute | U | neuro,organ,muscle
+ascending weakness after dengue
+when to do LP in dengue encephalitis
+double vision day 8
+MRI brain dengue encephalitis
+urinary retention and leg weakness
+= Heart | U | heart,cardiac
+troponin 900 ECG T inversion
+sinus bradycardia 45 recovery phase
+new heart block
+chest pain and raised CKMB
+ST elevation in dengue
+fast AF stable BP
+= Muscle | U | muscle,organ
+CK 25000
+dark urine myalgia
+rhabdo in dengue fluid how
+cannot lift legs CK high
+= HLH suspected | U | hlh,infect
+ferritin 28000 pancytopenia
+persistent fever day 9 splenomegaly TG 4.5
+hscore calculate
+does he have HLH
+fever, cytopenia, ferritin 15000, high AST
+hlh criteria how many
+bone marrow for HLH needed?
+= Sepsis at the same time | U | infect,persist
+procalcitonin 18
+blood culture gram negative rods
+line sepsis suspected
+fever day 9 with new consolidation
+CRP 200 wbc 18
+concurrent bacterial infection in dengue
+demam panjang WCC tinggi
+= ICU referral | U | rapid,organ,monitor,persist,others,+4
+when to refer ICU
+criteria for ICU admission dengue
+bila nak panggil ICU
+= DIC, multi-organ | U | organ,dic,persist
+multi organ failure what order
+three organ dysfunction dengue
+= Abdominal pressure | R | iapcalc | calc
+bladder pressure 22
+abdominal perfusion pressure calculation
+abdominal compartment syndrome dengue

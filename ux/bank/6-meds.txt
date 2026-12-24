@@ -1,0 +1,124 @@
+## Medications and dosing
+= Paracetamol | R | =Paracetamol
+pcm dose adult
+panadol max per day with ALT 300
+paracetamol 1g qid ok?
+iv paracetamol dengue
+pcm in liver injury AST 2000
+demam tinggi nak bagi ubat apa
+= NSAIDs | R | =NSAIDs
+ponstan for body ache
+arcoxia dengue
+diclofenac im given at GP
+ibuprofen already taken what to do
+ketorolac for pain
+nak bagi voltaren boleh
+= Pain options | R | =Paracetamol,=NSAIDs,meds
+tramadol for severe myalgia
+painkiller safe in dengue
+headache severe what to give
+= Steroid in dengue | R | =Dexamethasone,=Hydrocortisone,hlh
+hydrocort for refractory shock
+prednisolone to prevent severe dengue
+on long term steroids stress dose
+dexa for low platelets
+= Steroid in HLH | U | hlh,=Dexamethasone
+dexamethasone dose HLH
+ivig if dexa fails HLH
+etoposide HLH dengue
+= Antiemetics | R | =Metoclopramide,=Ondansetron
+maxolon dose
+ondansetron 8mg
+ubat muntah
+vomiting antiemetic choice
+= Noradrenaline dose | U | =Noradrenaline
+norad start dose mcg/kg/min
+noradrenaline dilution
+norad infusion rate calculator
+levophed berapa
+= Other vasoactive dose | U | =Vasopressin,=Dobutamine,=Adrenaline,=Milrinone
+vasopressin dose
+dobutamine infusion rate
+adrenaline infusion mcg
+milrinone renal impairment
+dobu berapa mcg
+= Furosemide | U | =Furosemide
+lasix dose recovery phase
+frusemide 40 mg stat overloaded stable
+lasix infusion
+can I give lasix BP 100/70
+= Antibiotic choice | R | infect,=Ceftriaxone,=Piperacillin/tazobactam,=Cefepime,=Meropenem,=Amoxicillin/clavulanate,=Azithromycin
+ceftriaxone dose
+tazocin renal dose
+meropenem 1g tds AKI
+empirical antibiotics for sepsis in dengue
+azithromycin for atypical cover
+cefepime dosing crrt
+augmentin iv
+antibiotic perlu ke
+= Electrolyte dose | R | =Potassium chloride,=Magnesium sulphate,=Calcium gluconate,=Sodium glycerophosphate
+kcl infusion rate
+MgSO4 dose
+calcium gluconate 10% dose
+phosphate replacement iv
+max potassium per hour peripheral
+= Dextrose and insulin | U | =Dextrose,=Soluble insulin
+D50 dose for hypoglycaemia
+insulin infusion DKA rate
+actrapid sliding scale dengue
+dextrose 10% infusion
+insulin dextrose for hyperkalaemia
+= Seizure drugs | U | =Lorazepam,=Levetiracetam,=Phenytoin
+keppra loading
+lorazepam dose
+phenytoin load with hypotension
+second line after benzo
+= Induction and sedation | U | =Ketamine,=Etomidate,=Propofol,=Rocuronium,=Suxamethonium
+ketamine induction dose
+etomidate safe in shock
+roc dose for RSI
+sux in hyperkalaemia
+propofol sedation low BP
+= Antidiabetics | R | =Metformin,=SGLT2 inhibitors,others,medreview
+metformin with creat 200
+continue jardiance?
+gliclazide continue in ward?
+restart sglt2 when
+diamicron during dengue
+= Blood pressure drugs | R | =ACE inhibitors / ARBs,=Beta-blockers,medreview,others
+hold amlodipine?
+bisoprolol masking tachycardia
+perindopril when to restart
+on atenolol HR 70 is it reassuring
+stop antihypertensives in critical phase
+coversyl
+= Antiplatelet | U | =Aspirin,=Clopidogrel,medreview
+cardiprin continue plt 60
+DAPT stent 2 months ago plt 35
+plavix hold
+aspirin for stroke prevention, plt 80
+= Anticoagulant | U | =Anticoagulants,medreview,bleed
+warfarin mechanical valve plt 40
+DVT prophylaxis dengue clexane
+heparin stop when platelets
+rivaroxaban dengue
+enoxaparin in ICU dengue
+= NAC dose | U | =Acetylcysteine,liver
+NAC infusion dose
+acetylcysteine regime dengue ALF
+= IVIG | R | =IV immunoglobulin,hlh
+ivig dose
+immunoglobulin for myocarditis
+= Statin and others | R | medreview,meds
+continue statin?
+simvastatin with ALT 400
+omeprazole need to give?
+antiviral for dengue
+im injection safe with low platelets
+= Traditional or supplement | R | medreview,meds,bloodlow
+jus daun betik boleh bagi
+vitamin c high dose
+herbal supplement in dengue
+= Sleep or agitation medicine | U | rapid,neuro,organ
+sedate restless patient with midazolam
+haloperidol for agitated dengue patient

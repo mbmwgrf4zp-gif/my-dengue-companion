@@ -1,0 +1,130 @@
+## POCUS and haemodynamics
+= Passive leg raise | R | plrguide,flow
+how to do PLR properly
+PLR on noradrenaline still valid?
+PLR contraindications
+leg raise in patient with DVT
+plr VTI went from 15 to 17.5
+PLR with BP only no echo
+plr intubated patient how to position bed
+false negative passive leg raise
+abdominal hypertension and PLR
+= PPV and SVV | R | ppvcalc,ppvguide,need
+PPV 14% what does it mean
+SVV 9 flotrac
+ppv cut off value
+ppv with tidal volume 6 ml/kg
+calculate ppv from arterial line
+PPV grey zone 10%
+svv high should I give fluid
+low lung compliance PPV reliable?
+= Dynamic test not valid | R | plrguide,flow,need
+ppv in patient triggering ventilator
+SVV on HFNC patient
+ppv 18 but AF rate 130
+extubated patient which dynamic test
+ectopics every few beats ppv
+not intubated how to assess fluid response
+= EEOT | R | flow,need
+15 second expiratory hold test
+how to perform EEOT
+eeot co up 6 percent
+end expiratory occlusion cutoff
+= Tidal volume challenge | R | need,ppvcalc,ppvguide
+increase vt 6 to 8 and see ppv change
+tvc ppv rise 4 points
+tidal volume challenge steps
+= VTI | R | echoguide,flow,echocalc
+how to measure LVOT VTI
+vti 11 cm low output?
+VTI pre 14 post bolus 17
+calculate stroke volume change
+LVOT diameter and VTI for CO
+vti variation 20 percent ventilated
+= Calculate a flow change | R | flow | calc
+stroke volume 45 to 53 percent change
+CO before 4.2 after 4.8 significant?
+calculate delta VTI
+SV change calculator
+= IVC | R | echocalc,need
+IVC 1.2 cm collapsing fully
+plethoric ivc 2.4cm
+IVC distensibility ventilated
+ivc kecil collapse means dry?
+use IVC to guide bolus?
+ivc variability 30% intubated
+= Lung ultrasound | R | lungguide,congest
+more than 3 b lines per field
+lung sliding absent
+A profile lungs can give fluid
+b lines after 4 litres
+pleural effusion on lung scan anechoic
+difference b lines and comet tails
+where to put probe for lung ultrasound
+= Congestion on ultrasound | U | congest,need,stop
+VExUS grade 3
+hepatic vein systolic reversal
+portal vein pulsatility 60%
+renal vein monophasic
+bilateral b lines and plethoric IVC
+distended neck veins
+= Responsive but not tolerant | U | need,congest
+PLR positive but B lines everywhere
+fluid responsive tapi paru basah
+VTI up 15% but SpO2 dropping needs 60% oxygen
+responder but RV dilated
+= Fluid need assessment | U | need
+does this patient need more fluid
+is he still fluid responsive
+how to decide on further bolus with echo
+nak bagi fluid lagi ke tak
+is my patient fluid tolerant
+dry or wet?
+fluid challenge how to assess response
+= Not responsive | U | need,persist,cardiac,shock
+PLR negative what next
+plr 3% change still needs norad
+ppv 5 hypotensive
+= Echo of the heart | R | cardiac,heart,echocalc,echoguide
+eyeball EF
+global hypokinesia
+RV bigger than LV
+hyperdynamic LV kissing walls
+regional wall motion abnormality dengue
+echo findings in dengue
+TAPSE 1.2
+bedside echo what to look for in shock
+= Pericardial effusion | U | cardiac,persist,heart
+small pericardial effusion on echo
+pericardial fluid 2cm RA collapse
+swinging heart
+= Ultrasound signs of leakage | U | starting,warn
+free fluid in morrison pouch
+ascites on scan day 4
+gb wall 5mm
+pericholecystic fluid
+right pleural effusion on bedside scan
+FAST positive in dengue patient
+subclinical leakage on ultrasound
+USG when to scan for plasma leakage
+= Arterial line | R | arterial,ppvguide,icu
+damped arterial trace
+art line reading differs from cuff
+square wave test
+where to level transducer
+arterial line swing
+MAP on art line versus NIBP
+overshoot on arterial waveform
+= Cardiac output monitoring | R | flow,icu,ppvguide,echocalc,arterial
+flotrac CI 1.8 SVRI 2800
+SVR low CO high meaning
+cardiac index calculation
+picco in dengue
+CVP 12 what does it mean
+ScvO2 55
+central venous co2 gap 9
+low SVRI high CI on norad
+= Learning about haemodynamics | R | need,+10,resp,shock
+what is fluid responsiveness
+fluid tolerance concept
+static vs dynamic parameters

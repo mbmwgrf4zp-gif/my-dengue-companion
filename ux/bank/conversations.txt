@@ -1,0 +1,39 @@
+# Follow-ups in one session. Each line: question > follow-up > ... then | accepted first page of the LAST answer | urgency
+PCV falling after second bolus > what if no improvement? | persist,bleed | U
+SBP 82 after 2 boluses > can I repeat the bolus? | persist,need,shock,bleed | U
+initial bolus for compensated shock > for how long? | shock,comp | U
+initial bolus for compensated shock > what if no improvement? | shock,persist,comp | U
+initial bolus for compensated shock > what if HCT drops? | bleed,persist | U
+initial bolus for compensated shock > when should I stop? | stop,ending,shock,comp | U
+initial bolus for compensated shock > how much? | shock,comp | U
+PRBC dose > how much? | prbccalc | U
+PRBC dose > what if no improvement? | bleed,persist,prbccalc,blood | U
+PRBC dose > can I repeat? | prbccalc,bleed,blood | U
+FFP dose > how much? | ffpcalc | R
+fluid quota > when should I stop? | stop,ending,warn | R
+fluid quota > what if HCT drops? | bleed,persist | U
+fluid quota > how much? | warn,fluid | R
+HCT 48 to 42, passing urine well, warm > when should I stop? | stop,ending | R
+when to start norad > how much? | =Noradrenaline | U
+when to start norad > what if no improvement? | persist,=Vasopressin | U
+Passive leg raise test > what if no improvement? | need,persist | U
+ferritin 10000 persistent fever > what other investigation? | hlh | U
+NS1 negative day 3 still suspicious > what other investigation? | +2 | R
+Hb 12 to 8 after fluids > how much? | prbccalc | U
+Hb 12 to 8 after fluids > what other investigation? | bleed,blood | U
+DKA in dengue critical phase > how much fluid? | =Soluble insulin,metabolic,others | U
+lasix dose recovery phase > how much? | =Furosemide | U
+CVVH fluid overload > for how long? | congest,kdigo | U
+bp 80/50 > how much? | shock | U
+bp 80/50 > berapa lama? | shock | U
+initial bolus for compensated shock > kalau tak improve? | shock,persist,comp | U
+initial bolus for compensated shock > hct turun macam mana? | bleed,persist | U
+PRBC dose > plt 5 no bleeding > how much? | pltcalc,bloodlow | R
+platelets 15 before CVC > how much? | pltcalc,bloodproc | R
+how much? | ask | R
+for how long? | ask | R
+what if no improvement? | ask | U
+can I repeat the bolus? | shock,persist,need | U
+fluid quota > durian > how much? | ask,warn,fluid | R
+HCT 40 > what if HCT drops? | bleed,hct,persist | U
+when can discharge > what if no improvement? | rapid,infect,hlh,dischcheck,discharge | R

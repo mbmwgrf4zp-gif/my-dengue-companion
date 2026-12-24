@@ -1,0 +1,120 @@
+## Special populations
+= Pregnant, routine | U | preg
+g3p2 34 weeks dengue ns1 pos stable
+pregnant 12 weeks fever plt 110
+dengue in third trimester delivery timing
+induction of labour postpone?
+ctg monitoring in dengue
+breastfeeding with dengue
+magnesium sulphate PE and dengue
+HELLP or dengue plt 60 AST 400
+paracetamol in pregnant dengue
+LSCS platelet 45
+spinal anaesthesia plt 55
+fluid in pregnant dengue
+mengandung 28 minggu dengue kena admit ke
+vaginal delivery minimum platelets
+tocolysis in dengue
+haemodilution of pregnancy HCT 33
+= Pregnant and unstable | E | shock,rapid,bleed,preg
+pregnant 32/40 BP 80/50
+PPH in dengue plt 30
+postpartum day 1 HR 130 cold
+abruption, pv bleed, dengue
+35 weeks breathless spo2 89
+= Weight in pregnancy | R | weight | calc
+pregnant 85kg now 70kg booking which to use
+dosing weight postpartum
+= Older adult | U | others,starting,infect,warn
+80 year old with fever and fall
+elderly dengue without fever
+70yo hypertension IHD ns1 positive admit?
+warga emas dengue tak nampak sakit
+85yo delirium quiet day 4
+fluid in old patient with poor EF
+= Kidney failure | U | others,congest,medreview
+ESRD on HD missed dialysis dengue
+dialysis patient hct baseline 28
+CAPD patient with dengue
+ckd stage 4 how much fluid
+anuric at baseline how to monitor perfusion
+hd day plt 20 heparin free
+kidney transplant on tacrolimus dengue
+= Heart failure | U | others,heart,congest
+HFrEF EF 25 ns1 positive
+IHD on DAPT with dengue
+heart failure patient critical phase fluid
+cardiomyopathy dengue quota reduce?
+prosthetic valve dengue
+pulmonary hypertension and dengue
+= Liver cirrhosis | U | others,liver
+child C cirrhosis with dengue
+cirrhosis baseline plt 50
+CLD varices dengue
+ascites chronic or leak?
+hepatitis B carrier with dengue
+= Diabetes | U | others,=Soluble insulin,metabolic,=Metformin,=SGLT2 inhibitors
+DM on insulin poor intake
+glucose 28 ketones 5
+euglycaemic DKA on empagliflozin
+urine output good but sugar 30
+hba1c 12 dengue fluids
+diabetic with dengue oral drugs
+HHS and dengue
+= Hypertension | U | others,shock,medreview,rapid
+known HPT BP 110/70 usual 160/90
+hypertensive patient normal BP day 5
+relative hypotension
+darah tinggi, BP sekarang 115/75
+= Obesity | R | others,weight,warn
+BMI 42 dengue admission
+obese patient quota weight
+bariatric patient
+obese risk in dengue
+150kg fluid cap?
+= Weight calculator | R | weight | calc
+calculate ideal body weight
+adjusted weight 110kg 165cm male
+kira ABW
+= Thalassaemia and blood disorders | U | others,hct,bloodlow,bleed
+thalassaemia major with dengue
+beta thal hct 24 dengue
+G6PD deficient haemolysis
+sickle cell dengue
+ITP patient with dengue
+haemophilia A dengue
+aplastic anaemia with dengue plt 5
+= Immunosuppressed | U | others,infect,hlh,medreview
+HIV CD4 80 with dengue
+on chemotherapy neutropenic dengue
+SLE on hydroxychloroquine or dengue flare
+rheumatoid on methotrexate
+= Child | E | child
+7 year old dengue dose
+budak 10 tahun plt 40
+baby 8 months ns1 positive
+14 yo hypotensive
+paediatric fluid bolus
+= Co-infection | U | infect,others
+dengue and leptospirosis
+malaria coinfection
+covid positive and ns1 positive
+influenza A with dengue
+TB on treatment with dengue
+lepto or dengue jaundice AKI
+= Social risk, admission | R | others,monitor,warn,+4
+lives alone 2 hours from hospital
+foreign worker no transport admit?
+tinggal seorang boleh follow up klinik?
+who needs admission
+comorbidities needing referral
+= Peptic ulcer and bleeding risk | U | others,bleed,medreview,warn
+history of PUD on steroids
+previous gastric ulcer dengue
+= Asthma, COPD | U | others,resp
+COPD patient dengue
+asthma exacerbation during dengue
+= Recent surgery or trauma | U | others,bleed,bloodproc
+post op day 2 appendicectomy with dengue
+MVA with dengue plt 20
+fracture needs ORIF dengue plt 45
