@@ -162,7 +162,8 @@ function prbcEdit42(el,index){
 }
 function prbcPanel42(){
  if(v.age!==''&&v.age!=null&&+v.age<18)return ''
- const weights=bloodWeights(),w=prbcWeight42()
+ // Until another weight is chosen, the fluid weight is used and named (owner decision, 0.9.3). The CPG gives mL/kg without naming a weight.
+ const weights=bloodWeights(),chosen=prbcWeight42(),w=chosen||(v.btPrbc42===undefined&&Number.isFinite(quotaWeight44())?[v.fb,v.dose]:null)
  const buttons=weights.map(([label,kg],i)=>'<button type="button" aria-pressed="'+(label===w?.[0])+'" onclick="prbcEdit42(this,'+i+')">'+label+' · '+fmt(kg,2)+' kg</button>').join('')
- return '<section class="prbc42"><h2>Packed red cells</h2><p>For clinically significant bleeding · 5–10 mL/kg</p><output aria-live="polite">'+prbcResult42(w?.[1],w?.[0])+'</output><label>Transfusion weight (kg)<input type="text" inputmode="decimal" autocomplete="off" value="'+(w?fmt(w[1],2).replaceAll(',',''):'')+'" oninput="prbcEdit42(this)"></label><div>'+buttons+'</div><small>Calculated range only. Check the labelled bag volume. Count only blood given in the fluid balance.</small>'+badge(78)+'</section>'
+ return '<section class="prbc42"><h2>Packed red cells</h2><p>For clinically significant bleeding · 5–10 mL/kg</p><output aria-live="polite">'+prbcResult42(w?.[1],w?.[0])+'</output><label>Transfusion weight (kg)<input type="text" inputmode="decimal" autocomplete="off" value="'+(w?fmt(w[1],2).replaceAll(',',''):'')+'" oninput="prbcEdit42(this)"></label><div>'+buttons+'</div><small>'+(!chosen&&w?'Uses the fluid weight. Change it below if another basis is intended. ':'')+'Calculated range only. Check the labelled bag volume. Count only blood given in the fluid balance.</small>'+badge(78)+'</section>'
 }

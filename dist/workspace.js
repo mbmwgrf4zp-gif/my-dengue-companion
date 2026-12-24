@@ -120,7 +120,7 @@ const workspace=(()=>{
   if(Number.isFinite(quotaWeight44())||skipped===here)return
   const rest=[...page.children],step=document.createElement('section'),title=page.querySelector('h1').textContent
   step.className='weightStep'
-  step.innerHTML='<h1 tabindex="-1">Weight for fluid volume</h1><p>'+textSafe(title)+'. Do not delay treatment to find a weight. An estimate is accepted.</p>'+fluidWeightFields44()+'<p class="stepNeed" role="status"></p><button type="button" class="action stepShow">Show treatment</button><button type="button" class="stepSkip">Treat now, skip weight<small>Shows mL/kg without a volume</small></button>'
+  step.innerHTML=bloodCard45(dose.dataset.dose44)+'<h1 tabindex="-1">Weight for fluid volume</h1><p>'+textSafe(title)+'. Do not delay treatment to find a weight. An estimate is accepted.</p>'+fluidWeightFields44()+'<p class="stepNeed" role="status"></p><button type="button" class="action stepShow">Show treatment</button><button type="button" class="stepSkip">Treat now, skip weight<small>Shows mL/kg without a volume</small></button>'
   for(const el of rest)el.hidden=true
   page.prepend(step)
   const show=step.querySelector('.stepShow'),need=step.querySelector('.stepNeed')

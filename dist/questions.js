@@ -303,14 +303,14 @@ function guardHtml44(conflict){
  (id&&choice!=null?'<button class="action" onclick="reconcileHct44(\''+id+'\','+choice+')">Confirm at the same treatment stage: '+steps[id].choices[choice]+'</button>':'<p>Correct the values and units below.</p>')+'</div>'
 }
 function invalidateClinical44(){
- repeat41=null
+ repeat41=null;keepIntake45()
  // These values are specific to a test or treatment stage; keep measurements in shared v.
  for(const k of ['flowBefore','flowAfter','testName','ppv44','svv44','vti44','challengeBefore','challengeAfter','qused'])delete clinical43[k]
 }
 function reusePair(k){const x=older[k][1]||older[k][0];if(k==='hct'){writeHct44(0,x);writeHct44(1,'')}else pairs[k]=[x];bedsideHome();$('compare').open=true}
 const measurementKeys=new Set('sbp dbp hr crt ml hours base cur plt ast alt map cvp na ph co2 o2 fio bic be lac hb sat scv ven vt pbw rr peak plat peep ppv pmax pmin svv co ci sv svi svr svri vti ivcmax ivcmin creat wbc anc ferr tg fib'.split(' '))
 function archiveReadings(){
- repeat41=null
+ repeat41=null;keepIntake45()
  clinical43={}
  const oldUnit=v.unit||0
  const latest=Object.fromEntries(Object.entries(pairs).filter(([k,a])=>a.some(Boolean)&&!difference(k).startsWith('Check')))
@@ -333,7 +333,7 @@ function previousReadings(){
  return list.length?'<details class=help><summary>Previous measurements</summary><p>'+list.join('<br>')+'</p>Reference only. Confirm before reuse.</details>':''
 }
 function restart(){
- clinical43={}
+ keepIntake45();clinical43={}
  undo40=null
  leaveFocus()
  archiveReadings()
@@ -362,6 +362,7 @@ function answer(i){
  undo40=null
  if(current==='start'){enterFocus();priorAnswers={}}
  if(['cHct','dHct','hct','cRepeat'].includes(current))v.hctEdited44=false
+ if(current==='cRepeat')v.hctSeen45=(pairs.hct||[])[1]||''
  answers[current]=[i];path.push(current);advance(pickNext(current))
 }
 function reviewAnswers(edit){
@@ -679,19 +680,16 @@ function clinicalInput43(key,x){
   const w=num43(x)
   v.uw=w>0?w:'';v.ub=w>0?'Entered':'';if(typeof shell33!=='undefined')shell33.weight()
  }else if(key==='uml'||key==='uh')v[key==='uml'?'ml':'hours']=x
- else if(key==='qw')v.table=x
  else if(['fib','pt','aptt'].includes(key)){v[key]=x;delete v['band_'+key]}
  else clinical43[key]=x
- if(key==='qused'){const t=num43(x);if(t>=0)v.intake45=t;else delete v.intake45}
  if(['flowBefore','flowAfter','ppv44','svv44','vti44'].includes(key))noteFlow45(page45)
  for(const [id,fn] of [['urine43',urineResult43],['dynamic43',dynamicResult43],['component43',componentResult43],['quota43',quotaResult43]]){
   const e=$(id);if(e)e.textContent=fn()
  }
- if(key==='qused'||key==='qw')live45()
+ if(key==='qused')live45()
 }
 function sharedInput44(key,initial=''){
- const map={uw:'uw',uml:'ml',uh:'hours',qw:'table',fib:'fib',pt:'pt',aptt:'aptt'}
- if(key==='qw'&&(v.table==null||v.table===''))return initial
+ const map={uw:'uw',uml:'ml',uh:'hours',fib:'fib',pt:'pt',aptt:'aptt'}
  return map[key]?(v[map[key]]??initial):(clinical43[key]??initial)
 }
 function urineResult43(){
@@ -746,20 +744,19 @@ function quotaWeight44(){
 }
 function quotaUsed44(){
  if(clinical43.qused!==undefined&&clinical43.qused!=='')return num43(clinical43.qused)
- const l=ledger()
- return yn('complete')&&l.elapsed>=0&&l.elapsed<48&&!l.other?l.total:NaN
+ // CPG p. 55: blood and blood products count towards the cumulative volume.
+ return yn('complete')===true&&hoursIn45()>=0&&hoursIn45()<48?recorded45():NaN
 }
 function quotaResult43(){
- const w=num43(v.table==null||v.table===''?quotaWeight44():v.table),used=quotaUsed44()
- const basis=quotaWeight44(),row=Math.min(w,70)
- const q=({30:3200,35:3600,40:3900,45:4300,50:4700,55:5000,60:5400,65:5700,70:6000})[row]
- if(Number.isFinite(basis)&&Number.isFinite(row)&&(row<Math.floor(basis/5)*5||row>Math.ceil(basis/5)*5))return 'Table row does not match the confirmed fluid weight ('+fmt(basis,2)+' kg). Verify the intended CPG row before using the quota.'
- if(!q)return 'Enter a confirmed CPG table row (30, 35, 40, 45, 50, 55, 60, 65 or ≥70 kg). Do not interpolate.'
- if(!Number.isFinite(used))return '48-hour quota '+fmt(q,0)+' mL. Enter cumulative oral + IV intake since critical-phase onset.'
- return 'Quota '+fmt(q,0)+' mL · '+(q-used>=0?fmt(q-used,0)+' mL remaining':'Exceeded by '+fmt(used-q,0)+' mL. Recheck the intake record, perfusion, oxygen requirement and congestion now; reduce unnecessary IV fluid if stable.')+' Not a volume target. Review clinical response, coexisting DKA/HHS and other fluid losses; shock requires the shock pathway, not quota restriction.'
+ const w=quotaWeight44(),q=quota45(w),{used,old}=intake45()
+ if(!(w>0))return 'Set weight and height to see the 48-hour quota.'
+ if(!q)return 'No CPG quota below 30 kg. Individualise with senior review.'
+ const head='Quota '+fmt(q,0)+' mL (CPG row '+row45(w)+' kg'+(row45(w)===70?' or above':'')+') · '
+ if(!Number.isFinite(used))return head+'Enter cumulative oral + IV intake since critical-phase onset.'
+ return head+(old?'At least '+fmt(used,0)+' mL already recorded. Enter cumulative intake to update it. ':'')+(q-used>=0?fmt(q-used,0)+' mL remaining':'Exceeded by '+fmt(used-q,0)+' mL. Recheck the intake record, perfusion, oxygen requirement and congestion now; reduce unnecessary IV fluid if stable.')+' Not a volume target. Review clinical response, coexisting DKA/HHS and other fluid losses; shock requires the shock pathway, not quota restriction.'
 }
 function quotaPanel43(){
- return section43('48-hour intake limit','<p>Critical phase without shock only. Confirm the table weight (maximum 70 kg) and total oral + IV intake since critical-phase onset. DKA/HHS or additional losses may require an individual plan. If shock develops, leave this pathway.</p><div class="pair41">'+input43('qw','Confirmed CPG table weight (kg)',Number.isFinite(quotaWeight44())?quotaWeight44():'')+input43('qused','Total oral + IV intake (mL; include other delivered fluids)',Number.isFinite(quotaUsed44())?quotaUsed44():'')+'</div>'+output43('quota43',quotaResult43())+badge(19))
+ return section43('48-hour intake limit','<p>Critical phase without shock only. Total oral + IV intake since critical-phase onset, including blood and other delivered fluids. DKA/HHS or additional losses may require an individual plan. If shock develops, leave this pathway.</p><label>Total oral + IV intake (mL)<input type="text" inputmode="decimal" autocomplete="off" value="'+textSafe(sharedInput44('qused',Number.isFinite(quotaUsed44())?quotaUsed44():''))+'" data-input44="qused" oninput="clinicalInput43(\'qused\',this.value)" onchange="leaveIntake45()"></label>'+output43('quota43',quotaResult43())+badge(19))
 }
 function hlTreatment43(){
  const a=+v.kg,h=+v.height,bsa=a>0&&h>0?Math.sqrt(a*h/3600):NaN
@@ -886,7 +883,6 @@ function weightRefresh44(el,key){
  delete v.btWeight;delete v.btPrbc42;v.table=''
  for(const field of document.querySelectorAll('[data-weight44]'))if(field!==el&&field.dataset.weight44===key)field.value=el.value
  for(const out of document.querySelectorAll('[data-dose44]'))if(plans[out.dataset.dose44])out.innerHTML=fluidDoseDisplay44(plans[out.dataset.dose44])
- const q=document.querySelector('[data-input44="qw"]');if(q)q.value=Number.isFinite(quotaWeight44())?quotaWeight44():''
  const uw=document.querySelector('[data-input44="uw"]');if(uw)uw.value=v.uw||''
  for(const [id,fn] of [['quota43',quotaResult43],['urine43',urineResult43]]){const out=document.getElementById(id);if(out)out.textContent=fn()}
  for(const panel of document.querySelectorAll('.prbc42')){panel.querySelector('input').value='';panel.querySelector('output').innerHTML=prbcResult42('');const boxes=panel.querySelectorAll('button');boxes.forEach((b,i)=>{const w=bloodWeights()[i];b.hidden=!w;if(w)b.textContent=w[0]+' · '+fmt(w[1],2)+' kg';b.setAttribute('aria-pressed','false')})}
@@ -924,10 +920,11 @@ function findings(k){
  note=extra=''
  }
  const held45=blocked?'':hold45(k)
- if(held45){action=held45==='bleed'?'Answer one question about bleeding, then the dose is shown.':held45==='quota'?'Reassess before more IV fluid. The 48-hour quota is reached or would be passed.':'Recheck the blood pressure before choosing a dose.';extra=''}
+ if(held45){action=held45==='bleed'?'Answer one question about bleeding, then the dose is shown.':held45==='quota'?'Reassess before more IV fluid. The 48-hour quota is reached or would be passed.':held45==='blood'?'Major bleeding is recorded. Start blood before a second bolus or colloid.':held45==='late'?'Reassess leakage before more routine IV fluid.':held45==='fell'?'Check the total intake before choosing a rate.':'Recheck the blood pressure before choosing a dose.';extra=''}
  // Untreated decompensated shock: the bolus leads and the bloods follow it.
+ if(!blocked&&!held45&&bridge45(k)&&v.blood45!=='1')action='Give this crystalloid only while blood is coming. '+action
  if(k==='dInitial'&&!blocked&&!held45){action=action.replace(baseline,after41);extra='<b>Send before the bolus if this causes no delay</b><br>'+bloods41}
- let html='<h1 tabindex="-1">'+(minor?'Adult pathway unavailable':blocked?'Check inputs':title)+'</h1><div id="routeGuard44" aria-live="polite">'+(!minor?guardHtml44(conflict):'')+'</div>'+(stop45?stopCard45(k):minor?'':recheckNote45(k))+'<div id="routeTreatment44" data-was-blocked="'+(blocked?1:0)+'"><div class=summaryBox><b>Next step</b>'+(blocked?'':'<small class="icu37">ICU bedside suggestion</small>')+'<p>'+action+'</p>'+(!blocked&&plan?regimen(plan):'')+(extra?'<p>'+extra+'</p>':'')+(stop45?'':walkAlerts())+(!minor?vitals44()+(v.flow45&&k==='fluidReview'?'<p class="reading41">'+flowLine45()+'</p>':'')+(v.noBleed45===bleedKey45()&&['cContinue','cPending','dPending','dContinue'].includes(k)?'<p class="reading41">Bleeding assessed: none found. Ask again if shock persists.</p>':'')+risk44(k):'')+'</div>'
+ let html='<h1 tabindex="-1">'+(minor?'Adult pathway unavailable':blocked?'Check inputs':title)+'</h1><div id="routeGuard44" aria-live="polite">'+(!minor?guardHtml44(conflict):'')+'</div>'+(stop45?stopCard45(k):minor?'':recheckNote45(k)+bloodCard45(k))+'<div id="routeTreatment44" data-was-blocked="'+(blocked?1:0)+'"><div class=summaryBox><b>Next step</b>'+(blocked?'':'<small class="icu37">ICU bedside suggestion</small>')+'<p>'+action+'</p>'+(!blocked&&plan?regimen(plan):'')+(extra?'<p>'+extra+'</p>':'')+(stop45?'':walkAlerts())+(!minor?vitals44()+(v.flow45&&k==='fluidReview'?'<p class="reading41">'+flowLine45()+'</p>':'')+(v.noBleed45===bleedKey45()&&['cContinue','cPending','dPending','dContinue'].includes(k)?'<p class="reading41">Bleeding assessed: none found. Ask again if shock persists.</p>':'')+risk44(k):'')+'</div>'
  if(show41&&!blocked){
   html='<h1 tabindex="-1">Persistent or recurrent shock</h1><div id="routeGuard44" aria-live="polite"></div><div id="routeTreatment44" data-was-blocked="0"><div class=summaryBox><p>'+action+'</p>'+walkAlerts()+vitals44()+risk44(k)+'</div>'
  }
@@ -966,7 +963,7 @@ async function copyResult44(){
  const plan=plans[route],guard=hctConflict44(route)
  const held45=pageStop45(route)?'stop':hold45(route)
  const regimenText=held45?'Planned regimen '+holdWords45[held45]:!guard&&plan?.dose&&plan.page===19&&!Number.isFinite(quotaWeight44())?'Planned regimen: weight and height needed before a rate is given':!guard&&plan?.dose?('Planned regimen: '+plan.fluid+' · '+plan.dose[0]+(plan.dose[0]===plan.dose[1]?'':'–'+plan.dose[1])+(plan.dose[3]?' mL/kg':' mL/kg/h')+' · '+plan.dose[2]):''
- const info=['MY Dengue Companion · '+now()+' MYT',Number.isFinite(day)&&day>0?'Illness day '+fmt(day,0):'Illness day not entered',path.filter(k=>answers[k]).map(k=>steps[k].title+': '+shown(k)).join('\n'),'BP '+fmt(n('sbp'))+'/'+fmt(n('dbp'))+' mmHg; PP '+fmt(pp)+'; HR '+fmt(n('hr')),'HCT '+fmt(b)+' → '+fmt(c)+'% · '+fmt(d/b*100)+'% relative','Urine '+fmt(u,2)+' mL/kg/h; fluid weight '+fmt(v.dose,2)+' kg'+(estimated44()?' (estimated)':'')+(pregLabel44()?' ('+pregLabel44()+')':''),'Recorded intake '+fmt(ledger().a,0)+' mL; output '+fmt(ledger().o,0)+' mL (recorded only)',hctConflict44(route)?'HCT conflict: reconcile before further treatment.':held45?'Safety check: '+(signs45().all.map(x=>x[1]).join(', ')||'reassess before further fluid')+'.':(bedsideAction(route)?.map(x=>x.replace(/<[^>]+>/g,' ')).join('\n')||''),regimenText,flowLine45(),'Confirm dengue notification within 24 hours of diagnosis.']
+ const info=['MY Dengue Companion · '+now()+' MYT',Number.isFinite(day)&&day>0?'Illness day '+fmt(day,0):'Illness day not entered',path.filter(k=>answers[k]).map(k=>steps[k].title+': '+shown(k)).join('\n'),'BP '+fmt(n('sbp'))+'/'+fmt(n('dbp'))+' mmHg; PP '+fmt(pp)+'; HR '+fmt(n('hr')),'HCT '+fmt(b)+' → '+fmt(c)+'% · '+fmt(d/b*100)+'% relative','Urine '+fmt(u,2)+' mL/kg/h; fluid weight '+fmt(v.dose,2)+' kg'+(estimated44()?' (estimated)':'')+(pregLabel44()?' ('+pregLabel44()+')':''),'Recorded intake '+fmt(ledger().a,0)+' mL; output '+fmt(ledger().o,0)+' mL (recorded only)',hctConflict44(route)?'HCT conflict: reconcile before further treatment.':held45?'Safety check: '+(signs45().all.map(x=>x[1]).join(', ')||'reassess before further fluid')+'.':(bedsideAction(route)?.map(x=>x.replace(/<[^>]+>/g,' ')).join('\n')||''),!guard&&bridge45(route)?'MAJOR BLEEDING: packed red cells 5–10 mL/kg'+(Number.isFinite(quotaWeight44())?' ('+prbcVolume42(v.dose)+')':'')+(v.blood45==='1'?', started.':' first. Crystalloid only while blood is coming.'):'',regimenText,flowLine45(),'Confirm dengue notification within 24 hours of diagnosis.']
  try{await navigator.clipboard.writeText(info.filter(Boolean).join('\n'));$('handover44').textContent='Handover copied'}catch{$('handover44').textContent='Copy unavailable. Use your chart or the Review tool.'}
 }
 function bedsideHome(){
