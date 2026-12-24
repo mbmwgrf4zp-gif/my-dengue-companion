@@ -1,5 +1,6 @@
 {
   "dist/app.js": "79be4542ca45ef259bac0004a421191cfb0c4266d42a7b014c3b348488820e37",
+  "dist/ask.js": "8794c6b83d87be235fa996f913aae888e0ade2fff673cafe7f7db67a714439c3",
   "dist/bedside.js": "ae89de7dc0ea4d277354c50fe9ca84a863fd40ad1be27a534a4cd8494828e0cc",
   "dist/blood.js": "c38e60a8a41c681f81fa5d3b8a3cfe15381b00adf83209e894f8b1ebd738f14b",
   "dist/guides.js": "599b067a75f57d768ab065ae64dd2a00baf6e3c3ff834ab6d22cd264ad661548",

@@ -1,6 +1,6 @@
 # v8.0 Ask Cik Aedes: for sign-off
 
-Status: awaiting the owner's approval. Not live. No protected clinical file changed; no dose, pathway or journey text changed. Code: `dist/ask.js`.
+Status: approved by the owner, 24 Dec 2026. No protected clinical file changed; no dose, pathway or journey text changed. Code: `dist/ask.js`.
 
 She is a finder, not AI. Answers are quoted word for word from the approved lessons, with their CPG pages. She never states a dose. Nothing typed is stored or sent.
 
