@@ -107,28 +107,3 @@ function shortDraw(blocked=false){
 }
 function shortTime(k,t){$(k).value=t;$(k).dispatchEvent(new Event('input',{bubbles:true}))}
 
-function weightChoices(){
- for(const id of ['sex','fluidBasis','urineBasis']){
- const select=$(id),label=select.closest('label')
- let buttons=$(id+'Choices')
- if(!buttons){
- buttons=document.createElement('div');buttons.className='qtButtons';buttons.id=id+'Choices';buttons.setAttribute('role','group');buttons.setAttribute('aria-label',label.firstChild.textContent)
- if(id==='sex'){
- const wrap=document.createElement('div');wrap.className='qtCoefficient';label.replaceWith(wrap);wrap.append(label,buttons)
- }else label.after(buttons)
- }
- select.hidden=true
- buttons.innerHTML=''
- for(const opt of select.options){
- const b=document.createElement('button')
- b.type='button';b.textContent=opt.text;b.setAttribute('aria-pressed',opt.selected)
- b.onclick=()=>{
- if(select.value===opt.value)return
- select.value=opt.value
- if(id==='sex')previewWeight(false)
- else weightChoices()
- }
- buttons.append(b)
- }
- }
-}
