@@ -80,6 +80,8 @@ body>header,.focusBar{position:sticky;top:0;z-index:6;background:var(--page);col
 #appFoot button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:4px 2px;border:0;background:none;font-size:13px;color:var(--soft)}
 #appFoot svg{width:23px;height:23px}
 #appFoot [aria-current]{color:var(--crimson);font-weight:700}
+#appFoot .hub{position:relative;overflow:visible}#appFoot .hub::before{content:"";position:absolute;left:50%;top:-12px;width:64px;height:64px;transform:translateX(-50%);box-sizing:border-box;border-radius:50%;background:var(--sheet);border:4px solid var(--deep);box-shadow:0 0 0 1px #223050}
+.hub img{position:absolute;left:50%;top:-4px;width:44px;height:48px;object-fit:contain;transform:translateX(-50%)}#appFoot .hub[aria-current]::before{border-color:var(--crimson);box-shadow:none}#appFoot .hub:active::before{background:var(--pink)}#appFoot .hub:focus-visible{outline:0}#appFoot .hub:focus-visible::before{outline:3px solid var(--ink);outline-offset:2px}
 body:has(#appFoot:not([hidden])){padding-bottom:var(--foot)}
 
 /* ---- Home: one question, one screen ---- */
@@ -93,7 +95,7 @@ body:has(#appFoot:not([hidden])){padding-bottom:var(--foot)}
 @media(max-width:359px){.home-more button{font-size:14.5px!important;padding-inline:9px}.askHome .bug{width:38px}}
 .home-foot{color:var(--soft);font-size:13.5px;line-height:1.4}
 
-@media(max-width:679px){[data-view=home] #top33 strong{font-size:15.5px;letter-spacing:-.015em}[data-view=home] #top33 .pill33{font-size:14px;padding-inline:9px}}
+@media(max-width:679px){[data-view=home] #top33 strong{font-size:17px;padding-left:8px}[data-view=home] #top33 .pill33{font-size:14px;padding-inline:9px}}
 /* The path: a vessel with its leak, beside the stops it passes */
 .path{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;flex:1 0 auto;max-height:620px}.stream{position:relative}.vessel{display:block;width:100%}.vessel.tall{position:absolute;inset:0;height:100%}.vessel.wide{height:72px}
 .stops{display:grid;grid-template-rows:minmax(66px,1.25fr) minmax(44px,.75fr) minmax(76px,1.6fr) minmax(44px,.75fr) minmax(66px,1.25fr);gap:6px;padding-bottom:5px}.stops button{border:0;text-align:left;padding:8px 16px;border-radius:18px;line-height:1.3}
@@ -102,7 +104,7 @@ body:has(#appFoot:not([hidden])){padding-bottom:var(--foot)}
 .stops [aria-current]{background:var(--rose);outline:2px solid var(--ink);outline-offset:-2px}.stops i{font:600 13px/1.4 var(--show);background:var(--ink);color:var(--page);border-radius:10px;padding:1px 9px;margin-left:9px;vertical-align:2px;white-space:nowrap}
 #companion .flow{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:50%;background:radial-gradient(circle,#101727e6 13px,transparent 14px)}
 .flow::before{content:"";position:absolute;left:17px;top:16px;width:10px;height:12px;box-sizing:border-box;border:solid var(--soft);border-width:0 3px}.flow.off::before{border:solid transparent;border-width:6px 0 6px 10px;border-left-color:var(--soft)}
-.shockNow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:56px;margin-bottom:5px;padding:8px 18px;border:0;border-radius:18px;background:var(--coral);color:var(--coral-ink);box-shadow:0 5px 0 #b53440,0 16px 0 5px var(--page);font-size:16px;text-align:left;position:sticky;bottom:calc(var(--foot) + 10px);z-index:4}
+.shockNow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:56px;margin-bottom:5px;padding:8px 18px;border:0;border-radius:18px;background:var(--coral);color:var(--coral-ink);box-shadow:0 5px 0 #b53440,0 26px 0 6px var(--page);font-size:16px;text-align:left;position:sticky;bottom:calc(var(--foot) + 18px);z-index:4}
 .shockNow span{font-weight:600}.shockNow b{flex:none}.shockNow:active{transform:translateY(4px)!important;box-shadow:0 1px 0 #b53440}
 
 .again .stops{grid-template-rows:repeat(5,minmax(44px,1fr))}.again .stop small{display:none}.again .stops button{padding-block:4px}
