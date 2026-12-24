@@ -141,7 +141,7 @@ const cik=(()=>{
  // danger.js reads the message first, in full. The older patterns below run on both the typed and the cleaned words, as a second net.
  function urgent(raw){
   const D=cikDanger.read(raw);if(D.kind==='arrest'||D.kind==='child')return D.kind
-  const old=words_(cikDanger.light(raw))||words_(D.q)
+  const old=words_(cikDanger.past(cikDanger.light(raw)))||words_(cikDanger.past(D.q))
   return old==='child'||old==='arrest'?old:D.kind==='shock'||old==='shock'?'shock':D.kind||old
  }
  // One alarm for the whole message: every emergency found, the first action, and treatments to hold.
@@ -291,10 +291,10 @@ const cik=(()=>{
   if(wantsDose&&!(topic&&/paracetamol|nsaid|steroid|quota/.test(topic[1][0]))){return {line:say('I don’t do doses. The app does, with a weight.'),text:'Doses are calculated inside each pathway or medicine page, using the patient’s weight.',plain:true,to:[to.shock,to.warn,to.fluid,to.meds]}}
   if(topic){
    const [at,,go_,line]=topic,said=quote(at),list=go_.map(k=>k[0]==='='?drug(k.slice(1)):k[0]==='+'?null:to[k]).filter(Boolean)
-   return {line:say(line),...said,to:[...list,...(said.fact?go_.filter(k=>k[0]==='+').map(k=>lessonLink(+k.slice(1))):[lessonLink(said.lesson)])],also:also.filter(a=>a[0]+''!==topic[0]+'').map(a=>a[0])}
+   return {line:say(line),...said,to:[...list,...(said.fact?go_.filter(k=>k[0]==='+').map(k=>lessonLink(+k.slice(1))):[lessonLink(said.lesson)])],unsure:cikDanger.bedside(raw),also:also.filter(a=>a[0]+''!==topic[0]+'').map(a=>a[0])}
   }
   const near_=cikIntent.closest(raw)
-  const unsure=cikDanger.bedside(raw)
+  const unsure=!cikDanger.general(cikDanger.canon(raw))
   if(near_.length)return {line:'',ask:true,unsure,head:'Did you mean one of these?',text:'I am not sure I understood.'+(unsure?'':' If you are worried about the patient, start a rapid assessment.'),options:near_,to:[to.rapid]}
   const list=titles(raw)
   if(list.length)return {line:'',text:'Closest pages in this app:',plain:true,to:list}

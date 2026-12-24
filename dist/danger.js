@@ -5,7 +5,15 @@ const cikDanger=(()=>{
  // Width, subscripts, dashes, quotes and arrows. Safe for every kind of question.
  const light=raw=>String(raw).normalize('NFKC').replace(/[\u200b-\u200f\u2060\ufeff\u00ad]/g,'').replace(/[‐‑‒–—―−]/g,'-').replace(/[’‘`´]/g,"'").replace(/[“”]/g,'"').replace(/→|⇒|➔|➜|->|=>/g,' to ').replace(/[⁄∕]/g,'/').replace(/×/g,'x').replace(/≥/g,'>=').replace(/≤/g,'<=')
   .replace(/\b(bp|b\/p|b\.p\.?|sbp|blood pressure|tekanan darah)([^\d]{0,12})(\d{2,3}) ?- ?(\d{2,3})\b/gi,(m,n,g,s,d)=>s-d>=8?n+g+s+'/'+d:m)
+ // "Asthma since 5 years old" is not a five-year-old patient.
+ const past=s=>s.replace(/\b(?:since|sejak|diagnosed at|from) (?:age |the age of |umur )?\d{1,2} ?(?:y ?\/? ?o|yo|yrs?|years?|tahun|thn)(?: old)?\b/gi,' since long ago ')
  const tens={twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90},ones={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9}
+ // The names that matter most are read even when misspelt: one slip, or two in a long word.
+ const keep=new Set('pressors pressor glucagon glucosuria breathes platelet bleeds seizures'.split(' ')),key='potassium saturation haemoglobin hemoglobin platelets glucose systolic breathing breathless unconscious unresponsive hypotensive bleeding vomiting confused seizure drowsy pulseless palpable carotid kencing bernafas berdarah pressure femoral'.split(' ')
+ function apart(a,b){const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=0;j<=b.length;j++)d[0][j]=j
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}
+  return d[a.length][b.length]}
+ const mend=s=>s.replace(/[a-z]{6,}/g,w=>keep.has(w)||key.includes(w)?w:key.find(k=>k[0]===w[0]&&Math.abs(k.length-w.length)<3&&apart(w,k)<=(w.length>7&&k.length>7?2:1))||w)
  function canon(raw){
   let s=' '+light(raw).toLowerCase()+' '
   s=s.replace(/(\d),(?=\d{3}\b)/g,'$1').replace(/(\d),(\d{1,2})(?!\d)/g,'$1.$2').replace(/(\d)o(?=[\s\/.,-])/g,'$10')
@@ -17,14 +25,14 @@ const cikDanger=(()=>{
    // Malay and short forms of "not": x, xleh, tak leh, tidak, takde.
    .replace(/\bx ?(?=(?:boleh|leh|dapat|dpt|sedar|kencing|bangun|ada|rasa|nafas|bernafas|respon|jaga|buka)\w*)/g,' tak ').replace(/\b(?:tidak|tdk|tdak|tk)\b/g,'tak').replace(/\btak (?:leh|dapat|dpt|mampu)\b/g,'tak boleh').replace(/\b(?:takde|tkde|takda|xde|xda|tak ada|tak de|tak der)\b/g,'tiada')
    .replace(/[?!;]/g,' ; ').replace(/[^a-z0-9<>=%.\/+'",;:\s-]/g,' ').replace(/\.(?!\d)/g,' ').replace(/([a-z])(\d)/g,(m,a,b)=>m).replace(/\b(bp|sbp|spo2|hr|rr|gcs|map|ph|crt|hct|pcv|hb|plt|dxt|k\+?)(?=\d)/g,'$1 ').replace(/\b(\d+(?:\.\d+)?)(?=mg|mmol|g\/|bpm|%)/g,'$1 ')
-  return s.replace(/\s+/g,' ')
+  return mend(s.replace(/\b(\d+) ?(?:percent|peratus)\b/g,'$1%').replace(/\b(fif|six|seven|eigh)ties\b/g,(_,a)=>({fif:50,six:60,seven:70,eigh:80})[a]+'s').replace(/\s+/g,' '))
  }
 
  // ---- measurements ----
  // Words allowed between a name and its number. Anything else ends the reading, so "K+ sent, day 5" is not a potassium of 5.
  const gap='(?:\\s*[:=~<>]+)?(?:\\s*(?:is|are|was|were|at|of|the|a|only|now|just|about|around|approx|still|currently|today|level|levels|reading|reads?|result|count|value|serum|capillary|low|high|very|dah|gila|rendah|tinggi|teruk|dropping|dropped|drops?|fell|fallen|falling|falls?|down|up|went|gone|goes|rose|risen|rising|rises?|increased|increasing|decreased|jatuh|turun|naik|jadi|tinggal|from|dari|to|ke|came|back|repeat|shows?|measured|maintaining|holding|sitting|improved|worsened|unrecordable)){0,5}\\s*[:=~<>]*\\s*'
  const num='(-?\\d+(?:\\.\\d+)?)'
- const names={spo2:'spo2',rr:'rr|resp(?:iratory)? rate|breathing rate|respirations?|kadar (?:per)?nafas\\w*',hr:'hr|heart rate|pulse rate|pulse(?! ?pressure)|nadi',gcs:'gcs',temp:'temp|temperature|suhu',sugar:'glucose|dxt|dextrosti\\w*|gula(?: darah)?|(?:blood )?sugar|bsl|bgl|rbs|fbs|cbs|cbg|reflo\\w*|hypo',k:'k\\+?|potassium|kalium',ph:'(?<!(?:urine|gastric|pleural) )ph',hb:'hb|hgb|ha?emoglobin',hct:'hct|pcv|ha?ematocrit|hematokrit|hmt',plt:'plts?|platelets?|platlets?|plat|trombosit|tc'}
+ const names={spo2:'spo2|(?:oxygen|o2) (?:level|reading)',rr:'rr|resp(?:iratory)? rate|breathing rate|respirations?|kadar (?:per)?nafas\\w*',hr:'hr|heart rate|pulse rate|pulse(?! ?pressure)|nadi',gcs:'gcs',temp:'temp|temperature|suhu',sugar:'glucose|gluc|dxt|dextrosti\\w*|gula(?: darah)?|(?:blood )?sugar|bsl|bgl|rbs|fbs|cbs|cbg|reflo\\w*|hypo',k:'k\\+?|potassium|kalium',ph:'(?<!(?:urine|gastric|pleural) )ph',hb:'hb|hgb|ha?emoglobin',hct:'hct|pcv|ha?ematocrit|hematokrit|hmt',plt:'plts?|platelets?|platlets?|plat|trombosit|tc'}
  // → [{now, was, unit}] for every place the name appears. Direction words decide which number is the present one.
  function values(q,key){
   const re=new RegExp('(?:^|[\\s,;(])(?:'+names[key]+')(?=[\\s:=<>~-]|$)'+gap+num+'\\s*(mg ?/? ?dl|mg%|mmol(?:/l)?|g ?/ ?l|g ?/ ?dl|%)?((?:\\s*(?:\\.{2,}|to|then|now|jadi|ke|,|-|/)\\s*(?:is |it is |now |dah )?\\d+(?:\\.\\d+)?(?![\\d.]*\\s*(?:h|hr|hrs|hours?|jam|ml|kg|l|litres?|days?|hari|years?|yo)\\b))*)(\\s*(?:\\(?\\s*(?:from|was|dari|previously|prev|before))\\s*(\\d+(?:\\.\\d+)?))?','g'),out=[]
@@ -47,7 +55,7 @@ const cikDanger=(()=>{
  }
 
  // ---- meaning ----
- const not='(?:no|not|tak|tiada|without|nil|denies|never|bukan|absent|lost|hilang)',cant='(?:cannot|could not|unable to|not able to|tak boleh|hard to|difficult to|difficulty|susah|struggling to|struggles to|trouble|failed to|fail to|will not|does not|did not|doesn not|didn not|couldn not|isn not|not|tak|never|no longer)'
+ const not='(?:no|not|tak|tiada|without|nil|denies|never|bukan|absent|lost|hilang)',cant='(?:cannot|could not|unable to|not able to|tak boleh|hard to|difficult to|difficulty|susah|struggling to|struggles to|trouble|failed to|fail to|will not|does not|did not|doesn not|didn not|couldn not|isn not|not|tak|never|no longer|hardly|barely|scarcely|stopped)'
  const few='(?:\\s+(?!but\\b|tapi\\b|,|;|and\\b|dan\\b)[a-z\']+){0,3}?\\s+'
  // A sign counts unless the words just before it deny it: "no seizures", "tiada sesak nafas", "not drowsy, no fits".
  const has=(q,words)=>[...q.matchAll(new RegExp('\\b(?:'+words+')\\b','g'))].some(m=>!new RegExp('\\b(?:no|not|tak|tiada|without|nil|denies|denied|never|bukan|no longer|no more|free of|rule out|ruled out)\\s+(?:any |further |more |new |obvious |sign of |signs of |evidence of |difficulty |history of |had |having )?(?:[a-z]+ (?:or|nor|and|atau) )?$').test(q.slice(Math.max(0,m.index-44),m.index))&&!/^\S*(?: \S+)?\s*(?:resolved|settled|gone|hilang|excluded|ruled out|stopped)\b/.test(q.slice(m.index,m.index+60)))
@@ -57,15 +65,15 @@ const cikDanger=(()=>{
  function arrest(q){
   if(re(q,'\\b(?:cardiac arrest|cardiorespiratory arrest|arrested|arresting|pulseless|asystole|asystolic|flat ?line\\w*|cpr|chest compressions?|rosc|jantung (?:dah )?(?:berhenti|terhenti|stop)|heart (?:has |just )?stopped|no cardiac output|no heart ?beat)\\b')&&!/\b(?:no|not|never|tak|tiada|without) (?:in |a |had |history of )?(?:cardiac arrest|arrested|arresting|cpr|pulseless|asystole)\b/.test(q))return true
   if(re(q,'\\b(?:not breathing|stopped breathing|no breathing|no respirat\\w* effort|tak bernafas|tak nafas|henti nafas|(?:berhenti|stop) (?:ber)?nafas|tiada (?:ber|per)?nafas\\w*|apno?eic)\\b(?! (?:well|properly|fast|comfortabl\\w*|laju|elok|dengan|selesa|difficult\\w*))')&&!/\btiada (?:sesak|masalah)\b/.test(q))return true
-  const central='(?:carotids?|karotid|femorals?|central(?:ly)?)',gone='(?:absent|not (?:palpable|felt|present|detectable|there)|impalpable|tiada|hilang|gone|lost|negative|tak (?:rasa|boleh rasa|jumpa))'
+  const central='(?:carotids?|karotid|femorals?|central(?:ly)?|neck pulse|nadi leher)',gone='(?:absent|not (?:palpable|felt|present|detectable|there)|impalpable|tiada|hilang|gone|lost|negative|tak (?:rasa|boleh rasa|jumpa))'
   if(re(q,'\\b(?:no|absent|tiada|without|lost|impalpable|tak (?:boleh )?rasa|(?:cannot|could not|couldn not|unable to|not able to) (?:feel|palpate|find|detect|get))\\b(?:\\s+[a-z]+){0,3}\\s+'+central+'\\b')||re(q,'\\b'+central+'\\b(?:\\s+(?:pulses?|nadi))?(?:\\s+(?:is|are|was))?\\s+'+gone+'\\b')||re(q,'\\b(?:pulses?|nadi)\\b(?:\\s+[a-z]+){0,3}\\s+'+central+'\\b')&&re(q,gone))return true
   return !/\b(radial|peripher\w*|pedal|dorsalis|foot|leg|arm|wrist|kaki|tangan|brachial|popliteal)\b/.test(q)&&re(q,'\\b(?:no pulse|no palpable pulse|absent pulse|tiada nadi|nadi (?:dah )?(?:tiada|hilang)|pulse (?:is )?(?:absent|gone|lost)|without (?:a )?pulse)\\b(?! ?(?:pressure|deficit|oximet\\w*))')
  }
- const ageOf=q=>{const t=q.replace(/\b(?:for|since|past|last|x|x\/12|smok\w*|dm|hpt|htn|ckd|diabet\w*|hypertens\w*)\s+(?:the (?:past|last) )?\d{1,2} ?(?:y|yrs?|years?|tahun|thn)\b/g,' ').replace(/\b\d{1,2} ?(?:y|yrs?|years?|tahun|thn) (?:ago|lepas|lalu|history|duration|back)\b/g,' ')
-  return [...[...t.matchAll(/\b(\d{1,2}) ?-? ?(?:y ?\/? ?o|yo|yrs?|years?|y|thn|tahun)\b\.?(?! ?(?:ago|history))/g)].map(m=>+m[1]),...[...t.matchAll(/\b(?:aged?|umur|berumur|usia)\s*:?\s*(\d{1,2})\b(?! ?(?:%|mg|mmol|bulan|months?))/g)].map(m=>+m[1])]}
+ const ageOf=q=>{const t=q.replace(/\b(?:since|at|from|when (?:he|she|i) was|sejak)(?: age| the age of| umur)?\s+\d{1,2} ?(?:y ?\/? ?o|yo|yrs?|years?|y|thn|tahun)?(?: old)?\b/g,' ').replace(/\b(?:for|since|past|last|x|x\/12|smok\w*|dm|hpt|htn|ckd|diabet\w*|hypertens\w*)\s+(?:the (?:past|last) )?\d{1,2} ?(?:y|yrs?|years?|tahun|thn)\b/g,' ').replace(/\b\d{1,2} ?(?:y|yrs?|years?|tahun|thn) (?:ago|lepas|lalu|history|duration|back)\b/g,' ')
+  return [...[...t.matchAll(/\b(\d{1,2}) ?-? ?(?:y ?\/? ?o|yo|yrs?|years?|y|thn|tahun)\b\.?(?! ?(?:ago|history))/g)].map(m=>+m[1]),...[...t.matchAll(/\b(?:aged?|umur|berumur|usia|(?:son|daughter|boy|girl|brother|sister|anak|child|kid)(?: is| dah)?)\s*:?\s*(\d{1,2})\b(?! ?(?:%|mg|mmol|bulan|months?))/g)].map(m=>+m[1])]}
  const child=q=>ageOf(q).some(x=>x<18)||/\b(\d{1,2}) ?-?(?:months?|mths?|bulan|weeks?|minggu)[ -](?:old|baby|infant|boy|girl)\b|\b(?:adolescent|teenager|remaja|schoolboy|schoolgirl|toddler|infant|neonate|newborn|bayi|budak|kanak)\b/.test(q)&&!ageOf(q).some(x=>x>=18)
 
- const wake='(?:wake|wakes|woke|woken|waking|wakeable|awaken\\w*|rous(?:e|es|ed|able|ing)|arous(?:e|es|ed|able|ing)|open(?:s|ing)? (?:\\w+ )?eyes?|eyes? open(?:ing)?|sedar|bangun|kejut\\w*|jaga|buka mata|awake|alert|obey\\w*|follow\\w* commands?)'
+ const wake='(?:wake|wakes|woke|woken|waking|wakeable|awaken\\w*|rous(?:e|es|ed|able|ing)|arous(?:e|es|ed|able|ing)|open(?:s|ing)? (?:\\w+ )?eyes?|eyes? open(?:ing)?|sedar|bangun|kejut\\w*|jaga|buka mata|awake|alert|answer\\w*|jawab|menjawab|sedarkan|buka|talk(?:s|ing)?|obey\\w*|follow\\w* commands?)'
  const wet=/\b(overload\w*|oedema|edema|effusions?|b ?-?lines?|crackles|creps|crepitations?|crepts|congest\w*|basah|wet lungs?|lungs? (?:\w+ )?wet|puffy|bengkak)\b/
  function signs(q){
   const f={},add=(id,why)=>{(f[id]??=[]).push(why)},teach=general(q)
@@ -73,7 +81,7 @@ const cikDanger=(()=>{
   for(const x of values(q,'spo2'))if(x.now>=0&&x.now<=94)add('breath','SpO₂ '+x.now+'%.'+(x.now<70?' If the trace is poor, recheck the probe while you assess.':''))
   for(const m of q.matchAll(/(?<![\d.\/-])(\d{2}) ?%? ?(?:on |at )?(?:room air|ra\b|nrbm|nrb|hfm|hfnc|nasal prongs?|np\b|face ?mask|vm\b|venturi|1[05] ?l\b)/g))if(/%/.test(m[0])&&+m[1]>=50&&+m[1]<=94&&!/\bfio2[^,;]*$/.test(q.slice(0,m.index)))add('breath','SpO₂ '+m[1]+'%.')
   for(const x of values(q,'rr'))if(x.now>=30&&x.now<=90)add('breath','Breathing rate '+x.now+'.');else if(x.now>=1&&x.now<=8)add('breath','Breathing rate only '+x.now+'.')
-  if(!teach&&(re(q,'\\b(?:cannot|could not|couldn not|unable to|not able to|tak boleh|hard to|difficult to|difficulty|susah(?: nak)?|struggling to|struggling with|trouble)\\s+(?:to |in |with )?(?:breath\\w*|breathe|(?:ber)?nafas|tarik nafas)\\b')&&!/\b(?:no|tiada|without|denies) (?:difficulty|trouble|susah|problem)/.test(q)||has(q,'struggling (?:for air|to breathe)|fighting for breath|gasping|air hunger|semput|sesak(?: nafas| dada)?|tercungap\\w*|termengah\\w*|mengah|lemas|cyanos\\w*|cyanotic|blue lips|lips (?:are |is |going |turning )?blue|bibir (?:\\w+ )?biru|turning blue|choking|stridor|low spo2')||re(q,'\\bnot breathing (?:well|properly|comfortabl\\w*)\\b')))add('breath','')
+  if(!teach&&(re(q,'\\bspo2\\b(?:\\s+(?:is|are|keeps?|still|getting|now|dah|makin))*\\s+(?:falling|dropping|low|poor|turun|jatuh|worse\\w*|going down|terrible|unrecordable)\\b')||re(q,'\\b(?:cannot|unable to|not able to|tak boleh|too breathless to|hardly|barely)\\s+(?:complete|finish|speak|talk|cakap|habiskan)\\b')||re(q,'\\b(?:cannot|could not|couldn not|unable to|not able to|tak boleh|hardly|barely|can hardly|can barely|hard to|difficult to|difficulty|susah(?: nak)?|struggling to|struggling with|trouble)\\s+(?:to |in |with )?(?:breath\\w*|breathe|(?:ber)?nafas|tarik nafas)\\b')&&!/\b(?:no|tiada|without|denies) (?:difficulty|trouble|susah|problem)/.test(q)||has(q,'struggling (?:for air|to breathe)|fighting for breath|gasping|air hunger|semput|sesak(?: nafas| dada)?|tercungap\\w*|termengah\\w*|mengah|lemas|cyanos\\w*|cyanotic|blue lips|lips (?:are |is |going |turning )?blue|bibir (?:\\w+ )?biru|turning blue|(?:is|are|looks?|going|gone) blue|(?:muka|badan|kuku) biru|(?:breathing|nafas) (?:is )?(?:(?:very|so|too|quite) )?(?:fast|rapid\\w*|shallow\\w*|laju|pendek|laboured|labored|heav\\w*)|choking|stridor|low spo2')||re(q,'\\bnot breathing (?:well|properly|comfortabl\\w*)\\b')))add('breath','')
   // Consciousness
   for(const x of values(q,'gcs'))if(x.now>=3&&x.now<15)add('brain','GCS '+x.now+'.')
   const e=/\be ?([1-4]) ?v ?([1-5t]) ?m ?([1-6])\b/.exec(q);if(e&&(e[2]==='t'||+e[1]+ +e[2]+ +e[3]<15))add('brain','GCS '+(e[2]==='t'?'with a tube in place':+e[1]+ +e[2]+ +e[3])+'.')
@@ -83,10 +91,11 @@ const cikDanger=(()=>{
   const P=pressures(q),low=P.filter(([s,d])=>s>d&&d>=15&&s>=35&&s<=260&&(s<=90||s-d<=20))
   if(low.length){const [s,d]=low.at(-1);add('shock','BP '+s+'/'+d+(s-d<=20&&s>90?', pulse pressure '+(s-d):'')+'.')}
   for(const m of q.matchAll(new RegExp('\\b'+bpName+'\\b'+gap+'(\\d{2,3})\\b(?! ?[\\/-] ?\\d| ?(?:%|kg|h\\b|hours?|jam|ml|years?|yo|min))','g')))if(+m[1]>=30&&+m[1]<=90&&!/\b(target|keep|usual|cuff)\b/.test(m[0]+q.slice(Math.max(0,m.index-12),m.index)))add('shock','Systolic '+m[1]+'.')
+  if(re(q,'\\b'+bpName+'\\b[^,;]{0,20}\\b[5-8]0s\\b'))add('shock','Systolic below 90.')
   if(re(q,'\\b(?:no|absent|not palpable|tiada|cannot (?:feel|palpate)|unable to (?:feel|palpate))\\b(?:\\s+[a-z]+){0,2}\\s+(?:radials?|peripheral|pedal)\\b|\\b(?:radials?|peripheral|pedal)(?: pulses?)?(?: (?:is|are))? (?:absent|not (?:palpable|felt)|impalpable|tiada|hilang|gone)\\b'))add('shock','No peripheral pulse.')
   // Bleeding
   for(const x of values(q,'hb')){const g=v=>v>30?v/10:v,a=g(x.now),b=x.was==null?null:g(x.was);if(b!=null&&b-a>=2&&a>0)add('bleed','Hb fell from '+x.was+' to '+x.now+'.');else if(x.now>0&&a<7&&!(x.now<2&&b==null))add('bleed','Hb '+x.now+'.')}
-  if(!teach&&(re(q,'\\b(?:vomit\\w*|muntah\\w*|cough\\w*|batuk|berak|passed|passing|pass)\\b(?:\\s+[a-z]+){0,3}\\s+(?:blood|bloody|darah|hitam|black|tarry|clots?)\\b(?! (?:pressure|sugar|test|gas))')||has(q,'ha?ematemesis|m[ae]la?ena|melaena|ha?ematochezia|(?:pr|pv|gi|rectal) bleed\\w*|torrential|exsanguinat\\w*')||re(q,'\\bbleed\\w*\\s+(?:is |has )?(?:will not|not|tak|cannot be|never)\\s+(?:stop\\w*|berhenti|control\\w*)')))add('bleed','')
+  if(!teach&&(re(q,'\\b(?:vomit\\w*|throwing up|threw up|bring\\w* up|muntah\\w*|spitting|cough\\w*|batuk|berak|passed|passing|pass)\\b(?:\\s+[a-z]+){0,3}\\s+(?:blood|bloody|darah|hitam|black|tarry|clots?)\\b(?! (?:pressure|sugar|test|gas))')||re(q,'\\b(?:tahi|najis|stools?|poo|faeces)\\b(?:\\s+(?:is|are|warna|jadi|very|dah))*\\s+(?:hitam|black|tarry|bloody|berdarah|merah)\\b')||has(q,'ha?ematemesis|m[ae]la?ena|melaena|ha?ematochezia|(?:pr|pv|gi|rectal) bleed\\w*|torrential|exsanguinat\\w*')||re(q,'\\bbleed\\w*\\s+(?:is |has )?(?:will not|not|tak|tak boleh|cannot be|cannot|never)\\s+(?:stop\\w*|berhenti|control\\w*)')))add('bleed','')
   // Glucose, potassium, acid
   for(const x of values(q,'sugar')){const mg=/mg/.test(x.unit),mm=/mmol/.test(x.unit),v=mg?x.now/18:x.now
    if(x.now>0&&(mg?x.now<70:v<4))add('sugar',mg?x.now+' mg/dL is about '+v.toFixed(1)+' mmol/L.':'Glucose '+x.now+(mm?'':' mmol/L')+(mm?' mmol/L':'')+'.')
@@ -100,7 +109,7 @@ const cikDanger=(()=>{
   for(const x of values(q,'hr'))if(x.now>=131&&x.now<=300||x.now>=10&&x.now<=40)add('chest','Heart rate '+x.now+'.')
   if(!teach&&(has(q,'stemi|ventricular tachycardia|(?:run of|runs of|in|sustained|into|broad complex|polymorphic|pulseless|has|having|episode of) vt|vt (?:on|storm|now|arrest|rhythm|with)|complete heart block|third degree (?:heart )?block|chb|st[ -]elevations?|st segment elevation')||has(q,'chest pains?|sakit dada|dada sakit|chest tightness')))add('chest','')
   // Urine
-  const dry=re(q,'\\b(?:no|nil|zero|tiada|tak|belum|not|hasn not|has not|haven not|did not|didn not|never)\\b(?:\\s+(?:passed|pass|passing|any|ada|had|been|made|making|produced|yet|dah))*\\s+(?:urine|urinat\\w*|uo|u\\/o|peed|pee|kencing|voided|void)\\b|\\banuri\\w*'),long=[...q.matchAll(/(\d{1,2}) ?-?(?:h|hr|hrs|hours?|jam)\b/g)].some(m=>+m[1]>=4)||/\b(since|from|sejak|dari|all|whole|the entire|sepanjang)\b(?:\s+(?:this|last|the|early))*\s*(?:yesterday|morning|last night|night|day|midnight|noon|admission|semalam|pagi|malam|tengah ?hari|hari|petang|kelmarin)\b/.test(q)
+  const dry=re(q,'\\b(?:no|nil|zero|tiada|tak|belum|not|hasn not|has not|haven not|did not|didn not|never)\\b(?:\\s+(?:passed|pass|passing|any|ada|had|been|made|making|produced|yet|dah))*\\s+(?:urine|urinat\\w*|uo|u\\/o|peed|pee|kencing|voided|void)\\b|\\banuri\\w*|\\b(?:urine|catheter|cbd) bag (?:is |still )?(?:empty|dry|kosong)'),long=[...q.matchAll(/(\d{1,2}) ?-?(?:h|hr|hrs|hours?|jam)\b/g)].some(m=>+m[1]>=4)||/\b(?:semalaman|overnight|today|hari ini|langsung|seharian)\b/.test(q)||/\b(since|from|sejak|dari|all|whole|the entire|sepanjang)\b(?:\s+(?:this|last|the|early))*\s*(?:yesterday|morning|last night|night|day|midnight|noon|admission|semalam|pagi|malam|tengah ?hari|hari|petang|kelmarin)\b/.test(q)
   if(dry&&long)add('urine','')
   return f
  }
@@ -132,7 +141,7 @@ const cikDanger=(()=>{
   return o
  }
  // A change of patient, by words or by a different bed.
- const change=/\b(?:(?:this is |now |its |it is |it's |for )?(?:a |an |the |my )?(?:different|another|other|next|new|second) (?:patients?|pts?|case|person)|(?:patients?|pts?|pesakit|kes) (?:lain|baru|seterusnya|kedua)|(?:next|new|another|different) bed|bed (?:lain|sebelah))\b(?: (?:now|pula|please|is|a|an))*/
+ const change=/\b(?:(?:this is |now |its |it is |it's |for )?(?:a |an |the |my )?(?:different|another|other|next|new|second) (?:patients?|pts?|case|person)|(?:patients?|pts?|pesakit|kes) (?:lain|baru|seterusnya|kedua)|(?:next|new|another|different) bed|bed (?:lain|sebelah)|(?:tukar|ganti|change|changed|switch\w*)(?: to)?(?: a| the)? (?:patients?|pts?|pesakit))\b(?: (?:now|pula|please|is|a|an))*/
  const bed=q=>(/\b(?:bed|katil) ?(?:no\.? ?)?(\d{1,3}[a-z]?)\b/.exec(q)||[])[1]
  function patient(raw,lastBed){
   const q=light(raw).toLowerCase(),m=change.exec(q),b=bed(q),moved=!!b&&lastBed!==undefined&&b!==lastBed
@@ -150,6 +159,6 @@ const cikDanger=(()=>{
  }
  // Does this read like a question about someone in front of the doctor?
  const bedside=raw=>/\d|\b(patient|pt|he|she|him|her|his|my|bed|pesakit|dia|katil|now|today|sudden\w*|help|tolong|cepat|urgent|emergency|teruk|worse|bad)\b/.test(canon(raw))
- return {light,canon,values,read,cards,order,patient,hold,bedside,general}
+ return {past,light,canon,values,read,cards,order,patient,hold,bedside,general}
 })()
 if(typeof module!=='undefined')module.exports=cikDanger
