@@ -1,0 +1,144 @@
+## Second fresh check
+= Shock | E | shock,comp,decomp,rapid
+BP reading 84/62 after toilet
+patient looks shocky
+104/88 pulse 122
+sbp dropping from 118 to 86
+extremities cold up to knees
+bp 90/40 warm flushed
+pesakit pucat lesi, nadi laju
+CRT 5 seconds, quiet
+no BP recordable by dinamap
+MAP dropping 72 to 54
+HR 145 pp 22
+ni BP 79 macam mana
+= Persisting or returning | E | persist
+second bolus done still MAP 53
+BP drop again after we cut fluids, 82/58
+noradrenaline 0.35 and climbing
+no urine and BP 84 after 5 litres
+hypotension refractory to fluids
+= Bleeding | E | bleed,rapid
+coffee grounds in ryles tube
+Hb was 12.5, now 8.9
+patient passed 300ml fresh melaena
+darah keluar dari mulut banyak
+heavy PV loss after miscarriage
+huge thigh haematoma after IM injection
+NG tube draining blood
+Hct 28 from 45 with black stool
+= Breathing | E | rapid,resp,shock
+on HFNC 60L FiO2 0.8 still RR 34
+saturation dropping to 86
+patient tercungap-cungap
+can only speak few words
+needing more and more oxygen, rr 36
+= Brain | E | rapid,neuro,shock
+generalised tonic clonic seizure
+very sleepy, only opens eyes to pain
+suddenly aggressive and confused
+E3V4M6
+pupil kiri besar
+= Glucose | E | =Dextrose,rapid,neuro
+CBS 2.8
+reflo 3.0, patient on insulin
+= Overload with poor perfusion | E | persist,congest,rapid,shock
+hypotension with worsening pulmonary oedema
+= Organ failure | E | rapid,neuro,liver,organ,shock
+INR 4, drowsy, bilirubin 200
+= Denied but dangerous | E | shock,rapid,bleed,comp,decomp,persist,neuro,resp
+no complaints but BP 86/70
+not bleeding, not breathless, GCS 13
+bp ok 118/80, lactate 6.5
+tak demam dah, tapi badan sejuk nadi 130
+= Not an alarm | R | none
+no bleeding no shock can discharge?
+gcs full
+spo2 97 on air rr 18
+bp stable 126/80 overnight
+hb 12.8 to 12.2
+glucose 7.2
+no sob no chest pain
+crt less than 2 sec
+plt 44 no bleed
+passing urine well 1 ml/kg/h
+shock definition for exam
+hr 84
+= Fluid quota | R | warn,fluid
+how to calculate 48 hour fluid allowance
+total fluid limit for 65 kg critical phase no shock
+= Stop or reduce fluid | R | stop,ending,recover
+reabsorption phase still on 3cc/kg/hr
+= HCT up | U | starting,hct,warn
+hct jumped from 40 to 49, BP fine
+= HCT down | U | bleed,persist,hct,ending
+hct down to 33 from 44, no obvious bleeding
+= Platelet no bleed | R | bloodlow,starting,monitor
+MO wants to transfuse plt 14, patient well
+= Red cell dose | U | prbccalc | calc
+PRBC calculator
+= FFP | R | ffpcalc | calc
+calculate FFP
+= Cryo | R | cryocalc | calc
+cryoprecipitate units needed
+= Platelet dose | R | pltcalc | calc
+platelets dose
+= Urine calc | R | urine | calc
+urine output calculation 60kg 150 ml 4 hours
+= HCT calc | R | hct | calc
+hct percentage change calculator
+= HScore | R | hlh | calc
+open hscore
+= Weight | R | weight | calc
+ideal body weight female 158cm
+= ROX | R | rox | calc
+rox index calculator
+= Abdominal pressure | R | iapcalc | calc
+calculate APP
+= AKI stage | R | kdigo | calc
+kdigo staging
+= Lactate change | R | lactate | calc
+lactate clearance calculator
+= Discharge calculator | R | dischcheck,discharge | calc
+discharge checklist dengue
+= Dynamic | R | plrguide,flow,need
+patient on CPAP, SVV useful?
+= Lung | R | lungguide,congest
+b-lines both bases
+= Kidney | U | kdigo,organ,urine,congest,metabolic
+cr doubled since admission
+= Liver | U | liver,organ
+AST 6000 alert INR 1.6
+= HLH | U | hlh,infect
+fever returned day 9, all counts dropping
+= Medicines | R | =Metoclopramide,=Ondansetron
+can give maxolon
+= Medicines 2 | R | =Levetiracetam,=Lorazepam,=Phenytoin
+levetiracetam loading dose
+= Medicines 3 | R | =ACE inhibitors / ARBs,medreview,others
+telmisartan stop?
+= Medicines 4 | U | =Aspirin,=Clopidogrel,medreview
+patient on aspirin and plavix plt 40
+= Pregnancy | U | preg
+36 weeker dengue plt 38 in labour
+= Older | U | others,starting,infect,warn
+nursing home resident 78 with fever
+= Heart | U | others,heart,congest
+EF 30% patient dengue how much fluid
+= Obese | R | weight,others
+BMI 38 which weight to use
+= Discharge | R | dischcheck,discharge
+can I send home, afebrile since yesterday, eating
+= Tests | R | +2
+IgG positive IgM negative NS1 negative day 8
+rtk first day fever negative
+= Course | R | starting,febrile,critical,ending,curve,+1
+when does critical phase start
+= Monitoring | R | monitor,hct
+fbc how many hourly day 5
+= Warning | U | warn
+restless and vomiting day 5
+= Admission | R | others,monitor,warn,+4
+stays far away, plt 90, no warning signs
+= Papaya | R | medreview,meds,bloodlow
+daun betik elok ke

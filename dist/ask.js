@@ -133,7 +133,7 @@ const cik=(()=>{
   let i=0;while(i<a.length&&a[i]===b[i])i++
   return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2)
  }
- const known=Object.keys(canon).filter(w=>w.length>4),plain=new Set('stock short sorted should shows shown there their where which would could about after start still other later right seven bleed breed blend liver river fever never'.split(' '))
+ const known=Object.keys(canon).filter(w=>w.length>4),plain=new Set('stock short sorted should shows shown there their where which would could about after start still other later right seven kenal orang renal bleed breed blend liver river fever never'.split(' '))
  const tidy=q=>' '+cikIntent.plain(q).replace(/→|⇒|->|=>/g,' to ').replace(/[’‘]/g,"'").replace(/[^a-z0-9<>=%.\/+'\s-]/g,' ').replace(/\b(s?bp|sys|systolic|crt|pp|map|rr|hr|gcs|spo2|sats?|plts?|hct|hb)(\d)/g,'$1 $2').replace(/(\d)o\b/g,(_,d)=>d+'0').replace(/\s+/g,' ').trim()+' '
  const spell=q=>q.replace(/[a-z]{4,}/g,w=>canon[w]||plain.has(w)||serious.includes(w)?w:serious.find(k=>near(w,k))||w)
 
@@ -248,8 +248,9 @@ const cik=(()=>{
   const q=tidy(raw)
   for(const [re,line,text] of chat)if(re.test(q)&&q.trim().split(' ').length<6)return {line,text,plain:true}
   const fu=followUp(raw);if(fu)return fu
-  const asked=intent(raw);if(asked)return asked
+  const asked=intent(raw);if(asked&&!asked.soft)return asked
   const {set,topic,also}=find(raw),named=drugs().filter(([w])=>q.split(/[^a-z0-9-]+/).includes(w)||w.length>5&&q.split(/[^a-z0-9-]+/).some(x=>x.length>5&&near(x,w))).map(x=>x[1])
+  if(asked&&!/^(paracetamol|nsaid|steroid)$/.test(topic?.[1][0]))return asked
   const wantsDose=/\b(dose|doses|dosage|dosing|how much|how many|berapa|rate|ml\/kg|mcg|mg|bolus)\b/.test(q),med=named[0]
   if(med&&!['NSAIDs','Aspirin','Dexamethasone','Hydrocortisone','Paracetamol','Platelets','Fresh frozen plasma','Cryoprecipitate','Packed red cells','Potassium chloride'].includes(med.name)&&(wantsDose||!topic||topic[0][0]!==12))return {line:'',text:'<b>'+med.name+'</b> is listed for: '+med.why+'.',plain:true,to:[drug(med.name)]}
   if(wantsDose&&!(topic&&/paracetamol|nsaid|steroid|quota/.test(topic[1][0]))){return {line:say('I don’t do doses. The app does, with a weight.'),text:'Doses are calculated inside each pathway or medicine page, using the patient’s weight.',plain:true,to:[to.shock,to.warn,to.fluid,to.meds]}}
