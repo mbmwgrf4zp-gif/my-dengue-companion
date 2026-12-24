@@ -9,8 +9,8 @@ let ok = command(['verify-clinical-baseline.cjs'])
 for (const file of fs.readdirSync(path.join(root,'dist')).filter(x=>x.endsWith('.js'))) {
   if (!command(['--check','dist/'+file])) ok=false
 }
-for (const name of ['home','learn','offline','clinical-safety44','med','review','round','safety','bedside']) {
+for (const name of ['home','learn','offline','clinical-safety44','pathway-safety','med','review','round','safety','bedside']) {
   if (!command([name+'-check.cjs'])) ok=false
 }
-console.log(ok?'All integrity, syntax and nine regression checks passed.':'One or more checks failed.')
+console.log(ok?'All integrity, syntax and ten regression checks passed.':'One or more checks failed.')
 process.exitCode = ok?0:1

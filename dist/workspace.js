@@ -115,7 +115,7 @@ const workspace=(()=>{
  // Shock: ask for weight before the dose, with a one-tap way past it. A skip covers this treatment page only.
  function weightStep(){
   const page=$('companion').querySelector('.newScreen'),dose=page?.querySelector('[data-dose44]')
-  if(reference||reviewing||!dose||page.querySelector('.weightStep')||plans[dose.dataset.dose44]?.page===19)return
+  if(reference||reviewing||!dose||page.querySelector('.weightStep')||plans[dose.dataset.dose44]?.page===19||dose.querySelector('.hold45'))return
   const here=path.join()+JSON.stringify(answers)+current
   if(Number.isFinite(quotaWeight44())||skipped===here)return
   const rest=[...page.children],step=document.createElement('section'),title=page.querySelector('h1').textContent

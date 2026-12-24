@@ -101,7 +101,7 @@ const journey=(()=>{
  }
  function show(keep){
   const y=scrollY
-  $('companion').innerHTML='<section class="jPage j-'+page+'"><h1 tabindex="-1">'+heads[page]+'</h1>'+(['shock','other'].includes(page)?'':strip())+bodies[page]()+(['critical','shock'].includes(page)?'':shockBar())+'</section>'
+  $('companion').innerHTML='<section class="jPage j-'+page+'"><h1 tabindex="-1">'+heads[page]+'</h1>'+(['shock','other'].includes(page)?'':strip())+(page==='recovery'&&signs45().stop?stopCard45('recovery'):(page==='recovery'?recheckNote45('recovery'):'')+bodies[page]())+(['critical','shock'].includes(page)?'':shockBar())+'</section>'
   shell33.journey(heads[page]);vessel.run()
   if(keep)scrollTo(0,y);else{scrollTo(0,0);$('companion').querySelector('h1').focus({preventScroll:true})}
  }
