@@ -8,5 +8,6 @@ Shown in the app: 0.x while it is a clinical preview. 1.0 is reserved for the fi
 - 0.9.3: fixes from the second safety audit.
 - 0.9.4: Cik Aedes reads what is being asked, with exact pages for each answer.
 - 0.10: Cik Aedes checked against 1,000 written questions: more answers, next step and recheck lines, follow-up questions, wider emergency recognition.
-- Next small fixes are 0.10.1, 0.10.2 and so on. A larger change is 0.11.
+- 0.10.1: one Back button, top left of every page, with a small movement when tapped. The phone's own back goes one page inside the app.
+- Next small fixes are 0.10.2, 0.10.3 and so on. A larger change is 0.11.
 - Older files and commits keep their build numbers, v4 to v15, so the history still matches.

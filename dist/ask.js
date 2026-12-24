@@ -286,7 +286,7 @@ const cik=(()=>{
   links.length=0
   const d=$('ask'),last=log.at(-1)
   d.classList.toggle('urgent',!!last?.kind);d.classList.toggle('buzz',buzz&&!log.length)
-  d.innerHTML='<div class="askHead"><button type="button" onclick="cik.close()">‹ Back</button><h2>Ask Cik Aedes</h2><button type="button" onclick="cik.all()">All tools</button></div>'+
+  d.innerHTML='<div class="askHead">'+backButton('cik.close()')+'<h2>Ask Cik Aedes</h2><button type="button" onclick="cik.all()">All tools</button></div>'+
    '<div class="askLog" role="log" aria-live="polite">'+(log.length?log.map(draw).join(''):'<div class="caught">'+bug('caught','Cik Aedes, a mosquito trapped under a glass')+'<h3>Fine. You caught me.</h3><p>I started this mess, so I know where everything is. Ask.</p><div class="hints">'+chips(suggest())+'</div>'+button(page('Guide me step by step instead',()=>shell33.start(8)),'stepBy')+'</div>')+'</div>'+
    '<form class="askBar" onsubmit="event.preventDefault();cik.put(this.q.value)"><div id="askTips" class="hints" role="group" aria-label="Suggested questions"'+(log.length&&suggest().length?'':' hidden')+'>'+(log.length?chips(suggest()):'')+'</div><label><span>Your question</span><input name="q" id="askQ" type="text" maxlength="160" autocomplete="off" autocapitalize="off" enterkeyhint="search" placeholder="Ask in ward language" oninput="cik.typed(this)"></label><button class="primary">Ask</button><p>Not AI. Nothing you type is sent. <button type="button" class="unwell" onclick="cik.unwell()">Patient unwell? Assess now</button></p></form>'
   if(focus){

@@ -82,7 +82,7 @@ const screens={
   assert.match(await p.innerText('#shortResult'),/8[\s\S]*20/)
   await p.click('#appFoot .hub');assert(await p.isVisible('text=Reassess patient'));await p.click('text=Previous result')
   assert.match(await p.innerText('.dose'),/1200 mL/)
-  await p.click('#appFoot .hub');await p.click('#appFoot >> text=More')
+  await p.click('#appFoot .hub');await p.click('#appFoot >> text=More');await p.waitForTimeout(100) // history settles just after a tap
   await Promise.all([p.waitForNavigation(),p.click('#moreList >> text=New patient')]);assert.equal(await p.evaluate("v.kg===undefined&&current==='start'&&!v.base"),true)
   await p.context().close()
  })
@@ -172,7 +172,7 @@ const screens={
   await p.evaluate("learnV3.open();learnV3.show('guides')");assert.equal(await p.locator('.guideGrid .guideLink').count(),21);assert(await p.locator('.learnTabs >> text=Disease trajectory').isVisible())
   const total=await p.locator('.shelf button').count();assert.equal(total,29)
   for(let i=0;i<total;i++){
-   await p.reload();await p.evaluate("journey.open('other')");const b=p.locator('.shelf button').nth(i),t=await b.textContent();await p.locator('.shelf details',{has:p.locator('button',{hasText:t})}).first().locator('summary').click();await b.click();assert(await p.evaluate(landed),t)
+   await p.waitForTimeout(40);await p.reload();await p.evaluate("journey.open('other')");const b=p.locator('.shelf button').nth(i),t=await b.textContent();await p.locator('.shelf details',{has:p.locator('button',{hasText:t})}).first().locator('summary').click();await b.click();assert(await p.evaluate(landed),t)
    const back=await p.evaluate("document.querySelector('dialog[open]')?.id||''")
    if(!back||back==='library')await p.click(back?'.rgNav >> text=Back':'#top33 >> text=Back');else await p.evaluate("document.querySelector('dialog[open]').id==='walk'?walkClose():document.querySelector('dialog[open]').close()")
    assert.equal(await p.evaluate('shell33.view()+journey.page()'),'journeyother','back from '+t);assert(await b.isVisible(),'fold stays open after '+t)

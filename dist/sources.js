@@ -1,3 +1,8 @@
+// The one Back button. Its movement and the phone's back are in exit.js.
+const chevron='<svg class="bkArrow" aria-hidden="true" viewBox="0 0 12 18"><path d="M10 2 3 9l7 7"/></svg>'
+const redCells='<svg class="bkCells" aria-hidden="true" viewBox="0 0 96 40"><g><ellipse cx="14" cy="12" rx="8" ry="5.4"/><ellipse cx="14" cy="12" rx="3.5" ry="2"/></g><g><ellipse cx="30" cy="28" rx="8" ry="5.4"/><ellipse cx="30" cy="28" rx="3.5" ry="2"/></g><g><ellipse cx="6" cy="24" rx="6.5" ry="4.6"/><ellipse cx="6" cy="24" rx="3" ry="1.7"/></g></svg>'
+// The button. Journey pages (the vessel) get red cells; every other page gets the arrow alone.
+const backButton=(js,{cells=false,label='Back',name=''}={})=>'<button type="button" class="bk'+(cells?' cells':'')+(name?' '+name:'')+'" data-back onclick="'+js+'">'+(cells?redCells:'')+chevron+'<span>'+label+'</span></button>'
 // Printed pages in the fourth edition. Numeric keys follow the bundled PDF.
 const evidence={
 19:['Algorithm 1 · p. xiv · Rec. 7, p. 45','Group B2 (warning signs without shock) includes oral and IV intake in the 48-hour allowance. The weight cap is 70 kg.'],

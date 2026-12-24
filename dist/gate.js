@@ -16,7 +16,7 @@ const gate=(()=>{
  // open() asks for a new patient. open(true) is every weight button in the app: same screen, numbers already in it.
  function open(change=false){
   edit=change;passed=change;before=change?kept.map(k=>[k,k in v,v[k]]):null;d().classList.toggle('edit',edit)
-  d().innerHTML='<div class="gateIn"><header>'+(edit?'<button type="button" class="gateBack" onclick="gate.cancel()">‹ Cancel</button>':'<img src="icon.svg" alt="" width="26" height="30"><strong>MY Dengue Companion</strong>')+'</header><h1 tabindex="-1" autofocus>How heavy is this patient?</h1>'+
+  d().innerHTML='<div class="gateIn"><header>'+(edit?''+backButton('gate.cancel()',{label:'Cancel',name:'gateBack'}):'<img src="icon.svg" alt="" width="26" height="30"><strong>MY Dengue Companion</strong>')+'</header><h1 tabindex="-1" autofocus>How heavy is this patient?</h1>'+
    '<label class="hang">'+bag+'<span class="hangName" data-kgname44>'+kgName44()+'</span><input data-weight44="kg" type="number" min="10" max="500" step="any" inputmode="decimal" autocomplete="off" placeholder="–" oninput="gate.type(this)"><span class="hangUse"></span></label>'+
    '<p class="guess">Not known? Tap your best estimate.</p>'+chips('kg',[45,50,60,70,80,90],'kg')+
    '<div class="tall"><label>Height (cm)<input data-weight44="height" type="number" min="80" max="250" step="any" inputmode="decimal" autocomplete="off" placeholder="–" oninput="gate.type(this)"></label>'+chips('height',[150,160,170,180],'cm')+'</div>'+

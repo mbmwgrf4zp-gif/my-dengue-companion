@@ -109,7 +109,7 @@ function chart(){
 }
 function draw(){
  const d=dlg()
- d.innerHTML='<div class="rgNav">'+button('‹ Back','roundUI.back()')+button('Done','this.closest(\'dialog\').close()')+'</div><h2 tabindex="-1">'+titles[page]+'</h2>'+[consult,trouble,fluid,chart][page]()
+ d.innerHTML='<div class="rgNav">'+backButton('roundUI.back()')+'</div><h2 tabindex="-1">'+titles[page]+'</h2>'+[consult,trouble,fluid,chart][page]()
  if(typeof sky!=='undefined'){d.ontouchstart=d.ontouchend=null;if(page===3)sky.bind()}
  d.scrollTop=0
  d.querySelector('h2').focus({preventScroll:true})

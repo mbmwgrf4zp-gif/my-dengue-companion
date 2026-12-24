@@ -25,7 +25,7 @@ const learnV3=(()=>{
  }
  function draw(){
   const reading=view==='lessons'&&active!==null
-  dialog().innerHTML='<div class="learnHead'+(reading?' reading':'')+'"><button type="button" class="learnBack" onclick="learnV3.'+(reading?'index':'close')+'()">‹ '+(reading?'All lessons':'Back')+'</button><h2 tabindex="-1">Learn dengue</h2><div class="learnTabs" role="group" aria-label="Learning sections">'+views.map(([k,s])=>'<button type="button" aria-pressed="'+(k===view)+'" onclick="learnV3.show(\''+k+'\')">'+s+'</button>').join('')+'<button type="button" onclick="learnV3.trajectory()">Disease trajectory</button></div><button type="button" class="learnDone" onclick="learnV3.close()">Done</button></div>'+
+  dialog().innerHTML='<div class="learnHead'+(reading?' reading':'')+'">'+backButton('learnV3.'+(reading&&!document.body.hasAttribute('data-wide')?'index':'close')+'()',{name:'learnBack'})+'<h2 tabindex="-1">Learn dengue</h2><div class="learnTabs" role="group" aria-label="Learning sections">'+views.map(([k,s])=>'<button type="button" aria-pressed="'+(k===view)+'" onclick="learnV3.show(\''+k+'\')">'+s+'</button>').join('')+'<button type="button" onclick="learnV3.trajectory()">Disease trajectory</button></div></div>'+
    (view==='lessons'?'<div class="learnBody'+(reading?' reading':'')+'"><div class="learnList">'+listTools()+'<div id="learnResults" aria-live="polite"></div></div><div class="learnRead">'+(reading?lesson(active):overview())+'</div></div>':view==='guides'?guidePage():casePage())
   if(view==='lessons'){
    const s=$('learnSearch');s.value=query

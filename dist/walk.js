@@ -64,7 +64,7 @@ function walkSync(){
 }
 function walkDraw(){
  const w=$('walk'),sections=walkSections(),icu=tab===6
- let html='<div class=walkBar><button onclick="walkBack()">‹ Back</button><span>Guided review</span><button onclick="walkClose()">Resume</button></div><div class=walkBody><b>'+(icu?'ICU volume':'Adult dengue')+' · Clinical preview</b>'
+ let html='<div class=walkBar>'+backButton('walkBack()')+'<span>Guided review</span><i></i></div><div class=walkBody><b>'+(icu?'ICU volume':'Adult dengue')+' · Clinical preview</b>'
  if(walkGroup===-1){
  html+='<h1>What would you like to assess?</h1><p>Choose one section. Values are shared with Quick Tools. Check existing entries before reuse.</p><div class=walkChoices>'+sections.map(([title],i)=>'<button onclick="walkGroup='+i+';walkIndex=0;walkDraw()">'+title+' ›</button>').join('')+'</div><button class=primary onclick="walkGroup=-2;walkDraw()">Review findings</button> <button onclick="walkOpen('+(icu?0:6)+')">'+(icu?'General':'ICU')+' assessment</button>'
  }else if(walkGroup===-2){

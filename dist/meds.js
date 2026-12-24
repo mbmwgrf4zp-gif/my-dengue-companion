@@ -72,7 +72,7 @@ const link=(name,url)=>'<a href="'+url+'" rel="noopener" target="_blank">'+name+
 const patient={kidney:0,liver:0,mode:0,flow:'',cr:''}
 let recent=[],active=-1,category=-1,byClass=false,query='',reverse=false
 const mass=()=>bodyMass(+v.kg,+v.height,+v.sex)
-const top=back=>'<div class="medNav">'+(back?btn('‹ Back',back):'<strong>Medications</strong>')+'<button type="button" onclick="this.closest(\'dialog\').close()">Done</button></div>'
+const top=back=>'<div class="medNav">'+backButton(back?'meds.'+back:'this.closest(\'dialog\').close()')+'<strong>Medications</strong><i></i></div>'
 function paint(html){
  const d=portal(),previous=d.querySelector('h2')?.textContent
  d.innerHTML=html
@@ -297,7 +297,7 @@ function card(id){
  const related=rows.filter(x=>x.id!==id&&x.g.includes(r.g[0])&&x.g[0]===r.g[0]).slice(0,5)
  const relatedHtml=related.length?details('Other entries for this problem',related.map(entry).join('')):''
  const hlh=id===8
- paint('<div class="medNav">'+btn('‹ Back','menu()')+'<strong id="drug33">'+r.name+'</strong><button id="drugBasis33" class="pill33" hidden onclick="meds.weight()">Set weight</button></div>'+'<h2 tabindex="-1">'+r.name+'</h2>'+(hlh?'':tags(r.tags))+
+ paint('<div class="medNav">'+backButton('meds.menu()')+'<strong id="drug33">'+r.name+'</strong><button id="drugBasis33" class="pill33" hidden onclick="meds.weight()">Set weight</button></div>'+'<h2 tabindex="-1">'+r.name+'</h2>'+(hlh?'':tags(r.tags))+
  (hlh?tags(['Avoid'])+'<p>Routine dengue and dengue shock alone</p>'+tags(r.tags):'')+
  '<h3>'+r.why+'</h3><div id="mdOrgan"></div>'+
  (hlh?indication(r):'')+

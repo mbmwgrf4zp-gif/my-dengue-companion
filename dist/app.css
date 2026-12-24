@@ -343,7 +343,7 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 .teaching p{margin:14px 0;font-size:17px}.watch{background:var(--calm);border-radius:10px;padding:12px 14px}.teaching a{display:inline-block;padding:12px 0}
 .lessonBar:not(:first-child){display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:14px auto}
 /* Sources and about */
-#sourcesApp form,#aboutApp form{float:right}#sourcesApp{padding-top:14px}#sourcesApp h2,#sourcesApp h3{margin:14px 0 6px}
+#sourcesApp{padding-top:14px}#sourcesApp h2,#sourcesApp h3{margin:14px 0 6px}
 .jumpPage{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);font-weight:600;text-decoration:none}
 .pdfOpen{display:block;text-align:center;padding:14px;border-radius:var(--r);font-weight:650;text-decoration:none}
 #sourcesApp h3~a:not(.jumpPage){display:inline-block;padding:4px 0}
@@ -364,7 +364,7 @@ body:has(dialog:modal),body.docked{overflow:hidden}
  color:var(--ink);color-scheme:light;accent-color:var(--crimson)}
 #learnV3 .primary{background:var(--burgundy);border-color:var(--burgundy)}@media(hover:hover){#learnV3 .primary:hover{background:#2f3b52}}
 .learnHead{position:sticky;top:0;z-index:9;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 8px;margin:0 -16px;padding:env(safe-area-inset-top) 16px 0;background:var(--page)}
-.learnHead>button{background:none!important;border:0;padding:8px 4px;min-height:var(--bar)}.learnHead h2{text-align:center;font-size:17px}.learnDone{grid-area:1/3}.learnHead :focus-visible{outline-offset:-3px}
+.learnHead>button{background:none!important;border:0;padding:8px 4px;min-height:var(--bar)}.learnHead h2{text-align:center;font-size:17px}.learnHead :focus-visible{outline-offset:-3px}
 .learnTabs{grid-column:1/-1;display:flex;gap:4px;overflow-x:auto;margin:0 -16px;padding:0 12px 8px;scrollbar-width:none}
 .learnTabs button{flex:none;border:0;background:none;color:var(--soft);font-size:15px;padding:9px 13px;border-radius:22px}.learnTabs [aria-pressed=true]{background:#fff!important;color:var(--ink)}
 .learnHead.reading .learnTabs{display:none}
@@ -518,7 +518,7 @@ body:has(dialog:modal),body.docked{overflow:hidden}
  #medPanel .medPair:has(>button:nth-child(5)){grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
  /* Learn: list and reader scroll separately */
  #learnV3[open]{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
- .learnHead,.learnHead.reading{position:static;display:flex;margin-bottom:0;gap:20px}.learnHead .learnBack{display:none}.learnHead h2{font-size:20px}
+ .learnHead,.learnHead.reading{position:static;display:flex;margin-bottom:0;gap:20px}.learnHead h2{font-size:20px}
  .learnTabs,.learnHead.reading .learnTabs{display:flex;flex:1;margin:0;padding:6px 0}
  .learnBody{flex:1;min-height:0;display:grid;grid-template-columns:350px minmax(0,1fr);margin-inline:calc(var(--gap)*-1)}
  .learnBody:not(.reading) .learnRead{order:0}.learnBody.reading .learnList{display:block}
@@ -573,3 +573,24 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 
 .prbc45{font-size:16px;margin:8px 0}.prbc45 strong{font-size:26px;line-height:1.2}
 @media(max-width:1023px){body[data-view=result] #top33 strong{font-size:17px;letter-spacing:-.01em;overflow-wrap:normal}}
+
+/* One Back button, top left of every page (exit.js) */
+.bk,#top33 .bk,.focusBar .bk,.askHead .bk,.learnHead>.bk,:is(#library>.row,.rgNav,.medNav,.walkBar,.lessonBar:first-child)>.bk{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;flex:none;justify-self:start;align-self:center;width:auto;min-width:88px;min-height:44px;height:44px;margin:0;padding:0 15px 0 13px;border:0;border-radius:22px;background:var(--sheet)!important;color:var(--ink);font-size:16px;font-weight:650;line-height:1;white-space:nowrap;box-shadow:none;transform:none}
+.bkArrow{flex:none;width:11px;height:17px;fill:none;stroke:var(--ice,#91c9ff);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;position:relative;transition:transform .12s}.bk span{position:relative}
+.bk:active .bkArrow{transform:translateX(-3px)}
+.bkCells{position:absolute;inset:0;width:100%;height:100%;opacity:0}.bkCells ellipse:first-child{fill:#c8213b}.bkCells ellipse:last-child{fill:#7d1024}
+.bkGhost{position:fixed!important;inset:auto;z-index:99;pointer-events:none;margin:0!important}
+.bkGhost .bkArrow{animation:bkArrow .24s ease-out}.bkGhost .bkCells{opacity:1}.bkGhost .bkCells g{animation:bkCell .4s ease-in both}.bkGhost .bkCells g:nth-child(2){animation-delay:.05s}.bkGhost .bkCells g:nth-child(3){animation-delay:.1s}
+@keyframes bkArrow{50%{transform:translateX(-7px)}}@keyframes bkCell{from{transform:translateX(100px)}to{transform:translateX(-50px)}}
+@media(prefers-reduced-motion:reduce){.bkArrow{transition:none}.bkGhost{display:none}}
+:is(.row,.medNav,.walkBar,.lessonBar,.sheetTitle,.focusBar)>i:empty{flex:0 0 88px}
+:is(#library>.row,.lessonBar:first-child,.sheetTitle)>:is(h2,b){flex:1;text-align:center;margin:0}.sheetTitle h2{font-size:19px}
+#sourcesApp>.bk,#aboutApp>.bk{display:flex;margin:0 0 12px}
+#gate .bk{margin-right:auto}
+.resultPage>button.back{display:none}
+.learnHead{grid-template-columns:auto 1fr 88px}
+.focusBar>i:empty{flex-basis:52px}#step33{font-size:18px}
+@media(max-width:1023px){#top33 .bk,.focusBar .bk{margin-left:8px}.learnHead{padding-top:calc(env(safe-area-inset-top) + 6px)}}
+:is(#ask,#learnV3) .bkArrow{stroke:#1d63a3}
+@media(min-width:680px){#gate.edit .bk{position:absolute;left:calc(var(--gateLeft,0px) + 20px);top:calc(env(safe-area-inset-top) + 12px)}#gate.edit .gateIn>header{min-height:48px}}
+#sourcesApp>.bk{margin-inline:0!important}

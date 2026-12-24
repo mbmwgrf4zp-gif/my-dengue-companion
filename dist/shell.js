@@ -39,7 +39,7 @@ function home(){
  $('companion').innerHTML='<section id="welcome"'+(hasSession?' class="again"':'')+'><div class="home-lead"><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'Where is this patient?')+'</h1>'+resume+'</div>'+
  (typeof journey!=='undefined'?journey.home():'')+
  '<div class="home-more">'+link('Bleeding or other problems',"journey.open('other')")+(typeof cik!=='undefined'?cik.home():'')+'</div>'+previousReadings()+
- '<p class="home-foot">Adult ICU clinical preview, v0.10. Check results against the Malaysian CPG before use.</p></section>'
+ '<p class="home-foot">Adult ICU clinical preview, v0.10.1. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0)
  if(typeof journey!=='undefined')journey.run()
  $('welcome').querySelector('h1').focus({preventScroll:true})
@@ -98,7 +98,7 @@ function render(next){
  mode=next;document.body.dataset.view=next
  const root=next==='home',trip=next==='journey',q=next==='question',res=next==='result'
  const title=trip?journeyTitle:res&&$('companion').querySelector('h1')?$('companion').querySelector('h1').textContent.replace(/^(Warning signs, no shock):.*/,'$1'):next==='tool'?(shortMode?shortNames[tab]:namesQuick[tab]):reviewing?'Reassessment':reference?'Clinical guide':current==='@mixed'||path.includes('mechanism')?'Persistent shock':path.includes('dStage')?'Decompensated shock':path.includes('cStage')?'Compensated shock':path.includes('cRepeat')&&answers.cRepeat?.[0]===3?'Decompensated shock':answers.start?shown('start'):'Clinical result'
- $('top33').innerHTML=(root?'<strong><span>MY</span> Dengue Companion</strong>':'<button onclick="shell33.back()">‹ Back</button><strong>'+textSafe(title)+'</strong>')+'<div id="weight33"></div>'
+ $('top33').innerHTML=(root?'<strong><span>MY</span> Dengue Companion</strong>':backButton('shell33.back()',{cells:trip})+'<strong>'+textSafe(title)+'</strong>')+'<div id="weight33"></div>'
  $('step33').innerHTML=(q&&answers.start?textSafe(shown('start')):'')+'<small>Question '+Math.max(1,path.length)+'</small>'
  const foot=$('appFoot')
  foot.hidden=!(root||trip||next==='tool'||res&&!reference&&done())
@@ -164,7 +164,7 @@ async function action(i){
  }catch{note.textContent='Unable to check for updates. Session unchanged.'}
  return
  }
- if(i===5){if(confirm('New patient? Clear this session, including all measurements, weights and answers?'))location.reload();return}
+ if(i===5){if(confirm('New patient? Clear this session, including all measurements, weights and answers?')){exits.leave();location.reload()};return}
  $('sheet33').close()
  if(i===1)learnV3.open()
  else showInfo(i===0?'sourcesApp':'aboutApp')

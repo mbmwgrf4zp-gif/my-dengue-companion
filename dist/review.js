@@ -150,7 +150,7 @@ function show(i){
  const el=$('library'),fromList=el.open&&!!$('look')
  if(fromList){historyStack=[];returnList=true}
  if(!el.open){historyStack=[];returnList=false;el.showModal()}
- let html='<div class="rgNav"><button onclick="roundsGuide.back()">‹ Back</button><button onclick="closeLibrary()">Done</button></div><h2>'+titles[i]+'</h2>'
+ let html='<div class="rgNav">'+backButton('roundsGuide.back()')+'</div><h2>'+titles[i]+'</h2>'
  if(i===0)html+='<p>Select the current state. Use Shock whenever present.</p><div class="rgPhases">'+phases.map((p,k)=>'<button id="rgPhase'+k+'" aria-pressed="false" onclick="roundsGuide.phase('+k+')">'+p+'</button>').join('')+'</div><div id="rgTimes"></div>'
  else if(panels[i])html+=panels[i]()
  else html+='<p class="'+(i===1?'rgTrack':'')+'">'+instructions[i]+'</p><form onsubmit="return false" oninput="roundsGuide.update('+i+')" onchange="roundsGuide.update('+i+')"><div class="'+(i===1||i===11?'rgStack':'rgInputs')+'">'+controls(i)+'</div><output aria-live="polite" id="rgResult">Complete the remaining fields.</output><button type="button" onclick="roundsGuide.show('+i+')">Clear</button></form>'+after[i]()

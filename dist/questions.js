@@ -83,12 +83,12 @@ function restoreScene(){
  const index=picks.length?picks[picks.length-1]:null
  paintScene(index!==null?sceneKey(current,index):parent&&answers[parent]?.length?sceneKey(parent,answers[parent].at(-1)):44)
 }
-function missing(){let el=$('library');el.innerHTML='<div class=row><h2>Persistent instability</h2><button class=push onclick="closeLibrary()">Close</button></div>'+refs.shock[3].map(([a,b])=>'<p><b>'+a+'</b><br>'+b+'</p>').join('')+'<p>Check the arterial signal, recent ventilation changes, drug delivery and infusion lines. Review cardiac function and fluid tolerance.</p>'+cpgPage(22);if(!el.open)el.showModal();el.scrollTop=0}
+function missing(){let el=$('library');el.innerHTML='<div class=row>'+backButton('closeLibrary()')+'<h2>Persistent instability</h2><i></i></div>'+refs.shock[3].map(([a,b])=>'<p><b>'+a+'</b><br>'+b+'</p>').join('')+'<p>Check the arterial signal, recent ventilation changes, drug delivery and infusion lines. Review cardiac function and fluid tolerance.</p>'+cpgPage(22);if(!el.open)el.showModal();el.scrollTop=0}
 function closeLibrary(){$('library').close()}
 function tool(i){if(focused)leaveFocus();closeLibrary();openTab(i)}
 function libraryOpen(){
  let el=$('library')
- el.innerHTML='<div class=row><h2>Quick Tools</h2><button class=push onclick="closeLibrary()">Close</button></div><input aria-label="Search tools and guides" id=look type=search placeholder="Search HCT, bleeding, HLH…" oninput="filterLibrary()"><div id=matches></div>'
+ el.innerHTML='<div class=row>'+backButton('closeLibrary()')+'<h2>Tools</h2><i></i></div><input aria-label="Search tools and guides" id=look type=search placeholder="Search HCT, bleeding, HLH…" oninput="filterLibrary()"><div id=matches></div>'
  if(!el.open)el.showModal();filterLibrary();el.scrollTop=0
 }
 function filterLibrary(){
@@ -895,9 +895,9 @@ function findings(k){
  if(reference){
  const [title,source,lead,parts,g,t]=refs[k]
  const concrete=referenceAction37(k)
- if(n('age')<18)return '<button class=back onclick="backQ()">‹ Return</button><h1 tabindex="-1">Adult pathway unavailable</h1><p>Use paediatric guidance.</p>'
- if(pageStop45(k))return '<button class=back onclick="backQ()">‹ Return</button><h1 tabindex="-1">'+title+'</h1>'+stopCard45(k)
- return '<button class=back onclick="backQ()">‹ Return</button><h1 tabindex="-1">'+title+'</h1>'+recheckNote45(k)+'<p><b>ICU bedside suggestion</b><br>'+(concrete||lead)+'</p>'+(k==='hlh'?hlPanel39()+hlTreatment43():k==='blood'?prbcPanel42()+component43():'')+parts.map(([a,b])=>'<p><b>'+a+'</b><br>'+b+'</p>').join('')+inlineClinical43(k)+cpgPage(pages[k],k)
+ if(n('age')<18)return '<h1 tabindex="-1">Adult pathway unavailable</h1><p>Use paediatric guidance.</p>'
+ if(pageStop45(k))return '<h1 tabindex="-1">'+title+'</h1>'+stopCard45(k)
+ return '<h1 tabindex="-1">'+title+'</h1>'+recheckNote45(k)+'<p><b>ICU bedside suggestion</b><br>'+(concrete||lead)+'</p>'+(k==='hlh'?hlPanel39()+hlTreatment43():k==='blood'?prbcPanel42()+component43():'')+parts.map(([a,b])=>'<p><b>'+a+'</b><br>'+b+'</p>').join('')+inlineClinical43(k)+cpgPage(pages[k],k)
  }
  const page=plan?.page||pages[k],title=plan?.title||safeTitle[k]||refs[k][0]
  const read=x=>typeof x==='function'?x():x
