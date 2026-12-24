@@ -24,6 +24,12 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
    const r=await p.evaluate(([kg,h,s])=>{const m=bodyMass(kg,h,s);return [v.fb,v.dose,m.bmi>27.5?'Adjusted':'Actual',m.bmi>27.5?m.Adjusted:m.Actual,estimated44()]},[kg,h,s||0]);assert.equal(r[0],r[2]);assert.equal(r[1],r[3]);assert.equal(r[4],true)
    await p.click('.go');await p.waitForFunction("!$('gate').open");assert.match(await p.innerText('#weight33'),/kg Est/)}
  })
+ await step('No patient, just looking: opens the app with no weight, clears half-typed values, and a dose still asks',async()=>{
+  const p=await open();await p.fill('#gate [data-weight44=kg]','60');await p.fill('#gate [data-weight44=height]','160');await p.check('#gate [data-preg44]');await p.click('text=No patient, just looking');assert(!await up(p));assert.deepEqual(await p.evaluate("[v.kg,v.height,v.fb,v.dose,v.pw,!!yn('preg'),estimated44()]"),['','','','','',false,false]);assert.equal(await p.locator('#weight33 button').count(),0)
+  await p.click('#appFoot >> text=Learn');assert(await p.evaluate("$('learnV3').open"));await p.evaluate('learnV3.close()');await p.waitForTimeout(60);assert(!await up(p))
+  await p.click('#companion .shockNow');await p.click('.jKey >> nth=1');await p.click('.choice >> nth=0');assert(await p.isVisible('.weightStep'));assert.equal(await p.locator('.dose:visible').count(),0)
+  await p.evaluate("restart();shell33.start(0);answer(0);answer(0);answer(1)");assert.doesNotMatch(await p.innerText('#companion'),/\d mL\/h/);await p.reload();await p.waitForTimeout(60);assert(await up(p),'asked again next time')
+ })
  await step('measured, and withdrawn when the number changes',async()=>{const p=await open();await p.click('[data-kg="60"]');await p.click('[data-height="160"]');await p.check('#gate [data-measured44]');assert(!await p.evaluate('estimated44()'));await p.click('[data-kg="70"]');assert(await p.evaluate('estimated44()'));assert(!await p.isChecked('#gate [data-measured44]'))})
  await step('pregnancy: type must be chosen; changing it clears the weight',async()=>{
   const p=await open();await p.click('[data-kg="60"]');await p.check('#gate [data-preg44]');assert.match(await need(p),/Choose which weight/);assert(await p.isDisabled('.go'));await p.selectOption('#gate [data-pw44]','booking');await p.fill('#gate [data-weight44=kg]','55');await p.fill('#gate [data-weight44=height]','155');assert(!await p.isDisabled('.go'));assert.match(await p.innerText('.hangName'),/Booking/)

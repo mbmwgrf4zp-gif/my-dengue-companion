@@ -1,4 +1,5 @@
-// Weight before anything else. Compulsory by the owner's decision, so a one-tap estimate is always within reach.
+// Weight before anything else. Compulsory for a patient by the owner's decision, so a one-tap estimate is always within reach.
+// "No patient, just looking" opens the app with no weight, so nobody has to invent one to read a lesson.
 // Every value goes through the approved weight handlers (pregEdit44, pregWeight44, fluidWeightEdit44, measuredEdit44). Nothing is calculated here.
 const gate=(()=>{
  let passed=false
@@ -19,7 +20,7 @@ const gate=(()=>{
    '<div class="sexes" hidden><p>BMI is above 27.5. Adjusted weight needs this.</p><div><button type="button" data-sex="1" onclick="gate.sex(1)">Male</button><button type="button" data-sex="2" onclick="gate.sex(2)">Female</button></div></div>'+
    '<label class="measured44"><input type="checkbox" data-preg44 onchange="pregEdit44(this.checked);gate.check()"><span>Pregnant or recently delivered</span></label><div data-pregbox44 hidden><label>Which weight is this?<select data-pw44 onchange="pregWeight44(this.value);gate.check()">'+pregOptions44()+'</select></label><p class="weightNote44">Prefer booking weight. ICU suggestion, not CPG.</p></div>'+
    '<label class="measured44"><input type="checkbox" data-measured44 onchange="measuredEdit44(this.checked)"><span>Weight and height were measured<small>Until ticked, volumes are labelled Estimated.</small></span></label></div>'+
-   '<div class="gateEnd"><p role="status"></p><button type="button" class="go" onclick="gate.pass()">Continue</button><button type="button" class="shockNow" onclick="gate.pass(1)">Treat shock</button></div>'
+   '<div class="gateEnd"><p role="status"></p><button type="button" class="go" onclick="gate.pass()">Continue</button><button type="button" class="shockNow" onclick="gate.pass(1)">Treat shock</button><button type="button" class="look" onclick="gate.look()">No patient, just looking</button></div>'
   if(!d().open)d().showModal()
   if(matchMedia('(min-width:1024px)').matches)d().querySelector('[data-weight44=kg]').focus();else d().querySelector('h1').focus({preventScroll:true})
   check()
@@ -35,7 +36,7 @@ const gate=(()=>{
   const odd=ok&&(kg<35||kg>150),ready=ok&&!preg&&!tallBad&&(!big||[1,2].includes(+v.sex))
   g.querySelector('.gateEnd p').textContent=preg?'Choose which weight this is.':!v.kg?'Enter a weight or tap an estimate.':!ok?'Enter a weight from 10 to 500 kg.':tallBad?'Check the height. Use centimetres, 80 to 250.':big&&!ready?'Choose male or female.':odd?fmt(kg)+' kg is unusual for an adult. Check it before you continue.':!v.height?'No height yet. A dose page will ask for it.':''
   const go=g.querySelector('.go');go.textContent=odd&&ready?'Yes, '+fmt(kg)+' kg is right':'Continue'
-  for(const b of g.querySelectorAll('.gateEnd button'))b.disabled=!ready
+  for(const b of g.querySelectorAll('.gateEnd button:not(.look)'))b.disabled=!ready
  }
  function pass(shock){
   check();if(d().querySelector('.go').disabled)return
@@ -44,9 +45,14 @@ const gate=(()=>{
   if(shock||reduce.matches)return leave()
   d().classList.add('bye');setTimeout(leave,320)
  }
+ // Leaves nothing behind: a half-typed weight must not follow the reader into a dose.
+ function look(){
+  Object.assign(v,{kg:'',height:'',sex:'',measured:'',preg:'',pw:''});pregClear44();shell33.weight()
+  passed=true;d().close();d().innerHTML='';d().classList.remove('drip');shell33.refresh()
+ }
  // Escape and the phone's back button must not slip past it.
  d().addEventListener('cancel',e=>e.preventDefault());d().addEventListener('keydown',e=>{if(e.key==='Escape')e.preventDefault();if(e.key==='Enter'&&e.target.matches('input[type=number]')){e.preventDefault();pass()}})
  d().addEventListener('close',()=>{if(!passed)setTimeout(open,0)})
  if(!(+v.kg>0))open()
- return {open,type,guess,sex,check,pass}
+ return {open,type,guess,sex,check,pass,look}
 })()
