@@ -594,3 +594,4 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 :is(#ask,#learnV3) .bkArrow{stroke:#1d63a3}
 @media(min-width:680px){#gate.edit .bk{position:absolute;left:calc(var(--gateLeft,0px) + 20px);top:calc(env(safe-area-inset-top) + 12px)}#gate.edit .gateIn>header{min-height:48px}}
 #sourcesApp>.bk{margin-inline:0!important}
+#gate .gateBack.bk{padding:0 15px 0 13px;background:var(--sheet)!important}@media(max-width:679px){#gate.edit .gateIn>header{padding-top:6px}}
