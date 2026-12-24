@@ -1,4 +1,4 @@
-# v13 A shorter Tools page (awaiting the owner's approval, 24 Dec 2026)
+# v13 A shorter Tools page (approved by the owner, 24 Dec 2026)
 
 Before: 55 buttons in one long list. After: 15 tools on one screen.
 
