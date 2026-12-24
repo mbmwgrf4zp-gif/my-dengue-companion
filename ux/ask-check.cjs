@@ -357,7 +357,7 @@ what is compensated shock|8.0`.replace('platelets low\n|','platelets low|').trim
   await p.click('text=Show the answer');assert.equal(await p.locator('.she').count(),1);await p.fill('#askQ','bp 70');await p.keyboard.press('Enter');await p.click('.siren >> nth=-1');assert.match(await p.innerText('h1'),/Which shock/);assert(!await p.evaluate("$('ask').open"))
  })
  await step('no match is honest; typed text is escaped; nothing is stored',async()=>{
-  await p.goto(url);await p.evaluate("cik.open()");await p.fill('#askQ','durian season');await p.keyboard.press('Enter');assert.match(await p.innerText('.found'),/No match in this app[\s\S]*Start rapid assessment/)
+  await p.goto(url);await p.evaluate("cik.open()");await p.fill('#askQ','durian season');await p.keyboard.press('Enter');assert.match(await p.innerText('.found'),/Is the patient unwell now\?[\s\S]*Start rapid assessment[\s\S]*No match in this app/)
   await p.fill('#askQ','<img src=x onerror=alert(1)> & "q"');await p.keyboard.press('Enter');assert.equal(await p.locator('.askLog img').count(),0);assert.equal(await p.evaluate('localStorage.length+sessionStorage.length'),0);await p.reload();assert.equal(await p.evaluate('cik.log.length'),0)
  })
  await step('quiz: furious when right, smug when wrong, straight-faced on shock and complications',async()=>{
