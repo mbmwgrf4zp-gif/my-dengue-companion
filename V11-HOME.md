@@ -1,4 +1,4 @@
-# v11 Cik Aedes on Home (awaiting the owner's approval, 24 Dec 2026)
+# v11 Cik Aedes on Home (approved by the owner, 24 Dec 2026)
 
 - She replaces "Not sure? Guide me". The step-by-step guide is now on her page: "Guide me step by step instead". It was one tap from Home and is now two.
 - She stays on Home for returning patients too (owner's decision). Still until tapped, then her wings buzz.
