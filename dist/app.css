@@ -76,13 +76,13 @@ body>header,.focusBar{position:sticky;top:0;z-index:6;background:var(--page);col
 #top33 .pill33{background:var(--sheet);border-radius:14px;padding-inline:11px;font-size:14px;white-space:normal;max-width:40vw}
 @media(hover:hover){#top33 button:hover,.focusBar button:hover{background:#ffffff24!important}}
 :is(body>header,.focusBar,#rail) :focus-visible{outline-offset:-3px}
-#appFoot{position:fixed;inset:auto 0 0;z-index:7;display:flex;background:var(--deep);border-top:1px solid #223050;padding:3px max(4px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px,env(safe-area-inset-left))}
-#appFoot button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:4px 2px;border:0;background:none;font-size:13px;color:var(--soft)}
-#appFoot svg{width:23px;height:23px}
-#appFoot [aria-current]{color:var(--crimson);font-weight:700}
+:is(#appFoot,.footBar){position:fixed;inset:auto 0 0;z-index:7;display:flex;background:var(--deep);border-top:1px solid #223050;padding:3px max(4px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px,env(safe-area-inset-left))}
+:is(#appFoot,.footBar) button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:4px 2px;border:0;background:none;font-size:13px;color:var(--soft)}
+:is(#appFoot,.footBar) svg{width:23px;height:23px}
+:is(#appFoot,.footBar) [aria-current]{color:var(--crimson);font-weight:700}
 @media(max-width:1023px){html:has(.jPage>.shockNow){scroll-padding-bottom:calc(var(--foot) + 104px)}}
-#appFoot .hub{position:relative;overflow:visible}#appFoot .hub::before{content:"";position:absolute;left:50%;top:-12px;width:64px;height:64px;transform:translateX(-50%);box-sizing:border-box;border-radius:50%;background:var(--sheet);border:4px solid var(--deep);box-shadow:0 0 0 1px #223050}
-.hub img{position:absolute;left:50%;top:-4px;width:44px;height:48px;object-fit:contain;transform:translateX(-50%)}#appFoot .hub[aria-current]::before{border-color:var(--crimson);box-shadow:none}#appFoot .hub:active::before{background:var(--pink)}#appFoot .hub:focus-visible{outline:0}#appFoot .hub:focus-visible::before{outline:3px solid var(--ink);outline-offset:2px}
+:is(#appFoot,.footBar) .hub{position:relative;overflow:visible}:is(#appFoot,.footBar) .hub::before{content:"";position:absolute;left:50%;top:-12px;width:64px;height:64px;transform:translateX(-50%);box-sizing:border-box;border-radius:50%;background:var(--sheet);border:4px solid var(--deep);box-shadow:0 0 0 1px #223050}
+.hub img{position:absolute;left:50%;top:-4px;width:44px;height:48px;object-fit:contain;transform:translateX(-50%)}:is(#appFoot,.footBar) .hub[aria-current]::before{border-color:var(--crimson);box-shadow:none}:is(#appFoot,.footBar) .hub:active::before{background:var(--pink)}:is(#appFoot,.footBar) .hub:focus-visible{outline:0}:is(#appFoot,.footBar) .hub:focus-visible::before{outline:3px solid var(--ink);outline-offset:2px}
 body:has(#appFoot:not([hidden])){padding-bottom:var(--foot)}
 
 /* ---- Home: one question, one screen ---- */
@@ -296,8 +296,12 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 .medNav #drugBasis33{border:1.5px solid var(--rose-line);padding:6px 10px;font-size:14px;max-width:36vw}
 #library #look{position:sticky;top:calc(var(--bar) + env(safe-area-inset-top) + 8px);z-index:2}
 #matches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,158px),1fr));gap:8px;margin-top:4px}
-#matches :is(h3,p){grid-column:1/-1}#matches h3{margin-top:18px}
-#matches .choice{min-height:52px;font-size:15px;padding:9px 12px}#matches .arrow{display:none}
+#matches :is(h3,p){grid-column:1/-1}#matches h3{margin-top:12px}#matches h3:first-child{margin-top:0}
+#matches .choice{min-height:54px;gap:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;font-size:15px;font-weight:650;line-height:1.2;padding:7px 12px}#matches .choice small{display:block;margin:2px 0 0;font-size:13px;font-weight:450;color:var(--soft)}
+@media(max-width:1023px){#library:has(#matches){padding-bottom:calc(var(--foot) + 14px)}}
+.j-other h2{margin:22px 0 0}.shelf{display:grid;gap:10px;margin:10px 0 16px}.shelf details{border-radius:18px;background:var(--sheet);box-shadow:0 5px 0 var(--under);overflow:hidden}
+.shelf summary{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:8px 16px;font-size:16px;font-weight:600;list-style:none;cursor:pointer}.shelf summary::-webkit-details-marker{display:none}.shelf summary::after{content:"";width:8px;height:8px;border:solid var(--crimson);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px 12px;flex:none}.shelf [open]>summary::after{transform:rotate(225deg)}.shelf summary:focus-visible{outline-offset:-4px;border-radius:18px}
+.shelf details button{display:block;width:100%;min-height:48px;padding:8px 16px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--ink);text-align:left;font-size:16px}.shelf details button:focus-visible{outline-offset:-4px}
 .rg>h2,#roundPanel>h2,#medPanel>h2{font-size:27px;margin-bottom:12px}
 .rg button,#roundPanel>button,.rgFold button{text-align:left}
 :is(.rg,#roundPanel)>button:not([hidden]){display:block;width:100%;margin:8px 0;min-height:52px}
@@ -464,7 +468,7 @@ body:has(dialog:modal),body.docked{overflow:hidden}
  #rail button:not(.primary):hover{background:#ffffff1f}
  #rail [aria-current]{background:var(--rose)!important;color:var(--crimson)!important;font-weight:700!important}
  #rail .primary{margin-bottom:10px}.railEnd{margin-top:14px;padding-top:8px;border-top:1px solid #ffffff38}
- #appFoot{display:none!important}
+ :is(#appFoot,.footBar){display:none!important}
  body>header,.focusBar{border-bottom:1px solid var(--line);padding-inline:calc(var(--gap) - 8px);--bar:52px}
  #top33 strong,#step33{text-align:left}#step33 small{display:inline;margin-left:12px;color:var(--soft)}
  #top33 button,.focusBar button{color:var(--ruby)}#top33 .pill33{border-color:var(--field);color:var(--ink)}
@@ -549,6 +553,6 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 }
 @media(min-width:1600px){:root{--rail:236px;--case:300px;--gap:40px}@container (min-width:980px){.newScreen>.lead,.newScreen>.resultActions{width:calc(100% - 424px)}.newScreen>.side{width:384px}}}
 #shortCard{border:0!important;background:none!important;padding-inline:0!important}#casePane h2{font-size:20px!important}
-@media(max-width:359px){.chart{--label:88px}.seasons>*{font-size:11.5px;padding-inline:0}.fields,#shortFields{grid-template-columns:1fr}.qtBinary{grid-template-columns:1fr}#appFoot button{font-size:12px}}
+@media(max-width:359px){.chart{--label:88px}.seasons>*{font-size:11.5px;padding-inline:0}.fields,#shortFields{grid-template-columns:1fr}.qtBinary{grid-template-columns:1fr}:is(#appFoot,.footBar) button{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){button[aria-pressed=true],.choice.picked,#rail [aria-current]{forced-color-adjust:none}}

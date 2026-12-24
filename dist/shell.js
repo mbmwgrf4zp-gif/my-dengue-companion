@@ -39,7 +39,7 @@ function home(){
  $('companion').innerHTML='<section id="welcome"'+(hasSession?' class="again"':'')+'><div class="home-lead"><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'Where is this patient?')+'</h1>'+resume+'</div>'+
  (typeof journey!=='undefined'?journey.home():'')+
  '<div class="home-more">'+link('Bleeding or other problems',"journey.open('other')")+(typeof cik!=='undefined'?cik.home():'')+'</div>'+previousReadings()+
- '<p class="home-foot">Adult ICU clinical preview, v12.0. Check results against the Malaysian CPG before use.</p></section>'
+ '<p class="home-foot">Adult ICU clinical preview, v13.0. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0)
  if(typeof journey!=='undefined')journey.run()
  $('welcome').querySelector('h1').focus({preventScroll:true})
@@ -77,6 +77,12 @@ function weight(){
  if(box)box.innerHTML=m&&(mode!=='home'||+v.kg)?'<button class="pill33" onclick="editWeight()">'+(m[0]&&+m[1]?(m[0]==='Adjusted'?'Adj':typeof weightName44==='function'?weightName44(m[0]):m[0])+' '+fmt(+m[1],2)+' kg'+(typeof estimated44==='function'&&estimated44()?' <small>Est.</small>':''):'Set weight')+' ⌄</button>':''
  if(typeof workspace!=='undefined')workspace.patient()
 }
+// Home is the logo in the middle, in the same place on every page. Its name is kept for screen readers.
+function bar(at,first='',res=false){
+ const on=k=>at===k?' aria-current="page"':'',b=([icon,s,fn,attr=''])=>btn(icon,s,first+fn,attr+on(icon))
+ const hub='<button type="button" class="hub" aria-label="Home"'+on('home')+' onclick="'+first+'shell33.home()"><img src="icon.svg" alt=""></button>'
+ return b(tools)+b(['meds','Meds','meds.open()','aria-label="Medications"'])+hub+b(res?['repeat','Reassess','shell33.reassess()']:['book','Learn','learnV3.open()','aria-label="Learn dengue"'])+b(['more','More','shell33.more()'])
+}
 function render(next){
  mode=next;document.body.dataset.view=next
  const root=next==='home',trip=next==='journey',q=next==='question',res=next==='result'
@@ -85,10 +91,7 @@ function render(next){
  $('step33').innerHTML=(q&&answers.start?textSafe(shown('start')):'')+'<small>Question '+Math.max(1,path.length)+'</small>'
  const foot=$('appFoot')
  foot.hidden=!(root||trip||next==='tool'||res&&!reference&&done())
- // Home is the logo in the middle, in the same place on every page. Its name is kept for screen readers.
- const hub='<button type="button" class="hub" aria-label="Home"'+(root?' aria-current="page"':'')+' onclick="shell33.home()"><img src="icon.svg" alt=""></button>'
- const [left,right]=[[[...tools,next==='tool'?'aria-current="page"':''],['meds','Meds','meds.open()','aria-label="Medications"']],[res?['repeat','Reassess','shell33.reassess()']:['book','Learn','learnV3.open()','aria-label="Learn dengue"'],['more','More','shell33.more()']]]
- foot.innerHTML=foot.hidden?'':left.map(a=>btn(...a)).join('')+hub+right.map(a=>btn(...a)).join('')
+ foot.innerHTML=foot.hidden?'':bar(root?'home':next==='tool'?'tools':'','',res)
  foot.classList.remove('compact');weight()
  if(typeof workspace!=='undefined')workspace.render(next)
  const key=next+current+reference+reviewing,fast=[1,2,3,4].includes(choose('start'))||/shock|major|occult|deterior/i.test(current)
@@ -180,5 +183,5 @@ function init(){
  $('moreList').innerHTML=['Clinical resources','Application','Session'].map((s,j)=>'<h3>'+s+'</h3><div class="list33">'+[[0,1],[2,6,3,4],[5]][j].map(i=>btn(['book','chart','share','repeat','info','person','list'][i],['CPG and references','Visual guides','Share app','Check for updates','About','New patient','Copy message'][i],'shell33.action('+i+')')).join('')+'</div>').join('')
  sheet($('sheet33'));sheet($('setup'))
 }
-return {init,view:()=>mode,done,home,start,back,resume,reassess,sync,render,weight,prepare,apply,medPill,more,action,animate,refresh:()=>landing?sync():bedsideHome(),journey:t=>{leaveFocus();reference='';reviewing=editing=false;landing=current==='start';document.body.classList.add('home');journeyTitle=t;render('journey')}}
+return {init,bar,view:()=>mode,done,home,start,back,resume,reassess,sync,render,weight,prepare,apply,medPill,more,action,animate,refresh:()=>landing?sync():bedsideHome(),journey:t=>{leaveFocus();reference='';reviewing=editing=false;landing=current==='start';document.body.classList.add('home');journeyTitle=t;render('journey')}}
 })()

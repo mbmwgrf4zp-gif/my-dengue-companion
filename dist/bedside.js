@@ -28,4 +28,4 @@ const bedside=[
 ['Compare the trajectory','Look for improvement in well-being, appetite, circulation and urine output. Review HCT, platelet trend and organ function.'],
 ['Review every infusion','As reabsorption begins, review whether to reduce or stop IV fluids. Include ongoing drug carriers and check for respiratory deterioration.'],
 ['Before stepping down','Check unresolved organ dysfunction, ongoing support and the monitoring plan with the receiving team. Hospital discharge has separate criteria.']],7,5]]
-const namesQuick=['Assessment','Fluid maths','HCT change','Urine output','HLH screen','Discharge','ICU measures','Blood products']
+const namesQuick=['Assessment','Fluid volume','HCT change','Urine output','HLH screen','Discharge','ICU measures','Blood products']

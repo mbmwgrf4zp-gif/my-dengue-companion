@@ -8,7 +8,7 @@ const shortTools={
  5:[['Discharge checks','af well stable eat void dry rise off resolve breath'],['Handover','']],
  6:[['P/F ratio','o2 fio'],['Lactate','prior lac interval'],['Driving pressure','vent hold peak plat peep'],['PPV / SVV','pmax pmin ppv svv'],['Flow change','test method valid before after'],['Echo','lv rv eff lines vein'],['Perfusion','sbp dbp map crt'],['Urine','ml hours block']]
 }
-const shortNames={0:'Assessment',1:'Fluid maths',2:'HCT change',3:'Urine output',5:'Review',6:'ICU measures'}
+const shortNames={0:'Assessment',1:'Fluid volume',2:'HCT change',3:'Urine output',5:'Review',6:'ICU measures'}
 function shortGroup(){return shortTools[tab][shortIndex]}
 function shortStart(i,quick,index){
  shortMode=!!(quick&&shortTools[i]);shortIndex=index

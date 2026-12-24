@@ -76,7 +76,7 @@ const journey=(()=>{
    (marked('start',0).length?'<p class="jNote"><b>Marked present:</b> '+marked('start',0).join(', ')+'. Check whether leakage is starting.</p>':'')+
    btn('jNext','Is leakage starting?',"journey.open('start')")+
    '<div class="jCard">'+line('Fluids','Encourage oral fluids. Give IV fluid only if oral fluids are not tolerated or the patient is dehydrated. Reduce or stop it once intake improves and dehydration is corrected.')+line('Vital signs','Every 4–6 h, depending on clinical status.')+line('Urine output','Every 6–8 h.')+line('FBC','At least daily, more often as indicated.')+line('Warning signs','Daily, more often towards the late febrile phase.')+badge('jFebrile')+'</div>'+
-   tools([['Fluid maths','tool(1)'],['HCT change','tool(2)'],['Urine output','tool(3)']])+
+   tools([['Fluid volume','tool(1)'],['HCT change','tool(2)'],['Urine output','tool(3)']])+
    '<div class="jCard">'+line('Fever settled without leakage?','Not every patient enters the critical phase.')+btn('','Go to Recovery',"journey.set('recovery')")+'</div>',
   start:()=>checks('start')+verdict('start',[['febrile','Still febrile'],['start','In between'],['critical','Critical']])+
    (state.at==='start'?'<div class="jCard between"><h2>In between: monitor as if critical</h2>'+line('Vital signs','Every 2–4 h.')+line('Urine output','Every 2–4 h.')+line('FBC and HCT','Every 4–12 h.')+line('Next','Complete the signs not yet checked. Ultrasound can find early leakage that HCT alone may miss.')+badge('jBetween')+'</div>':'')+badge('jStart'),
@@ -87,7 +87,7 @@ const journey=(()=>{
     '<div class="chips">'+asks.map(([x],i)=>btn('',x,'journey.onset('+i+')')).join('')+'</div>'+(t?'</details>':'')+'</section>'+
    '<div class="jKeys">'+key(1,'Compensated shock',2,'Reduced perfusion with maintained systolic pressure')+key(2,'Decompensated shock',3,'Hypotension with reduced perfusion')+key(3,'Persistent or recurrent shock',4,'More than one mechanism may be present')+key(0,'Warning signs without shock',1)+'</div>'+
    btn('jNext','Is leakage ending?',"journey.open('end')")+
-   tools([['Fluid maths','tool(1)'],['HCT change','tool(2)'],['Urine output','tool(3)']])+
+   tools([['Fluid volume','tool(1)'],['HCT change','tool(2)'],['Urine output','tool(3)']])+
    '<div class="jCard">'+line('Vital signs','Every 2–4 h. In shock, every 15–30 min until stable, then every 1–2 h.')+line('Urine output','Every 2–4 h. In shock, hourly.')+line('FBC and HCT','Every 4–12 h. In shock, before and after each fluid resuscitation.')+badge('jCritical')+btn('','Critical phase review',"openReference('@critical')")+'</div>'},
   end:()=>'<p class="danger care"><b>The danger is changing.</b> Fluid already given can overload the circulation in recovery.</p>'+checks('end')+verdict('end',[['critical','Still critical'],['end','In between'],['recovery','Recovery']])+
    (state.at==='end'?'<div class="jCard between"><h2>In between: recheck perfusion, review IV fluid</h2>'+line('Perfusion','Leakage may still be active. Keep the critical phase monitoring schedule.')+line('IV fluid','Review whether it is still needed.')+line('Falling HCT','With instability, assess for bleeding before calling it recovery.')+btn('','Reduce or stop IV?','roundsGuide.show(1)')+badge('jBetween')+'</div>':'')+badge('jEnd'),
@@ -96,7 +96,7 @@ const journey=(()=>{
    '<div class="jCard">'+line('Vital signs','Every 4–6 h.')+line('Urine output','Every 6–8 h.')+line('FBC','Daily.')+badge('jRecovery')+'</div>'+
    tools([['Reduce or stop IV?','roundsGuide.show(1)'],['Fluid accumulation','roundsGuide.show(8)'],['Discharge review','tool(5)']])+
    btn('back_','Not sure leakage has ended?',"journey.open('end')"),
-  other:()=>'<p>These can happen at any stage.</p><div class="jKeys">'+key(4,'Suspected bleeding')+key(5,'Organ dysfunction')+key(6,'Further fluid?')+'</div>',
+  other:()=>'<p>These can happen at any stage.</p><div class="jKeys">'+key(4,'Suspected bleeding')+key(5,'Organ dysfunction')+key(6,'Further fluid?')+'</div>'+workspace.guides(),
   shock:()=>'<div class="jKeys">'+key(1,'Compensated shock',2,'Reduced perfusion with maintained systolic pressure')+key(2,'Decompensated shock',3,'Hypotension with reduced perfusion')+key(3,'Persistent or recurrent shock',4,'More than one mechanism may be present')+'</div>'+btn('jNext','Not sure, guide me','shell33.start(8)')
  }
  function show(keep){
