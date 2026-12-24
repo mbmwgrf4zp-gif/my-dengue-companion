@@ -6,7 +6,7 @@ const workspace=(()=>{
  let depth=20,ready=false,skipped=''
  const item=(key,label,fn)=>'<button type="button" data-key="'+key+'" onclick="workspace.go(()=>'+fn+')">'+label+'</button>'
  const railGroups=[
-  ['Calculators',[['t1','Fluid maths','tool(1)'],['t2','HCT change','tool(2)'],['t3','Urine output','tool(3)'],['t7','Blood products','tool(7)'],['t4','HLH screen','tool(4)'],['t6','ICU measures','tool(6)'],['medPanel','Medications','meds.open()']]],
+  ['Calculators',[['t1','Fluid volume','tool(1)'],['t2','HCT change','tool(2)'],['t3','Urine output','tool(3)'],['t7','Blood products','tool(7)'],['t4','HLH screen','tool(4)'],['t6','ICU measures','tool(6)'],['medPanel','Medications','meds.open()']]],
   ['Assess and review',[['walk0','Guided assessment','walkOpen(0)'],['walk6','ICU assessment','walkOpen(6)'],['round0','Consultant round','roundUI.open(0)'],['round1','What am I missing?','roundUI.open(1)'],['t0','Observation record','(leaveFocus(),openTab(0,false))'],['t5','Discharge review','tool(5)']]],
   ['Reference',[['learnV3','Learn','learnV3.open()'],['round3','Disease trajectory','roundUI.open(3)'],['sourcesApp','CPG and sources',"showInfo('sourcesApp')"]]]]
  const openPanes=()=>panes.map($).filter(d=>d.open)
@@ -15,7 +15,7 @@ const workspace=(()=>{
  function init(){
   $('rail').innerHTML='<div class="railBrand"><img src="icon.svg" alt="" width="30" height="36"><strong>MY Dengue Companion</strong></div>'+
    '<button type="button" id="railResume" class="primary" hidden onclick="workspace.go(()=>shell33.resume())">Resume assessment</button>'+
-   '<div class="railTop">'+item('home','Home','shell33.home()')+item('ask','Ask Cik Aedes','cik.open()')+item('library','All tools and guides','libraryOpen()')+'</div>'+
+   '<div class="railTop">'+item('home','Home','shell33.home()')+item('ask','Ask Cik Aedes','cik.open()')+item('library','All tools','libraryOpen()')+'</div>'+
    railGroups.map(([title,list])=>'<h2>'+title+'</h2>'+list.map(x=>item(...x)).join('')).join('')+
    '<div class="railEnd">'+'<button type="button" onclick="shell33.more()">More</button></div>'
   // On a workstation these panels sit beside the rail instead of covering the page.
@@ -177,19 +177,28 @@ const workspace=(()=>{
   if(el.dataset.html!==html){el.dataset.html=html;el.innerHTML=html}
  }
  // Search results arrive as one long list; add headings that match what each entry opens.
- const kinds=[[/^tool\(|meds\.open/,'Calculators and medications'],[/roundUI\.|walkOpen/,'Bedside review'],[/roundsGuide\./,'Monitoring and care guides'],[/openReference/,'Clinical references'],[/guides\.show/,'Visual guides']]
+ // Tools: only what turns a number into an answer, or a short bedside check. Name, plain-words hint, action.
+ const toolbox=[
+  ['Most used',[['Fluid volume','mL/kg to mL/h','tool(1)'],['HCT change','Rise or fall','tool(2)'],['Urine output','mL/kg/h','tool(3)'],['Blood products','Cells, plasma, platelets','tool(7)']]],
+  ['ICU scores',[['ROX','Is HFNC failing?','roundsGuide.show(9)'],['HACOR','Is NIV failing?','roundsGuide.show(10)'],['AKI stage','KDIGO','roundsGuide.show(11)'],['Abdominal pressure','IAP and perfusion','roundsGuide.show(12)'],['DIC score','Overt DIC, ISTH','roundsGuide.show(13)'],['HLH screen','HScore','tool(4)']]],
+  ['Checks',[['Pulse pressure','And illness day','tool(0)'],['Reduce or stop IV?','Leakage and overload','roundsGuide.show(1)'],['Fluid accumulation','Total in against out','roundsGuide.show(8)'],['ICU measures','Gas, ventilator, echo','tool(6)'],['Discharge','Ready to go home?','tool(5)']]]]
+ // Everything that is read rather than calculated. Shown on "Bleeding or other problems".
+ const ref=(...ks)=>ks.map(k=>[refs[k][0],"openReference('@"+k+"')"])
+ const rounds=(...xs)=>xs.map(([t,i])=>[t,'roundsGuide.show('+i+')'])
+ const shelf=()=>[
+  ['Shock, fluid and HCT',[...ref('comp','decomp','shock','fluid','blood','urine'),['Fluid paradox','roundUI.open(2)']]],
+  ['Lungs, heart, brain, liver',[...ref('resp'),...rounds(['Respiratory support',5]),...ref('cardiac'),...rounds(['Myocarditis',7]),...ref('neuro','liver'),...rounds(['Acute liver failure',6]),...ref('muscle','metabolic')]],
+  ['Fever and infection',ref('hlh','infection')],
+  ['Pregnancy and other conditions',rounds(['Pregnancy & anaesthesia',2],['Patient considerations',3],['Medication review',4])],
+  ['Review the whole patient',[...rounds(['Monitoring schedule',0]),['Consultant round','roundUI.open(0)'],['What am I missing?','roundUI.open(1)'],...[['Guided assessment',0],['ICU assessment',6]].map(([t,i])=>[t,'walkOpen('+i+')']),...ref('febrile','critical','recovery')]]]
+ let fold=-1
+ const guides_=()=>'<h2>Read a guide</h2><div class="shelf">'+shelf().map(([t,rows],i)=>'<details name="shelf"'+(i===fold?' open':'')+' ontoggle="workspace.fold('+i+',this.open)"><summary>'+t+'</summary><div>'+rows.map(([s,fn])=>'<button type="button" onclick="'+fn+'">'+s+'</button>').join('')+'</div></details>').join('')+'</div>'
+ function setFold(i,on){if(on)fold=i;else if(fold===i)fold=-1}
  function groupLibrary(){
-  // Asking replaces the old search box. The full list stays.
-  const look=$('look');if(look&&!look.hidden){look.hidden=true;look.insertAdjacentHTML('beforebegin',cik.entry())}
-  const box=$('matches')
-  if(!box||box.querySelector('h3'))return
-  // The step-by-step assessments used to be on Home.
-  if(!$('look')?.value)[...box.querySelectorAll('[data-round]')].at(-1)?.insertAdjacentHTML('afterend',[['Guided assessment',0],['ICU assessment',6]].map(([t,i])=>'<button class="choice" onclick="closeLibrary();walkOpen('+i+')">'+t+'<span class=arrow>›</span></button>').join(''))
-  let last=''
-  for(const b of [...box.querySelectorAll(':scope > .choice')]){
-   const kind=kinds.find(([re])=>re.test(b.getAttribute('onclick')))?.[1]
-   if(kind&&kind!==last){const h=document.createElement('h3');h.textContent=kind;b.before(h);last=kind}
-  }
+  const box=$('matches');if(!box||box.dataset.tools)return
+  box.dataset.tools='1';$('look').hidden=true;$('library').querySelector('h2').textContent='Tools'
+  box.innerHTML=toolbox.map(([t,rows])=>'<h3>'+t+'</h3>'+rows.map(([s,hint,fn])=>'<button type="button" class="choice" onclick="'+fn+'">'+s+'<small>'+hint+'</small></button>').join('')).join('')
+  box.insertAdjacentHTML('afterend','<nav class="footBar" aria-label="Main">'+shell33.bar('tools','closeLibrary();')+'</nav>')
  }
  function medList(){
   $('medIndex').innerHTML='<label>All medications<input type="search" id="medFind" placeholder="Drug, indication or class" autocomplete="off"></label><div id="medRows"></div>'
@@ -231,5 +240,5 @@ const workspace=(()=>{
    e.preventDefault();list[Math.max(0,Math.min(list.length-1,at+(e.key==='ArrowDown'?1:-1)))]?.focus()
   }
  }
- return {init,go,render,patient,med}
+ return {init,go,render,patient,med,guides:guides_,fold:setFold}
 })()
