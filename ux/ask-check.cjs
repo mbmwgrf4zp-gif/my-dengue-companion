@@ -301,7 +301,7 @@ need dialysis|16.2
 what is shock|0.2
 what is compensated shock|8.0`.replace('platelets low\n|','platelets low|').trim().split('\n').map(x=>x.split('|'))
 ;(async()=>{
- const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:844}}),err=[];let bad=0;p.on('pageerror',e=>err.push(e.message));p.on('dialog',d=>d.accept())
+ const b=require('./no-gate.cjs')(await chromium.launch()),p=await b.newPage({viewport:{width:390,height:844}}),err=[];let bad=0;p.on('pageerror',e=>err.push(e.message));p.on('dialog',d=>d.accept())
  const url='file://'+path.join(__dirname,'../dist/index.html');await p.goto(url)
  const step=async(n,fn)=>{try{const r=await fn();console.log('PASS',n,r?'· '+r:'')}catch(e){bad++;console.log('FAIL',n,'·',e.message.split('\n').slice(0,3).join(' ').slice(0,1500))}}
  const kinds=a=>p.evaluate(a=>a.map(q=>[q,cik.urgent(q)]),a)

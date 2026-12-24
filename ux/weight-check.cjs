@@ -2,7 +2,7 @@
 const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert/strict')
 const T={js:'text/javascript',css:'text/css',html:'text/html',svg:'image/svg+xml',webp:'image/webp',png:'image/png'},dist=path.join(__dirname,'../dist')
 const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0],f=path.join(dist,u==='/'?'index.html':u);if(!fs.existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('Content-Type',T[f.split('.').pop()]||'');fs.createReadStream(f).pipe(r)})
-srv.listen(0,async()=>{const url='http://localhost:'+srv.address().port+'/',b=await chromium.launch(),err=[];let bad=0
+srv.listen(0,async()=>{const url='http://localhost:'+srv.address().port+'/',b=require('./no-gate.cjs')(await chromium.launch()),err=[];let bad=0
  const open=async(w=390,h=844)=>{const p=await b.newPage({viewport:{width:w,height:h},serviceWorkers:'block'});p.on('pageerror',e=>err.push(e.message));p.on('dialog',d=>d.accept());await p.goto(url);return p}
  const step=async(n,fn)=>{try{const r=await fn();console.log('PASS',n,r||'')}catch(e){bad++;console.log('FAIL',n,e.message.split('\n').slice(0,5).join(' | ').slice(0,600))}}
  const to=(p,id)=>p.evaluate(id=>{for(const k of Object.keys(answers))delete answers[k];path.length=0;path.push('start');answers.start=[id[0]==='b'?0:id[0]==='c'?1:2];current='@'+id;reference='';reviewing=false;bedsideHome()},id)

@@ -4,7 +4,7 @@ const T={js:'text/javascript',css:'text/css',html:'text/html',svg:'image/svg+xml
 const out=path.join(__dirname,'out'),dist=path.join(__dirname,'../dist')
 const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0];if(u==='/frame'){r.setHeader('Content-Type','text/html');return r.end('<style>*{margin:0;border:0}iframe{width:100vw;height:100vh;display:block}</style><iframe sandbox="allow-scripts allow-same-origin allow-forms" src="/site/"></iframe>')}
  const [,base,...rest]=u.split('/'),dir={site:out,'my-dengue-companion':dist}[base],f=dir&&path.join(dir,rest.join('/')||'index.html');if(!f||!fs.existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('Content-Type',T[f.split('.').pop()]||'');fs.createReadStream(f).pipe(r)})
-srv.listen(0,async()=>{const url='http://localhost:'+srv.address().port,b=await chromium.launch();let bad=0
+srv.listen(0,async()=>{const url='http://localhost:'+srv.address().port,b=require('../ux/no-gate.cjs')(await chromium.launch());let bad=0
  const step=async(n,fn)=>{try{await fn();console.log('PASS',n)}catch(e){bad++;console.log('FAIL',n,e.message.slice(0,500))}}
  for(const [w,h] of [[390,844],[1366,768]]){const c=await b.newContext({viewport:{width:w,height:h},serviceWorkers:'block'}),p=await c.newPage(),err=[],miss=[];p.on('pageerror',e=>err.push(e.message));p.on('response',r=>{if(r.status()>=400&&!r.url().includes('favicon'))miss.push(r.url())});p.on('dialog',()=>err.push('native dialog'))
   await p.goto(url+'/frame');const f=p.frames()[1];await f.waitForSelector('#welcome')

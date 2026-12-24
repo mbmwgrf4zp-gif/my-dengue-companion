@@ -10,7 +10,7 @@ const screens={
  fluid:'tool(1)',hct:'tool(2)',urine:'tool(3)',hlh:'tool(4)',icu:'tool(6)',discharge:'tool(5)',assessment:'openTab(0,false)',icuFull:'openTab(6,false)',fluidFull:'openTab(1,false)',blood:"tool(7);bloodPick('btReason',0)",bloodCalc:"tool(7);bloodPick('btPage',1);bloodPick('btProduct',0)",
  tools:'libraryOpen()',schedule:'roundsGuide.show(0)',meds:'meds.open()',medCard:'meds.open();meds.card(3)',dexa:'meds.open();meds.card(8)',learn:'learnV3.open()',lesson:'learnV3.open();learnV3.topic(1)',cases:"learnV3.open();learnV3.show('cases')",guides:"learnV3.open();learnV3.show('guides')",guide:'guides.show(3)',trajectory:'roundUI.open(3)',round:'roundUI.open(0)',missing:'roundUI.open(1)',guided:'walkOpen(0)',guidedStep:'walkOpen(6,0)',sources:"showInfo('sourcesApp')",about:"showInfo('aboutApp')",more:'shell33.more()',weight:'editWeight()'}
 ;(async()=>{
- const now=await serve(path.join(__dirname,'../dist')),b=await chromium.launch(),errors=[]
+ const now=await serve(path.join(__dirname,'../dist')),b=require('./no-gate.cjs')(await chromium.launch()),errors=[]
  const open=async(opt={},url=now.url)=>{const c=await b.newContext({viewport:{width:1366,height:768},serviceWorkers:'block',...opt}),p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());await p.goto(url);return p}
  // Layout, size and contrast on every screen at every required width, plus 200% zoom equivalents.
  for(const [w,h] of [[320,640],[360,740],[390,844],[683,384],[768,1024],[1024,768],[1366,768],[1920,1080]])await step('layout '+w+'x'+h+', '+Object.keys(screens).length+' screens',async()=>{
@@ -74,7 +74,7 @@ const screens={
  })
  await step('mobile bedside path: weight, dose, calculator, resume, reassess, new patient',async()=>{
   const p=await open({viewport:{width:390,height:844},hasTouch:true})
-  await p.click('.shockNow');await p.click('.jKey >> nth=1');await p.click('text=Not started')
+  await p.click('#companion .shockNow');await p.click('.jKey >> nth=1');await p.click('text=Not started')
   await p.fill('[data-weight44=kg]','60');await p.fill('[data-weight44=height]','165');await p.click('.stepShow')
   assert.match(await p.innerText('.dose strong'),/1200 mL\s+(·\s+)?15–30 min/)
   assert.match(await p.innerText('#weight33'),/Actual 60 kg/)
@@ -128,7 +128,7 @@ const screens={
  })
  await step('home: everything that left it is still at most two taps away',async()=>{
   const p=await open({viewport:{width:390,height:844},hasTouch:true}),at=()=>p.evaluate("(answers.start?.[0]??'')+'|'+current")
-  const routes=[[1,'.shockNow','.jKey >> nth=0'],[2,'.shockNow','.jKey >> nth=1'],[3,'.shockNow','.jKey >> nth=2'],[0,'.stop.critical','.jKey >> nth=3'],[4,'text=Bleeding or other problems','.jKey >> nth=0'],[5,'text=Bleeding or other problems','.jKey >> nth=1'],[6,'text=Bleeding or other problems','.jKey >> nth=2'],[7,'.stop.recovery','.jNext'],[8,'text=Not sure? Guide me']]
+  const routes=[[1,'#companion .shockNow','.jKey >> nth=0'],[2,'#companion .shockNow','.jKey >> nth=1'],[3,'#companion .shockNow','.jKey >> nth=2'],[0,'.stop.critical','.jKey >> nth=3'],[4,'text=Bleeding or other problems','.jKey >> nth=0'],[5,'text=Bleeding or other problems','.jKey >> nth=1'],[6,'text=Bleeding or other problems','.jKey >> nth=2'],[7,'.stop.recovery','.jNext'],[8,'text=Not sure? Guide me']]
   for(const [i,...taps] of routes){await p.evaluate('restart();shell33.home()');for(const t of taps)await p.click(t);assert.equal((await at()).split('|')[0],String(i),taps.join(' then '))}
   await p.evaluate('restart();shell33.home()');const names=['Fluid maths','HCT change','Urine output','Blood products','HLH screen','ICU measures','Consultant round','What am I missing?','Guided assessment','ICU assessment','Disease trajectory']
   for(const n of names){await p.reload();await p.click('#appFoot >> text=Tools');await p.locator('#matches .choice',{hasText:n}).first().click();assert(await p.evaluate("shell33.view()==='tool'||!!document.querySelector('dialog[open]:not(#library)')||!!$('library').querySelector('.rg')||!!$('walk').open"),n)}
@@ -141,9 +141,9 @@ const screens={
   for(const [w,h] of [[320,640],[360,740],[390,844],[768,1024],[1366,768]]){
    const p=await open({viewport:{width:w,height:h},hasTouch:w<1024})
    for(const js of ['shell33.home()',"journey.set('febrile')","journey.open('start')","journey.set('critical')","journey.open('end')","journey.set('recovery')"]){
-    await p.evaluate(js);await p.waitForTimeout(30);const crit=js.includes("'critical'"),x=await p.locator(crit?'.jKey.shock >> nth=0':'.shockNow').boundingBox(),limit=w<1024?h-64:h
+    await p.evaluate(js);await p.waitForTimeout(30);const crit=js.includes("'critical'"),x=await p.locator(crit?'.jKey.shock >> nth=0':'#companion .shockNow').boundingBox(),limit=w<1024?h-64:h
     if(w<1024&&!crit)assert(x.y>=0&&x.y+x.height<=limit+1,w+' '+js+' shock bar at '+Math.round(x.y+x.height))
-    if(!crit){await p.click('.shockNow');assert.equal(await p.locator('.jKey.shock').count(),3)}
+    if(!crit){await p.click('#companion .shockNow');assert.equal(await p.locator('.jKey.shock').count(),3)}
     await p.click('.jKey.shock >> nth=1');assert.equal(await p.evaluate("answers.start[0]+current"),'2dStage');await p.evaluate('restart()')
    }
    await p.context().close()
