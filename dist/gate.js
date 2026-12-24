@@ -38,16 +38,15 @@ const gate=(()=>{
   for(const b of g.querySelectorAll('.chips button'))b.setAttribute('aria-pressed',b.dataset.kg?+b.dataset.kg===+v.kg:+b.dataset.height===+v.height)
   g.querySelector('.sexes').hidden=!big;for(const b of g.querySelectorAll('[data-sex]'))b.setAttribute('aria-pressed',b.dataset.sex===String(v.sex||''))
   const odd=ok&&(kg<35||kg>150),safe=ok&&!preg&&!tallBad&&(!big||[1,2].includes(+v.sex)),ready=safe&&!!v.height
-  g.querySelector('.gateEnd p').textContent=preg?'Choose which weight this is.':!v.kg?'Enter a weight or tap an estimate.':!ok?'Enter a weight from 10 to 500 kg.':tallBad?'Check the height. Use centimetres, 80 to 250.':big&&!safe?'Choose male or female.':odd?fmt(kg)+' kg is unusual for an adult. Check it before you continue.':!v.height?'Add a height, or tap an estimate.':''
+  g.querySelector('.gateEnd p').textContent=preg?'Choose which weight this is.':!v.kg?'Enter a weight or tap an estimate. Shock can start without one.':!ok?'Enter a weight from 10 to 500 kg.':tallBad?'Check the height. Use centimetres, 80 to 250.':big&&!safe?'Choose male or female.':odd?fmt(kg)+' kg is unusual for an adult. Check it before you continue.':!v.height?'Add a height, or tap an estimate.':''
   const go=g.querySelector('.go');go.textContent=odd&&ready?'Yes, '+fmt(kg)+' kg is right':edit?'Done':'Continue'
   go.disabled=!ready
-  // Shock never waits for a height. The dose page still asks, and still offers "Treat now, skip weight".
-  if(!edit)g.querySelector('.shockNow').disabled=!safe
+  // Shock never waits for a number. The dose page shows mL/kg, and a volume only from a valid weight and height.
   g.querySelector('.hangUse').textContent=!(v.dose>0)?'':v.fb==='Adjusted'?'Fluid uses '+fmt(+v.dose,2)+' kg adjusted':'Fluid uses this weight'
   if(edit)g.querySelector('.howNow').textContent=m.bmi>0?'BMI '+fmt(m.bmi)+(m.Ideal>0?'. Ideal '+fmt(m.Ideal,2)+' kg. Adjusted '+fmt(m.Adjusted,2)+' kg':'')+(m.bmi>=50?'. BMI 50 or more: confirm the weight independently.':'.'):'Add a height to work out BMI.'
  }
  function pass(shock){
-  check();if(d().querySelector(shock?'.shockNow':'.go')?.disabled!==false)return
+  check();if(d().querySelector(shock?'.shockNow':'.go')?.disabled&&!shock)return
   if(edit){shell33.apply();if(+before.find(x=>x[0]==='dose')[2]!==+v.dose)v.rate=v.dur='';return finish()}
   passed=true
   const leave=()=>{d().close();d().innerHTML='';d().classList.remove('bye','drip');if(shock)journey.open('shock');else shell33.refresh()}

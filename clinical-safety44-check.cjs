@@ -2,7 +2,7 @@ const fs=require('fs'),assert=require('assert')
 let elements={},open=false,items=[],window={scrollTo(){}},document={body:{classList:{add(){open=true},remove(){open=false}}},getElementById:el,querySelector(k){if(k==='.question')return items[0];if(k==='.question[open]')return items.find(x=>x.open);return el(k)},querySelectorAll(k){if(k==='.question')return items;return []}}
 function el(k){return elements[k]??={classList:{toggle(){}},parentNode:{firstChild:{}},selectedOptions:[{text:''}],querySelectorAll(){return []},focus(){},showModal(){this.open=true},close(){this.open=false},value:"",setAttribute(){},scrollIntoView(){},innerHTML:'',querySelector:el,open:false}}
 let requestAnimationFrame=f=>f(),navigator={},confirm=()=>true
-eval(['sources','review','round','meds','guides','icu','bedside','questions','walk','quick','blood','app'].map(k=>fs.readFileSync('dist/'+k+'.js','utf8')).join('\n;')+`
+eval(['sources','review','round','meds','guides','icu','bedside','questions','safety','walk','quick','blood','app'].map(k=>fs.readFileSync('dist/'+k+'.js','utf8')).join('\n;')+`
 
 const reset=()=>{for(const key of Object.keys(v))delete v[key];events.length=0;restart()}
 const run=seq=>{reset();for(const i of seq){if(Array.isArray(i)){i.forEach(markMechanism);submitMechanisms()}else answer(i)}}

@@ -6,8 +6,8 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  const step=async(n,fn)=>{try{const r=await fn();console.log('PASS',n,r?'· '+r:'')}catch(e){bad++;console.log('FAIL',n,'·',e.message.split('\n').slice(0,4).join(' ').slice(0,900))}}
  const up=p=>p.evaluate("$('gate').open"),need=p=>p.innerText('.gateEnd p')
  await step('opens first and cannot be passed without a weight',async()=>{
-  const p=await open();assert(await up(p));assert(await p.isDisabled('.go')&&await p.isDisabled('#gate .shockNow'))
-  for(let i=0;i<4;i++)await p.keyboard.press('Escape');await p.waitForTimeout(50);assert(await up(p),'Escape');await p.evaluate("$('gate').close()");await p.waitForTimeout(50);assert(await up(p),'reopens');await p.evaluate('gate.pass();gate.pass(1)');assert(await up(p))
+  const p=await open();assert(await up(p));assert(await p.isDisabled('.go')&&!await p.isDisabled('#gate .shockNow'))
+  for(let i=0;i<4;i++)await p.keyboard.press('Escape');await p.waitForTimeout(50);assert(await up(p),'Escape');await p.evaluate("$('gate').close()");await p.waitForTimeout(50);assert(await up(p),'reopens');await p.evaluate('gate.pass()');assert(await up(p))
   await p.fill('#gate [data-weight44=height]','165');assert(await p.isDisabled('.go'),'height alone');for(const x of ['0','5','501','-60']){await p.fill('#gate [data-weight44=kg]',x);assert(await p.isDisabled('.go'),x)}
  })
  await step('no weight known: shock dose in mL, all by tapping, nothing typed',async()=>{
@@ -16,6 +16,10 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  })
  await step('height not known: Continue waits, Treat shock does not, the button says what is missing, dose page asks, and Treat now, skip weight remains',async()=>{
   const p=await open();await p.click('[data-kg="60"]');assert.match(await need(p),/Add a height/);assert(await p.isDisabled('.go'));await p.click('#gate .shockNow');await p.click('.jKey >> nth=1');await p.click('.choice >> nth=0');assert(await p.isVisible('.weightStep'));assert.match(await p.innerText('#weight33'),/60 kg, add height/);await p.click('.stepSkip');assert.match(await p.innerText('.dose'),/20 mL\/kg/)
+ })
+ await step('shock starts with no weight at all: mL/kg only, never a volume, also after a bad number or an unanswered pregnancy question',async()=>{
+  for(const first of ["0","gate.guess('kg',5)","gate.guess('kg',160);gate.guess('height',60)","gate.guess('kg',60);pregEdit44(true);gate.check()","gate.guess('kg',95);gate.guess('height',165)"]){
+   const p=await open();await p.evaluate(first);await p.click('#gate .shockNow');await p.waitForFunction("!$('gate').open");await p.click('.jKey >> nth=1');await p.click('.choice >> nth=0');assert(await p.isVisible('.stepSkip'),first);await p.click('.stepSkip');const t=await p.innerText('.dose');assert.match(t,/20 mL\/kg/,first);assert.doesNotMatch(t,/\d{3,4} mL/,first);await p.waitForTimeout(40);assert(!await up(p));await p.context().close()}
  })
  await step('values match the approved weight window exactly',async()=>{
   const p=await open();for(const [kg,h,s] of [[60,165],[45,150],[80,180],[95,165,1],[95,165,2],[140,170,1],[72.5,162,1],[72,162],[74,164,2]]){

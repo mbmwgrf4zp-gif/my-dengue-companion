@@ -173,8 +173,9 @@ function hctIssue(){
 function fluid36(){
  const context=n('purpose'),raw=n('dose'),cap=context===1||context===4,w=cap?Math.min(70,raw):raw
  const m=bodyMass(+v.kg,+v.height,+v.sex),validBasis=m.bmi>0&&v.fb===(m.bmi>27.5?'Adjusted':'Actual')&&raw===m[v.fb]
- const why=![1,2,3,4].includes(context)?'Select a fluid context.':cap&&n('mode')===1?'B2 and maintenance use hourly rates. Select infusion or change context.':!(w>0&&Number.isFinite(raw))?weightGap44():context!==3&&!validBasis?'Confirm CPG fluid weight basis.':''
- const label=why||(['','Febrile maintenance','Shock resuscitation','Custom arithmetic','B2 critical phase without shock'][context]+' · '+(cap&&raw>70?'70 kg cap ('+v.fb+' '+fmt(raw,2)+' kg)':v.fb+' '+fmt(w,2)+' kg')+(context===3?' · uncapped':''))
+ const used=quotaUsed44(),limit=quota45(quotaWeight44()),more=n('rate')*n('dur')*w,over=context===4&&Number.isFinite(used)&&(used>=limit||used+more>limit)
+ const why=![1,2,3,4].includes(context)?'Select a fluid context.':[1,4].includes(context)&&signs45().stop?'Shock, major bleeding or poor perfusion is entered. This context does not apply. Use a shock or bleeding pathway.':over?'Would pass the 48-hour quota: '+fmt(used,0)+' of '+fmt(limit,0)+' mL already received. Reassess before more IV fluid.':cap&&n('mode')===1?'B2 and maintenance use hourly rates. Select infusion or change context.':!(w>0&&Number.isFinite(raw))?weightGap44():context!==3&&!validBasis?'Confirm CPG fluid weight basis.':''
+ const label=why||(['','Febrile maintenance','Shock resuscitation','Custom arithmetic','B2 critical phase without shock'][context]+' · '+(cap&&raw>70?'70 kg cap ('+v.fb+' '+fmt(raw,2)+' kg)':v.fb+' '+fmt(w,2)+' kg')+(context===3?' · uncapped':'')+(context===4&&!Number.isFinite(used)?' · Quota not checked':''))
  return {w:why?NaN:w,label,why}
 }
 function discharge36(){
@@ -196,13 +197,15 @@ return {pp,u,d,c,b,day,red,amber}}
 function ledger(){
 let a=0,o=0,total=0,other=false,elapsed=(Date.parse(now())-Date.parse(v.start))/36e5
 for(let e of events){if(e.k>=6)o+=e.a;else a+=e.a;if(e.t>=v.start&&Date.parse(e.t)-Date.parse(v.start)<1728e5){if(e.k<2)total+=e.a;else if(e.k<6)other=true}}
-let w=Math.min(n('table'),70),q=({30:3200,35:3600,40:3900,45:4300,50:4700,55:5000,60:5400,65:5700,70:6000})[w]
+let w=Math.min(n('table'),70),q=({30:3200,35:3600,40:3900,45:4300,50:4700,55:5000,60:5400,65:5700,70:6000})[w],basis=quotaWeight44()
+if(Number.isFinite(basis)&&(w<Math.floor(basis/5)*5||w>Math.ceil(basis/5)*5))q=undefined
 return {a,o,total,other,elapsed,q,diff:yn('complete')&&!other&&elapsed>=0&&elapsed<48?q-total:NaN}}
 function update(){
 if(typeof shell33!=="undefined")shell33.weight()
 drawDock()
 let {pp,u,d,c,b,day,red,amber}=facts(),ms='',notes='',extra='',msg=(x,cl='note')=>notes+='<div class='+cl+'>'+x+'</div>',metric=(x,y,z='')=>ms+='<div class=metric><small>'+x+'</small><b>'+y+'</b><span>'+z+'</span></div>'
 if([0,2].includes(tab)&&hctIssue())msg('Check HCT units. Use 40 and 48 for %, or 0.40 and 0.48 for L/L. Re-enter both samples.')
+if(pp>=20&&pp<=30)msg('Pulse pressure '+fmt(pp)+' mmHg. 20–30 is seen in compensated shock, even with a normal systolic BP. Check perfusion.')
 if(red.length)msg('Findings · '+red.map(x=>names[x]||x).join(', '),'alert')
 if(amber.length)msg('Review · '+amber.map(x=>names[x]||x).join(', '))
 let invalid=[...$('form').querySelectorAll('input')].filter(x=>!x.validity.valid)
@@ -221,7 +224,7 @@ if(n('purpose')===4){metric('B2 reference',fmt(q),'mL / 48 h');metric('Differenc
 if(n('purpose')===1&&w>0){const maintenance=Math.min(w,10)*100+Math.min(Math.max(w-10,0),10)*50+Math.max(w-20,0)*20;metric('Maintenance reference',fmt(maintenance,0),'mL/day · total oral + IV');msg('Holliday–Segar reference only. Reduce or stop IV fluid when oral intake is adequate; account for losses and comorbidity.','tip')}
 $('ledger').innerHTML='Measured balance, all entries: '+fmt(input-o)+' mL<br>Window oral + IV crystalloid: '+(elapsed>=0?fmt(total):'–')+' mL'+events.map((e,i)=>'<div class=entry>'+e.t.replace('T',' ')+' · '+e.label+' '+e.a+' mL <button onclick="events.splice('+i+',1);update()">Remove</button></div>').join('')
 if(n('purpose')===4){if(elapsed>=48)msg('48-hour window ended. Reassess.');else if(!shortMode&&!isFinite(diff))msg(other?'Other intake needs manual reconciliation.':'Difference requires a confirmed table row, active window and complete intake history.')}
-if(n('purpose')===4&&n('table')>=30&&!q)msg('Adjacent rows: '+Math.floor(n('table')/5)*5+' and '+Math.ceil(n('table')/5)*5+' kg. No interpolation.')
+if(n('purpose')===4&&n('table')>=30&&!q)msg(Number.isFinite(quotaWeight44())&&n('table')%5===0?'Table row does not match the fluid weight, '+fmt(quotaWeight44(),2)+' kg.':'Adjacent rows: '+Math.floor(n('table')/5)*5+' and '+Math.ceil(n('table')/5)*5+' kg. No interpolation.')
 if(n('purpose')===4&&diff<0)msg('Intake exceeds B2 reference. Recheck intake, perfusion and congestion; reduce unnecessary fluids if stable.','alert')
 }
 if(tab===2){metric('Absolute change',fmt(d),'percentage points');metric('Relative change',fmt(d/b*100),'%');msg('Interpret with perfusion and fluids. Falling HCT with instability needs urgent bleeding assessment. A rise alone cannot determine fluid therapy.','tip')}
@@ -233,7 +236,7 @@ $('result').innerHTML=invalid.length?'':'<article><h2>'+['Current findings','Flu
 function addEventRow(){if(!(n('amount')>=0)||!v.when||v.when>now())return alert('Check volume and event time.');if(n('kind')===3&&events.some(e=>e.k===3&&e.t===v.when&&e.a===n('amount'))&&!confirm('Matching blood volume already recorded. Add a separate transfusion?'))return;events.push({t:v.when,k:n('kind')||0,label:$('kind').selectedOptions[0].text,a:n('amount')});v.amount=$('amount').value='';update()}
 function record(){let {pp,u,d,b,day,red,amber}=facts();if(hctIssue())return alert('Check HCT units before recording.');if(!v.time||v.time>now()||day<=0||n('age')<18||n('sbp')<=n('dbp')||$('form').querySelector('input:invalid')||historyRows.some(x=>x.startsWith(v.time)))return alert('Check age, values and time. Use a distinct time per observation.')
 historyRows.push(v.time+' MYT · Day '+fmt(day)+' · '+$('phase').selectedOptions[0].text+'\nBP '+fmt(n('sbp'))+'/'+fmt(n('dbp'))+' mmHg · PP '+fmt(pp)+' · HR '+fmt(n('hr'))+' · HCT '+fmt(facts().c)+'% ('+fmt(d/b*100)+'% relative) · Platelets '+fmt(n('plt'))+' ×10⁹/L · Urine '+fmt(u,2)+' mL/kg/h (weight '+fmt(v.uw,2)+' kg)\n'+(red.length?'Urgent review. ':'')+[...red,...amber].map(x=>names[x]||x).join(', '));historyRows.sort();$('status').innerHTML='Recorded. <button onclick="fresh()">Add reassessment</button>'}
-function fresh(){for(let k of Object.keys(v))if(!['age','onset','kg','height','sex','dose','uw','fb','ub','base','unit','start','table'].includes(k))delete v[k];v.time=v.when=now();syncHct44();invalidateClinical44();openTab(tab===6?6:0)}
+function fresh(){for(let k of Object.keys(v))if(![...patient45,'base','unit','table'].includes(k))delete v[k];v.time=v.when=now();syncHct44();invalidateClinical44();openTab(tab===6?6:0)}
 async function copyText(){try{await navigator.clipboard.writeText($('summary').textContent);$('status').textContent='Copied'}catch{$('status').textContent='Select the text to copy manually.'}}
 $('form').oninput=e=>{let k=e.target.id;v[k]=e.target.value;delete v['band_'+k];delete v['prev_'+k];if(k==='kg'||k==='height'||k==='sex'){v.dose=v.table='';if($('dose'))$('dose').value=$('table').value=''}if(k==='method'||k==='test'){for(const id of ['before','after','valid']){v[id]=id==='valid'?'0':'';if($(id))$(id).value=v[id]}}if(k==='purpose'){v.mode=$('mode').value='0'}if(k==='mode'||k==='purpose'){v.rate=v.dur=$('rate').value=$('dur').value=''}if(k==='unit'){const old=+v.unit===1?0:1;for(const id of ['base','cur']){const x=percent44(v[id]);const ok=Number.isFinite(x)&&(old===1?x>0&&x<=1:x>1&&x<=100);v[id]=ok?String(Number((x*(+v.unit===1?.01:100)).toFixed(9))):'';$(id).value=v[id]}syncHct44()}else if(k==='base'||k==='cur')syncHct44();update()}
 function bodyMass(a,h,s){
