@@ -139,10 +139,17 @@ const screens={
    for(const js of ['shell33.home()',"journey.set('critical')","journey.set('febrile')",'tool(2)','shell33.start(2);answer(0)']){
     await p.evaluate(js);await p.waitForTimeout(30);assert.equal(await p.locator('#appFoot button').count(),5,js);assert.equal(await p.locator('#appFoot button').nth(2).getAttribute('aria-label'),'Home');assert.equal((await p.innerText('#appFoot .hub')).trim(),'')
     const b=await p.locator('.hub').boundingBox(),mid=Math.round(b.x+b.width/2);assert(Math.abs(mid-w/2)<=1,js+' off centre '+mid);spot??=mid;assert.equal(mid,spot)
-    if(await p.locator('#companion .shockNow').count()){const s=await p.locator('#companion .shockNow').boundingBox();assert(s.y+s.height+5<=b.y-12+1||s.y>844,js+' logo touches Treat shock')}
+    if(await p.locator('#companion .shockNow').isVisible()){const s=await p.locator('#companion .shockNow').boundingBox();assert(s.y+s.height+5<=b.y-12+1||s.y>844,js+' logo touches Treat shock')}
     if(js!=='shell33.home()'){await p.click('.hub');assert.equal(await p.evaluate('shell33.view()'),'home');await p.evaluate('restart()')}
    }
    assert.equal(await p.locator('.hub[aria-current]').count(),1);await p.context().close()
+  }
+ })
+ await step('red bar never hides what the keyboard moves to',async()=>{
+  for(const js of ["journey.open('start')","journey.open('end')","journey.set('febrile')","journey.set('recovery')"]){
+   const p=await open({viewport:{width:390,height:844}});await p.evaluate(js+";document.querySelector('.jPage h1').focus()")
+   for(let i=0;i<24;i++){await p.keyboard.press('Tab');const r=await p.evaluate(()=>{const e=document.activeElement,b=document.querySelector('.jPage>.shockNow');if(!e.closest('.jPage')||e===b)return 0;const x=(e.closest('label')||e).getBoundingClientRect(),y=b.getBoundingClientRect();return x.bottom>y.top+2&&x.top<y.bottom?Math.round(x.bottom-y.top)+' '+(e.closest('label')||e).textContent.slice(0,30):0});assert(!r,js+' hidden by '+r)}
+   await p.context().close()
   }
  })
  await step('home: everything that left it is still at most two taps away',async()=>{

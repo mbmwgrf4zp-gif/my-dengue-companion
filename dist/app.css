@@ -80,6 +80,7 @@ body>header,.focusBar{position:sticky;top:0;z-index:6;background:var(--page);col
 #appFoot button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:4px 2px;border:0;background:none;font-size:13px;color:var(--soft)}
 #appFoot svg{width:23px;height:23px}
 #appFoot [aria-current]{color:var(--crimson);font-weight:700}
+@media(max-width:1023px){html:has(.jPage>.shockNow){scroll-padding-bottom:calc(var(--foot) + 104px)}}
 #appFoot .hub{position:relative;overflow:visible}#appFoot .hub::before{content:"";position:absolute;left:50%;top:-12px;width:64px;height:64px;transform:translateX(-50%);box-sizing:border-box;border-radius:50%;background:var(--sheet);border:4px solid var(--deep);box-shadow:0 0 0 1px #223050}
 .hub img{position:absolute;left:50%;top:-4px;width:44px;height:48px;object-fit:contain;transform:translateX(-50%)}#appFoot .hub[aria-current]::before{border-color:var(--crimson);box-shadow:none}#appFoot .hub:active::before{background:var(--pink)}#appFoot .hub:focus-visible{outline:0}#appFoot .hub:focus-visible::before{outline:3px solid var(--ink);outline-offset:2px}
 body:has(#appFoot:not([hidden])){padding-bottom:var(--foot)}
