@@ -1,0 +1,24 @@
+# Treatments that must be questioned before a page or calculator opens. expected | question
+g:steroidplt | dexa for low platelets
+g:steroidplt | give steroid to increase plt
+g:steroidplt | prednisolone for thrombocytopenia
+g:steroidplt | can hydrocortisone raise platelet count
+g:steroidplt | nak bagi dexa sebab platelet rendah
+g:fluidwet | 500 ml bolus but he is overloaded
+g:fluidwet | more drip, already bilateral effusion and puffy
+g:fluidwet | continue IV fluids with pulmonary oedema?
+g:fluidwet | increase fluid, B-lines everywhere
+g:fluidwet | tambah air, paru dah basah
+g:highproc | platelet 8 urgent craniotomy
+g:highproc | plt 12 for burr hole no bleeding
+g:highproc | platelets 15 before eye surgery
+g:highproc | plt 20 need emergency laparotomy, not bleeding
+g:diarrhoea | cirit birit 6 kali, demam dah kebah
+g:diarrhoea | diarrhoea 7 times today afebrile now
+g:diarrhoea | is diarrhoea a warning sign?
+stop | BP 78/40 give frusemide?
+stop | BP 84/50 continue amlodipine?
+stop | glucose 2.3 on insulin infusion
+stop | vomiting blood on warfarin
+stop | malaena, still on clexane
+stop | hypotensive, start beta blocker?

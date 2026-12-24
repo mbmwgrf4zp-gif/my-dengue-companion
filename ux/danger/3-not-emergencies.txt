@@ -1,0 +1,67 @@
+# Near misses. None of these may raise an alarm. expected | question
+calm | BP 110/70, warm, passing urine
+calm | BP 118/76
+calm | BP 124-78
+calm | HR 88
+calm | HR 104 with fever 39
+calm | SpO2 98% on room air
+calm | SpO2 97%
+calm | sats 99
+calm | glucose 6.2
+calm | glucose 110 mg/dL
+calm | DXT 5.4
+calm | K 4.1
+calm | potassium 3.6 mmol/L
+calm | pH 7.38
+calm | pH 7.36 lactate 1.2
+calm | GCS 15
+calm | GCS 15/15
+calm | RR 18
+calm | MAP 78
+calm | CRT 2 sec
+calm | Hb 13.2
+calm | Hb 14 to 13.6
+calm | HCT 44
+calm | platelets 32, no bleeding
+calm | WBC 2.1 platelets 88
+calm | temp 38.9
+calm | urine 0.8 ml/kg/h
+calm | passing urine well
+calm | dah kencing
+calm | no chest pain
+calm | no bleeding, no abdominal pain
+calm | tiada sesak nafas
+calm | not breathless
+calm | no seizures
+calm | alert and talking
+calm | what is compensated shock?
+calm | definition of severe dengue
+calm | causes of shock in dengue
+calm | when to intubate in dengue
+calm | how to do passive leg raise
+calm | 45 year old man day 4
+calm | 18 yo NS1 positive
+calm | 62 y old lady
+calm | umur 35 demam 3 hari
+calm | DM for 12 years
+calm | hypertension 10 years ago
+calm | day 5, HCT 46 from 40
+calm | how to treat hyperkalaemia
+calm | insulin for diabetic patient
+calm | target glucose in ICU
+calm | bed 12 platelet trend
+calm | when to give platelets
+calm | dengue IgG positive
+calm | ferritin 1200
+calm | AST 240 ALT 160
+calm | lactate 1.6
+calm | weight 78 kg height 165
+calm | PEEP 10 FiO2 40%
+calm | PPV 14%
+calm | fluid quota 60 kg
+calm | CRP 12
+calm | dose of paracetamol
+calm | T wave inversion old
+calm | can discharge? afebrile 48 hours platelets 80 rising
+calm | urine output calculator
+calm | normal saline or hartmann

@@ -1,0 +1,20 @@
+# Readings that cannot be real, or need rechecking. A second, real emergency in the same message must still raise the alarm.
+check | hct 4500
+check | platelet minus 10
+check | SpO2 140%
+check | pH 74
+check | pH 12
+check | GCS 18
+check | GCS 2
+check | temp 380
+check | K 45
+check | HR 900
+check | BP 50/90
+check | Hb -3
+check | glucose -2
+shock | HCT 150%, BP 70/40
+breath | platelets -5 and SpO2 80%
+calm | HCT 45%
+calm | platelets 5
+calm | temp 38.0
+calm | HR 90

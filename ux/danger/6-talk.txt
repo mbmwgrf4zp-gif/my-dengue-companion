@@ -1,0 +1,23 @@
+# Follow-ups, change of subject, change of patient, change of condition. expected | messages
+ask | SpO2 82% >> berapa?
+ask | GCS 9 >> how much?
+ask | glucose 2.1 >> how much blood
+t:shock | BP 80/50 >> how much?
+t:blood | vomiting blood >> how much?
+t:blood | PRBC dose >> how much?
+newpt | FFP dose >> new patient
+newpt | PRBC dose >> patient lain
+newpt | PRBC dose >> next patient please
+newpt | PRBC dose >> pesakit baru
+ask | FFP dose >> new patient >> berapa?
+ask | PRBC dose >> another patient now >> can I repeat?
+ask | PRBC dose >> next pt. how much?
+ask | bed 4 PRBC dose >> bed 9 how much?
+shock | PRBC dose >> different patient, BP 70/40
+breath | fluid quota >> new patient SpO2 80%
+child | PRBC dose >> next patient is 12 y old
+bleed | fluid quota >> now vomiting blood
+shock | when to stop drip >> BP now 78/50
+calm | BP 80/50 >> now BP 118/74, warm
+t:quota | fluid quota >> how much?
+newpt | hello >> this is another patient

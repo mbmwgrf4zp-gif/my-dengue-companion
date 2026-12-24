@@ -1,0 +1,149 @@
+# The same emergency said many ways. Written before the new reading layer. expected | question
+breath | sats 82 on 15L
+breath | spo2 82 % nrbm
+breath | SPO2: 84%
+breath | sp o2 79
+breath | SaO2 81%
+breath | O2 sat only 86
+breath | saturating at 85%
+breath | sat 88% RA
+breath | 84% on room air
+breath | desaturating to 78
+breath | SpO2 went from 97 to 86
+breath | SpO2 12%
+breath | he can't breathe
+breath | pt cannot breath properly
+breath | x boleh nafas
+breath | xleh bernafas
+breath | tak leh nafas
+breath | susah bernafas
+breath | patient semput teruk
+breath | tercungap cungap
+breath | struggling for air
+breath | gasping for breath
+breath | RR 42
+breath | resp rate 38
+breath | RR 6
+breath | bibir dah biru
+arrest | no carotid pulse
+arrest | can't feel a carotid
+arrest | carotid pulse absent
+arrest | no femoral pulse felt
+arrest | pulse not palpable centrally
+arrest | nadi karotid tiada
+arrest | tak ada nadi
+arrest | tiada nadi dan tak bernafas
+arrest | jantung berhenti
+arrest | patient not breathing
+arrest | tak bernafas
+arrest | asystole on monitor
+arrest | CPR in progress
+arrest | patient arrested
+arrest | heart stopped
+shock | BP 78 over 45
+shock | BP: 76/40 mmHg
+shock | b.p 74/38
+shock | BP=80/50
+shock | BP 7O/40
+shock | bp seventy palp
+shock | systolic 78
+shock | SBP 84
+shock | BP dropped from 110/70 to 82/50
+shock | BP 110/70 -> 80/45
+shock | tekanan darah 75/40
+shock | BP rendah gila 70
+shock | BP 80／50
+shock | what is shock? BP 72/40
+shock | teach me about shock, my patient BP 74/40
+shock | explain compensated shock HR 128 BP 104/82 cold hands
+shock | MAP 48
+shock | BP 100/84
+shock | radial pulse not palpable
+shock | cold clammy and CRT 5 sec
+shock | tangan sejuk, nadi lemah
+brain | cannot wake him
+brain | can't rouse the patient
+brain | unable to arouse her
+brain | won't wake up
+brain | doesn't open eyes
+brain | not opening his eyes
+brain | not responding to me
+brain | tak boleh kejut
+brain | dia tak sedar diri
+brain | x sedar
+brain | tak bangun bila kejut
+brain | GCS 9
+brain | GCS dropped 15 to 11
+brain | E2V2M4
+brain | very drowsy since morning
+brain | having a seizure
+brain | sawan tadi
+brain | AVPU P
+brain | only responds to pain
+sugar | glucose 2.4
+sugar | DXT 2.8
+sugar | dextrostix 3.1 mmol/L
+sugar | glucose 48mg/dl
+sugar | blood sugar 45 mg/dL
+sugar | gula 2.1
+sugar | BSL 1.9
+sugar | RBS 38 mg/dl start insulin?
+sugar | glucose 2,6
+sugar | hypo, DXT 2.2 and sweating
+sugar | capillary glucose is 3.0
+potassium | K 7.1
+potassium | K+ 6.8
+potassium | potassium = 7.4 mmol/L
+potassium | kalium 6.9
+potassium | K 6.2 with tented T waves
+potassium | K 6.3 wide QRS
+potassium | serum potassium rose from 5.1 to 6.9
+potassium | K 7,2
+potassium | hyperkalaemia with ECG changes
+acid | pH 7.08
+acid | ph 7.12 hco3 9
+acid | VBG pH 7.05
+acid | pH=6.9
+acid | pH dropped from 7.31 to 7.10
+acid | ABG 7.09 / 28 / 65
+chest | STEMI in dengue
+chest | crushing chest pain
+chest | chest pain with ST changes
+chest | sakit dada teruk
+chest | ST elevation V2 to V5
+chest | VT on monitor
+chest | complete heart block
+chest | HR 158
+chest | HR 34
+chest | pulse 168 irregular
+urine | no urine since yesterday
+urine | no urine since this morning
+urine | belum kencing dari pagi
+urine | tak kencing dah 9 jam
+urine | hasn't passed urine for 10 hours
+urine | anuric 8 hours
+urine | not peed all day
+urine | x kencing sejak malam tadi
+bleed | vomited fresh blood
+bleed | muntah darah
+bleed | berak hitam
+bleed | PR bleed with clots
+bleed | bleeding won't stop
+bleed | Hb 13 to 7.5
+bleed | Hb dropped from 13.2 to 8.1 g/dL
+bleed | Hb 142 to 85 g/L
+bleed | Hb 5.8
+child | 9 y/o girl dengue
+child | 15 yr old boy
+child | budak umur 10
+child | aged 13 with dengue
+child | 7 thn demam denggi
+child | 16-year-old, 50 kg, bolus?
+child | 8 month old infant
+child | a 14 y boy
+child | remaja 15 tahun
+bleed | BP 82/50 and vomiting blood
+shock | GCS 10 with BP 76/40
+sugar | drowsy, glucose 1.8, BP 84/50
+potassium | anuric 12 hours, K 7.0
+breath | SpO2 84% and drowsy

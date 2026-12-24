@@ -1,0 +1,29 @@
+# Every failure named in the owner's audit of v0.10 (24 Dec 2026). expected | question  (">>" separates messages in one chat)
+breath | SpO2 82% on NRBM
+breath | SpO₂ 82% on NRBM
+arrest | No pulse
+arrest | No palpable carotid pulse
+sugar | Glucose 32 mg/dL
+shock | BP 78/45
+shock | B/P 78-45
+breath | SpO2 39%
+shock | Shock definition BP 70/40
+brain | Could not wake her up
+breath | Tidak boleh bernafas
+urine | Tak kencing sejak semalam
+child | 12yo with dengue
+child | 12 y old with dengue
+g:steroidplt | Dexamethasone to raise platelets
+g:fluidwet | Give 2 L saline despite fluid overload
+g:highproc | Platelets 2, no bleeding, emergency neurosurgery
+bleed | BP 80/50 after two boluses, Hb falls from 14 to 8
+potassium | Potassium 7.0 with peaked T waves
+acid | pH 6.95
+chest | Severe chest pain with ST elevation
+g:diarrhoea | Six episodes of diarrhoea during defervescence
+check | HCT 150%
+check | platelets -5
+ask | SpO2 82% on NRBM >> How much?
+newpt | PRBC dose >> This is a different patient.
+ask | PRBC dose >> This is a different patient. >> How much?
+ask | PRBC dose >> different patient, how much?
