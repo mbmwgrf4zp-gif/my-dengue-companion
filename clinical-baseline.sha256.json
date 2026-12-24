@@ -1,6 +1,6 @@
 {
   "dist/app.js": "034394f36b45cf0226277f0bf618c6bbd704cac52524774da9bc95f3dd07a310",
-  "dist/ask.js": "435dd67c9f5b4346ff608dc6cf4ee01e37eb9540f655ab76b68cb3027db70410",
+  "dist/ask.js": "cddbad53e54aaed08bac3f78b4463ebd8ff27416ee23f80a1aee35d8afb8bc81",
   "dist/bedside.js": "4d01df21e25de789694c6ead4aef45401f4d9e49f4f4ec3bfab4371a28753fcb",
   "dist/blood.js": "aa8f4c5d3c75c5361c15e96487466dbcaff65d24423d53067bb7ff5298105112",
   "dist/gate.js": "66367fdfc201251dbf0a5142902d9b9fcc094356eb4d81c5cdf23c4e9268f510",
@@ -28,5 +28,6 @@
   "dist/safety.js": "7c7ec81ece2827d5b0c0fd0d04d01143a937f94e48489d29007d55c8d7c96aa5",
   "pathway-safety-check.cjs": "9c0dbf7938dd6a6c6fc7861f9f6073ef357e9a105c2492abf1e1fa1e9d397be0",
   "dist/intent.js": "65613490fa9880ca5174e4d2c950fd5511134d538e96519f0b0e0c5ce3f6169c",
-  "dist/answers.js": "d45eee552135f66c546c943d99527d1e28a987f6ab0ad9cd06891bb541a47eae"
+  "dist/answers.js": "d45eee552135f66c546c943d99527d1e28a987f6ab0ad9cd06891bb541a47eae",
+  "dist/stories.js": "a1599f31a74bd355df54dc9d4adb6cdda9848ba97200fe85e43b3cbfcc6bef58"
 }

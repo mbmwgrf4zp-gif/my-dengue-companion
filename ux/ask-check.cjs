@@ -358,7 +358,7 @@ what is compensated shock|8.0`.replace('platelets low\n|','platelets low|').trim
  })
  await step('no match is honest; typed text is escaped; nothing is stored',async()=>{
   await p.goto(url);await p.evaluate("cik.open()");await p.fill('#askQ','durian season');await p.keyboard.press('Enter');assert.match(await p.innerText('.found'),/No match in this app[\s\S]*Start rapid assessment/)
-  await p.fill('#askQ','<img src=x onerror=alert(1)> & "q"');await p.keyboard.press('Enter');assert.equal(await p.locator('.askLog img').count(),0);assert.equal(await p.evaluate('localStorage.length+sessionStorage.length'),0);await p.reload();assert.equal(await p.evaluate('cik.log.length'),0)
+  await p.fill('#askQ','<img src=x onerror=alert(1)> & "q"');await p.keyboard.press('Enter');assert.equal(await p.locator('.askLog img').count(),0);assert.deepEqual(await p.evaluate("[...Object.keys(localStorage).filter(k=>k!=='dengue-learn'),...Object.keys(sessionStorage)]"),[]);assert(!/onerror|img|durian/.test(await p.evaluate("localStorage.getItem('dengue-learn')||''")));await p.reload();assert.equal(await p.evaluate('cik.log.length'),0)
  })
  await step('quiz: furious when right, smug when wrong, straight-faced on shock and complications',async()=>{
   await p.goto(url);await p.evaluate("learnV3.open();learnV3.topic(6);learnV3.answer(dengueLessons[6].correct)");assert(await p.isVisible('.learnFeedback .cross'));await p.evaluate("learnV3.answer((dengueLessons[6].correct+1)%3)");assert(await p.isVisible('.learnFeedback .smug'))
