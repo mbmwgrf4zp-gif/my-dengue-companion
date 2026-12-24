@@ -7,5 +7,6 @@ Shown in the app: 0.x while it is a clinical preview. 1.0 is reserved for the fi
 - 0.9.2: suggested questions, five short answers, more Cik Aedes.
 - 0.9.3: fixes from the second safety audit.
 - 0.9.4: Cik Aedes reads what is being asked, with exact pages for each answer.
-- Next small fixes are 0.9.5, 0.9.6 and so on. A larger change is 0.10.
+- 0.10: Cik Aedes checked against 1,000 written questions: more answers, next step and recheck lines, follow-up questions, wider emergency recognition.
+- Next small fixes are 0.10.1, 0.10.2 and so on. A larger change is 0.11.
 - Older files and commits keep their build numbers, v4 to v15, so the history still matches.

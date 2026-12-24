@@ -37,3 +37,4 @@ can I repeat the bolus? | shock,persist,need | U
 fluid quota > durian > how much? | ask,warn,fluid | R
 HCT 40 > what if HCT drops? | bleed,hct,persist | U
 when can discharge > what if no improvement? | rapid,infect,hlh,dischcheck,discharge | R
+PRBC dose > what other investigation? | bleed,blood | U

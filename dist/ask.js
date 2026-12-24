@@ -206,6 +206,8 @@ const cik=(()=>{
  const key=q=>tidy(q).trim()
  function suggest(){
   const last=log.at(-1);if(last?.kind)return []
+  // After an answer she can follow, offer the natural next questions.
+  if(last?.intent){const t=subject()?.t,next=[['fail','No improvement?'],['drop','HCT drops?'],['stop','When to stop?'],['tests','Other tests?'],['much','How much?']].filter(([k,q])=>t&&cikAnswers.follow(k,t,last.drug)&&!log.some(r=>cikAnswers.kindOf(cikIntent.tidy(r.q))===k)).map(x=>x[1]).slice(0,3);if(next.length>1)return next}
   const at={febrile:'febrile',start:'febrile',critical:'critical',end:'recovery',recovery:'recovery'}[journey.state.at]||'',mine=last&&(last.fact||last.lesson!=null)?follow[last.fact??last.lesson]:null,asked=new Set(log.map(r=>key(r.q))),seen=new Set(last?.head?[last.head]:[])
   if(!last)return starters[at]
   return [...(mine||[]),...starters[at],...starters['']].filter(q=>{const t=find(q).topic,h=t&&quote(t[0]).head;if(asked.has(key(q))||!h||seen.has(h))return false;seen.add(h);return true}).slice(0,3)
@@ -221,7 +223,7 @@ const cik=(()=>{
 
  const links_=list=>list.map(k=>k[0]==='='?drug(k.slice(1)):k[0]==='+'?lessonLink(+k.slice(1)):to[k])
  // An answer to the particular question. No joke on any of them.
- const TYPES={CPG:'Short answer summarised from the CPG.',MOH:'MOH reference, not the dengue CPG.',ICU:'Supplementary critical care guidance.',CALC:'A scoring or bedside tool.',APP:'A rule of this app.',JUDGE:'Needs individual clinical judgement.'}
+ const TYPES={CPG:'Short answer summarised from the CPG.',MOH:'MOH reference, not the dengue CPG.',ICU:'Supplementary critical care guidance.',CALC:'A scoring or bedside tool.',APP:'A rule of this app.',JUDGEMENT:'Needs individual clinical judgement.'}
  function dress(x){
   if(x.id==='drug'){const m=meds.rows.find(m=>m.name===x.drug),cpg=m.tags.includes('CPG');Object.assign(x,{text:'Listed for: '+m.why+'.',src:cpg&&m.pages?'CPG p. '+m.pages:'Listed in Meds with its source',type:cpg?'CPG':m.tags.includes('MOH')?'MOH':'ICU'})}
   evidence['intent_'+x.id]=[x.src,TYPES[x.type],x.type]
@@ -278,7 +280,7 @@ const cik=(()=>{
   if(r.kind)return me+'<section class="alarm">'+alarm[r.kind](r)+'</section>'+(r.kind==='shock'||r.kind==='rapid'?'<p class="notThis">Not an emergency? <button type="button" onclick="cik.anyway('+n+')">Show the answer</button></p>':'')
   return me+(r.line?'<div class="she">'+bug()+'<p>'+r.line+'</p></div>':'')+
    (r.none?'<section class="found"><p><b>No match in this app.</b> Try other words, or look in the full guideline. If you are worried about the patient, start a rapid assessment.</p>'+r.to.map(l=>button(l)).join('')+'</section>':
-    r.text?'<section class="found">'+(r.after?'<p class="after">Following on from: “'+textSafe(r.after)+'”. Earlier numbers are not reused.</p>':'')+(r.head?'<h3>'+r.head+'</h3>':'')+'<p>'+r.text+'</p>'+todo(r)+(r.choices?'<div class="picks">'+r.choices.map(([label],i)=>'<button type="button" onclick="cik.pick('+n+','+i+')">'+label+'</button>').join('')+'</div>':'')+(r.options?'<div class="picks">'+r.options.map(([id,h])=>'<button type="button" onclick="cik.show(\''+id+'\')">'+h+'</button>').join('')+'</div>':'')+(r.intent?badge('intent_'+r.intent)+(r.type==='CPG'?'':'<p class="suppl">'+({CALC:'A scoring or bedside tool, not dengue CPG advice.',JUDGE:'The dengue CPG does not cover this. It needs clinical judgement.',APP:'A rule of this app. Not from the dengue CPG.'}[r.type]||'Not from the dengue CPG.')+'</p>'):r.fact?badge('fact_'+r.fact):r.lesson!=null?badge('lesson'+r.lesson):'')+(r.to||[]).map(l=>button(l)).join('')+(r.near?.length?'<p class="also">Also in your question: '+r.near.map(([id,h])=>'<button type="button" onclick="cik.show(\''+id+'\')">'+h+'</button>').join('')+'</p>':'')+(r.also?.length?'<p class="also">Also: '+r.also.map(a=>'<button type="button" onclick="cik.also('+(isFact(a[0])?'\'f\',\''+a[1]+'\'':a)+')">'+quote(a).head+'</button>').join('')+'</p>':'')+'</section>':'')
+    r.text?'<section class="found">'+(r.after?'<p class="after">Following on from: “'+textSafe(r.after)+'”. Earlier numbers are not reused.</p>':'')+(r.head?'<h3>'+r.head+'</h3>':'')+'<p>'+r.text+'</p>'+todo(r)+(r.choices?'<div class="picks">'+r.choices.map(([label],i)=>'<button type="button" onclick="cik.pick('+n+','+i+')">'+label+'</button>').join('')+'</div>':'')+(r.options?'<div class="picks">'+r.options.map(([id,h])=>'<button type="button" onclick="cik.show(\''+id+'\')">'+h+'</button>').join('')+'</div>':'')+(r.intent?badge('intent_'+r.intent)+(r.type==='CPG'?'':'<p class="suppl">'+({CALC:'A scoring or bedside tool, not dengue CPG advice.',JUDGEMENT:'The dengue CPG does not cover this. It needs clinical judgement.',APP:'A rule of this app. Not from the dengue CPG.'}[r.type]||'Not from the dengue CPG.')+'</p>'):r.fact?badge('fact_'+r.fact):r.lesson!=null?badge('lesson'+r.lesson):'')+(r.to||[]).map(l=>button(l)).join('')+(r.near?.length?'<p class="also">Also in your question: '+r.near.map(([id,h])=>'<button type="button" onclick="cik.show(\''+id+'\')">'+h+'</button>').join('')+'</p>':'')+(r.also?.length?'<p class="also">Also: '+r.also.map(a=>'<button type="button" onclick="cik.also('+(isFact(a[0])?'\'f\',\''+a[1]+'\'':a)+')">'+quote(a).head+'</button>').join('')+'</p>':'')+'</section>':'')
  }
  function render(focus){
   links.length=0

@@ -3,11 +3,11 @@
 // worked on, only the other three quarters are listed when they fail.
 const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),fs=require('fs'),path=require('path'),crypto=require('crypto')
 const held=q=>parseInt(crypto.createHash('sha256').update(q).digest('hex').slice(0,8),16)%4===0
-function load(){
+function load(dir=__dirname,only){
  const out=[]
- for(const f of fs.readdirSync(__dirname).filter(f=>/^\d+-.*\.txt$/.test(f)).sort((a,b)=>parseInt(a)-parseInt(b))){
+ for(const f of fs.readdirSync(dir).filter(f=>/^\d+-.*\.txt$/.test(f)&&(!only||f===only)).sort((a,b)=>parseInt(a)-parseInt(b))){
   let cat='',cur
-  for(const l of fs.readFileSync(path.join(__dirname,f),'utf8').split('\n')){
+  for(const l of fs.readFileSync(path.join(dir,f),'utf8').split('\n')){
    if(!l.trim())continue
    if(l.startsWith('## '))cat=l.slice(3);else if(l.startsWith('= ')){const [intent,urgency,to,calc]=l.slice(2).split(' | ');cur={intent,urgency:urgency.trim(),to:to.trim().split(','),calc:!!calc}}
    else out.push({cat,q:l,...cur,held:held(l)})
