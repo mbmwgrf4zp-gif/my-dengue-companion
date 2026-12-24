@@ -227,7 +227,7 @@ label.measured44{display:flex;align-items:center;gap:12px;min-height:48px;margin
 main{padding:var(--gap);max-width:1180px;margin:auto}
 main nav{display:flex;gap:6px;overflow-x:auto;margin:0 calc(var(--gap)*-1) 14px;padding:3px var(--gap);scrollbar-width:none}
 main nav button{flex:none;white-space:nowrap;font-size:15px}main nav .on{background:var(--ruby);color:var(--on);border-color:var(--ruby)}
-.shortMode nav,.hlMode nav,.bloodMode nav,.shortMode .toolTitle,.hlMode .toolTitle,.bloodMode .toolTitle,.shortMode #form>:not(#shortCard),.shortMode #result,.bloodMode #result,.qtSelect select[hidden],#setup select[hidden]{display:none}
+.shortMode nav,.hlMode nav,.bloodMode nav,.shortMode .toolTitle,.hlMode .toolTitle,.bloodMode .toolTitle,.shortMode #form>:not(#shortCard),.shortMode #result,.bloodMode #result,.qtSelect select[hidden]{display:none}
 .toolTitle{margin-bottom:16px}.toolTitle p{color:var(--soft);margin:6px 0}
 #shortCard,main #form>section,#btBody,main .icu{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
 main #form>section>h2{margin-bottom:12px}
@@ -243,7 +243,7 @@ main #form>section>h2{margin-bottom:12px}
 .qtSelect label{margin-bottom:6px}
 .qtBinary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:10px}.qtBinary label{margin:0}
 /* An unanswered default is not a finding, so it must not look selected in brand red. */
-.qtBinary button:first-child[aria-pressed=true],.qtButtons[aria-label="Fluid context"] button:first-child[aria-pressed=true],#setup .qtButtons button:first-child[aria-pressed=true],.hlEntry:not(:has(.hlExact)) .hlSegments button:last-child[aria-pressed=true]{background:var(--calm);border-color:var(--rose-line);color:var(--ink)}
+.qtBinary button:first-child[aria-pressed=true],.qtButtons[aria-label="Fluid context"] button:first-child[aria-pressed=true],.hlEntry:not(:has(.hlExact)) .hlSegments button:last-child[aria-pressed=true]{background:var(--calm);border-color:var(--rose-line);color:var(--ink)}
 #shortResult:not(:empty),main article{margin-top:16px;border-top:3px solid var(--crimson);padding-top:14px;font-weight:600}
 main article h2{margin-bottom:10px}
 .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -348,14 +348,12 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 .pdfOpen{display:block;text-align:center;padding:14px;border-radius:var(--r);font-weight:650;text-decoration:none}
 #sourcesApp h3~a:not(.jumpPage){display:inline-block;padding:4px 0}
 #aboutApp{width:min(92vw,520px);max-height:88dvh;border-radius:12px;padding:20px}#aboutApp p{margin:12px 0}
-:is(#sheet33,#setup,#hlExactDialog){position:fixed;inset:auto 0 0;width:100%;max-width:560px;max-height:92dvh;margin:0 auto;overflow:auto;overscroll-behavior:contain;border-radius:14px 14px 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom))}
+:is(#sheet33,#hlExactDialog){position:fixed;inset:auto 0 0;width:100%;max-width:560px;max-height:92dvh;margin:0 auto;overflow:auto;overscroll-behavior:contain;border-radius:14px 14px 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom))}
 .grab33{height:16px;display:grid;place-items:center;touch-action:none}.grab33::after{content:"";width:40px;height:4px;border-radius:2px;background:var(--rose-line)}
 .sheetTitle,.hlBar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.sheetTitle h2{font-size:23px}
 #moreList h3{margin:14px 0 4px;color:var(--soft);font-size:15px}
 .list33 button{display:flex;align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 4px;text-align:left}.list33 svg{width:21px;height:21px;color:var(--crimson)}
 .build33,#footNote{display:block;font-size:14px;color:var(--soft);margin-top:12px}
-#setup p{font-size:15px;color:var(--soft);margin:10px 0}#setup .qtButtons{margin:6px 0 14px}#setup .qtCoefficient{grid-column:1/-1}
-#setup>.row{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));background:var(--sheet);margin:0 -16px;padding:12px 16px;border-top:1px solid var(--line);z-index:1}#setup>.row button{flex:1}
 #preview{font-variant-numeric:tabular-nums;font-weight:600}
 #hlExactDialog h2{margin:12px 0}#hlInput{font-size:28px!important;text-align:center}#hlPrev{color:var(--soft);margin-top:8px}
 
@@ -431,8 +429,8 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 .gateIn header{display:flex;align-items:center;gap:9px;min-height:44px;font-size:15px;position:static;background:none;padding:0}.gateIn h1{font-size:26px;text-align:center;outline:0}
 #gate .hang{position:relative;display:block;width:216px;margin:2px auto 0;cursor:text}.bag{display:block;width:100%}
 .hangName{position:absolute;top:19%;left:0;right:0;text-align:center;font-size:14px;color:#fff;text-shadow:0 1px 3px #0b101c}
-#gate .hang input{position:absolute;left:13%;top:33%;width:74%;height:31%;min-height:0;margin:0;padding:0;border:0;background:none;color:#fff;font:700 62px/1 var(--show);letter-spacing:-.03em;text-align:center;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px #0b101c;appearance:textfield;-moz-appearance:textfield;outline:0}#gate input::-webkit-inner-spin-button{appearance:none;margin:0}
-.hang:focus-within .bag{filter:drop-shadow(0 0 9px #92cbffb3)}#gate .hang input:focus-visible{outline:3px solid var(--ink);outline-offset:0;border-radius:14px}
+#gate .hang input{position:absolute;left:17%;top:33%;width:66%;height:28%;min-height:0;margin:0;padding:0;border:0;background:none;color:#fff;font:700 62px/1 var(--show);letter-spacing:-.03em;text-align:center;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px #0b101c;appearance:textfield;-moz-appearance:textfield;outline:0}#gate input::-webkit-inner-spin-button{appearance:none;margin:0}
+.hang:focus-within .bag{filter:drop-shadow(0 0 9px #92cbffb3)}#gate .hang input:focus-visible{outline:2px solid #ffffffb3;outline-offset:-1px;border-radius:14px}
 .level{transform:translateY(calc(214px - 184px*var(--fill,0)));transition:transform .7s cubic-bezier(.3,1.25,.5,1)}.wave{animation:swell 3.4s linear infinite}.wave.slow{animation-duration:5.2s;animation-direction:reverse}@keyframes swell{to{transform:translateX(-60px)}}.wave.slow{transform:translateX(0)}
 .drop{opacity:0}.drip .drop{animation:fall 1.5s ease-in infinite}@keyframes fall{0%{opacity:0;transform:translateY(-6px)}25%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 .guess{text-align:center;font-size:15px;color:var(--soft);margin:2px 0 8px}#gate .chips{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:0}#gate .chips button{min-width:0;min-height:46px;padding:4px 2px;border-radius:14px;border:0;background:var(--rose);font-size:17px;font-weight:700}#gate .chips span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -442,7 +440,9 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 #gate label.measured44{min-height:44px;margin:6px 0 0;line-height:1.25}
 .gateEnd{flex:none;display:grid;grid-template-columns:1.5fr 1fr;gap:6px 10px;width:100%;max-width:520px;margin:0 auto;padding:4px 16px calc(14px + env(safe-area-inset-bottom))}.gateEnd p{grid-column:1/-1;min-height:20px;margin:0;font-size:14.5px;line-height:1.35;text-align:center;color:var(--care-ink)}
 .gateEnd button{min-height:56px;border-radius:18px;border:0;font-size:17px;font-weight:700}.gateEnd .go{background:var(--crimson);color:var(--on);box-shadow:0 5px 0 var(--act-under);margin-bottom:5px}.gateEnd .shockNow{position:static;justify-content:center;font-size:17px}.gateEnd button:disabled{background:var(--calm)!important;box-shadow:0 5px 0 var(--under)!important}
-#gate .gateEnd .look{grid-column:1/-1;justify-self:center;min-height:44px;padding:4px 16px;margin-bottom:-8px;border:0;background:none;color:var(--crimson);font-size:16px;font-weight:600}.gateEnd .shockNow{padding-inline:8px;text-align:center}
+#gate .gateEnd .look{grid-column:1/-1;justify-self:center;min-height:44px;padding:4px 16px;margin-bottom:-8px;border:0;background:none;color:var(--crimson);font-size:16px;font-weight:600}.gateEnd .shockNow{padding-inline:8px;text-align:center;box-shadow:0 5px 0 #b53440}
+.hangUse{position:absolute;top:63.5%;left:15%;right:15%;text-align:center;font-size:13px;line-height:1.2;font-weight:600;color:#fff;text-shadow:0 1px 3px #0b101c}
+#gate .gateBack{border:0;background:none;color:var(--ink);padding:8px 4px 8px 0;margin-right:auto;min-height:44px}#gate.edit .go{grid-column:1/-1}#gate .how{margin-top:8px;font-size:15px;color:var(--soft)}#gate .how summary{min-height:44px;display:flex;align-items:center;color:var(--crimson)}#gate .how p{margin:0 0 8px}#gate #basis33:not(:empty){margin-top:12px}.rgAsk{margin:12px 0}
 #gate.bye{animation:pour .32s ease-in forwards}@keyframes pour{to{opacity:0;transform:translateY(26px)}}
 @media(max-height:760px){#gate .hang{width:172px}#gate .hang input{font-size:50px}.gateIn h1{font-size:23px}}
 @media(max-height:560px){#gate .hang{width:140px}#gate .hang input{font-size:40px}}
@@ -531,8 +531,7 @@ body:has(dialog:modal),body.docked{overflow:hidden}
  /* Trajectory with every phase spelled out */
  .phaseWords{display:flex}.phaseWords i{flex:1;text-align:center;font-style:normal;font-size:14px;font-weight:500;color:var(--soft)}#rows34 em{display:none}#rows34 svg{height:42px}#rows34>button{padding:8px 0 10px}#rows34>button>small{display:none!important}
  /* Short forms open centred, not from the bottom edge */
- :is(#sheet33,#setup,#hlExactDialog){inset:0;margin:auto;height:fit-content;border-radius:20px;padding:20px 24px}.grab33{display:none}
- #setup>.row{bottom:-20px;margin-inline:-24px;padding-inline:24px}
+ :is(#sheet33,#hlExactDialog){inset:0;margin:auto;height:fit-content;border-radius:20px;padding:20px 24px}.grab33{display:none}
 }
 @container (min-width:760px){
  .newScreen>.lead{float:left;width:calc(100% - 344px)}

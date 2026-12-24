@@ -815,6 +815,13 @@ function fluidWeightFields44(){
  return '<label class="measured44"><input type="checkbox" data-preg44 '+(preg?'checked':'')+' onchange="pregEdit44(this.checked)"><span>Pregnant or recently delivered</span></label><div data-pregbox44 '+(preg?'':'hidden')+'><label>Which weight is this?<select data-pw44 onchange="pregWeight44(this.value)">'+pregOptions44()+'</select></label><p class="weightNote44">Prefer booking weight. ICU suggestion, not CPG.</p></div><div class="pair41"><label><span data-kgname44>'+kgName44()+'</span><input data-weight44="kg" type="number" min="1" max="500" step="any" inputmode="decimal" value="'+textSafe(v.kg??'')+'" oninput="fluidWeightEdit44(this)"></label><label>Height (cm)<input data-weight44="height" type="number" min="80" max="250" step="any" inputmode="decimal" value="'+textSafe(v.height??'')+'" oninput="fluidWeightEdit44(this)"></label><label>IBW coefficient<select data-weight44="sex" onchange="fluidWeightEdit44(this)"><option value="">Select if obese</option><option value="1" '+(+v.sex===1?'selected':'')+'>Male</option><option value="2" '+(+v.sex===2?'selected':'')+'>Female</option></select></label></div><label class="measured44"><input type="checkbox" data-measured44 '+(v.measured==='1'?'checked':'')+' onchange="measuredEdit44(this.checked)"><span>Weight and height were measured<small>Until ticked, volumes are labelled Estimated.</small></span></label><p class="weightNote44" aria-live="polite">Actual weight for BMI ≤27.5; adjusted weight above 27.5. B2/maintenance cap 70 kg; shock is not capped. If oedema or effusions, use pre-illness weight if known.</p>'
 }
 // Weight counts as estimated until the user confirms it was measured. Editing it withdraws that confirmation.
+// What is still missing before a weight can be used, in plain words.
+function weightGap44(){
+ if(!(+v.kg>0))return 'Set weight.'
+ if(yn('preg')&&!v.pw)return 'Choose which weight this is.'
+ const m=bodyMass(+v.kg,+v.height,+v.sex)
+ return !(m.bmi>0)?'Add height to use this weight.':m.bmi>27.5&&!(m.Adjusted>0)?'Choose male or female for the adjusted weight.':'Confirm weight.'
+}
 function estimated44(){return +v.kg>0&&v.measured!=='1'}
 // Pregnancy or postpartum: the user states which weight was entered. No fluid volume is given until then.
 function pregOptions44(){return [['','Choose'],['booking','Booking or pre-pregnancy'],['current','Current only, booking unknown']].map(([k,s])=>'<option value="'+k+'" '+((v.pw||'')===k?'selected':'')+'>'+s+'</option>').join('')}
@@ -863,8 +870,8 @@ function weightRefresh44(el,key){
  const basis=m.bmi>0?(m.bmi>27.5?'Adjusted':'Actual'):''
  v.fb=basis;v.dose=m[basis]
  if(!(v.dose>0))v.fb=''
- v.uw=['Actual','Ideal','Adjusted'].includes(v.ub)&&m[v.ub]>0?m[v.ub]:''
- if(!v.uw)v.ub=''
+ // Owner decision, v14: urine output uses the same weight as fluid. Adjusted above BMI 27.5, otherwise actual.
+ v.ub=v.fb;v.uw=v.fb?v.dose:''
  delete v.btWeight;delete v.btPrbc42;v.table=''
  for(const field of document.querySelectorAll('[data-weight44]'))if(field!==el&&field.dataset.weight44===key)field.value=el.value
  for(const out of document.querySelectorAll('[data-dose44]'))if(plans[out.dataset.dose44])out.innerHTML=fluidDoseDisplay44(plans[out.dataset.dose44])

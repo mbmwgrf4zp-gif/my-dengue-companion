@@ -39,7 +39,7 @@ function home(){
  $('companion').innerHTML='<section id="welcome"'+(hasSession?' class="again"':'')+'><div class="home-lead"><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'Where is this patient?')+'</h1>'+resume+'</div>'+
  (typeof journey!=='undefined'?journey.home():'')+
  '<div class="home-more">'+link('Bleeding or other problems',"journey.open('other')")+(typeof cik!=='undefined'?cik.home():'')+'</div>'+previousReadings()+
- '<p class="home-foot">Adult ICU clinical preview, v13.0. Check results against the Malaysian CPG before use.</p></section>'
+ '<p class="home-foot">Adult ICU clinical preview, v14.0. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0)
  if(typeof journey!=='undefined')journey.run()
  $('welcome').querySelector('h1').focus({preventScroll:true})
@@ -72,9 +72,20 @@ function basis(){
  if(k==='urine')return [v.ub,v.uw]
  }
 }
+// When a weight cannot be used yet, the button says what is missing instead of asking for the weight again.
+function pill(m){
+ const est=typeof estimated44==='function'&&estimated44()?' <small>Est.</small>':''
+ const name=(k,x)=>(k==='Adjusted'?'Adj':typeof weightName44==='function'?weightName44(k):k)+' '+fmt(+x,2)+' kg'+est
+ if(!(+v.kg>0))return m[0]&&+m[1]?name(...m):'Set weight'
+ const b=typeof bodyMass==='function'?bodyMass(+v.kg,+v.height,+v.sex):{bmi:1},kg=fmt(+v.kg,2)+' kg, '
+ if(typeof yn==='function'&&yn('preg')&&!v.pw)return kg+'which type?'
+ if(!(b.bmi>0))return kg+'add height'
+ if(b.bmi>27.5&&!(b.Adjusted>0))return kg+'male or female?'
+ return m[0]&&+m[1]?name(...m):name('Actual',v.kg)
+}
 function weight(){
  const box=$('weight33'),m=basis()
- if(box)box.innerHTML=m&&(mode!=='home'||+v.kg)?'<button class="pill33" onclick="editWeight()">'+(m[0]&&+m[1]?(m[0]==='Adjusted'?'Adj':typeof weightName44==='function'?weightName44(m[0]):m[0])+' '+fmt(+m[1],2)+' kg'+(typeof estimated44==='function'&&estimated44()?' <small>Est.</small>':''):'Set weight')+' ⌄</button>':''
+ if(box)box.innerHTML=m&&(mode!=='home'||+v.kg)?'<button class="pill33" onclick="editWeight()">'+pill(m)+' ⌄</button>':''
  if(typeof workspace!=='undefined')workspace.patient()
 }
 // Home is the logo in the middle, in the same place on every page. Its name is kept for screen readers.
@@ -116,8 +127,6 @@ function medPill(id,m){
  b.textContent=bsa?(m.Actual&&+v.height?'BSA '+Math.sqrt(m.Actual*v.height/3600).toFixed(2)+' m²':'Set BSA'):x?(key==='Adjusted'?'Adj':key)+' '+fmt(x,2)+' kg':'Set weight'
 }
 function prepare(){
- if($('measured33'))$('measured33').checked=v.measured==='1'
- if($('preg33')){$('preg33').checked=!!yn('preg');$('pw33').value=v.pw||''}
  const el=$('basis33'),med=$('medPanel').open&&$('mdBasis'),blood=!$('medPanel').open&&mode==='tool'&&tab===7&&basis()
  el.innerHTML=''
  if(!med&&!blood)return
@@ -127,8 +136,6 @@ function prepare(){
  if(med){const toggle=()=>$('custom33').hidden=$('select33').value!=='4';$('select33').onchange=toggle;toggle()}
 }
 function apply(){
- if($('measured33'))v.measured=$('measured33').checked?'1':''
- if($('preg33')){if($('preg33').checked)v.preg='1';else if(yn('preg'))v.preg='2';v.pw=$('preg33').checked?$('pw33').value:''}
  if(!$('select33'))return
  const i=+$('select33').value
  if($('medPanel').open&&$('mdBasis')){
@@ -181,7 +188,7 @@ function init(){
  if(native)Object.defineProperty(document,'fullscreenEnabled',{configurable:true,get:()=>innerWidth<1024&&native.get.call(document)})
  if(typeof workspace!=='undefined')workspace.init()
  $('moreList').innerHTML=['Clinical resources','Application','Session'].map((s,j)=>'<h3>'+s+'</h3><div class="list33">'+[[0,1],[2,6,3,4],[5]][j].map(i=>btn(['book','chart','share','repeat','info','person','list'][i],['CPG and references','Visual guides','Share app','Check for updates','About','New patient','Copy message'][i],'shell33.action('+i+')')).join('')+'</div>').join('')
- sheet($('sheet33'));sheet($('setup'))
+ sheet($('sheet33'))
 }
 return {init,bar,view:()=>mode,done,home,start,back,resume,reassess,sync,render,weight,prepare,apply,medPill,more,action,animate,refresh:()=>landing?sync():bedsideHome(),journey:t=>{leaveFocus();reference='';reviewing=editing=false;landing=current==='start';document.body.classList.add('home');journeyTitle=t;render('journey')}}
 })()

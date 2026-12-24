@@ -140,6 +140,12 @@ function phase(k){
  $('rgTimes').innerHTML=schedule(k)
  phases.forEach((_,j)=>$('rgPhase'+j).setAttribute('aria-pressed',j===k?'true':'false'))
 }
+// The entered weight is offered, never assumed: a patient full of fluid weighs more than on admission.
+function admission(){
+ if(typeof v==='undefined'||!(+v.kg>0)||yn('preg'))return
+ $('rg2').value=v.kg
+ $('rgResult').insertAdjacentHTML('beforebegin','<p class="rgAsk"><b>Is '+fmt(+v.kg,2)+' kg the admission weight?</b> It is the weight you entered'+(estimated44()?', an estimate':'')+'. Change it if today’s weight includes extra fluid.</p>')
+}
 function show(i){
  const el=$('library'),fromList=el.open&&!!$('look')
  if(fromList){historyStack=[];returnList=true}
@@ -150,6 +156,7 @@ function show(i){
  else html+='<p class="'+(i===1?'rgTrack':'')+'">'+instructions[i]+'</p><form onsubmit="return false" oninput="roundsGuide.update('+i+')" onchange="roundsGuide.update('+i+')"><div class="'+(i===1||i===11?'rgStack':'rgInputs')+'">'+controls(i)+'</div><output aria-live="polite" id="rgResult">Complete the remaining fields.</output><button type="button" onclick="roundsGuide.show('+i+')">Clear</button></form>'+after[i]()
  if(!historyStack.length||historyStack.at(-1)!==i)historyStack.push(i)
  el.innerHTML='<div class="rg">'+html+'</div>'
+ if(i===8)admission()
  el.scrollTop=0
 }
 let historyStack=[],returnList=false

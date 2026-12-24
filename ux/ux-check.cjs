@@ -87,9 +87,9 @@ const screens={
   await p.context().close()
  })
  await step('patient pane mirrors entered values and never keeps them after reload',async()=>{
-  const p=await open();await p.click('#casePane >> text=Set weight');await p.fill('#kg','95');await p.fill('#height','165');await p.click('#sexChoices >> text=Female')
-  await p.click('#fluidBasisChoices >> text=Adjusted');await p.click('#urineBasisChoices >> text=Actual');await p.click('#apply')
-  const t=await p.innerText('#casePane'),want=await p.evaluate("v.fb+' '+fmt(v.dose,2)");assert(t.includes(want)&&t.includes('Actual 95 kg'),t)
+  const p=await open();await p.click('#casePane >> text=Set weight');await p.fill('#gate [data-weight44=kg]','95');await p.fill('#gate [data-weight44=height]','165');await p.click('#gate [data-sex="2"]')
+  await p.click('#gate .go')
+  const t=await p.innerText('#casePane'),want=await p.evaluate("v.fb+' '+fmt(v.dose,2)");assert(t.includes(want)&&t.includes('95 kg'),t)
   assert.equal(await p.evaluate('localStorage.length+sessionStorage.length'),0);await p.reload();assert.match(await p.innerText('#casePane'),/Not entered/)
   await p.context().close();return want+' kg'
  })
@@ -225,7 +225,7 @@ const screens={
   assert.match(await p.innerText('.signs'),/Entered: 25% relative[\s\S]*Entered: 80/);assert.equal(await p.locator('.signs input:checked').evaluateAll(a=>a.filter(x=>x.parentNode.textContent==='Not checked').length),4)
   await p.evaluate("journey.set('critical')");await p.click('text=Critical phase review');await p.click('#top33 >> text=Back');assert.match(await p.innerText('h1'),/Critical phase/)
   await p.click('.jTools >> text=HCT change');await p.click('#top33 >> text=Back');assert.match(await p.innerText('h1'),/Critical phase/)
-  await p.click('#weight33 button');await p.fill('#kg','60');await p.fill('#height','165');await p.click('#fluidBasisChoices >> text=Actual');await p.click('#urineBasisChoices >> text=Actual');await p.click('#apply');assert.match(await p.innerText('h1'),/Critical phase/);assert.match(await p.innerText('#weight33'),/60 kg/);await p.context().close()
+  await p.click('#weight33 button');await p.fill('#gate [data-weight44=kg]','60');await p.fill('#gate [data-weight44=height]','165');await p.click('#gate .go');assert.match(await p.innerText('h1'),/Critical phase/);assert.match(await p.innerText('#weight33'),/60 kg/);await p.context().close()
  })
  await step('vessel: flows, pauses, rests off screen and behind panels, still with reduced motion',async()=>{
   const t=p=>p.evaluate('journey.clock()'),moves=async p=>{const a=await t(p);await p.waitForTimeout(300);return await t(p)>a},p=await open({viewport:{width:390,height:844}})
@@ -284,7 +284,7 @@ const screens={
     for(let i=0;i<meds.rows.length;i++){meds.card(i);out['med|'+i]=norm($('medPanel').textContent)}
     $('medPanel').close();return out})()`
    const [x,y]=[await a.evaluate(crawl),await n.evaluate(crawl)],kx=Object.keys(x)
-   assert.deepEqual(Object.keys(y),kx);const diff=kx.filter(k=>x[k]!==y[k].replaceAll('\u200b',''))
+   assert.deepEqual(Object.keys(y),kx);const said=t=>t.replaceAll('\u200b','').replace(/Select fluid weight\.|Select the urine denominator in the floating header\.|Set weight\.|Add height to use this weight\.|Confirm weight\./g,'[weight message, v14]'),diff=kx.filter(k=>said(x[k])!==said(y[k]))
    assert.equal(diff.length,0,diff.length+' differ, e.g. '+diff.slice(0,2).map(k=>{let i=0;while(x[k][i]===y[k][i])i++;return k+': OLD '+x[k].slice(i-20,i+60)+' NEW '+y[k].slice(i-20,i+60)}).join(' / '))
    const results=new Set(kx.filter(k=>/\|@/.test(k)).map(k=>k.split('|').at(-1)));await a.context().close();await n.context().close();return kx.length+' states, '+results.size+' result pages, '+kx.filter(k=>k.startsWith('med|')).length+' medication cards'
   })

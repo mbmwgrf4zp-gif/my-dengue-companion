@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id),v={},historyRows=[],events=[],names={},t
 let tab=0
 const options='Unknown|Yes|No',now=()=>new Date(Date.now()+28800000).toISOString().slice(0,16)
 function fields(str){return '<div class=fields>'+str.split(';').map(s=>{let [k,label,t]=s.split(':');names[k]=label;let val=v[k]??'';return '<label>'+label+(t?.includes('|')?'<select id='+k+'>'+t.split('|').map((x,i)=>'<option value="'+i+'" '+(+val===i?'selected':'')+'>'+x+'</option>').join('')+'</select>':'<input autocomplete=off id='+k+' type='+(t||'number step=any min=0 inputmode=decimal')+' value="'+textSafe(val)+'">')+'</label>'}).join('')+'</div>'}
-const yes=str=>str.split(';').map(x=>x+':'+options).join(';'),box=(title,body)=>'<section><h2>'+title+'</h2>'+body+'</section>',more=(title,body)=>'<details><summary>'+title+'</summary>'+body+'</details>',button=(label,action)=>'<button class=primary onclick="'+action+'">'+label+'</button>',weight='kg:Actual weight (kg)',bp='sbp:Systolic (mmHg);dbp:Diastolic (mmHg);hr:Heart rate (bpm);crt:Capillary refill (s)',urine='ml:Urine (mL);hours:Elapsed hours',hct='base:Baseline HCT;cur:Current HCT;unit:HCT unit:%|L/L',cbc='hb:Hb (g/dL);wbc:WBC (×10⁹/L);plt:Platelets (×10⁹/L);anc:ANC (×10⁹/L)',danger=yes('shock:Suspected shock;dist:Respiratory distress;bleed:Major bleeding;organ:Severe organ involvement;mental:Altered consciousness;poor:Poor peripheral perfusion'),warn=yes('pain:Abdominal pain or tenderness;worse:Worse as fever settles;rest:Lethargy or restlessness;leak:Fluid accumulation;post:Postural hypotension;low:Low or absent urine for 4–6 h;blood:Any bleeding;trend:Rising HCT and rapid platelet fall'),risk=yes('preg:Pregnancy or postpartum;renal:Renal disease or dialysis;card:Cardiac disease;other:Other clinical risk;social:Difficulty returning for care;oral:Unable to tolerate fluids'),dc=yes('well:Clinically improving;stable:Stable circulation;eat:Appetite and intake restored;void:Urine adequate for discharge;dry:No active bleeding;breath:No respiratory distress;rise:Platelets recovering;off:Stable HCT off IV fluids;resolve:Organ dysfunction resolving')
+const yes=str=>str.split(';').map(x=>x+':'+options).join(';'),box=(title,body)=>'<section><h2>'+title+'</h2>'+body+'</section>',more=(title,body)=>'<details><summary>'+title+'</summary>'+body+'</details>',button=(label,action)=>'<button class=primary onclick="'+action+'">'+label+'</button>',bp='sbp:Systolic (mmHg);dbp:Diastolic (mmHg);hr:Heart rate (bpm);crt:Capillary refill (s)',urine='ml:Urine (mL);hours:Elapsed hours',hct='base:Baseline HCT;cur:Current HCT;unit:HCT unit:%|L/L',cbc='hb:Hb (g/dL);wbc:WBC (×10⁹/L);plt:Platelets (×10⁹/L);anc:ANC (×10⁹/L)',danger=yes('shock:Suspected shock;dist:Respiratory distress;bleed:Major bleeding;organ:Severe organ involvement;mental:Altered consciousness;poor:Poor peripheral perfusion'),warn=yes('pain:Abdominal pain or tenderness;worse:Worse as fever settles;rest:Lethargy or restlessness;leak:Fluid accumulation;post:Postural hypotension;low:Low or absent urine for 4–6 h;blood:Any bleeding;trend:Rising HCT and rapid platelet fall'),risk=yes('preg:Pregnancy or postpartum;renal:Renal disease or dialysis;card:Cardiac disease;other:Other clinical risk;social:Difficulty returning for care;oral:Unable to tolerate fluids'),dc=yes('well:Clinically improving;stable:Stable circulation;eat:Appetite and intake restored;void:Urine adequate for discharge;dry:No active bleeding;breath:No respiratory distress;rise:Platelets recovering;off:Stable HCT off IV fluids;resolve:Organ dysfunction resolving')
 v.time=now();v.when=now()
 tabs.push('ICU volume');titles.push('ICU volume assessment');descriptions.push('Review perfusion, dynamic response and fluid tolerance together. Enter monitor readings manually.')
 const hlValues={
@@ -173,7 +173,7 @@ function hctIssue(){
 function fluid36(){
  const context=n('purpose'),raw=n('dose'),cap=context===1||context===4,w=cap?Math.min(70,raw):raw
  const m=bodyMass(+v.kg,+v.height,+v.sex),validBasis=m.bmi>0&&v.fb===(m.bmi>27.5?'Adjusted':'Actual')&&raw===m[v.fb]
- const why=![1,2,3,4].includes(context)?'Select a fluid context.':cap&&n('mode')===1?'B2 and maintenance use hourly rates. Select infusion or change context.':!(w>0&&Number.isFinite(raw))?'Select fluid weight.':context!==3&&!validBasis?'Confirm CPG fluid weight basis.':''
+ const why=![1,2,3,4].includes(context)?'Select a fluid context.':cap&&n('mode')===1?'B2 and maintenance use hourly rates. Select infusion or change context.':!(w>0&&Number.isFinite(raw))?weightGap44():context!==3&&!validBasis?'Confirm CPG fluid weight basis.':''
  const label=why||(['','Febrile maintenance','Shock resuscitation','Custom arithmetic','B2 critical phase without shock'][context]+' · '+(cap&&raw>70?'70 kg cap ('+v.fb+' '+fmt(raw,2)+' kg)':v.fb+' '+fmt(w,2)+' kg')+(context===3?' · uncapped':''))
  return {w:why?NaN:w,label,why}
 }
@@ -225,7 +225,7 @@ if(n('purpose')===4&&n('table')>=30&&!q)msg('Adjacent rows: '+Math.floor(n('tabl
 if(n('purpose')===4&&diff<0)msg('Intake exceeds B2 reference. Recheck intake, perfusion and congestion; reduce unnecessary fluids if stable.','alert')
 }
 if(tab===2){metric('Absolute change',fmt(d),'percentage points');metric('Relative change',fmt(d/b*100),'%');msg('Interpret with perfusion and fluids. Falling HCT with instability needs urgent bleeding assessment. A rise alone cannot determine fluid therapy.','tip')}
-if(tab===3){msg(v.uw?'Using '+v.ub+' '+fmt(v.uw,2)+' kg.':'Select the urine denominator in the floating header.','tip');metric('Urine output',fmt(u,2),'mL/kg/h');metric('Hourly volume',fmt(n('hours')>0?n('ml')/n('hours'):NaN),'mL/h');if(!isFinite(u))msg('Enter weight and hours above zero. A measured zero volume is valid.')}
+if(tab===3){msg(v.uw?'Using '+v.ub+' '+fmt(v.uw,2)+' kg.':weightGap44(),'tip');metric('Urine output',fmt(u,2),'mL/kg/h');metric('Hourly volume',fmt(n('hours')>0?n('ml')/n('hours'):NaN),'mL/h');if(!isFinite(u))msg('Enter weight and hours above zero. A measured zero volume is valid.')}
 if(tab===4){$('flags').innerHTML=notes+hlSummary();return}
 if(tab===6)renderICU(metric,msg)
 if(tab===5){let issues=discharge36();if(issues.length)msg('Reconcile current entries · '+issues.join(', ')+'. Update measurements or start a reassessment.');let count=dc.split(';').filter(x=>yn(x.split(':')[0])).length;metric('Observations',historyRows.length);metric('Recovery checks',issues.length?'Review entries':count+' / 9');msg(!issues.length&&!invalid.length&&count===9&&!red.length&&!amber.length&&n('af')>=24?'Checklist complete. Clinician decision required.':'Discharge review incomplete.');$('summary').textContent=historyRows.join('\n\n')||'No recorded observations.'}
@@ -245,28 +245,5 @@ let {bmi}=bodyMass(+v.kg,+v.height,+v.sex)
 $('dock').classList.toggle('high',bmi>=50)
 $('dock').innerHTML='<span>'+(v.kg?'Actual '+fmt(+v.kg,2)+' kg · BMI '+fmt(bmi)+(bmi>=50?' · Review':'')+'<small>Fluid '+(v.dose?v.fb+' '+fmt(v.dose,2)+' kg':'unset')+' · Urine '+(v.uw?v.ub+' '+fmt(v.uw,2)+' kg':'unset')+'</small>':'Weight selection<small>Actual, ideal and adjusted weights</small>')+'</span><b>'+(v.kg?'Edit':'Set weight')+' ▾</b>'
 }
-function editWeight(){
-if(typeof shell33!=="undefined")shell33.prepare()
-$('bodyInputs').innerHTML=fields(weight+';height:Height (cm);sex:Formula coefficient:Select|Male|Female')
-$('bodyInputs').oninput=()=>previewWeight(false)
-previewWeight(true);$('setup').showModal()}
-function draft(){return bodyMass(+$('kg').value,+$('height').value,+$('sex').value)}
-function previewWeight(restore){
-let m=draft(),b=m.bmi,ob=b>27.5
-$('preview').textContent='BMI '+fmt(b)+' · Ideal '+fmt(m.Ideal,2)+' kg · Adjusted '+fmt(m.Adjusted,2)+' kg'
-$('caution').innerHTML='<div class=note>'+badge(70,true)+(b>=50?'BMI ≥50 · Additional review. No separate extreme BMI multiplier. ':'')+(ob?'Table 13 and Recommendation 16 · Use adjusted weight for maintenance and obese dengue shock. Reassess perfusion and overload frequently.':!b?'Enter height to assess obesity before fluid calculations.':'Confirm each weight for its intended use.')+'</div>'
-for(let [id,key] of [['fluidBasis','fb'],['urineBasis','ub']]){
-let el=$(id);el.innerHTML='<option value="">Not selected</option>'+['Actual','Ideal','Adjusted'].filter(x=>m.Actual&&m[x]&&(id==='urineBasis'||b&&(ob?x==='Adjusted':x==='Actual'))).map(x=>'<option value="'+x+'">'+x+' · '+fmt(m[x],2)+' kg</option>').join('')
-if(restore&&v[key])el.value=v[key]
-}
-weightChoices()
-$('apply').disabled=!m.Actual||!isFinite(m.Actual)||!!$('bodyInputs').querySelector('input:invalid')||($('height').value!==''&&+ $('height').value===0)}
-$('apply').onclick=()=>{
-let m=draft(),fb=$('fluidBasis').value,ub=$('urineBasis').value
-for(let k of ['kg','height','sex'])v[k]=$(k).value
-delete v.btWeight
-delete v.btPrbc42
-if(typeof shell33!=='undefined')shell33.apply()
-Object.assign(v,{fb,ub,dose:m[fb],uw:m[ub],table:'',rate:'',dur:''})
-$('setup').close();$('bodyInputs').innerHTML='';if(document.body.classList.contains('home')&&!$('walk').open){drawDock();return typeof shell33==='undefined'?bedsideHome():shell33.refresh()}openTab(tab,shortMode,shortIndex);if($('walk').open){document.body.classList.add('home');walkDraw()}}
+function editWeight(){gate.open(true)}
 bedsideHome()

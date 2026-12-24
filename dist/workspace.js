@@ -31,19 +31,7 @@ const workspace=(()=>{
   document.addEventListener('keydown',keys)
   for(const type of ['input','change','click'])document.addEventListener(type,()=>setTimeout(()=>{patient();markEstimated()},0))
   document.addEventListener('input',e=>{if(e.target.closest?.('#form')&&['kg','height'].includes(e.target.id)){v.measured='';shell33.weight()}})
-  // Weight window: the same pregnancy question, with Apply held until the weight type is stated.
-  const preview=previewWeight
-  window.previewWeight=restore=>{
-   const on=$('preg33').checked;$('pregBox33').hidden=!on;preview(restore)
-   if(on&&!$('pw33').value)$('apply').disabled=true
-  }
-  let was=''
-  $('preg33').onchange=()=>{if(was)$('kg').value='';$('pw33').value=was='';previewWeight(false)}
-  $('pw33').onfocus=()=>{was=$('pw33').value}
-  $('pw33').onchange=()=>{if(was&&was!==$('pw33').value){$('kg').value='';$('measured33').checked=false}was=$('pw33').value;previewWeight(false)}
-  $('setup').addEventListener('focusin',e=>{if(e.target.id!=='pw33')was=$('pw33').value})
-  document.addEventListener('input',e=>{if(e.target.id==='preg'&&e.target.closest('#form')){if(v.pw)v.kg=v.measured='';v.pw='';pregClear44();if($('kg'))$('kg').value=v.kg??'';shell33.weight()}})
-  $('bodyInputs').addEventListener('input',e=>{if(['kg','height'].includes(e.target.id))$('measured33').checked=false})
+  document.addEventListener('input',e=>{if(e.target.id==='preg'&&e.target.closest('#form')){if(v.pw)v.kg=v.measured='';v.pw='';pregClear44();if(!yn('preg'))weightRefresh44();shell33.weight()}})
   new MutationObserver(groupLibrary).observe($('library'),{childList:true,subtree:true})
   new MutationObserver(markMed).observe($('medPanel'),{childList:true})
   const pdf=$('sourcesApp');pdf.addEventListener('click',readPdf)

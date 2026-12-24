@@ -190,7 +190,7 @@ function sharedWeight(){
 }
 function weight(){
  const i=active
- $('setup').addEventListener('close',()=>{
+ $('gate').addEventListener('close',()=>{
  if(!portal().open||active!==i)return
  const w=portal().querySelector('.medWeight')
  if(w)w.outerHTML=sharedWeight()
