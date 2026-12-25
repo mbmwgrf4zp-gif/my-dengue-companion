@@ -208,7 +208,7 @@ const cik=(()=>{
   const wrap=(t,h,fn)=>{const m=/^(roundUI\.open|roundsGuide\.show)\((\d+)\)$/.exec(fn);if(m)add(t,h||'',over(t,()=>m[1]==='roundUI.open'?roundUI.open(+m[2]):roundsGuide.show(+m[2])))}
   roundUI.add(wrap);roundsGuide.add(wrap)
   guides.topics.forEach((t,i)=>add(t+' trend','chart graph',over('Visual guide: '+t+' trend',()=>guides.show(13+i))))
-  dengueLessons.forEach((t,i)=>add(t.title,'',lessonLink(i)))
+  dengueLessons.forEach((t,i)=>add(t.title,t.tags||'',lessonLink(i)))
   return list.sort((a,b)=>b[0]-a[0]).slice(0,4).map(x=>x[2])
  }
  const chat=[[/^ (hi|hello|hey|hai|yo|salam|assalam\w*|good (morning|evening|night))\b/,'You again.','Type what you see on the ward. Short forms are fine.'],
@@ -296,6 +296,13 @@ const cik=(()=>{
   const bed=log.findLast(r=>r.bed)?.bed,P=cikDanger.patient(typed_,bed),empty=!/[a-z0-9]/i.test(P.rest.replace(/\b(please|pls|pula|now|ok|okay|then|here|today|yes|hi|hello)\b/gi,''))
   if(P.fresh&&empty)return {line:'',newpt:true,bed:P.bed,head:'New patient',text:'I have forgotten the earlier questions. '+held(),to:[clearApp,to.rapid]}
   fresh=P.fresh;const r=answer(P.fresh?P.rest:typed_);fresh=false
+  // An illustrated lesson on the same subject is offered last, and never beside an alarm or a reading to recheck.
+  const i=r.kind||r.check_||r.asks?-1:lessonFor(typed_)
+  if(i>=0){
+   const l=lessonLink(i)
+   if(r.none||r.ask)Object.assign(r,{none:false,ask:false,options:null,head:null,line:'',plain:true,text:'There is a lesson on this:',to:[l]})
+   else if(!r.to.some(x=>x[0]===l[0]))r.to=[...r.to,l]
+  }
   return {...r,bed:P.bed,...(P.fresh?{fresh:true}:{})}
  }
  function answer(raw){

@@ -1,6 +1,6 @@
 {
   "dist/app.js": "034394f36b45cf0226277f0bf618c6bbd704cac52524774da9bc95f3dd07a310",
-  "dist/ask.js": "ca1c939a1aea164bd230380ab7b4823a4b42ac6cdf3d0f7b46aa49d5916c6768",
+  "dist/ask.js": "898e0e464630906455902277516c058ae6c1f2025fd67f5a75eae97260ca8986",
   "dist/bedside.js": "4d01df21e25de789694c6ead4aef45401f4d9e49f4f4ec3bfab4371a28753fcb",
   "dist/blood.js": "aa8f4c5d3c75c5361c15e96487466dbcaff65d24423d53067bb7ff5298105112",
   "dist/gate.js": "02259b6a7d3557fe9444e3a963c768240fede33423eef9228b78dd41dee7da5f",
@@ -30,5 +30,5 @@
   "dist/intent.js": "f6b9b8542c028617f21e2f01cedda6116abe5af972c2c6494e5ea0d62c48671f",
   "dist/answers.js": "cdd8aa0073c1755d8b26d5e23ba3cc3313b57fbe81eac082de52f20337e214a5",
   "dist/danger.js": "6ff558f0f4786fa0bc0663ab8bfad0849013fed347fd8e29abbb041bf555c238",
-  "dist/stories.js": "a1599f31a74bd355df54dc9d4adb6cdda9848ba97200fe85e43b3cbfcc6bef58"
+  "dist/stories.js": "7143c2b7f4a36488c8e23159499cedcb6ca91d277aa0e7c96cb0c6fa812c0491"
 }

@@ -1,9 +1,9 @@
 // The learning area is isolated from patient assessment, storage and calculators.
 const learnV3=(()=>{
- const topics=dengueLessons,groups=[...new Set(topics.map(t=>t.group))]
- const doing=['patients','quick','map'],tops=[['patients','Patients'],['quick','Quick round'],['map','CPG map'],['lessons','Library']]
- const views=[['lessons','Lessons'],['guides','Visual guides'],['cases','Case questions']]
- let returnFrom=null,view='patients',active=null,caseAt=0,query='',pocket=null,listY=0,readY=0,fresh=-1,party=''
+ const topics=dengueLessons,order=lessonOrder,groups=[...new Set(order.map(i=>topics[i].group))]
+ const doing=['patients','quick','map'],tops=[['patients','Patients'],['lessons','Lessons'],['quick','Quick round'],['map','CPG map']]
+ const views=[['lessons','Chapters'],['atlas','Atlas'],['guides','Visual guides'],['cases','Case questions']]
+ let returnFrom=null,view='patients',active=null,caseAt=0,query='',pocket=null,listY=0,readY=0,fresh=-1,party='',pic=null,picFrom=null,picQ='',zoomed=1
  const size=g=>topics.filter(x=>x.group===g).length
  const completed=new Set(play.read()),answers=new Map()
  const clean=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -15,7 +15,7 @@ const learnV3=(()=>{
  const scroller=part=>wide()?dialog().querySelector(part==='list'?'.learnList':'.learnRead'):dialog()
  function remember(){const l=scroller('list'),r=scroller('read');if(wide()){listY=l?.scrollTop||0;readY=r?.scrollTop||0}else if(active===null)listY=dialog().scrollTop;else readY=dialog().scrollTop}
  function open(restore=false){
-  if(!restore){view='patients';play.reset();active=null;query='';pocket=null;listY=readY=0}
+  if(!restore){view='patients';play.reset();active=null;pic=picFrom=null;query='';pocket=null;listY=readY=0}
   draw();if(!dialog().open)dialog().showModal()
   place(restore)
  }
@@ -26,17 +26,18 @@ const learnV3=(()=>{
  }
  function draw(){
   const reading=view==='lessons'&&active!==null
-  const busy=doing.includes(view)&&play.busy(),deep=reading||busy,library=!doing.includes(view)
-  dialog().innerHTML='<div class="learnHead'+(deep?' reading':'')+'">'+backButton(busy?'play.back()':'learnV3.'+(reading&&!document.body.hasAttribute('data-wide')?'index':'close')+'()',{name:'learnBack'})+'<h2 tabindex="-1">Learn dengue</h2><div class="learnTabs" role="group" aria-label="Learning sections">'+tops.map(([k,s])=>'<button type="button" aria-pressed="'+(library?k==='lessons':view===k)+'" onclick="learnV3.show(\''+k+'\')">'+s+'</button>').join('')+'</div>'+
+  const busy=doing.includes(view)&&play.busy(),seeing=view==='atlas'&&pic!==null,deep=reading||busy||seeing,library=!doing.includes(view)
+  dialog().innerHTML='<div class="learnHead'+(deep?' reading':'')+'">'+backButton(busy?'play.back()':seeing?'learnV3.leavePic()':'learnV3.'+(reading&&!document.body.hasAttribute('data-wide')?'index':'close')+'()',{name:'learnBack'})+'<h2 tabindex="-1">Learn dengue</h2><div class="learnTabs" role="group" aria-label="Learning sections">'+tops.map(([k,s])=>'<button type="button" aria-pressed="'+(library?k==='lessons':view===k)+'" onclick="learnV3.show(\''+k+'\')">'+s+'</button>').join('')+'</div>'+
    (library?'<div class="learnTabs learnSub" role="group" aria-label="Library">'+views.map(([k,s])=>'<button type="button" aria-pressed="'+(view===k)+'" onclick="learnV3.show(\''+k+'\')">'+s+'</button>').join('')+'<button type="button" onclick="learnV3.trajectory()">Disease trajectory</button></div>':'')+'</div>'+
-   (!library?play.page(view):view==='lessons'?'<div class="learnBody'+(reading?' reading':'')+'"><div class="learnList">'+listTools()+'<div id="learnResults" aria-live="polite"></div></div><div class="learnRead">'+(reading?lesson(active):overview())+'</div></div>':view==='guides'?guidePage():casePage())
+   (!library?play.page(view):view==='lessons'?'<div class="learnBody'+(reading?' reading':'')+'"><div class="learnList">'+listTools()+'<div id="learnResults" aria-live="polite"></div></div><div class="learnRead">'+(reading?lesson(active):overview())+'</div></div>':view==='atlas'?(seeing?picPage():atlasPage()):view==='guides'?guidePage():casePage())
   if(!library)play.after()
   if(view==='lessons'){
    const s=$('learnSearch');s.value=query
    s.addEventListener('input',e=>{query=e.currentTarget.value;renderIndex()})
    renderIndex()
   }
-  if(reading)renderQuiz(active)
+  if(reading){renderQuiz(active);if(topics[active].draw)vis.paint()}else vis.stop()
+  if(view==='atlas'&&!seeing){const s=$('atlasSearch');s.value=picQ;s.addEventListener('input',e=>{picQ=e.currentTarget.value;$('atlasGrid').innerHTML=atlasGrid()})}
   if(view==='cases')renderQuiz(caseAt)
  }
  function listTools(){
@@ -45,29 +46,54 @@ const learnV3=(()=>{
  const progress=()=>'<div class="learnProgress"><span>'+completed.size+' of '+topics.length+' lessons complete</span><progress value="'+completed.size+'" max="'+topics.length+'" aria-label="Lessons completed"></progress></div>'
  const note='<p class="learnNote">Original teaching summaries based on the Malaysian adult dengue CPG, 4th edition (2026). MaHTAS, Ministry of Health Malaysia. Adult clinical preview; use alongside the full guideline and local protocols.</p>'
  function overview(){
-  const next=topics.findIndex((_,i)=>!completed.has(i))
+  const next=order.find(i=>!completed.has(i))??-1
   const card=party?cik.done(party,size(party)):'';if(active===null)party=''
   return '<div class="learnOverview">'+card+'<h3>'+completed.size+' of '+topics.length+'</h3><p>lessons complete</p>'+
    (next>=0?'<button type="button" class="primary nextUp" onclick="learnV3.topic('+next+')"><small>'+(completed.size?'Next lesson':'Start here')+'</small>'+topics[next].title+'</button>':'<p><b>All lessons complete.</b></p>')+note+'</div>'
  }
  function renderIndex(){
   const q=query.trim().toLowerCase()
-  const matched=topics.map((t,i)=>({t,i})).filter(({t})=>!q||[t.title,t.intro,t.group,t.sections.flat().join(' '),t.take,t.q].join(' ').toLowerCase().includes(q))
+  const matched=order.map(i=>({t:topics[i],i})).filter(({t})=>!q||[t.title,t.tags||'',t.intro,t.group,t.sections.flat().join(' '),t.take,t.q].join(' ').toLowerCase().includes(q))
   $('learnResults').innerHTML=(q?'<p class="learnMatch">'+matched.length+' matching '+(matched.length===1?'lesson':'lessons')+'</p>':'')+
    (matched.length?'<div class="wallet">'+groups.map((g,n)=>{
     const rows=matched.filter(({t})=>t.group===g),all=topics.flatMap((t,i)=>t.group===g?[i]:[]),done=all.filter(i=>completed.has(i)).length,open=!!q||pocket===n
-    return rows.length?'<section class="t'+n+(open?' open':'')+'"><h3><button type="button" class="pocket" aria-expanded="'+open+'" onclick="learnV3.pocket('+n+')"><span>'+g+'</span><small>'+(done?done+' of '+all.length+' done':all.length+' lessons')+'</small></button></h3>'+rows.map(({t,i})=>'<button type="button" class="lessonRow" onclick="learnV3.topic('+i+')"'+(active===i?' aria-current="true"':'')+'><span>'+t.title+'<small>'+t.intro+'</small></span>'+(completed.has(i)?'<b>Done</b>':'')+'</button>').join('')+'</section>':''}).join('')+'</div>':'<div class="learnEmpty">'+cik.bug()+'<strong>No lesson on that.</strong><p>Try another word, or ask me.</p><button type="button" class="primary" onclick="cik.open();cik.put(document.getElementById(\'learnSearch\').value)">Ask Cik Aedes</button><button type="button" onclick="learnV3.resetSearch()">Clear search</button></div>')
+    return rows.length?'<section class="t'+n+(open?' open':'')+'"><h3><button type="button" class="pocket" aria-expanded="'+open+'" onclick="learnV3.pocket('+n+')"><span>'+g+'</span><small>'+(done?done+' of '+all.length+' done':all.length+' lessons')+'</small></button></h3>'+rows.map(({t,i})=>'<button type="button" class="lessonRow" onclick="learnV3.topic('+i+')"'+(active===i?' aria-current="true"':'')+'><span>'+t.title+'<small>'+t.intro+'</small></span>'+(completed.has(i)?'<b>Done</b>':t.draw?'<i class="drawn">Interactive</i>':'')+'</button>').join('')+'</section>':''}).join('')+'</div>':'<div class="learnEmpty">'+cik.bug()+'<strong>No lesson on that.</strong><p>Try another word, or ask me.</p><button type="button" class="primary" onclick="cik.open();cik.put(document.getElementById(\'learnSearch\').value)">Ask Cik Aedes</button><button type="button" onclick="learnV3.resetSearch()">Clear search</button></div>')
  }
  const quiz='<p class="learnExample">Fictional teaching case</p>'
  function lesson(i){
   const t=topics[i]
   return '<article class="learnArticle t'+groups.indexOf(t.group)+'"><header><p>'+t.group+'</p><h3 tabindex="-1" id="lessonTitle">'+t.title+'</h3><p>'+t.intro+'</p></header>'+
-   '<div class="learnText">'+t.sections.map(([title,body])=>'<section><h4>'+title+'</h4><p>'+body+'</p></section>').join('')+'<div class="learnTake"><h4>Clinical takeaway</h4><p>'+t.take+'</p></div></div>'+
+   '<div class="learnText">'+(t.draw?vis.html(t.draw,t.title):'')+t.sections.map(([title,body])=>'<section><h4>'+title+'</h4><p>'+body+'</p></section>').join('')+(t.at?'<section><h4>At the bedside</h4><p>'+t.at+'</p></section>':'')+(t.slips?'<section class="slips"><h4>Easy to get wrong</h4><ul>'+t.slips.map(x=>'<li>'+x+'</li>').join('')+'</ul></section>':'')+'<div class="learnTake"><h4>Clinical takeaway</h4><p>'+t.take+'</p></div></div>'+
    '<div class="learnAside"><section class="learnPractice"><h4>Apply it</h4>'+quiz+'<p class="learnCase">'+t.q+'</p><div id="learnOptions"></div><div id="learnFeedback" aria-live="polite"></div></section>'+
-   '<section><h4>See it</h4><div class="guideLinks">'+(t.trajectory?'<button type="button" class="guideLink" onclick="learnV3.trajectory()">Animated disease trajectory</button>':'')+t.guides.map(guideLink).join('')+'</div></section>'+
+   (t.figs?.length?'<section><h4>In the CPG</h4><div class="figRow">'+t.figs.map(figCard).join('')+'</div></section>':'')+
+   (t.cards||t.tool?'<section><h4>Practise and use</h4><div class="guideLinks">'+(t.cards?'<button type="button" class="guideLink" onclick="learnV3.cards(\''+t.cards+'\')">Recall cards on this topic</button>':'')+(t.tool?'<button type="button" class="guideLink" onclick="learnV3.tool(\''+t.tool[1]+'\')">Open the tool: '+t.tool[0]+'</button>':'')+'</div></section>':'')+
+   (!t.trajectory&&!t.guides.length?'':'<section><h4>See it</h4><div class="guideLinks">'+(t.trajectory?'<button type="button" class="guideLink" onclick="learnV3.trajectory()">Animated disease trajectory</button>':'')+t.guides.map(guideLink).join('')+'</div></section>')+
    '<section><h4>Read the guideline</h4><p>Malaysia · Management of Dengue in Adults (4th ed., 2026), printed pp. '+t.pp+'. MaHTAS, Ministry of Health Malaysia.</p><a target="_blank" rel="noopener" href="./cpg-2026.pdf#page='+(t.pdf+1)+'">Open related CPG pages ↗</a><p><small>The full PDF is available offline once saved through Clinical sources.</small></p></section></div>'+
-   '<div class="learnNext"><button type="button" onclick="learnV3.index()">All lessons</button>'+(i+1<topics.length?'<button type="button" class="primary" onclick="learnV3.topic('+(i+1)+')">Next: '+topics[i+1].title+'</button>':'<button type="button" class="primary" onclick="learnV3.index()">Finish</button>')+'</div></article>'
+   '<div class="learnNext"><button type="button" onclick="learnV3.index()">All lessons</button>'+(after(i)>=0?'<button type="button" class="primary" onclick="learnV3.topic('+after(i)+')">Next: '+topics[after(i)].title+'</button>':'<button type="button" class="primary" onclick="learnV3.index()">Finish</button>')+'</div></article>'
  }
+ const after=i=>order[order.indexOf(i)+1]??-1
+ // The CPG's own pictures, unchanged.
+ const atlasPdf=p=>typeof p==='string'?{xiv:19,xv:20,xvi:21,xvii:22}[p]:p+22
+ const find=id=>cpgAtlas.find(x=>x[0]===id)
+ const figCard=id=>{const x=find(id);return x[4]?'<button type="button" class="fig" onclick="learnV3.pic(\''+id+'\')"><img src="'+x[4]+'" alt="" loading="lazy"><span>'+x[1]+'<small>CPG p. '+x[2]+'</small></span></button>':'<a class="fig page" target="_blank" rel="noopener" href="./cpg-2026.pdf#page='+atlasPdf(x[2])+'"><span>'+x[1]+'<small>Opens CPG p. '+x[2]+' ↗</small></span></a>'}
+ function atlasGrid(){
+  const q=picQ.trim().toLowerCase().split(/\s+/).filter(Boolean),hit=cpgAtlas.filter(x=>q.every(w=>(x[1]+' '+x[3]+' '+(x[5]||'')).toLowerCase().includes(w)))
+  const part=(t,re)=>{const l=hit.filter(x=>re.test(x[0]));return l.length?'<h4>'+t+'</h4><div class="figGrid">'+l.map(x=>figCard(x[0])).join('')+'</div>':''}
+  return hit.length?part('Figures',/^fig/)+part('Tables',/^tab/)+part('Algorithms',/^alg/)+part('Appendices',/^app/):'<p>Nothing by that name. Try one word, such as “fluid” or “IgM”.</p>'
+ }
+ const thanks='Malaysia. Clinical Practice Guidelines: Management of Dengue in Adults (4th ed., 2026). MaHTAS, Ministry of Health Malaysia.'
+ function atlasPage(){return '<div class="learnPage atlas"><h3>Atlas</h3><p>The guideline’s own figures and tables. Tap one to enlarge it.</p><label class="learnSearch">Find a figure<input type="search" id="atlasSearch" placeholder="IgM, shock, fluid" autocomplete="off"></label><div id="atlasGrid" aria-live="polite">'+atlasGrid()+'</div><p class="learnNote">Shown unchanged with acknowledgement to '+thanks+' Items from other publishers carry their printed credit.</p></div>'}
+ function picPage(){
+  const x=find(pic),used=order.filter(i=>topics[i].figs?.includes(pic))
+  return '<div class="learnPage picPage"><h3 tabindex="-1" id="picTitle">'+x[1]+'</h3><div class="zoom" role="group" aria-label="Size">'+[[1,'Fit'],[1.7,'Larger'],[2.6,'Largest']].map(([z,t])=>'<button type="button" aria-pressed="'+(zoomed===z)+'" data-z="'+z+'" onclick="learnV3.zoom('+z+')">'+t+'</button>').join('')+'</div>'+
+   '<div class="picBox" tabindex="0" role="region" aria-label="Picture, scrolls when enlarged"><img id="picImg" src="'+x[4]+'" alt="'+x[1]+'. Original image from the CPG, printed page '+x[2]+'." style="width:'+zoomed*100+'%"></div>'+
+   '<p class="credit">'+(x[5]?'<b>Printed credit:</b> '+x[5]+'.<br>':'')+'From: '+thanks+' Page '+x[2]+'. Shown unchanged.</p>'+
+   '<a class="readCpg" target="_blank" rel="noopener" href="./cpg-2026.pdf#page='+atlasPdf(x[2])+'">Open the CPG page ↗</a>'+(used.length&&picFrom===null?'<h4>Lessons that use it</h4><div class="guideLinks">'+used.map(i=>'<button type="button" class="guideLink" onclick="learnV3.topic('+i+')">'+topics[i].title+'</button>').join('')+'</div>':'')+'</div>'
+ }
+ function showPic(id){if(!find(id)?.[4])return;remember();picFrom=view==='lessons'?active:null;zoomed=1;pic=id;view='atlas';draw();place(false);$('picTitle').focus({preventScroll:true})}
+ function leavePic(){pic=null;if(picFrom!==null){const i=picFrom;picFrom=null;view='lessons';active=i;draw();place(true)}else{draw();place(false);dialog().querySelector('h2').focus({preventScroll:true})}}
+ function zoom(z){zoomed=z;$('picImg').style.width=z*100+'%';for(const b of dialog().querySelectorAll('.zoom button'))b.setAttribute('aria-pressed',String(+b.dataset.z===z))}
+ function cards(k){view='map';active=null;play.practise(k)}
  function guidePage(){
   const set=(title,from,to)=>'<section><h3>'+title+'</h3><div class="guideGrid">'+Array.from({length:to-from},(_,i)=>guideLink(from+i)).join('')+'</div></section>'
   return '<div class="learnPage"><p>21 illustrated guides for bedside interpretation. All values are teaching examples.</p>'+set('Reading a measurement',0,13)+set('Reading a trend',13,21)+note+'</div>'
@@ -100,13 +126,13 @@ const learnV3=(()=>{
  function redraw(keep){const box=wide()?dialog().querySelector('.learnPage'):dialog(),y=keep&&box?box.scrollTop:0;draw();const now=wide()?dialog().querySelector('.learnPage'):dialog();if(now)now.scrollTop=y}
  const at=k=>{view=k;active=null;if(!dialog().open)dialog().showModal()}
  function close(){if(dialog().open)dialog().close()}
- function show(k){remember();play.reset();view=k;active=null;draw();place(false);dialog().querySelector('.learnTabs [aria-pressed=true]').focus({preventScroll:true})}
+ function show(k){remember();play.reset();view=k;active=null;pic=picFrom=null;draw();place(false);dialog().querySelector('.learnTabs [aria-pressed=true]').focus({preventScroll:true})}
  function index(){remember();active=null;view='lessons';draw();place(false);dialog().querySelector('h2').focus({preventScroll:true})}
- function topic(i){if(!topics[i])return;if(dialog().open)remember();view='lessons';active=i;pocket=groups.indexOf(topics[i].group);draw();if(!dialog().open)dialog().showModal();place(false);$('lessonTitle').focus({preventScroll:true})}
+ function topic(i){if(!topics[i])return;if(dialog().open)remember();view='lessons';active=i;pic=picFrom=null;pocket=groups.indexOf(topics[i].group);draw();if(!dialog().open)dialog().showModal();place(false);$('lessonTitle').focus({preventScroll:true})}
  function caseGo(i){if(!topics[i])return;caseAt=i;draw();place(false);$('caseText').focus({preventScroll:true})}
  function leaveTo(id,other){remember();returnFrom=id;close();other()}
  function guide(i){leaveTo('lesson',()=>guides.show(i))}
  function trajectory(){leaveTo('roundPanel',()=>roundUI.open(3))}
- document.addEventListener('close',e=>{if(e.target.id===returnFrom){returnFrom=null;open(true)}},true)
- return {redraw,at,wiped:()=>completed.clear(),open,close,index,show,topic,caseGo,answer,guide,trajectory,pocket:openPocket,resetSearch,forget:()=>{returnFrom=null}}
+ document.addEventListener('close',e=>{if(e.target.id===returnFrom){returnFrom=null;open(true)}else if(e.target.id==='learnV3')vis.stop()},true)
+ return {pic:showPic,leavePic,zoom,cards,tool:k=>cik.test(k),order,redraw,at,wiped:()=>completed.clear(),open,close,index,show,topic,caseGo,answer,guide,trajectory,pocket:openPocket,resetSearch,forget:()=>{returnFrom=null}}
 })()

@@ -18,4 +18,5 @@ Shown in the app: 0.x while it is a clinical preview. 1.0 is reserved for the fi
 - 0.13: phase colours on Home, the drip bag holds the shock dose, fluid volume asks one question at a time, coloured results with pictures.
 - Older files and commits keep their build numbers, v4 to v15, so the history still matches.
 - 0.13.1: a dimmed ICU picture behind Home, with a faint tint of the chosen phase.
-- Next small fixes are 0.13.2 and so on. A larger change is 0.14.
+- 0.14: Learn stage 1. 18 interactive drawings, 14 new lessons on the disease and tests, and the CPG figure atlas.
+- Next small fixes are 0.14.1 and so on. The next Learn stage is 0.15.
