@@ -39,7 +39,7 @@ function home(){
  $('companion').innerHTML='<section id="welcome"'+(hasSession?' class="again"':'')+'><div class="home-lead"><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'Which phase?')+'</h1>'+resume+'</div>'+
  (typeof journey!=='undefined'?journey.home():'')+
  '<div class="home-more">'+link('Bleeding or other problems',"journey.open('other')")+(typeof cik!=='undefined'?cik.home():'')+'</div>'+previousReadings()+
- '<p class="home-foot">Adult ICU reference, v1.0.2. Check results against the Malaysian CPG before use.</p></section>'
+ '<p class="home-foot">Adult ICU reference, v1.1. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0)
  if(typeof journey!=='undefined')journey.run()
  $('welcome').querySelector('h1').focus({preventScroll:true})
@@ -188,7 +188,7 @@ function init(){
  const native=Object.getOwnPropertyDescriptor(Document.prototype,'fullscreenEnabled')
  if(native)Object.defineProperty(document,'fullscreenEnabled',{configurable:true,get:()=>innerWidth<1024&&native.get.call(document)})
  if(typeof workspace!=='undefined')workspace.init()
- $('moreList').innerHTML=['Clinical resources','Application','Session'].map((s,j)=>'<h3>'+s+'</h3><div class="list33">'+[[0,1],[2,6,3,4],[5]][j].map(i=>btn(['book','chart','share','repeat','info','person','list'][i],['CPG and references','Visual guides','Share app','Check for updates','About','New patient','Copy message'][i],'shell33.action('+i+')')).join('')+'</div>').join('')
+ $('moreList').innerHTML=['Clinical resources','Application','Session'].map((s,j)=>'<h3>'+s+'</h3><div class="list33">'+[[0,1],[2,6,3,4],[5]][j].map(i=>(i===6?btn('book','1-minute guide','newHere.open()'):'')+btn(['book','chart','share','repeat','info','person','list'][i],['CPG and references','Visual guides','Share app','Check for updates','About','New patient','Copy message'][i],'shell33.action('+i+')')).join('')+'</div>').join('')
  sheet($('sheet33'))
 }
 return {init,bar,view:()=>mode,done,home,start,back,resume,reassess,sync,render,weight,prepare,apply,medPill,more,action,animate,refresh:()=>landing?sync():bedsideHome(),journey:t=>{leaveFocus();reference='';reviewing=editing=false;landing=current==='start';document.body.classList.add('home');journeyTitle=t;render('journey')}}

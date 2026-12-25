@@ -25,4 +25,5 @@
 - 1.0 (25 Dec 2026): out of preview after the second specialist review and the iPhone and Android tests, as reported by the owner. Labels and the About page changed. No clinical rule, dose or threshold changed.
 - 1.0.1: Cik Aedes knocks on her glass on Home and no longer flies anywhere. The two ultrasound lessons show the CPG's own pictures first.
 - 1.0.2: which weight in pregnancy now cites CPG Appendix 9, p. 111. Words and source labels only.
-- Next small fixes are 1.0.3 and so on. A larger change is 1.1.
+- 1.1: a 1-minute guide for first-time users, offered on the weight screen and kept in More.
+- Next small fixes are 1.1.1 and so on. A larger change is 1.2.
