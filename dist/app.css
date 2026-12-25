@@ -236,7 +236,9 @@ main #form>section>h2{margin-bottom:12px}
 .qtHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .qtHead h1{font-size:27px}.qtHead button{font-size:15px;color:var(--ruby);flex:none}
 .fields,#shortFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;align-items:end}
-#shortFields>:is(div,section),#shortFields>label:has(input[type=date],input[type=datetime-local]){grid-column:1/-1}
+#shortFields>:is(div,section),#shortFields>label:has(input[type=date],input[type=datetime-local]),.fields>label:has(input[type=date],input[type=datetime-local]){grid-column:1/-1}
+/* iPhone draws date boxes wider than their column unless told not to. They get a whole row, and may never grow past it. */
+input:is([type=date],[type=datetime-local]){-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;width:100%;min-width:0!important;max-width:100%;text-align:left}input::-webkit-date-and-time-value{text-align:left}
 #shortFields input{font-size:21px;min-height:52px}
 .qtTabs,.qtButtons{display:flex;flex-wrap:wrap;gap:6px}.qtTabs{margin-bottom:16px}
 .qtTabs button,.qtButtons button{font-size:15px;padding:8px 12px}
@@ -556,7 +558,7 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 }
 @media(min-width:1600px){:root{--rail:236px;--case:300px;--gap:40px}@container (min-width:980px){.newScreen>.lead,.newScreen>.resultActions{width:calc(100% - 424px)}.newScreen>.side{width:384px}}}
 #shortCard{border:0!important;background:none!important;padding-inline:0!important}#casePane h2{font-size:20px!important}
-@media(max-width:359px){.chart{--label:88px}.seasons>*{font-size:11.5px;padding-inline:0}.fields,#shortFields{grid-template-columns:1fr}.qtBinary{grid-template-columns:1fr}:is(#appFoot,.footBar) button{font-size:12px}}
+@media(max-width:359px){.chart{--label:88px}.seasons>*{font-size:11.5px;padding-inline:0}.fields,#shortFields{grid-template-columns:minmax(0,1fr)}.qtBinary{grid-template-columns:1fr}:is(#appFoot,.footBar) button{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){button[aria-pressed=true],.choice.picked,#rail [aria-current]{forced-color-adjust:none}}
 
