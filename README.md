@@ -1,6 +1,6 @@
 # MY Dengue Companion
 
-Adult ICU dengue reference and calculators based on the Malaysian CPG, Management of Dengue in Adults (4th ed., 2026). Clinical preview: check every result against the guideline. Static HTML, CSS and JavaScript with no dependencies. Patient values stay in memory and clear on reload.
+Adult ICU dengue reference and calculators based on the Malaysian CPG, Management of Dengue in Adults (4th ed., 2026). Version 1.0: check every result against the guideline. Static HTML, CSS and JavaScript with no dependencies. Weight, height, sex and pregnancy stay on the device for up to 24 hours; other patient values clear on reload.
 
 ## Run locally
     python3 -m http.server 4173 --directory dist
