@@ -313,8 +313,8 @@ what is compensated shock|8.0`.replace('platelets low\n|','platelets low|').trim
  await step('answers are lesson text word for word, with no dose, and every button works',async()=>{
   const r=await p.evaluate(()=>{const out=[];for(const t of cik.topics){const q=t[1][0],x=cik.reply(q);out.push([q,x.kind||'',x.text||'',x.fact?cik.facts[x.fact][1]===x.text:x.lesson!=null?dengueLessons[x.lesson].sections.some(s=>s[1]===x.text):null,cik.find(q).topic===t])}
    return out})
-  for(const [q,k,t,same,self] of r){if(k)continue;assert(same!==false,q);assert.doesNotMatch(t,/\d\s*(mL\/kg|mg|micrograms|units|g\/kg)/i,q)}
-  const all=await p.evaluate(()=>cik.topics.map(t=>cik.quote(t[0]).text));for(const t of all)assert.doesNotMatch(t,/\d\s*(mL|mg|micrograms|units)\b/,t)
+  for(const [q,k,t,same,self] of r){if(k)continue;assert(same!==false,q);assert.doesNotMatch(t,/\d\s*(mL\/kg|mg(?!\/dL)|micrograms|units|g\/kg)/i,q)}
+  const all=await p.evaluate(()=>cik.topics.map(t=>cik.quote(t[0]).text));for(const t of all)assert.doesNotMatch(t,/\d\s*(mL|mg|micrograms|units)\b(?!\/dL)/,t)
   for(const m of await p.evaluate("meds.rows.map(r=>r.name)")){const t=await p.evaluate(m=>cik.reply(m+' dose').text||'',m);assert.doesNotMatch(t,/\d\s*(mL|mg|micrograms|units|g)\b(?!\/d?L)/i,m+': '+t)}
   // Click every button reachable from the topics.
   const qs=await p.evaluate("cik.topics.map(t=>t[1][0])"),seen=new Set()
