@@ -7,7 +7,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  // 1. All 2,048 combinations, against a rule written separately here.
  const R=['shock','bleed','breath','brain','heart','liver','kidney','ill'],C=['settled','frail','worse']
  assert.deepEqual(await p.evaluate(()=>[needIcu.refer.map(x=>x[0]),needIcu.call.map(x=>x[0])]),[R,C])
- await p.click('text=Need ICU?');assert.equal(await p.evaluate('needIcu.verdict()'),'');assert.ok(!await p.locator('#icuAnswer').isVisible(),'no answer before anything is ticked')
+ await p.click('.icuHome');assert.equal(await p.evaluate('needIcu.verdict()'),'');assert.ok(!await p.locator('#icuAnswer').isVisible(),'no answer before anything is ticked')
  const wrong=await p.evaluate(([R,C])=>{const all=[...R,...C],bad=[];for(let m=0;m<2048;m++){all.forEach((k,i)=>needIcu.tick(k,!!(m>>i&1)));const want=m&255?'refer':m?'call':'';const h=document.querySelector('#icuAnswer h2')?.textContent||'';if(needIcu.verdict()!==want||h!==({refer:'Refer to ICU now',call:'Call ICU to discuss','':''})[want])bad.push(m)}return bad},[R,C]);assert.deepEqual(wrong,[])
  // 2. By hand: what each answer must say.
  const text=()=>p.locator('#icuAnswer').innerText(),tick=async(id,on)=>p.locator(`.icuTick input[onchange*="'${id}'"]`).setChecked(on)

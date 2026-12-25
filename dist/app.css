@@ -824,7 +824,12 @@ body:has(.flow.off) .askHome :is(.bug,.sheIs,.fist,.tap){animation-play-state:pa
 #shortInfo.held{background:var(--care);color:var(--care-ink);border-left:5px solid var(--care-line);border-radius:14px;padding:14px 16px;font-size:17px;font-weight:600;line-height:1.4}.noHand{grid-column:1/-1;margin:0}.noHand+.primary{justify-self:start;grid-column:1/-1}
 
 /* ---- Need ICU? ---- */
-.icuHome small{display:block;font-size:13px;color:var(--soft);font-weight:400;letter-spacing:0}
+.home-more .icuHome{display:flex;align-items:center;gap:12px;padding:4px 10px!important;background:#0c5a7a;color:#fff;box-shadow:0 5px 0 #06374c;font-size:18px!important;font-weight:700;line-height:1.12}.home-more .icuHome:active{box-shadow:0 1px 0 #06374c}@media(hover:hover){.home-more .icuHome:hover{background:#106b90!important;color:#fff!important}}
+.ventArt{flex:none;width:66px;height:50px;fill:none;stroke-linecap:round;stroke-linejoin:round}.ventArt :is(.pole,.drip){stroke:#dcebf3;stroke-width:2}.ventArt .drip{stroke-width:1.2}.ventArt .bag{fill:#92cbff}.ventArt .box{fill:#f3f6fc}.ventArt .led{fill:#0b7a5a}.ventArt .wheel{fill:#dcebf3}.ventArt .knob{fill:#0c5a7a}.ventArt .keys{stroke:#7f90b5;stroke-width:2}
+.ventArt .hose{stroke:#e9f5fb;stroke-width:5}.ventArt .ribs{stroke:#5fa9c9;stroke-width:5;stroke-linecap:butt;stroke-dasharray:1.1 2.1}.ventArt .glass{fill:#07121c;stroke:#f3f6fc;stroke-width:2.2}.ventArt .breath{stroke:#8fe3b6;stroke-width:2}.ventArt .rest{stroke:#92cbff;stroke-width:2.2}.ventArt .dial{fill:var(--care-line)}
+.icuTop,.icuHead{display:flex;align-items:center;justify-content:space-between;gap:14px}.icuTop p{margin:0}.icuTop .ventArt{width:104px;height:79px;margin:-34px 0 -6px}.icuHead .ventArt{width:92px;height:70px}#icuAnswer[data-k=refer] .breath{stroke:var(--coral)}#icuAnswer[data-k=stay] .ventArt :is(.led){fill:#7f90b5}
+@media(prefers-reduced-motion:no-preference){:is(.icuTop,#icuAnswer.new) .breath{stroke-dasharray:1;animation:oneBreath 1.6s linear both}}@keyframes oneBreath{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(max-width:374px){.home-more .icuHome{gap:8px;font-size:16px!important;padding-inline:8px!important}.icuHome .ventArt{width:58px;height:44px}}
 .icuSet{border:0;margin:0;padding:0;min-width:0;display:grid;gap:8px}.icuSet legend{padding:0 0 8px;font-size:18px;font-weight:700}
 .icuTick{position:relative;display:flex;align-items:center;gap:14px;min-height:52px;margin:0;padding:8px 14px;border-radius:16px;background:var(--sheet);font-size:17px;font-weight:600;line-height:1.25;cursor:pointer}
 .icuTick input{flex:none;width:26px;height:26px;min-height:0;margin:0;accent-color:var(--crimson)}.refer .icuTick input{accent-color:var(--coral)}

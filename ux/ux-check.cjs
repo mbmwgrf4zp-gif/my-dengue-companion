@@ -216,7 +216,7 @@ const screens={
  })
  await step('home: everything that left it is still at most three taps away',async()=>{
   const p=await open({viewport:{width:390,height:844},hasTouch:true}),at=()=>p.evaluate("(answers.start?.[0]??'')+'|'+current")
-  const routes=[[1,'#companion .shockNow','.jKey >> nth=0'],[2,'#companion .shockNow','.jKey >> nth=1'],[3,'#companion .shockNow','.jKey >> nth=2'],[0,'.stop.critical','.jKey >> nth=3'],[4,'text=Need ICU?','.jTools >> text=Bleeding or other problems','.jKey >> nth=0'],[5,'text=Need ICU?','.jTools >> text=Bleeding or other problems','.jKey >> nth=1'],[6,'text=Need ICU?','.jTools >> text=Bleeding or other problems','.jKey >> nth=2'],[7,'.stop.recovery','.jNext'],[8,'.askHome','.stepBy']]
+  const routes=[[1,'#companion .shockNow','.jKey >> nth=0'],[2,'#companion .shockNow','.jKey >> nth=1'],[3,'#companion .shockNow','.jKey >> nth=2'],[0,'.stop.critical','.jKey >> nth=3'],[4,'.icuHome','.jTools >> text=Bleeding or other problems','.jKey >> nth=0'],[5,'.icuHome','.jTools >> text=Bleeding or other problems','.jKey >> nth=1'],[6,'.icuHome','.jTools >> text=Bleeding or other problems','.jKey >> nth=2'],[7,'.stop.recovery','.jNext'],[8,'.askHome','.stepBy']]
   for(const [i,...taps] of routes){await p.evaluate('restart();shell33.home()');for(const t of taps)await p.click(t);assert.equal((await at()).split('|')[0],String(i),taps.join(' then '))}
   await p.evaluate('restart();shell33.home()');await p.reload();await p.click('#appFoot >> text=More');await p.click('text=CPG and references');assert(await p.evaluate("$('sourcesApp').open"));await p.context().close()
  })

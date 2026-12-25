@@ -20,7 +20,14 @@ const needIcu=(()=>{
   ['settled','Shock that has settled','After the first bolus.','dengue shock that settled after the first bolus',['shock']],
   ['frail','High risk with warning signs','Stable now. Pregnant, frail elderly, on dialysis or with heart failure.','warning signs in a high-risk patient, stable now',['warn','ill']],
   ['worse','Getting worse, nothing above fits','HCT and lactate rising, more oxygen needed, or less urine despite fluids.','getting worse',['rapid']]]
- const ticks=new Set();let none=false,at='',eye=null
+ // A ventilator, an infusion pump and a drip. Running: refer. Phone on its screen: call. Standby: stay. A picture only, never a reading.
+ const screens={run:'<path class="breath" pathLength="1" d="M27.500 20h3.200c.4-9 1.200-10 2.300-10h3.500c.5 0 .7 10 1.700 10h4.300c.4-9 1.200-10 2.300-10h3.500c.5 0 .7 10 1.700 10h3.500"/>',
+  call:'<path class="dial" d="M35 8.500h3l1.600 3.900-2 1.400a9 9 0 0 0 4.300 4.300l1.400-2 3.900 1.600v3a1.500 1.500 0 0 1-1.500 1.500A12.200 12.200 0 0 1 33.500 10 1.500 1.500 0 0 1 35 8.500z"/>',
+  rest:'<path class="rest" d="M40.500 9v5.500M37 10.600a5.400 5.400 0 1 0 7 0"/>'}
+ const art=(k='run')=>'<svg class="ventArt '+k+'" viewBox="0 0 74 56" aria-hidden="true" focusable="false"><path class="pole" d="M11 5v45M6 5h10M5 51h12"/><path class="bag" d="M3 7h7v9q-3.500 4-7 0z"/><path class="drip" d="M6.500 18v7"/><rect class="box" x="3.500" y="24" width="15" height="12" rx="2.500"/><rect class="led" x="6" y="26.500" width="10" height="3.500" rx="1"/>'+
+  '<path class="hose" d="M53 34c12-3 17 1 16 7s-9 7-15 5"/><path class="ribs" d="M53 34c12-3 17 1 16 7s-9 7-15 5"/><path class="pole" d="M40.500 41v8M31 50h19"/><circle class="wheel" cx="31.500" cy="52" r="2.300"/><circle class="wheel" cx="49.500" cy="52" r="2.300"/><rect class="box" x="28" y="27" width="25" height="14" rx="3"/><circle class="knob" cx="34" cy="34" r="3"/><path class="keys" d="M41 32h8M41 36h5"/>'+
+  '<rect class="glass" x="23" y="3" width="35" height="22" rx="4"/>'+screens[k]+'</svg>'
+ const ticks=new Set();let none=false,at='',eye=null,last=''
  const clock=()=>new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
  const verdict=()=>refer.some(x=>ticks.has(x[0]))?'refer':call.some(x=>ticks.has(x[0]))?'call':none?'stay':''
  const heads={refer:'Refer to ICU now',call:'Call ICU to discuss',stay:'Stay in ward for now'}
@@ -38,22 +45,24 @@ const needIcu=(()=>{
     part('Tick again at once if','<ul><li>Poor perfusion or low BP</li><li>Bleeding</li><li>Breathless or needs more oxygen</li><li>Drowsy, confused or seizure</li><li>Less urine despite fluids, or HCT rising</li></ul>')+
     part('Recheck','<table><tr><td></td><th scope="col">Critical, or not sure</th><th scope="col">Febrile or recovery</th></tr><tr><th scope="row">Vital signs</th><td>2–4 h</td><td>4–6 h</td></tr><tr><th scope="row">Urine output</th><td>2–4 h</td><td>6–8 h</td></tr><tr><th scope="row">FBC and HCT</th><td>4–12 h</td><td>Daily</td></tr></table>')+
     '<p><b>Still worried?</b> Call ICU. This page does not overrule you.</p>'+badge('jIcuWatch')}[k]()
-  return '<h2 tabindex="-1">'+heads[k]+'</h2>'+body+'<p class="icuAt">Ticked at '+at+'. If the patient changes, tick again.</p><button type="button" class="icuClear" onclick="needIcu.clear()">Clear all ticks</button>'
+  return '<div class="icuHead"><h2 tabindex="-1">'+heads[k]+'</h2>'+art({refer:'run',call:'call',stay:'rest'}[k])+'</div>'+body+'<p class="icuAt">Ticked at '+at+'. If the patient changes, tick again.</p><button type="button" class="icuClear" onclick="needIcu.clear()">Clear all ticks</button>'
  }
  function draw(){
   const k=verdict(),box=$('icuAnswer'),bar=$('icuBar')
   box.hidden=!k;box.dataset.k=k;box.innerHTML=answer()
+  box.classList.toggle('new',k!==last);last=k
   bar.hidden=!k;bar.dataset.k=k;bar.innerHTML=k?'<b>'+heads[k]+'</b><span>See why</span>':'';$('icuSay').textContent=k?heads[k]:''
   $('icuNone').setAttribute('aria-pressed',none)
   // The bar is a pointer to the answer, so it goes once the answer is on screen.
   eye?.disconnect();if(k&&typeof IntersectionObserver!=='undefined'){eye=new IntersectionObserver(e=>{bar.hidden=e.at(-1).isIntersecting},{rootMargin:'0px 0px -150px 0px'});eye.observe(box)}
  }
- const body=()=>'<p>Tick what the patient has now.</p><fieldset class="icuSet refer"><legend>Refer now if any</legend>'+refer.map(row).join('')+'</fieldset><fieldset class="icuSet"><legend>Call to discuss if any</legend>'+call.map(row).join('')+'</fieldset>'+
+ const home=()=>'<button type="button" class="icuHome" onclick="journey.open(\'icu\')">'+art()+'<span>Need<br>ICU?</span></button>'
+ const body=()=>'<div class="icuTop"><p>Tick what the patient has now.</p>'+art()+'</div><fieldset class="icuSet refer"><legend>Refer now if any</legend>'+refer.map(row).join('')+'</fieldset><fieldset class="icuSet"><legend>Call to discuss if any</legend>'+call.map(row).join('')+'</fieldset>'+
   '<button type="button" id="icuNone" class="icuNone" aria-pressed="false" onclick="needIcu.no()">I checked. None of these</button><p id="icuSay" class="icuSay" role="status"></p><section id="icuAnswer" class="jCard" hidden></section>'+
   '<div class="jTools"><button type="button" onclick="journey.open(\'other\')">Bleeding or other problems</button><button type="button" onclick="journey.open(\'shock\')">Treat shock</button></div><button type="button" id="icuBar" class="icuBar" onclick="needIcu.see()" hidden></button>'
  function tick(id,on){on?ticks.add(id):ticks.delete(id);none=false;at=clock();draw()}
  function no(){ticks.clear();none=true;at=clock();journey.show(true);see()}
  function clear(){ticks.clear();none=false;journey.show()}
  function see(){const h=$('icuAnswer').querySelector('h2');h.focus({preventScroll:true});h.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
- return {body,draw,tick,no,clear,see,verdict,refer,call}
+ return {home,art,body,draw,tick,no,clear,see,verdict,refer,call}
 })()
