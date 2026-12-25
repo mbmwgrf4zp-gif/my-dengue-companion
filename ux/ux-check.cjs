@@ -108,7 +108,7 @@ const screens={
    await p.fill('#learnSearch','HLH');const n=await p.locator('.lessonRow').count();assert(n>0&&n<19);await p.evaluate('learnV3.resetSearch()')
    for(let i=0;i<70;i++){await p.evaluate('learnV3.topic('+i+')');await p.evaluate('learnV3.answer(dengueLessons['+i+'].correct)');assert.match(await p.innerText('#learnFeedback'),/Correct/)}
    await p.evaluate('learnV3.topic(18)');await p.click('.learnAside .guideLink[onclick*="guide("] >> nth=0');assert(await p.evaluate("$('lesson').open||$('roundPanel').open"));await p.evaluate("$('lesson').open?$('lesson').close():$('roundPanel').close()");await p.waitForTimeout(60);assert(await p.evaluate("$('learnV3').open&&!!$('lessonTitle')"))
-   await p.evaluate("learnV3.show('cases')");assert.match(await p.innerText('.learnProgress'),/63 of 70/);await p.evaluate("learnV3.show('guides')");assert.equal(await p.locator('.guideGrid .guideLink').count(),21);await p.context().close()
+   await p.evaluate("learnV3.show('cases')");assert.match(await p.innerText('.learnProgress'),/70 of 70/);await p.evaluate("learnV3.show('guides')");assert.equal(await p.locator('.guideGrid .guideLink').count(),21);await p.context().close()
   }
  })
  await step('trajectory: labelled illustrative, pauses, and starts paused with reduced motion',async()=>{
