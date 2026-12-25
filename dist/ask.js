@@ -141,24 +141,27 @@ const cik=(()=>{
  // danger.js reads the message first, in full. The older patterns below run on both the typed and the cleaned words, as a second net.
  function urgent(raw){
   const D=cikDanger.read(raw);if(D.kind==='arrest'||D.kind==='child')return D.kind
-  const old=words_(cikDanger.past(cikDanger.light(raw)))||words_(cikDanger.past(D.q))
+  // What danger.js has already settled is not left for the older patterns to misread: a baby still to be born, GCS under sedation, a glucose that has come back up.
+  const net=s=>{let t=cikDanger.past(s);if(D.mum)t=t.replace(/\b(?:baby|babies|bayi)\b/gi,' fetal ');if(D.sedated)t=t.replace(/\bgcs\b[^,;]{0,12}?\d{1,2} ?t?\b/gi,' ');if(D.sugarOk)t=t.replace(/\b(?:glucose|gluc|dxt|gula|sugar|cbs|bsl|rbs|hypoglyc\w*|reflo)\b/gi,' ');if(D.hbOk)t=t.replace(/\b(?:hb|hgb|ha?emoglobin)\b/gi,' ');return t}
+  const old=words_(net(cikDanger.light(raw)))||words_(net(D.q))
   return old==='child'||old==='arrest'?old:D.kind==='shock'||old==='shock'?'shock':D.kind||old
  }
  // One alarm for the whole message: every emergency found, the first action, and treatments to hold.
  function alarmFor(raw,kind){
-  const D=cikDanger.read(raw),q=cikIntent.clear(spell(tidy(cikDanger.light(raw)))),base=cikIntent.aim(q,kind)||{},C=cikDanger.cards,ids=D.finds.map(x=>x.id),why=Object.fromEntries(D.finds.map(x=>[x.id,x.why]))
+  const D=cikDanger.read(raw),q=cikIntent.clear(spell(tidy(cikDanger.past(cikDanger.light(raw))))),base=cikIntent.aim(q,kind)||{},C=cikDanger.cards,ids=D.finds.map(x=>x.id),why=Object.fromEntries(D.finds.map(x=>[x.id,x.why]))
   const add=id=>{if(!ids.includes(id))ids.push(id)}
   if(kind==='shock'&&!/^Low glucose/.test(base.title||''))add('shock')
-  if(cikIntent.sugar(q))add('sugar');if(cikIntent.loss(q)||base.to?.[0]==='bleed')add('bleed');if(kind==='rapid'&&cikIntent.brain(q))add('brain')
+  if(cikIntent.sugar(q)&&!D.sugarOk)add('sugar');if(cikIntent.loss(q)&&!D.hbOk||base.to?.[0]==='bleed')add('bleed');if(kind==='rapid'&&cikIntent.brain(q))add('brain')
   if(kind==='rapid'&&cikIntent.lungs(q))add('breath')
   if(kind==='rapid'&&!ids.length&&base.to?.includes('resp'))add('breath')
   if(kind==='rapid'&&!ids.length&&base.to?.includes('neuro'))add('brain')
   if(kind==='rapid'&&!ids.length&&base.to?.includes('kdigo'))add('urine')
   ids.sort((a,b)=>cikDanger.order.indexOf(a)-cikDanger.order.indexOf(b))
+  const st=stageNow(raw),late=st.n>=2&&ids.includes('shock')
   const both=ids.includes('shock')&&ids.includes('bleed'),one=ids.length===1?C[ids[0]]:null,mine=one&&!/^(shock|bleed|breath|brain)$/.test(ids[0])
   const first=both&&!base.to?.includes('congest')?['bleed',...(base.to||[])]:mine?one.to:base.to||one?.to||[]
-  const to=[...new Set([...first,...(ids.length>1?ids.flatMap(k=>C[k].to.slice(0,2)):[])])].slice(0,5)
-  return {kind,finds:ids.map(id=>({id,why:why[id]||''})),stop:cikDanger.hold(D.q,Object.fromEntries(ids.map(k=>[k,1]))),odd:D.odd||[],title:ids.length>1?'More than one emergency':base.title||one?.title||(kind==='shock'?'This could be shock':'This could be an emergency'),why:mine||why.breath&&one?one.act:base.why||one?.act||'Assess the patient now.',src:one?.src||'',to:to.length?to:['rapid','shock'],topic:ids.length===1&&ids[0]==='shock'?'shock':ids.length===1&&ids[0]==='bleed'?'blood':'sick'}
+  const to=[...new Set([...(late&&!ids.includes('bleed')?['persist']:[]),...first,...(ids.length>1?ids.flatMap(k=>C[k].to.slice(0,2)):[])])].slice(0,5)
+  return {kind,finds:ids.map(id=>({id,why:why[id]||''})),stop:cikDanger.hold(D.q,Object.fromEntries(ids.map(k=>[k,1]))),odd:D.odd||[],title:ids.length>1?'More than one emergency':late&&ids[0]==='shock'?'Persistent shock after two boluses':ids[0]==='lowk'||ids[0]==='mother'?one.title:base.title||one?.title||(kind==='shock'?'This could be shock':'This could be an emergency'),why:late&&ids.length===1&&ids[0]==='shock'?later(raw):mine||why.breath&&one?one.act:base.why||one?.act||'Assess the patient now.',src:one?.src||'',to:to.length?to:['rapid','shock'],topic:ids.length===1&&ids[0]==='shock'?'shock':ids.length===1&&ids[0]==='bleed'?'blood':'sick'}
  }
  function words_(raw){
   const q=cikIntent.clear(spell(tidy(raw))),num=re=>[...q.matchAll(re)].map(m=>+m[1]),has=re=>re.test(q)
@@ -261,7 +264,26 @@ const cik=(()=>{
   const s=given?{t:given}:fresh?null:subject(),x=s&&cikAnswers.follow(kind,s.t,s.drug)
   if(!x&&!given&&/\b(bolus|drip|cairan|fluids?|transfusion|dengue)\b/.test(raw.toLowerCase())&&intent(raw))return null
   if(!x){const c=cikAnswers.choose[kind];return {line:'',ask:true,head:'About what?',text:'I can’t tell what this is about, and I won’t guess.',choices:c.map(([label,t])=>[label,raw,t]),to:[]}}
+  // Nobody has said how many boluses are in: say so, and give both answers instead of assuming.
+  if(s.t==='shock'&&/^(fail|repeat)$/.test(kind)&&stageNow(raw).n===null&&!given)x.text='You have not said how many boluses are in. <b>None yet:</b> start the pathway. <b>One:</b> repeat HCT, look for bleeding and check the lungs before a second. <b>Two:</b> do not repeat. Go to Algorithm 4 and call ICU.'
   return {...dress({...x,id:'f_'+s.t+'_'+kind,also:[],now:'Recheck the patient before acting.',check:'BP and pulse pressure, refill, pulse, urine'+(s.t==='blood'||s.t==='hct'||s.t==='shock'?', HCT':'')}),topic:s.t,after:given?'':s.q,drug:s.drug}
+ }
+ // Where treatment has got to in this patient's messages. Kept in this chat only, and never put into a calculator.
+ function stageNow(raw){
+  let n=null,wet=false,bled=false
+  const read=t=>{const s=cikDanger.stage(t);if(s)n=s.n===0?0:Math.max(n||0,s.n);if(cikDanger.wetLungs(t))wet=true;if(/\b(?:bleed\w*|ha?ematemesis|m[ae]la?ena|melaena|berdarah)\b/i.test(cikDanger.past(t))&&!/\bno bleed/i.test(t))bled=true}
+  if(!fresh){let i=log.length;while(i>0&&!log[i-1].newpt&&Date.now()-(log[i-1].at||0)<=KEEP){i--;if(log[i].fresh)break}for(;i<log.length;i++){if(log[i].stage!=null)n=log[i].stage;else read(log[i].q)}}
+  if(raw)read(raw)
+  return {n,wet,bled}
+ }
+ const later=raw=>{const s=stageNow(raw);return 'Two boluses are already in, so do not repeat them by habit. Find the type of shock now: bleeding, leakage, heart, sepsis or tamponade. There may be more than one. Repeat HCT, gas and lactate, scan the heart and lungs, and call ICU.'+(s.bled?' Bleeding has been mentioned: treat it first and crossmatch.':'')+(s.wet?' The lungs may be wet: no more fluid until heart and lungs are checked.':'')}
+ // A follow-up after two boluses gets the later stage, whatever words are used.
+ const onward=/\b(?:now what|what (?:should|do|to|can) (?:i |we )?do|what (?:next|now|else)|next step|so how|then how|how much|berapa|(?:still |if )?(?:no|not|tak|tiada) (?:improv\w*|respon\w*|better|getting better|work\w*|elok|jalan)|still (?:the same|low|hypotensive|shocked|in shock|bad|no \w+)|(?:more|another|third|3rd|repeat|extra|lagi) (?:fluids?|bolus\w*|drip|crystalloid|colloid)|(?:bolus|fluids?|cairan) lagi|tambah (?:air|cairan|drip|bolus)|macam mana|what if)\b/
+ function afterTwo(raw){
+  const s=stageNow(raw),q=cikDanger.canon(raw),t=subject()?.t
+  if(s.n>=2&&onward.test(q)&&(!t||/^(shock|sick|over|resp|hct)$/.test(t))&&q.trim().split(' ').length<9)return {...dress({id:'f_shock_late',also:[],to:['persist','bleed','cardiac','congest'],head:'After two boluses: persistent shock',text:later(raw),src:'Algorithm 4 · p. xvii',type:'CPG',now:'Reassess the patient before any more fluid.',check:'BP and pulse pressure, refill, pulse, urine, HCT, lactate'}),topic:'shock',after:log.at(-1)?.q||''}
+  if(s.n===1&&s.wet&&onward.test(q))return {...dress({id:'f_shock_wet',also:[],to:['congest','persist','cardiac'],head:'One bolus in, and the lungs may be wet',text:'Do not give the second bolus until heart and lungs are checked. If perfusion is still poor, look for bleeding, heart dysfunction and sepsis, and call ICU.',src:'Algorithms 2–4 · pp. xv–xvii',type:'CPG',now:'Check breathing, lungs and perfusion now.',check:'SpO₂, breathing rate, BP and pulse pressure, refill, urine'}),topic:'shock',after:log.at(-1)?.q||''}
+  return null
  }
  const name=k=>links_([k])[0][0],oddText=list=>list.map(([n,x,s])=>textSafe(n+' '+x)+' cannot be right.'+(s?' '+s:'')).join(' ')
  const log=[],links=[]
@@ -283,6 +305,14 @@ const cik=(()=>{
   if(bad.length)return {line:'',check_:true,head:'Recheck this reading',text:oddText(bad)+' Check the number, the unit and the sample. If the patient looks unwell, assess now and do not wait for the repeat.',to:[to.rapid]}
   const q=tidy(raw)
   for(const [re,line,text] of chat)if(re.test(q)&&q.trim().split(' ').length<6)return {line,text,plain:true}
+  if(cikDanger.read(raw).sedated)return {line:'',check_:true,head:'GCS cannot be read under sedation',text:'A low score may be the sedative and the tube, so it does not prove coma, and it does not rule it out. Check pupils, both sides moving, glucose and perfusion. Ask the ICU senior about a sedation break. If anything is new or one-sided, treat it as an emergency.',to:[to.rapid,to.neuro]}
+  const two=afterTwo(raw);if(two)return two
+  // Insulin asked about after a low glucose or low potassium in the same chat: the warning comes before the medicine.
+  if(/\b(insulin|actrapid)\b/i.test(raw)&&!fresh&&!cikDanger.values(cikDanger.canon(raw),'k').length&&!cikDanger.values(cikDanger.canon(raw),'sugar').length){
+   for(let i=log.length-1;i>=0&&!log[i].newpt&&Date.now()-(log[i].at||0)<=KEEP;i--){
+    const r=log[i],c=cikDanger.canon(r.q),k=r.finds?.some(x=>x.id==='lowk'),g=r.finds?.some(x=>x.id==='sugar')
+    if(k||g)return {line:'',check_:true,head:'Hold insulin',text:(k?'You told me the potassium was low. Do not start insulin until it is above 3.5 mmol/L. Repeat the level first.':'You told me the glucose was low. Do not give insulin. Treat it and repeat the reading first.')+' You wrote: “'+textSafe(r.q)+'”.',to:[k?drug('Potassium chloride'):drug('Dextrose'),to.metabolic]}
+    if(cikDanger.values(c,'k').length||cikDanger.values(c,'sugar').length||r.fresh)break}}
   const fu=followUp(raw);if(fu)return fu
   const asked=intent(raw);if(asked&&!asked.soft)return asked
   const {set,topic,also}=find(raw),named=drugs().filter(([w])=>q.split(/[^a-z0-9-]+/).includes(w)||w.length>5&&q.split(/[^a-z0-9-]+/).some(x=>x.length>5&&near(x,w))).map(x=>x[1])
@@ -317,7 +347,7 @@ const cik=(()=>{
  const todo=r=>{const s=r.now?[r.now,r.check]:r.lesson!=null&&!r.fact?cikAnswers.lesson[r.lesson]:null;return s?'<dl class="todo"><div><dt>Do now</dt><dd>'+s[0]+'</dd></div><div><dt>Recheck</dt><dd>'+s[1]+'</dd></div></dl>':''}
  function draw(r,n){
   const me='<p class="me">'+textSafe(r.q)+'</p>'
-  if(r.kind)return me+(r.fresh&&held().startsWith('The app')?'<p class="notThis">New patient. '+held()+'</p>':'')+'<section class="alarm">'+alarm[r.kind](r)+'</section>'+((r.kind==='shock'||r.kind==='rapid')&&!r.finds.some(x=>x.id==='sugar')?'<p class="notThis">Not an emergency? <button type="button" onclick="cik.anyway('+n+')">Show the answer</button></p>':'')
+  if(r.kind)return me+(r.fresh&&held().startsWith('The app')?'<p class="notThis">New patient. '+held()+'</p>':'')+'<section class="alarm">'+alarm[r.kind](r)+'</section>'+((r.kind==='shock'||r.kind==='rapid')&&!r.finds.some(x=>/^(sugar|lowk)$/.test(x.id))?'<p class="notThis">Not an emergency? <button type="button" onclick="cik.anyway('+n+')">Show the answer</button></p>':'')
   return me+(r.line?'<div class="she">'+bug()+'<p>'+r.line+'</p></div>':'')+
    (r.none?'<section class="found">'+(r.unsure?'<p><b>Is the patient unwell now?</b></p>'+button(to.rapid,'siren'):'')+'<p><b>No match in this app.</b> Try other words, or look in the full guideline. If you are worried about the patient, start a rapid assessment.</p>'+r.to.filter(l=>!r.unsure||l!==to.rapid).map(l=>button(l)).join('')+'</section>':
     r.text?'<section class="found">'+(r.fresh?'<p class="after">New patient. '+held()+'</p>'+button(clearApp):'')+(r.unsure?'<p><b>Is the patient unwell now?</b></p>'+button(to.rapid,'siren'):'')+(r.after?'<p class="after">Following on from: “'+textSafe(r.after)+'”. Earlier numbers are not reused.</p>':'')+(r.head?'<h3>'+r.head+'</h3>':'')+'<p>'+r.text+'</p>'+todo(r)+(r.choices?'<div class="picks">'+r.choices.map(([label],i)=>'<button type="button" onclick="cik.pick('+n+','+i+')">'+label+'</button>').join('')+'</div>':'')+(r.options?'<div class="picks">'+r.options.map(([id,h])=>'<button type="button" onclick="cik.show(\''+id+'\')">'+h+'</button>').join('')+'</div>':'')+(r.intent?badge('intent_'+r.intent)+(r.type==='CPG'?'':'<p class="suppl">'+({CALC:'A scoring or bedside tool, not dengue CPG advice.',JUDGEMENT:'The dengue CPG does not cover this. It needs clinical judgement.',APP:'A rule of this app. Not from the dengue CPG.'}[r.type]||'Not from the dengue CPG.')+'</p>'):r.fact?badge('fact_'+r.fact):r.lesson!=null?badge('lesson'+r.lesson):'')+(r.to||[]).filter(l=>!r.unsure||l!==to.rapid).map(l=>button(l)).join('')+(r.near?.length?'<p class="also">Also in your question: '+r.near.map(([id,h])=>'<button type="button" onclick="cik.show(\''+id+'\')">'+h+'</button>').join('')+'</p>':'')+(r.also?.length?'<p class="also">Also: '+r.also.map(a=>'<button type="button" onclick="cik.also('+(isFact(a[0])?'\'f\',\''+a[1]+'\'':a)+')">'+quote(a).head+'</button>').join('')+'</p>':'')+'</section>':'')

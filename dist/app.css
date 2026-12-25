@@ -687,6 +687,7 @@ body.tooled #rgResult{background:var(--tool);color:#fff;border:0;border-radius:2
 @media(min-width:1024px){.resPic{grid-area:3/2;align-self:start}#askBar{grid-column:1/-1;grid-row:2}#shortCard[data-ask] .qtSelect .qtButtons{grid-template-columns:1fr 1fr}.resPic+#shortResult:not(:empty){margin-top:0!important}.resPic>div{top:18px}#library .resPic>div{top:34px}}
 @media(prefers-reduced-motion:reduce){.lv,.gap{transition:none}.resPic.beat>div{animation:none}}
 #library .resPic>div:not(.flat){top:32px;width:66px;right:18px}#library .resPic>.flat{top:38px;width:58px}
-@media(max-width:374px){body:not([data-view=home]) #top33 strong{font-size:14px!important;letter-spacing:-.02em}}
+@media(max-width:374px){body:not([data-view=home]) #top33 strong{font-size:13px!important;letter-spacing:-.035em}body:not([data-view=home]) #top33{gap:5px}}
 @media(min-width:1024px){#shortCard>.perch{grid-column:1/-1;grid-row:5}}
 @media(max-width:374px){body:not([data-view=home]) #top33 .pill33{font-size:13px;max-width:92px;padding-inline:8px;gap:3px}}
+@media(max-width:429px){body[data-view=result]:not([data-view=home]) #top33 strong{font-size:15px;letter-spacing:-.02em}}@media(min-width:375px) and (max-width:429px){body:not([data-view=home]) #top33 .pill33{max-width:112px}}

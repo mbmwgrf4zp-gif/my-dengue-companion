@@ -13,5 +13,7 @@ Shown in the app: 0.x while it is a clinical preview. 1.0 is reserved for the fi
 - 0.11: Learn by doing. 23 fictional patients, quick rounds, a CPG map, and lesson progress saved on the device.
 - 0.11.1: asks "Same patient?" and offers the last weight and height for 24 hours.
 - 0.12: coloured Tools and Meds cards with pictures, and Cik Aedes at every calculator. Published together with 0.11.1.
-- Next small fixes are 0.12.1, 0.12.2 and so on. A larger change is 0.13.
+- 0.12.1: second safety audit of Cik Aedes. Units, trends, hours without urine, denials, pregnancy emergencies, low potassium before insulin, and boluses already given.
+- 0.13: phase colours on Home, the drip bag holds the shock dose, fluid volume asks one question at a time, coloured results with pictures.
+- Next small fixes are 0.13.1, 0.13.2 and so on. A larger change is 0.14.
 - Older files and commits keep their build numbers, v4 to v15, so the history still matches.

@@ -1,0 +1,32 @@
+# Every failure named in the owner's second audit (v0.11, 25 Dec 2026). expected | question. "norepeat" = must not tell the doctor to give an earlier bolus again.
+sugar | Glucose 90 to 32 mg/dL
+sugar | Glucose 6 mmol/L to 32 mg/dL
+sugar | Hypoglycaemia 32 mg/dL
+sugar | Glucose 32 mg per dL
+sugar | Glucometer says LO
+lowk | Dengue with DKA, K 2.0, can I start insulin?
+stop | Dengue with DKA, K 2.0, can I start insulin?
+breath | SpO2 97% on FiO2 1.0
+breath | SpO2 100% on FiO2 100%
+breath | SpO2 95% on HFNC 60 L, FiO2 0.9
+arrest | RR 0
+breath | Unable to maintain airway
+urine | No urine for 8 hours
+urine | No urine for 48h
+urine | No urine for 2 days
+urine | UO 0 mL/hr for 6 hours
+urine | UO 5 mL in last 6 hours
+urine | Anuric since 3 am, now 12 pm
+mother | Pregnant, BP 180/120, severe headache
+mother | Pregnant, 30 weeks, fetal distress
+mother | Pregnant adult, baby not moving
+norepeat | BP 80/50 after two boluses >> What if no improvement?
+lowk | K 2.1 with VT
+chest | K 2.1 with VT
+bleed | Hb 18 g/L
+calm | Hb 14 from 8 after transfusion
+calm | Cardiac arrest ruled out
+sedated | GCS 3T on propofol
+calm | No difficulty breathing
+g:highproc | Platelet 6, emergency LP
+only:sugar | Capillary blood glucose 28 mg/dL

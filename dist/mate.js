@@ -103,7 +103,7 @@ const mate=(()=>{
  function dodge(e){const box=e.currentTarget;if(box.querySelector('.up'))return;side^=1;box.classList.toggle('right',!!side);fly(box.firstChild)}
  const soon=()=>{clearTimeout(timer);timer=setTimeout(sync,document.querySelector('.perch')?450:60)}
  const ours=n=>n.nodeType===1&&n.closest?.('.perch,.resPic,.loose')||n.parentElement?.closest('.perch,.resPic,.loose')
- new MutationObserver(list=>{dressTools();dressMeds();if(list.some(m=>!ours(m.target)&&![...m.addedNodes,...m.removedNodes].some(x=>/^(perch|resPic|mateBug up loose)$/.test(x.className))))soon()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['open','class']})
+ new MutationObserver(list=>{if(guest)homeFly();dressTools();dressMeds();if(list.some(m=>!ours(m.target)&&![...m.addedNodes,...m.removedNodes].some(x=>/^(perch|resPic|mateBug up loose)$/.test(x.className))))soon()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['open','class']})
  sync()
  return {sync,where,look,shelves,art}
 })()

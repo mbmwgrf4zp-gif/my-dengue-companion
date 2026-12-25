@@ -77,7 +77,7 @@ const screens={
   await p.click('#companion .shockNow');await p.click('.jKey >> nth=1');await p.click('text=Not started')
   await p.fill('[data-weight44=kg]','60');await p.fill('[data-weight44=height]','165');await p.click('.stepShow')
   assert.match(await p.innerText('.dose strong'),/1200 mL\s+(·\s+)?15–30 min/)
-  assert.match(await p.innerText('#weight33'),/Actual 60 kg/)
+  assert.match(await p.innerText('#weight33'),/60 kg\s*estimated/)
   await p.click('#appFoot >> text=Tools');await p.click('#matches >> text=HCT change');await p.fill('#base','40');await p.fill('#cur','48')
   assert.match(await p.innerText('#shortResult'),/8[\s\S]*20/)
   await p.click('#appFoot .hub');assert(await p.isVisible('text=Reassess patient'));await p.click('text=Previous result')
@@ -326,7 +326,7 @@ const screens={
    assert(await p.evaluate("navigator.serviceWorker.getRegistration().then(r=>!!r.waiting)"),'update should wait');assert(!(await p.content()).includes('app.css'),'open client must keep the old shell')
    await p.close();await new Promise(r=>setTimeout(r,800));const q=await c.newPage();await q.goto(s.url);await q.waitForTimeout(800);if(!(await q.content()).includes('app.css')){await q.reload()}
    assert((await q.content()).includes('app.css'),'new shell after reopening')
-   const keys=await q.evaluate('caches.keys()');await c.setOffline(true);s.srv.closeAllConnections();s.srv.close();await q.goto(s.url);assert(await q.isVisible('text=Where is this patient?'));await q.evaluate('shell33.start(2);answer(0)');await q.click('.stepSkip');assert.match(await q.innerText('.dose'),/20 mL\/kg/);await q.evaluate("learnV3.open();learnV3.show('lessons')");assert.equal(await q.locator('.lessonRow').count(),19)
+   const keys=await q.evaluate('caches.keys()');await c.setOffline(true);s.srv.closeAllConnections();s.srv.close();await q.goto(s.url);assert(await q.isVisible('text=Which phase?'));await q.evaluate('shell33.start(2);answer(0)');await q.click('.stepSkip');assert.match(await q.innerText('.dose'),/20 mL\/kg/);await q.evaluate("learnV3.open();learnV3.show('lessons')");assert.equal(await q.locator('.lessonRow').count(),19)
    await c.close();return keys.filter(k=>k.startsWith('dengue-my')).length+' shell cache kept'
   })
   was.srv.close()
