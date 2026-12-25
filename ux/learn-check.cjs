@@ -45,7 +45,7 @@ const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
  // Every patient, all right then all wrong, at phone and desktop widths. Values of the real session never move.
  for(const [width,height] of [[320,640],[390,844],[820,1180],[1280,800]]){
   const p=await open({viewport:{width,height}});const before=await p.evaluate('JSON.stringify(v)')
-  await p.evaluate('learnV3.open()');ok(await p.isVisible('.hero'),'patients come first');await fits(p,'patients '+width)
+  await p.evaluate('learnV3.open()');ok(await p.isVisible('.hero'),'one place to start');await fits(p,'learn '+width);await p.evaluate("learnV3.show('patients')");await fits(p,'patients '+width)
   for(const [i,x] of P.entries()){
    const right=width!==390&&i%2===0||width===390
    await p.evaluate(id=>play.start(id),x.id)
@@ -62,7 +62,7 @@ const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
    await p.evaluate('play.leave()')
   }
   ok(await p.isVisible('.groupDone'),'all seen');ok(await p.evaluate('JSON.stringify(v)')===before,'patient session untouched')
-  for(const k of ['quick','map']){await p.evaluate(k=>learnV3.show(k),k);await fits(p,k+' '+width)}
+  for(const k of ['practise','lookup','quick','map']){await p.evaluate(k=>learnV3.show(k),k);await fits(p,k+' '+width)}
   ok(await p.locator('.vials button').count()===secs.length,'every section on the map');await p.context().close()
  }
  // She never sits beside shock, bleeding or pregnancy cards; each card works on its own.
@@ -73,7 +73,7 @@ const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   const st=await p.evaluate('Object.keys(play.test.state.cards).length');ok(st===ids.length,'every card reachable');await p.context().close()}
  // Progress: saved, survives New patient and reload, returns when due, fades, clears.
  {const p=await open();await p.evaluate('learnV3.open()');ok(await p.evaluate('localStorage.length')===0,'nothing saved until something is answered')
-  await p.click('.hero');await answer(p,false);await p.click('.goOn');await answer(p,true)
+  await p.evaluate("learnV3.show('practise')");await p.click('.hero');await answer(p,false);await p.click('.goOn');await answer(p,true)
   await p.click('.learnBack');ok(/Carry on/.test(await p.innerText('.hero')),'keeps the place');await p.click('.hero');ok(await p.evaluate('play.test.run.i')===1,'resumes')
   const raw=await p.evaluate('localStorage.getItem("dengue-learn")');ok(/^\{"v":1,"cards":\{[^}]*\},"done":\{[^}]*\},"read":\[\],"streak":0\}$/.test(raw),raw)
   await p.reload();ok(await p.evaluate('Object.keys(play.test.state.cards).length')===2,'survives a reload')
@@ -89,13 +89,13 @@ const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   const p=await open({},'localStorage.setItem("dengue-learn",'+JSON.stringify(bad)+')');await p.evaluate('learnV3.open()');ok(await p.isVisible('.hero')&&await p.evaluate('Object.keys(play.test.state.cards).length')===0,bad);await p.context().close()}
  {const p=await open({},'Object.defineProperty(window,"localStorage",{get(){throw new DOMException("blocked","SecurityError")}})');await p.evaluate("learnV3.open();play.start('clinic')");await answer(p,true);await p.click('.goOn');await p.evaluate('play.leave()');ok(/cannot save/.test(await p.innerText('.learnNote')),'says when it cannot save');await p.context().close()}
  // Shock or not, and the 17.
- {const p=await open();await p.evaluate("learnV3.open();learnV3.show('quick')");await p.click('text=Shock or not?')
+ {const p=await open();await p.evaluate("learnV3.open();learnV3.show('practise')");await p.click('text=Shock or not?')
   for(let i=0;i<14;i++){const s=await p.evaluate('play.test.run.shock.list[play.test.run.shock.at][1]');await p.click('.sides >> text="'+(s?'Shock':'Not shock')+'"')}
   ok(/Streak 14\. Best 14/.test(await p.innerText('.who')),'streak');const s=await p.evaluate('play.test.run.shock.list[play.test.run.shock.at][1]');await p.click('.sides >> text="'+(s?'Not shock':'Shock')+'"');ok(/Streak 0\. Best 14/.test(await p.innerText('.who')),'streak ends');ok(!await p.locator('#learnV3 .bug').count(),'no mascot in the drill')
-  await p.click('.learnBack');ok(await p.isVisible('.quickPage'),'back to quick round');await p.click('.sevens button >> nth=2');for(let i=12;i<17;i++){ok((await p.innerText('.who'))==='Recommendation '+(i+1)+' of 17','numbered');await answer(p,true);await p.click('.goOn')}
+  await p.click('.learnBack');ok(await p.isVisible('.practisePage'),'back to practice');await p.click('.sevens button >> nth=2');for(let i=12;i<17;i++){ok((await p.innerText('.who'))==='Recommendation '+(i+1)+' of 17','numbered');await answer(p,true);await p.click('.goOn')}
   await p.click('.result .learnNext >> text=Done');ok(/5 of 5 known/.test(await p.innerText('.sevens')),'counted');await p.context().close()}
  // Keyboard alone, and the phone's own back.
- {const p=await open();await p.evaluate('learnV3.open()');await p.focus('.hero');await p.keyboard.press('Enter');await p.waitForTimeout(80);await p.keyboard.press('Tab');await p.keyboard.press('Enter');ok(await p.evaluate("document.activeElement.classList.contains('goOn')"),'focus moves to Continue');await p.keyboard.press('Enter');await p.waitForTimeout(80);ok(await p.evaluate('play.test.run.i')===1&&await p.evaluate("document.activeElement.id")==='qHead','then to the next question')
+ {const p=await open();await p.evaluate("learnV3.open();learnV3.show('patients')");await p.focus('.hero');await p.keyboard.press('Enter');await p.waitForTimeout(80);await p.keyboard.press('Tab');await p.keyboard.press('Enter');ok(await p.evaluate("document.activeElement.classList.contains('goOn')"),'focus moves to Continue');await p.keyboard.press('Enter');await p.waitForTimeout(80);ok(await p.evaluate('play.test.run.i')===1&&await p.evaluate("document.activeElement.id")==='qHead','then to the next question')
   await p.goBack();await p.waitForTimeout(120);ok(await p.isVisible('.patients'),'phone back leaves the patient');await p.context().close()}
  assert.deepEqual(errs,[]);await b.close();srv.close();console.log('Learn: '+n+' checks passed.')
 })().catch(e=>{console.error(e);process.exit(1)})
