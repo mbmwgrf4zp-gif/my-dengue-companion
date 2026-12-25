@@ -28,4 +28,5 @@
 - 1.1: a 1-minute guide for first-time users, offered on the weight screen and kept in More.
 - 1.1.1: the Home logo stands alone, without the circle. A blue line marks Home, and the wings flutter when it is tapped.
 - 1.2: Learn has three doors: Learn, Practise and Look up. A must-know list of 12 lessons, one place to carry on, and small headings in the shock chapter. No lesson changed.
-- Next small fixes are 1.2.1 and so on. A larger change is 1.3.
+- 1.2.1: new share message and link preview; the preview address no longer points to the old site.
+- Next small fixes are 1.2.2 and so on. A larger change is 1.3.

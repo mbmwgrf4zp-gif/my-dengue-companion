@@ -8,7 +8,7 @@ function showInfo(id){
 async function shareApp(copyOnly=false){
  const url=new URL('./',location.href).href
  const title='MY Dengue Companion'
- const text=title+'\n\n'+document.querySelector('meta[name="description"]').content+'\n\nStuck on the ward? Ask Cik Aedes. She started it.'
+ const text=title+'\n\nAdult dengue at the bedside, based on the Malaysian CPG 2026.\n\n• Shock and fluid volumes in mL, from the patient’s weight\n• Febrile, critical or recovery: what to look for\n• Blood products, medicines and ICU scores\n• 70 short lessons. Start with the must-know 12\n\nWorks offline after you open it once. For clinicians: check results against the CPG.\n\nStuck on the ward? Ask Cik Aedes. She started it.'
  const message=text+'\n\n'+url
  const note=document.getElementById('footNote')
  try{
