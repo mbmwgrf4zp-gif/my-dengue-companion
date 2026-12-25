@@ -161,7 +161,7 @@ const cik=(()=>{
   const both=ids.includes('shock')&&ids.includes('bleed'),one=ids.length===1?C[ids[0]]:null,mine=one&&!/^(shock|bleed|breath|brain)$/.test(ids[0])
   const first=both&&!base.to?.includes('congest')?['bleed',...(base.to||[])]:mine?one.to:base.to||one?.to||[]
   const to=[...new Set([...(late&&!ids.includes('bleed')?['persist']:[]),...first,...(ids.length>1?ids.flatMap(k=>C[k].to.slice(0,2)):[])])].slice(0,5)
-  return {kind,finds:ids.map(id=>({id,why:why[id]||''})),stop:cikDanger.hold(D.q,Object.fromEntries(ids.map(k=>[k,1]))),odd:D.odd||[],title:ids.length>1?'More than one emergency':late&&ids[0]==='shock'?'Persistent shock after two boluses':ids[0]==='lowk'||ids[0]==='mother'?one.title:base.title||one?.title||(kind==='shock'?'This could be shock':'This could be an emergency'),why:late&&ids.length===1&&ids[0]==='shock'?later(raw):mine||why.breath&&one?one.act:base.why||one?.act||'Assess the patient now.',src:one?.src||'',to:to.length?to:['rapid','shock'],topic:ids.length===1&&ids[0]==='shock'?'shock':ids.length===1&&ids[0]==='bleed'?'blood':'sick'}
+  return {kind,finds:ids.map(id=>({id,why:why[id]||''})),stop:cikDanger.hold(D.q,Object.fromEntries(ids.map(k=>[k,1]))),odd:D.odd||[],title:ids.length>1?'More than one emergency':late&&ids[0]==='shock'?'Persistent shock after two boluses':/^(lowk|mother|lowna|highsugar)$/.test(ids[0])?one.title:base.title||one?.title||(kind==='shock'?'This could be shock':'This could be an emergency'),why:late&&ids.length===1&&ids[0]==='shock'?later(raw):mine||why.breath&&one?one.act:base.why||one?.act||'Assess the patient now.',src:one?.src||'',to:to.length?to:['rapid','shock'],topic:ids.length===1&&ids[0]==='shock'?'shock':ids.length===1&&ids[0]==='bleed'?'blood':'sick'}
  }
  function words_(raw){
   const q=cikIntent.clear(spell(tidy(raw))),num=re=>[...q.matchAll(re)].map(m=>+m[1]),has=re=>re.test(q)
@@ -250,7 +250,7 @@ const cik=(()=>{
  // An answer to the particular question. No joke on any of them.
  const TYPES={CPG:'Short answer summarised from the CPG.',MOH:'MOH reference, not the dengue CPG.',ICU:'Supplementary critical care guidance.',CALC:'A scoring or bedside tool.',APP:'A rule of this app.',JUDGEMENT:'Needs individual clinical judgement.'}
  function dress(x){
-  if(x.id==='drug'){const m=meds.rows.find(m=>m.name===x.drug),cpg=m.tags.includes('CPG');Object.assign(x,{text:'Listed for: '+m.why+'.',src:cpg&&m.pages?'CPG p. '+m.pages:'Listed in Meds with its source',type:cpg?'CPG':m.tags.includes('MOH')?'MOH':'ICU'})}
+  if(x.id==='drug'){const m=meds.rows.find(m=>m.name===x.drug),cpg=m.tags.includes('CPG');Object.assign(x,{text:(/insulin/i.test(m.name)?'Check glucose and potassium first: no insulin until potassium is above 3.5 mmol/L. ':'')+'Listed for: '+m.why+'.',src:cpg&&m.pages?'CPG p. '+m.pages:'Listed in Meds with its source',type:cpg?'CPG':m.tags.includes('MOH')?'MOH':'ICU'})}
   evidence['intent_'+x.id]=[x.src,TYPES[x.type],x.type]
   return {...x,intent:x.id,line:'',to:links_(x.to),near:x.also||[],also:null}
  }
@@ -318,7 +318,7 @@ const cik=(()=>{
   const {set,topic,also}=find(raw),named=drugs().filter(([w])=>q.split(/[^a-z0-9-]+/).includes(w)||w.length>5&&q.split(/[^a-z0-9-]+/).some(x=>x.length>5&&near(x,w))).map(x=>x[1])
   if(asked&&!/^(paracetamol|nsaid|steroid)$/.test(topic?.[1][0]))return asked
   const wantsDose=/\b(dose|doses|dosage|dosing|how much|how many|berapa|rate|ml\/kg|mcg|mg|bolus)\b/.test(q),med=named[0]
-  if(med&&!['NSAIDs','Aspirin','Dexamethasone','Hydrocortisone','Paracetamol','Platelets','Fresh frozen plasma','Cryoprecipitate','Packed red cells','Potassium chloride'].includes(med.name)&&(wantsDose||!topic||topic[0][0]!==12))return {line:'',text:'<b>'+med.name+'</b> is listed for: '+med.why+'.',plain:true,to:[drug(med.name)]}
+  if(med&&!['NSAIDs','Aspirin','Dexamethasone','Hydrocortisone','Paracetamol','Platelets','Fresh frozen plasma','Cryoprecipitate','Packed red cells','Potassium chloride'].includes(med.name)&&(wantsDose||!topic||topic[0][0]!==12))return {line:'',text:(/insulin/i.test(med.name)?'Check glucose and potassium first: no insulin until potassium is above 3.5 mmol/L. ':'')+'<b>'+med.name+'</b> is listed for: '+med.why+'.',plain:true,to:[drug(med.name)]}
   if(wantsDose&&!(topic&&/paracetamol|nsaid|steroid|quota/.test(topic[1][0]))){return {line:say('I don’t do doses. The app does, with a weight.'),text:'Doses are calculated inside each pathway or medicine page, using the patient’s weight.',plain:true,to:[to.shock,to.warn,to.fluid,to.meds]}}
   if(topic){
    const [at,,go_,line]=topic,said=quote(at),list=go_.map(k=>k[0]==='='?drug(k.slice(1)):k[0]==='+'?null:to[k]).filter(Boolean)

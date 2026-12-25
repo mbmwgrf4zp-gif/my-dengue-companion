@@ -8,7 +8,7 @@ const cikDanger=(()=>{
  // "Asthma since 5 years old" is not a five-year-old patient.
  // What was ruled out, denied, or happened months ago is not happening now. Anything less clear stays, so the alarm still shows.
  const thing='(?:cardiac arrest|arrest|shock|sepsis|seizures?|stroke|bleed\\w*|gi bleed\\w*|intracranial \\w+|ich|stemi|mi|pe|dka|tamponade|hypoglyc\\w*|meningitis)'
- const settled=s=>s.replace(/\b(?:capillary )?blood (?=glucose|sugar)/gi,'').replace(new RegExp('(?<!\\b(?:not|never|cannot)(?: been| be)? )\\b'+thing+'(?: has been| have been| was| is| been)? (?:ruled out|excluded)\\b(?! ?\\?)','gi'),' ').replace(/\b(?:not in|no|never had(?: a)?|never in) cardiac arrest\b/gi,' ')
+ const settled=s=>s.replace(/\b(?:urine|urinary|dipstick|ufeme) (?:glucose|sugar|sodium|na)\b\s*[:=]?\s*\d+(?:\.\d+)?\s*\+*|\b(?:glucose|sugar)\s*[:=]?\s*[1-4]\s?\++(?!\w)/gi,' ').replace(/\b(?:capillary )?blood (?=glucose|sugar)/gi,'').replace(new RegExp('(?<!\\b(?:not|never|cannot)(?: been| be)? )\\b'+thing+'(?: has been| have been| was| is| been)? (?:ruled out|excluded)\\b(?! ?\\?)','gi'),' ').replace(/\b(?:not in|no|never had(?: a)?|never in) cardiac arrest\b/gi,' ')
   .replace(/\b(?:no|not having|denies|denied|without|nil|tiada|tak ada)(?: any)?(?: more)? (?:(?:difficulty|trouble|problems?)(?: in| with)? (?:breathing|with breathing)|breathing (?:difficulty|problems?|trouble)|difficulties breathing)\b/gi,' ').replace(/\bno (?:more|longer|further) (?:vomiting|coughing|passing)(?: up)? blood\b/gi,' ')
   .replace(/\b(?:previous|past|prior|old|history of|h\/o|known)(?: a| an)? (?:[a-z]+ ){1,4}\d{1,2} ?(?:years?|yrs?|months?|tahun|bulan) (?:ago|back|lepas|lalu)\b/gi,' ').replace(/\b(?:previous|past|prior) (?:[a-z]+ ?){1,3},? (?:but )?now (?:well|fine|ok|okay|stable|resolved|normal)\b/gi,' ')
  const past=s=>settled(s).replace(/\b(?:since|sejak|diagnosed at|from) (?:age |the age of |umur )?\d{1,2} ?(?:y ?\/? ?o|yo|yrs?|years?|tahun|thn)(?: old)?\b/gi,' since long ago ')
@@ -38,13 +38,14 @@ const cikDanger=(()=>{
  // Words allowed between a name and its number. Anything else ends the reading, so "K+ sent, day 5" is not a potassium of 5.
  const gap='(?:\\s*[:=~<>]+)?(?:\\s*(?:is|are|was|were|at|of|the|a|only|now|just|about|around|approx|still|currently|today|level|levels|reading|reads?|result|count|value|serum|capillary|low|high|very|dah|gila|rendah|tinggi|teruk|dropping|dropped|drops?|fell|fallen|falling|falls?|down|up|went|gone|goes|rose|risen|rising|rises?|increased|increasing|decreased|jatuh|turun|naik|jadi|tinggal|from|dari|to|ke|came|back|repeat|shows?|measured|maintaining|holding|sitting|improved|worsened|unrecordable)){0,5}\\s*[:=~<>]*\\s*'
  const num='(-?\\d+(?:\\.\\d+)?)'
- const names={spo2:'spo2|(?:oxygen|o2) (?:level|reading)',rr:'rr|resp(?:iratory)? rate|breathing rate|respirations?|kadar (?:per)?nafas\\w*',hr:'hr|brady\\w*|tachycardi\\w*|heart rate|pulse rate|pulse(?! ?pressure)|nadi',gcs:'gcs',temp:'temp|temperature|suhu',sugar:'glucose|gluc|dxt|dextrosti\\w*|gula(?: darah)?|(?:blood )?sugar|bsl|bgl|rbs|fbs|cbs|cbg|reflo\\w*|hypo(?:glyc\\w*)?|glucomet\\w*',k:'k\\+?|hyper ?-?k(?:al\\w*)?|potassium|kalium',ph:'(?<!(?:urine|gastric|pleural) )ph',hb:'hb|hgb|ha?emoglobin',hct:'hct|pcv|ha?ematocrit|hematokrit|hmt',plt:'plts?|platelets?|platlets?|plat|trombosit|tc'}
+ const names={spo2:'spo2|(?:oxygen|o2) (?:level|reading)',rr:'rr|resp(?:iratory)? rate|breathing rate|respirations?|kadar (?:per)?nafas\\w*',hr:'hr|brady\\w*|tachycardi\\w*|heart rate|pulse rate|pulse(?! ?pressure)|nadi',gcs:'gcs',temp:'temp|temperature|suhu',sugar:'glucose|gluc|dxt|dextrosti\\w*|gula(?: darah)?|(?:blood )?sugar|bsl|bgl|rbs|fbs|cbs|cbg|reflo\\w*|hypo(?:glyc\\w*)?|hyperglyc\\w*|glucomet\\w*',na:'na\\+?|sodium|natrium|hyponat\\w*',k:'k\\+?|hyper ?-?k(?:al\\w*)?|potassium|kalium',ph:'(?<!(?:urine|gastric|pleural) )ph',hb:'hb|hgb|ha?emoglobin',hct:'hct|pcv|ha?ematocrit|hematokrit|hmt',plt:'plts?|platelets?|platlets?|plat|trombosit|tc'}
  const unit='(mg ?/? ?dl|mg%|mmol(?:/l)?|g ?/ ?l|g ?/ ?dl|%)'
  // → [{now, was, unit, wasUnit}] for every place the name appears. Direction words decide which number is the present one.
  function values(q,key){
   const re=new RegExp('(?:^|[\\s,;(])(?:'+names[key]+')(?=[\\s:=<>~-]|$)'+gap+num+'\\s*'+unit+'?((?:\\s*(?:\\.{2,}|(?:,? ?(?:corrected|improved|came|gone|went|dropped|fell|rose|up|down|and) )?to|then|now|jadi|ke|,|-|/)\\s*(?:is |it is |now |dah |then )?\\d+(?:\\.\\d+)?(?:\\s*'+unit.replace('(','(?:')+')?(?![\\d.]*\\s*(?:h|hr|hrs|hours?|jam|ml|kg|l|litres?|days?|hari|years?|yo)\\b))*)(\\s*(?:\\(?\\s*(?:from|was|dari|previously|prev|before))\\s*(\\d+(?:\\.\\d+)?)\\s*'+unit+'?)?','g'),out=[]
   for(const m of q.matchAll(re)){
-   const before=q.slice(Math.max(0,m.index-14),m.index+1);if(/\b(target|aim|aiming|keep|maintain|goal|usual|baseline|previous|old)\b[^,;]*$/.test(before)||/\b(target|goal|usual|baseline)\b/.test(m[0]))continue
+   const before=q.slice(Math.max(0,m.index-14),m.index+1);if(/^(?:sugar|na)$/.test(key)&&(/\b(?:urine|urinary|dipstick|ufeme)\s*$/.test(before)||/^ ?\+/.test(q.slice(m.index+m[0].length))))continue // A urine result is not a blood level.
+   if(/\b(target|aim|aiming|keep|maintain|goal|usual|baseline|previous|old)\b[^,;]*$/.test(before)||/\b(target|goal|usual|baseline)\b/.test(m[0]))continue
    const parts=[...m[3].matchAll(new RegExp('(\\d+(?:\\.\\d+)?)\\s*'+unit+'?','g'))],chain=parts.map(x=>+x[1]),first=+m[1],tidy=x=>(x||'').replace(/\s/g,'')
    // "GCS 10/15" and "7.2/40/60" are one reading with its scale or partners, not a trend.
    const trend=!/^\s*[\/,]/.test(m[3])||key==='sugar'&&/to|now|jadi/.test(m[3])
@@ -118,7 +119,12 @@ const cikDanger=(()=>{
   for(const x of values(q,'sugar')){const mg=/mg/.test(x.unit),mm=/mmol/.test(x.unit),v=mg?x.now/18:x.now
    if(x.now>0&&(mg?x.now<70:v<4))add('sugar',mg?x.now+' mg/dL is about '+v.toFixed(1)+' mmol/L.':'Glucose '+x.now+(mm?'':' mmol/L')+(mm?' mmol/L':'')+'.')
    else if(!mg&&!mm&&x.now>=34&&x.now<70)add('sugar',x.now+' with no unit. In mg/dL this is dangerously low (about '+(x.now/18).toFixed(1)+' mmol/L). In mmol/L it is dangerously high. Check the unit first.')}
-  if(re(q,'\\b(?:'+names.sugar+')\\b\\s*[:=]?\\s*(?:is |are |reads? |reading |shows? |showing |says? |saying |display\\w* |meter |machine |still |now |: ?)*(?:lo|low|too low|unrecordabl\\w*)\\b')&&!teach)add('sugar','The meter reads low.')
+  if(re(q,'\\b(?:'+names.sugar+')\\b\\s*[:=]?\\s*(?:is |are |reads? |reading |shows? |showing |says? |saying |display\\w* |meter |machine |still |now |: ?)*(?:lo|low|too low|unrecordabl\\w*)\\b(?! ?(?:high|hi)\\b)')&&!teach)add('sugar','The meter reads low.')
+  // Owner's limit, 25 Dec 2026: above 15 mmol/L (270 mg/dL). With no unit, 34 to 69 is unclear and is handled above; 70 or more can only be mg/dL.
+  for(const x of values(q,'sugar')){const mg=/mg/.test(x.unit)||!x.unit&&x.now>=70,v=mg?x.now/18:x.now;if(v>15&&(mg||x.unit||x.now<34)&&x.now<1500)add('highsugar',mg?x.now+' mg/dL is about '+v.toFixed(1)+' mmol/L.':'Glucose '+x.now+' mmol/L.')}
+  if(!teach&&!f.sugar&&re(q,'\\b(?:'+names.sugar+'|meter)\\b\\s*[:=]?\\s*(?:is |reads? |reading |shows? |showing |says? |display\\w* |machine |still |now |: ?)*(?:hi|high|too high|unrecordabl\\w* high)\\s*(?:$|[;,.])'))add('highsugar','The meter reads high.')
+  // Owner's limit, 25 Dec 2026: sodium below 125. The European guideline calls this profound.
+  for(const x of values(q,'na'))if(x.now>=90&&x.now<125)add('lowna','Sodium '+x.now+'.')
   const ecg=/\b(ecg|ekg|t ?-?waves?|tented|peaked|qrs|sine ?-?wave|arrhythmi\w*|brady\w*|vt|vf)\b/.test(q)&&!/\b(normal|no) (ecg|ekg)\b|\becg (?:is )?normal\b|\bno ecg changes?\b/.test(q)
   for(const x of values(q,'k'))if(x.now>=6.5&&x.now<=15||x.now>=6&&x.now<6.5&&ecg)add('potassium','Potassium '+x.now+'.')
   // Low potassium: below 2.5, below 3 with a rhythm or ECG problem, or not above 3.5 when insulin is the plan.
@@ -156,7 +162,7 @@ const cikDanger=(()=>{
  // Readings that cannot be right. Only plain impossibilities, so a rare but real value is never waved away.
  function odd(q){
   const o=[],t=(key,name,lo,hi,say)=>{for(const x of values(q,key))if(x.now<lo||x.now>hi)o.push([name,x.now,say])}
-  t('spo2','SpO₂',0,100);t('ph','pH',6.5,8);t('gcs','GCS',3,15,'GCS runs from 3 to 15.');t('hct','HCT',0,80);t('plt','Platelets',0,1e7);t('hb','Hb',0,250);t('sugar','Glucose',0,1500);t('k','Potassium',.5,15);t('temp','Temperature',20,45);t('hr','Heart rate',0,350)
+  t('spo2','SpO₂',0,100);t('ph','pH',6.5,8);t('gcs','GCS',3,15,'GCS runs from 3 to 15.');t('hct','HCT',0,80);t('plt','Platelets',0,1e7);t('hb','Hb',0,250);t('sugar','Glucose',0,1500);t('k','Potassium',.5,15);t('na','Sodium',0,250);t('temp','Temperature',20,45);t('hr','Heart rate',0,350)
   for(const [s,d,,named] of pressures(q))if(named&&s<=d&&s>=30)o.push(['BP',s+'/'+d,'The first number should be higher.'])
   return o
  }
@@ -169,11 +175,13 @@ const cikDanger=(()=>{
   sugar:{name:'Low glucose',title:'Low glucose needs treatment now',act:'Do not give insulin. Treat it now and repeat the reading. Check airway, GCS and liver function.',to:['=Dextrose','rapid','neuro'],src:'Limits: ADA, below 70 mg/dL (3.9 mmol/L)'},
   potassium:{name:'High potassium',title:'Dangerous potassium',act:'Start continuous ECG monitoring and treat now by your local protocol. A normal ECG does not make it safe. Call senior help and ICU.',to:['=Calcium gluconate','rapid','kdigo'],src:'Limits: UK Kidney Association, 6.5 or above, or ECG changes'},
   lowk:{name:'Low potassium',title:'Dangerously low potassium',act:'Start continuous ECG monitoring and call senior help and ICU. Check magnesium. Replace potassium now by your local protocol, never as an IV push. Do not start insulin until potassium is above 3.5 mmol/L.',to:['=Potassium chloride','rapid','metabolic','cardiac'],src:'Limits: NHS Specialist Pharmacy Service, below 2.5 mmol/L. Insulin: 2024 ADA/EASD consensus'},
+  lowna:{name:'Low sodium',title:'Very low sodium',act:'Check GCS and look for seizures now, and call senior help or ICU. Repeat the sample. Stop hypotonic fluid. With drowsiness, seizures or coma it needs urgent specialist treatment. Do not correct it fast: a rise of more than 10 mmol/L in 24 hours can injure the brain.',to:['rapid','neuro','metabolic'],src:'Limit: set by the app owner, below 125 mmol/L. Correction: European hyponatraemia guideline 2014. Not from the dengue CPG'},
+  highsugar:{name:'High glucose',title:'High glucose: look for DKA or HHS now',act:'Check ketones, blood gas and potassium, and assess perfusion now. High glucose makes urine look good while the patient is dry. Check potassium before insulin: no insulin until it is above 3.5 mmol/L.',to:['rapid','metabolic','others','shock'],src:'Limit: set by the app owner, above 15 mmol/L. Dengue with DKA or HHS: CPG pp. 75–76'},
   mother:{name:'Pregnancy',title:'Call the obstetric team now',act:'Call obstetrics and senior help now. Check the mother first: airway, breathing, BP and perfusion. A BP of 160/110 or more needs urgent treatment, as soon as possible within 30–60 minutes. This app has no obstetric emergency guide.',to:['rapid','preg'],src:'BP limit: ACOG Committee Opinion 767. Not from the dengue CPG'},
   acid:{name:'Severe acidosis',title:'Severe acidosis',act:'Call ICU. Check perfusion, hidden bleeding, glucose and ketones, breathing, liver and kidneys now.',to:['rapid','shock','bleed','metabolic'],src:'Limit: CPG p. 54, pH 7.20 or below'},
   chest:{name:'Heart',title:'This could be a heart emergency',act:'Start cardiac monitoring, get a 12-lead ECG and call senior help now. Dengue myocarditis can also look like this. Blood thinners need a senior decision: they raise bleeding risk.',to:['rapid','cardiac','heart','shock'],src:'Heart rate limits: NEWS2, 40 or below, 131 or above'},
   urine:{name:'Little or no urine',title:'Little or no urine needs assessment now',act:'Check perfusion now, then the bladder or catheter. No urine for 4–6 hours is a warning sign.',to:['rapid','shock','urine','kdigo'],src:'CPG p. 10'}}
- const order=['breath','shock','bleed','brain','mother','sugar','potassium','lowk','acid','chest','urine']
+ const order=['breath','shock','bleed','brain','mother','sugar','potassium','lowk','lowna','highsugar','acid','chest','urine']
  function hold(q,f){
   const o=[]
   if(f.sugar&&/\b(insulin|actrapid|glic\w*|gliben\w*|sulph?onylurea|glucose lowering)\b/.test(q))o.push('Stop insulin and glucose-lowering tablets.')
