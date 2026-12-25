@@ -30,6 +30,8 @@ const cpgAtlas=[
 ['tab-9','Tables 9 and 10. Monitoring by phase',38,'frequency vital signs monitoring','cpg-tab-9.webp','Adapted from MOH Malaysia CPG, 2015'],
 ['tab-10','Laboratory part of the monitoring table',39,'FBC frequency monitoring Table 10','cpg-tab-10.webp','Adapted from MOH Malaysia CPG, 2015'],
 ['tab-dyn','Thresholds for the dynamic tests',52,'PLR PPV SVV EEOT VTI fluid responsiveness','cpg-tab-dyn.webp',''],
+['tab-preg','How pregnancy hides dengue',71,'pregnant obstetric haematocrit platelets','cpg-tab-preg.webp',''],
+['tab-preg2','Complications for mother and baby',71,'pregnancy foetal outcomes','cpg-tab-preg2.webp',''],
 ['tab-11','Tables 11 and 12. Maintenance fluid',41,'Holliday Segar hourly weight','cpg-tab-11.webp',''],
 ['tab-13','Table 13. Weight adjustment for fluid',48,'obese adjusted ideal body weight','cpg-tab-13.webp','MSSO Obesity CPG, 2023, and GlobalRPH, 2015'],
 ['tab-14','Table 14. Signs that resuscitation works',49,'perfusion urine lactate','cpg-tab-14.webp',''],

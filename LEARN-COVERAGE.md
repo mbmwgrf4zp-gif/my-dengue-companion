@@ -37,7 +37,17 @@ Status: **Full** = lesson with an interactive drawing, bedside meaning, mistakes
 | 9.4.2 Bleeding | 54-59 | 76-81 | Bleeding and blood products (text); The bleed that hides; Which blood product? | Full |
 | 9.4.3 Organs, HLH, neurology | 59-64 | 81-86 | Expanded dengue and organ injury; HLH and recurrent fever | Full |
 | 9.5 Intensive care | 64-69 | 86-91 | Vasopressors; Respiratory failure; Kidney, electrolytes; ICU: who goes, and lines and tubes | Full |
-| 10 Pregnancy and comorbidities | 70-79 | 92-101 | One combined lesson; cards for each group | Text; stage 3, nine lessons |
+| 10 Overview | 70-80 | 92-102 | Pregnancy and comorbidities | Full |
+| 10.1 Pregnancy: physiology, outcomes, care, monitoring | 70-72 | 92-94 | Pregnancy: the numbers have already moved | Full |
+| 10.1 Labour, delivery, anaesthesia, breastfeeding | 72-73 | 94-95 | Delivery and anaesthesia with dengue | Full |
+| 10.2 Heart failure | 73-74 | 95-96 | Heart failure: a narrow window | Full |
+| 10.3 CKD and ESKD | 74-75 | 96-97 | Kidney disease: use his own haematocrit | Full |
+| 10.4 Cirrhosis | 75 | 97 | Cirrhosis: old findings, new illness | Full |
+| 10.5 Diabetes | 75-76 | 97-98 | Diabetes: when good urine lies | Full |
+| 10.6 Hypertension | 76-77 | 98-99 | Hypertension: a normal pressure may be low | Full |
+| 10.7 Older adults | 77-78 | 99-100 | Older adults: dengue in a whisper | Full |
+| 10.8 Obesity | 78-79 | 100-101 | Obesity: which weight, how much fluid; Which weight? | Full |
+| 10.9 Haemoglobinopathies | 79-80 | 101-102 | Thalassaemia: leave the haematocrit out | Full |
 | 11-13 Vaccination, prevention, discharge | 80-84 | 102-106 | Cards; Recovery and discharge | Text; stage 4 |
 
 | Figures, tables, algorithms, appendices | Atlas | Interactive version |
@@ -45,7 +55,7 @@ Status: **Full** = lesson with an interactive drawing, bedside meaning, mistakes
 | Figures 1-9 | Original picture | Yes |
 | Figure 10 (ultrasound) | Original picture | Yes, as a drawing |
 | Figures 11-13 | Original picture | Yes |
-| Figure 14 (pregnancy) | Original picture | Stage 3 |
+| Figure 14 and the two pregnancy tables (p. 71) | Original picture | Figure yes; tables as pictures and text |
 | Tables 1-15 and the test thresholds | Original picture | Yes, except Table 7 (picture and text) |
 | Algorithms 1-4 | Original picture | Yes, step by step |
 | Appendices 3, 6, 7, 8, 11, 12, 13 | Original picture | Yes; HACOR is a tool, not a lesson |

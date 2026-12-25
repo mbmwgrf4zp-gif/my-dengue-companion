@@ -20,4 +20,5 @@ Shown in the app: 0.x while it is a clinical preview. 1.0 is reserved for the fi
 - 0.13.1: a dimmed ICU picture behind Home, with a faint tint of the chosen phase.
 - 0.14: Learn stage 1. 18 interactive drawings, 14 new lessons on the disease and tests, and the CPG figure atlas.
 - 0.15: Learn stage 2. Emergency, ultrasound, ward, shock and complications: 20 new lessons, 32 more drawings, algorithms step by step.
-- Next small fixes are 0.15.1 and so on. The next Learn stage is 0.16.
+- 0.16: Learn stage 3. Special patients: 10 new lessons, 11 drawings.
+- Next small fixes are 0.16.1 and so on. The next Learn stage is 0.17.

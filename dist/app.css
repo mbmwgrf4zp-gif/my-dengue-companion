@@ -757,3 +757,7 @@ body.tooled #rgResult{background:var(--tool);color:#fff;border:0;border-radius:2
 .handS{stroke:#00000022;stroke-width:2}.body{stroke:#33475f;stroke-width:22;stroke-linecap:round;stroke-linejoin:round;fill:none}.headS{fill:#33475f}.man{fill:#c3ccd9}.ring{stroke:#fff;stroke-width:3}.dotO{fill:#7d2c42;opacity:.55}
 .plasma2{fill:#f6d6d2}.cryoF{fill:#d9b65a}.bagOff{fill:#e8e2dc}
 @media(max-width:359px){.vis text.us{font-size:16.4px}}
+/* Stage 3 drawings */
+.t8{--card:#18202e}
+.cPur{color:#6a4aa8}.cAmb{color:#a4651a}.tri1{fill:#00000009}
+.cmp{width:100%;border-collapse:collapse;font-size:17px}.cmp th,.cmp td{text-align:left;padding:11px 8px;border-top:1px solid var(--line)}.cmp thead th{border:0;font-size:15px;color:var(--soft)}.cmp td{font-weight:600}.cmp tbody th{font-weight:500}.cmp .new{background:#a5122b;color:#fff}
