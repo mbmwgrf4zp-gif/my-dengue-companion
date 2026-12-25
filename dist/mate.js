@@ -59,18 +59,9 @@ const mate=(()=>{
  const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('stillAir')
  // Out of the glass: only here is she loose.
  const free=svg=>{for(const e of [...svg.children])if(e.matches('ellipse[fill="#cbd4e0"],path[fill-opacity=".55"],path[stroke="#8d9db5"],path[stroke="#fff"]'))e.remove();svg.setAttribute('viewBox','20 22 200 200')}
- // A loop across the screen, then down into her own space. Nothing under her can be blocked: she ignores touch while flying.
- function fly(bug){
-  if(calm()||!bug.animate)return
-  const r=bug.getBoundingClientRect(),w=innerWidth,h=innerHeight,x=(a)=>a*w-r.left-r.width/2,y=(a)=>a*h-r.top-r.height/2,m=side?-1:1
-  const p=[[side?-.15:1.15,.2],[.5+m*.28,.16],[.5-m*.3,.3],[.5+m*.05,.44]]
-  bug.style.pointerEvents='none';bug.classList.add('up')
-  const a=bug.animate([...p.map(([a,b],i)=>({transform:'translate('+x(a).toFixed()+'px,'+y(b).toFixed()+'px) rotate('+(i%2?-16:14)*m+'deg)',easing:'ease-in-out'})),{transform:'none'}],{duration:1500})
-  a.onfinish=a.oncancel=()=>{bug.style.pointerEvents='';bug.classList.remove('up')}
- }
  function sync(){
   dressTools();dressMeds()
-  const s=where();panel.picture(s,art);homeFly()
+  const s=where();panel.picture(s,art);knock()
   const old=document.querySelector('.perch')
   document.body.style.setProperty('--tool',s?.tint?'var(--tint'+s.tint+')':'transparent');document.body.classList.toggle('tooled',!!s?.tint)
   if(!s){if(old){old.remove()}last='';return}
@@ -78,32 +69,34 @@ const mate=(()=>{
   let box=old
   if(!old||old.previousElementSibling!==s.at){old?.remove();box=document.createElement('div');box.className='perch';box.setAttribute('aria-hidden','true');box.innerHTML='<div class="mateBug"></div><p></p>';box.onclick=dodge;s.at.after(box);last=last.split('|')[0]===s.key?last:''}
   if(mark===last&&box.dataset.mark===mark)return
-  const arrived=!last||say&&say!==last.split('|')[1];last=box.dataset.mark=mark
-  if(arrived)side^=1
+  last=box.dataset.mark=mark
   box.classList.toggle('right',!!side);box.classList.toggle('plain',!!say&&s.plain)
   box.firstChild.innerHTML=cik.bug(mood);free(box.firstChild.firstChild)
   const p=box.lastChild;p.textContent='';if(say){const b=document.createElement('b');b.textContent=say.replace(/\.$/,'')+'.';p.append(b,' ')}
   p.append(say?s.key==='drug'||s.key==='blood'?'Read it back to someone.':(s.plain?grave:quips)[turn++%(s.plain?grave:quips).length]:flagged?'Waiting for the numbers. Read the warning on this page.':idle[s.key])
-  if(arrived)fly(box.firstChild)
  }
- // Home, once each time the app is opened: she flies in and is caught on her own card. Touch goes through her.
- let greeted=false,guest=null
- function homeFly(){
-  const at=document.querySelector('.askHome .bug'),ready=document.body.dataset.view==='home'&&!document.querySelector('dialog[open]')&&at?.offsetParent!==null&&!!at
-  if(guest&&(!ready||!guest.at.isConnected)){guest.box.remove();guest.at.style.opacity='';guest=null;if($('gate')?.open)greeted=false}
-  if(greeted||!ready)return
-  greeted=true;if(calm())return
-  const r=at.getBoundingClientRect(),box=document.createElement('div');if(r.bottom>innerHeight)return
-  box.className='mateBug up loose';box.setAttribute('aria-hidden','true');box.innerHTML=cik.bug('smug');free(box.firstChild);box.style.cssText='left:'+(r.left+r.width/2-33)+'px;top:'+(r.top+r.height/2-33)+'px'
-  document.body.append(box);at.style.opacity='0';const mine=guest={box,at},x=a=>a*innerWidth-r.left-r.width/2,y=a=>a*innerHeight-r.top-r.height/2
-  const a=box.animate([[-.15,.12,14],[.45,.07,-12],[.9,.2,16],[.55,.36,-14],[.86,.55,10]].map(([a,b,d])=>({transform:'translate('+x(a).toFixed()+'px,'+y(b).toFixed()+'px) rotate('+d+'deg)',easing:'ease-in-out'})).concat({transform:'none'}),{duration:2200})
-  a.onfinish=()=>{box.remove();at.style.opacity='';if(guest===mine)guest=null}
+ // Home: she knocks on the glass from inside, twice, then rests. Only the picture moves; the button stays still.
+ // The Pause button beside the vessel stops her too, and she is still with reduced motion.
+ const NS='http://www.w3.org/2000/svg'
+ function knock(){
+  const bug=document.querySelector('.askHome .bug');if(!bug||bug.dataset.knock)return
+  const arms=bug.querySelectorAll(':scope>g[fill="none"]')[1],arm=arms?.querySelectorAll('path')
+  if(arm?.length!==4)return
+  bug.dataset.knock='1'
+  const box=c=>{const g=document.createElementNS(NS,'g');g.setAttribute('class',c);return g},she=box('sheIs'),fist=box('fist'),pane=[...bug.children].filter(e=>e.matches('path[fill-opacity=".55"],path[stroke="#8d9db5"],path[stroke="#fff"]'))
+  for(const e of [...bug.children])if(!pane.includes(e)&&!e.matches('ellipse[fill="#cbd4e0"]'))she.append(e)
+  pane[0].after(she)
+  // Her right arm: upper part still, forearm swings to the glass.
+  arm[2].setAttribute('d','M134 128L164 126');arm[3].setAttribute('d','M134 128L164 126')
+  for(const e of [arm[2],arm[3]]){const f=e.cloneNode();f.setAttribute('d','M164 126L182 96');fist.append(f)}
+  arms.append(fist)
+  const tap=box('tap');tap.innerHTML='<path d="M216 100l14 -7M218 114h15M217 128l13 7" stroke="#a5122b" stroke-width="5" stroke-linecap="round"/>';bug.append(tap)
  }
- // Tap her and she escapes to the other side.
- function dodge(e){const box=e.currentTarget;if(box.querySelector('.up'))return;side^=1;box.classList.toggle('right',!!side);fly(box.firstChild)}
+ // Tap her and she moves to the other side.
+ function dodge(e){side^=1;e.currentTarget.classList.toggle('right',!!side)}
  const soon=()=>{clearTimeout(timer);timer=setTimeout(sync,document.querySelector('.perch')?450:60)}
- const ours=n=>n.nodeType===1&&n.closest?.('.perch,.resPic,.loose')||n.parentElement?.closest('.perch,.resPic,.loose')
- new MutationObserver(list=>{if(guest)homeFly();dressTools();dressMeds();if(list.some(m=>!ours(m.target)&&![...m.addedNodes,...m.removedNodes].some(x=>/^(perch|resPic|mateBug up loose)$/.test(x.className))))soon()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['open','class']})
+ const ours=n=>n.nodeType===1&&n.closest?.('.perch,.resPic,.askHome')||n.parentElement?.closest('.perch,.resPic,.askHome')
+ new MutationObserver(list=>{dressTools();dressMeds();if(list.some(m=>!ours(m.target)&&![...m.addedNodes,...m.removedNodes].some(x=>/^(perch|resPic)$/.test(x.className))))soon()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['open','class']})
  sync()
  return {sync,where,look,shelves,art}
 })()

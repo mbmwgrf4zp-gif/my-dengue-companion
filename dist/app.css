@@ -659,10 +659,9 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 .askStrip{grid-column:1/-1;display:flex;align-items:center;gap:12px;width:100%;margin:8px 0 0;padding:5px 14px;min-height:58px;border:0;border-radius:18px;background:#eef1f6;color:#18202e;text-align:left;box-shadow:0 4px 0 #aab5c6}.askStrip .bug{width:46px;flex:none}.askStrip b,.askStrip small{display:block;color:#18202e}.askStrip small{font-weight:400;font-size:14px;color:#46536a}.askStrip:hover{background:#fff}
 body.tooled main,body.tooled #library>.rg{border-top:5px solid var(--tool);transition:border-color .2s}
 .perch{display:flex;align-items:flex-end;gap:8px;margin:14px 0;min-height:66px;cursor:pointer;-webkit-tap-highlight-color:transparent}.perch.right{flex-direction:row-reverse}
-.mateBug{width:66px;flex:none;position:relative}.mateBug.up{z-index:6}.mateBug.loose{position:fixed;height:66px;z-index:40;pointer-events:none}.mateBug .bug{display:block;width:100%;filter:drop-shadow(1.5px 0 0 #eef1f6) drop-shadow(-1.5px 0 0 #eef1f6) drop-shadow(0 1.5px 0 #eef1f6) drop-shadow(0 -1.5px 0 #eef1f6)}.mateBug.up .wing{animation:buzz .09s linear infinite alternate}@keyframes buzz{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
+.mateBug{width:66px;flex:none;position:relative}.mateBug .bug{display:block;width:100%;filter:drop-shadow(1.5px 0 0 #eef1f6) drop-shadow(-1.5px 0 0 #eef1f6) drop-shadow(0 1.5px 0 #eef1f6) drop-shadow(0 -1.5px 0 #eef1f6)}@keyframes buzz{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
 .perch p{margin:0;background:#eef1f6;color:#18202e;border-radius:18px 18px 18px 4px;padding:10px 14px;font-size:15.500px;line-height:1.4;max-width:min(30em,calc(100% - 76px));overflow-wrap:anywhere}.perch.right p{border-radius:18px 18px 4px 18px}.perch b{font-weight:700}.perch.plain p{background:var(--sheet);color:var(--ink);border:1px solid var(--field)}
 @media(max-width:359px){:is(#matches,#mdList .medPair) :is(.tint1,.tint2,.tint3,.tint4){gap:6px!important;padding:6px 7px!important;font-size:14px}.ico{width:20px;height:20px}}
-@media(prefers-reduced-motion:reduce){.mateBug.up .wing{animation:none}}
 @media print{.perch,.askStrip{display:none}}
 #matches .askStrip{grid-column:auto;margin:0;gap:7px;padding:3px 8px;min-height:56px;border-radius:14px}#matches .askStrip .bug{width:40px}#matches .askStrip b{font-size:14.500px;line-height:1.2}#matches .askStrip small{font-size:13px}
 #matches [class*=tint] small{font-size:13px;line-height:1.15;letter-spacing:-.015em}#matches .ico{width:22px;height:22px}#matches [class*=tint]{gap:8px!important;padding:5px 8px!important;letter-spacing:-.01em}
@@ -764,3 +763,20 @@ body.tooled #rgResult{background:var(--tool);color:#fff;border:0;border-radius:2
 /* Stage 4 drawings */
 .t9{--card:#0f5f6b}.noneV{fill:#fff;stroke:#a5122b;stroke-width:3;stroke-dasharray:7 6}.hatch{stroke:#2f7d57;stroke-width:4;fill:none}.oddsL{stroke:#2f7d57;stroke-width:5;fill:none}.legs{stroke:#33475f;stroke-width:2.5;fill:none;stroke-linecap:round}.larva{stroke:#18202e;stroke-width:3;fill:none;stroke-linecap:round}.no2{stroke:#17633f;stroke-width:7;stroke-linecap:round}
 .rows.sheet button b{display:block;font-size:14px}
+
+/* Cik Aedes knocks on her glass on Home: two taps, then a rest. */
+.askHome .bug{overflow:visible}.askHome .tap{opacity:0}.askHome :is(.fist,.sheIs,.tap){transform-box:view-box}.askHome .fist{transform-origin:164px 126px}
+@media(prefers-reduced-motion:no-preference){
+.askHome .bug[data-knock]{transform-origin:50% 92%;animation:rockGlass 3s linear infinite}.askHome .sheIs{animation:leanIn 3s ease-in-out infinite}.askHome .fist{animation:knockHit 3s ease-in-out infinite}.askHome .tap{animation:knockTap 3s linear infinite}
+body:has(.flow.off) .askHome :is(.bug,.sheIs,.fist,.tap){animation-play-state:paused}}
+@keyframes knockHit{0%,4%{transform:none}8%{transform:rotate(-26deg)}12%{transform:rotate(56deg)}17%{transform:rotate(-20deg)}22%{transform:rotate(56deg)}30%,100%{transform:none}}
+@keyframes leanIn{0%,4%{transform:none}12%{transform:translate(7px,0)}17%{transform:translate(3px,0)}22%{transform:translate(7px,0)}32%,100%{transform:none}}
+@keyframes rockGlass{0%,11%{transform:none}13%{transform:rotate(4deg)}17%{transform:rotate(-1.5deg)}21%{transform:none}23%{transform:rotate(4deg)}28%{transform:rotate(-1.5deg)}33%,100%{transform:none}}
+@keyframes knockTap{0%,11%{opacity:0}12%,15%{opacity:1}17%,21%{opacity:0}22%,26%{opacity:1}29%,100%{opacity:0}}
+/* Ultrasound: the CPG picture first */
+.visPic:has(.scan,.scanSwap){background:#0b1018;padding:0 0 14px}.scan{color:#fff;text-align:center;padding:14px 14px 0}.scan img{display:block;margin:auto;height:300px;max-width:100%;width:auto;border-radius:16px}.scan.wide{padding:0}.scan.wide img{width:100%;max-width:560px;height:auto;border-radius:0}
+.learnText .scan p{font-size:14px;line-height:1.4;color:#dbe3ee;margin:10px auto 0;padding:0 14px;max-width:44ch}.scan p b{color:#fff}
+.scanPick{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px 14px 0}#learnV3 :is(.scanPick button,.scanSwap){border:1px solid #66758c;background:#1c2532;color:#fff;border-radius:14px;min-height:44px;padding:8px 14px;font-size:15px}#learnV3 .scanPick [aria-pressed=true]{background:#fff;color:#18202e;border-color:#fff}#learnV3 .scanSwap{display:block;margin:14px auto 0}
+.beat{transform-box:fill-box;transform-origin:50% 50%}.beat.strong{transform:scale(.42)}.beat.poor{transform:scale(.88)}
+@media(prefers-reduced-motion:no-preference){.beat.strong{animation:beatS .42s ease-in-out 21 alternate both}.beat.poor{animation:beatP .42s ease-in-out 21 alternate both}}
+@keyframes beatS{from{transform:none}to{transform:scale(.42)}}@keyframes beatP{from{transform:none}to{transform:scale(.88)}}

@@ -253,5 +253,7 @@ const vis=(()=>{
  const step=i=>{const s=S[id],n=all[id].nodes[s.at];s.path=[...s.path,[s.at,n.to[i][0]]];s.at=n.to[i][1];paint();el('visStep')?.focus({preventScroll:true})}
  const undo=()=>{const s=S[id],[at]=s.path.at(-1)||[];if(!at)return;s.at=at;s.path=s.path.slice(0,-1);paint();el('visStep')?.focus({preventScroll:true})}
  const pick=i=>{S[id].i=i;paint();el('visPic').querySelector('[data-i="'+i+'"]').focus({preventScroll:true})}
- return {kit:{clamp,ramp,mixN,svg,txt,arrow,cell,curve,valueAt,tabs,flips,slide,player,h,near},step,undo,pick,html,paint,set,flip,play,stop,sort,again,row,all,get state(){return S[id]},t5,odds,tubes}
+ // Ultrasound lessons: the CPG's picture first, the drawing one tap away.
+ const swap=()=>{const s=S[id];s.p=s.p==='cpg'?'draw':'cpg';paint();el('visSwap')?.focus({preventScroll:true})}
+ return {swap,kit:{clamp,ramp,mixN,svg,txt,arrow,cell,curve,valueAt,tabs,flips,slide,player,h,near},step,undo,pick,html,paint,set,flip,play,stop,sort,again,row,all,get state(){return S[id]},t5,odds,tubes}
 })()

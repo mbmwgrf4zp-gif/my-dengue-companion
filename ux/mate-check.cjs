@@ -37,10 +37,10 @@ const url='file://'+path.join(__dirname,'../dist/index.html')
  await step('she stays away from the shock, bleeding and phase pages',async()=>{
   const p=await open();await p.evaluate("restart()");for(const s of ["shell33.start(0)","restart();shell33.start(1)","restart()"]){await p.evaluate(s).catch(()=>{});await p.waitForTimeout(500);assert.equal((await her(p)).n,0,s)}
  })
- await step('flight: ignores touch in the air, lands in her place, moves out of the way when tapped; none with reduced motion',async()=>{
-  const p=await open(390,844,{reducedMotion:'no-preference'});await tool(p,1);await p.waitForTimeout(1800);await fill(p,[40,44]);await p.waitForTimeout(900);assert.equal(await p.evaluate("getComputedStyle(document.querySelector('.mateBug')).pointerEvents"),'none');assert.equal(await p.evaluate("document.querySelector('.mateBug').getAnimations().length"),1);await p.waitForTimeout(1700);assert.equal(await p.evaluate("document.querySelector('.mateBug').getAnimations().length"),0)
-  const side=()=>p.evaluate("document.querySelector('.perch').classList.contains('right')"),a=await side();await p.evaluate("document.querySelector('.perch').click()");assert.notEqual(await side(),a)
-  const q=await open();await tool(q,1);await fill(q,[40,44]);await q.waitForTimeout(700);assert.equal(await q.evaluate("document.querySelector('.mateBug').getAnimations().length"),0);assert.equal(await q.getAttribute('.perch','aria-hidden'),'true')
+ await step('she just appears: no flying at any calculator, stays on her side when the number changes, moves over when tapped',async()=>{
+  const p=await open(390,844,{reducedMotion:'no-preference'}),side=()=>p.evaluate("document.querySelector('.perch').classList.contains('right')"),moving=()=>p.evaluate("document.querySelector('.perch').getAnimations({subtree:true}).length")
+  await tool(p,1);await p.waitForTimeout(600);const a=await side();assert.equal(await moving(),0);for(const x of [[40,44],[40,48],[45,35]]){await fill(p,x);await p.waitForTimeout(600);assert.equal(await moving(),0);assert.equal(await side(),a)}
+  await p.evaluate("document.querySelector('.perch').click()");assert.notEqual(await side(),a);assert.equal(await moving(),0);assert.equal(await p.getAttribute('.perch','aria-hidden'),'true')
  })
  await step('typing keeps its place: she never takes focus or removes the box being typed in',async()=>{
   const p=await open(390,844,{reducedMotion:'no-preference'});await tool(p,1);const f=p.locator('#shortFields input').first();await f.click();await p.keyboard.type('4');await p.waitForTimeout(800);await p.keyboard.type('5');assert.equal(await p.evaluate("document.activeElement.value"),'45')
