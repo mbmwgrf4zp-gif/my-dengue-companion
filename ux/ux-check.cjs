@@ -286,7 +286,7 @@ const screens={
   await p.context().close();assert(seen.includes('dInitial'));return [...new Set(seen)].join(', ')
  })
  await step('Learn wallet: one topic open at a time, count follows, keyboard works',async()=>{
-  const p=await open({viewport:{width:390,height:844},hasTouch:true});await p.evaluate("learnV3.open();learnV3.show('lessons')");assert.equal(await p.locator('.lessonRow:visible').count(),0)
+  const p=await open({viewport:{width:390,height:844},hasTouch:true});await p.evaluate("learnV3.open();learnV3.show('lessons')");assert.equal(await p.locator('.lessonRow:visible').count(),0);await p.click('.rest .mustHead')
   await p.focus('.pocket >> nth=0');await p.keyboard.press('Enter');assert.equal(await p.locator('.lessonRow:visible').count(),9);await p.click('text=Clinic and emergency');assert.equal(await p.locator('.wallet .open').count(),1)
   await p.click('text=Medication pitfalls in dengue');await p.evaluate('learnV3.answer(dengueLessons[7].correct)');await p.click('.learnBack');assert.match(await p.innerText('.t2 .pocket'),/1 of 5 done/);await p.context().close()
  })

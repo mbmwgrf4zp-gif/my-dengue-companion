@@ -8,7 +8,7 @@ const learnV3=(()=>{
  const must=[1,3,25,30,33,36,7,6,41,42,43,18]
  // The shock chapter is long, so it carries small headings. Key = the first lesson under each.
  const heads={8:'Shock, step by step',10:'Will more fluid help?',9:'Shock that does not settle',11:'Bleeding and blood',12:'Support in ICU'}
- let picDoor=false,mustOpen=false,onPath=false
+ let picDoor=false,mustOpen=false,restOpen=false,onPath=false
  let returnFrom=null,view='lessons',active=null,caseAt=0,query='',pocket=null,listY=0,readY=0,fresh=-1,party='',pic=null,picFrom=null,picQ='',zoomed=1
  const size=g=>topics.filter(x=>x.group===g).length
  const completed=new Set(play.read()),answers=new Map()
@@ -21,7 +21,7 @@ const learnV3=(()=>{
  const scroller=part=>wide()?dialog().querySelector(part==='list'?'.learnList':'.learnRead'):dialog()
  function remember(){const l=scroller('list'),r=scroller('read');if(wide()){listY=l?.scrollTop||0;readY=r?.scrollTop||0}else if(active===null)listY=dialog().scrollTop;else readY=dialog().scrollTop}
  function open(restore=false){
-  if(!restore){view='lessons';mustOpen=onPath=false;play.reset();active=null;pic=picFrom=null;query='';pocket=null;listY=readY=0}
+  if(!restore){view='lessons';mustOpen=restOpen=onPath=false;play.reset();active=null;pic=picFrom=null;query='';pocket=null;listY=readY=0}
   draw();if(!dialog().open)dialog().showModal()
   place(restore)
  }
@@ -79,9 +79,10 @@ const learnV3=(()=>{
   const q=query.trim().toLowerCase()
   const matched=order.map(i=>({t:topics[i],i})).filter(({t})=>!q||[t.title,t.tags||'',t.intro,t.group,t.sections.flat().join(' '),t.take,t.q].join(' ').toLowerCase().includes(q))
   $('learnResults').innerHTML=(q?'<p class="learnMatch">'+matched.length+' matching '+(matched.length===1?'lesson':'lessons')+'</p>':'')+
-   (matched.length?'<div class="wallet">'+groups.map((g,n)=>{
+   (q?'':'<section class="must rest'+(restOpen?' open':'')+'"><h4><button type="button" class="mustHead" aria-expanded="'+restOpen+'" onclick="learnV3.rest()"><span>Other lessons<small>'+(topics.length-must.length)+' more, by chapter</small></span><b>'+[...completed].filter(i=>!must.includes(i)).length+' of '+(topics.length-must.length)+'</b></button></h4></section>')+
+   (matched.length?'<div class="wallet'+(q||restOpen?'':' folded')+'">'+groups.map((g,n)=>{
     const rows=matched.filter(({t})=>t.group===g),all=topics.flatMap((t,i)=>t.group===g?[i]:[]),done=all.filter(i=>completed.has(i)).length,open=!!q||pocket===n
-    return rows.length?'<section class="t'+n+(open?' open':'')+'"><h3><button type="button" class="pocket" aria-expanded="'+open+'" onclick="learnV3.pocket('+n+')"><span>'+g+'</span><small>'+(done?done+' of '+all.length+' done':all.length+' lessons')+'</small></button></h3>'+rows.map(({t,i})=>(!q&&heads[i]?'<h4 class="rowHead">'+heads[i]+'</h4>':'')+'<button type="button" class="lessonRow" onclick="learnV3.topic('+i+')"'+(active===i?' aria-current="true"':'')+'><span>'+t.title+'<small>'+t.intro+'</small></span>'+(completed.has(i)?'<b>Done</b>':t.draw?'<i class="drawn">Interactive</i>':'')+'</button>').join('')+'</section>':''}).join('')+'</div>':'<div class="learnEmpty">'+cik.bug()+'<strong>No lesson on that.</strong><p>Try another word, or ask me.</p><button type="button" class="primary" onclick="cik.open();cik.put(document.getElementById(\'learnSearch\').value)">Ask Cik Aedes</button><button type="button" onclick="learnV3.resetSearch()">Clear search</button></div>')
+    return rows.length?'<section class="t'+n+(open?' open':'')+'"><h3><button type="button" class="pocket" aria-expanded="'+open+'" onclick="learnV3.pocket('+n+')"><span>'+g+'</span><small>'+(done?done+' of '+all.length+' done':all.length+' lessons')+'</small></button></h3>'+rows.map(({t,i})=>(!q&&heads[i]?'<h4 class="rowHead">'+heads[i]+'</h4>':'')+'<button type="button" class="lessonRow" onclick="learnV3.topic('+i+')"'+(active===i?' aria-current="true"':'')+'><span>'+t.title+'<small>'+t.intro+'</small></span>'+(completed.has(i)?'<b>Done</b>':must.includes(i)?'<i class="drawn">Must know</i>':t.draw?'<i class="drawn">Interactive</i>':'')+'</button>').join('')+'</section>':''}).join('')+'</div>':'<div class="learnEmpty">'+cik.bug()+'<strong>No lesson on that.</strong><p>Try another word, or ask me.</p><button type="button" class="primary" onclick="cik.open();cik.put(document.getElementById(\'learnSearch\').value)">Ask Cik Aedes</button><button type="button" onclick="learnV3.resetSearch()">Clear search</button></div>')
  }
  const quiz='<p class="learnExample">Fictional teaching case</p>'
  function lesson(i){
@@ -155,11 +156,12 @@ const learnV3=(()=>{
  function index(){remember();active=null;view='lessons';draw();place(false);dialog().querySelector('h2').focus({preventScroll:true})}
  function topic(i,path=false){if(!topics[i])return;onPath=path===true;if(dialog().open)remember();view='lessons';active=i;pic=picFrom=null;pocket=groups.indexOf(topics[i].group);draw();if(!dialog().open)dialog().showModal();place(false);$('lessonTitle').focus({preventScroll:true})}
  function up(){show(under[view]?.[0]||'lessons')}
- function openMust(){mustOpen=!mustOpen;const s=dialog().querySelector('.must');if(!s)return;s.outerHTML=mustList();dialog().querySelector('.mustHead').focus({preventScroll:true})}
+ function openRest(){restOpen=!restOpen;renderIndex();$('learnResults').querySelector('.mustHead').focus({preventScroll:true})}
+ function openMust(){mustOpen=!mustOpen;const s=dialog().querySelector('.learnOverview .must');if(!s)return;s.outerHTML=mustList();dialog().querySelector('.learnOverview .mustHead').focus({preventScroll:true})}
  function caseGo(i){if(!topics[i])return;caseAt=i;draw();place(false);$('caseText').focus({preventScroll:true})}
  function leaveTo(id,other){remember();returnFrom=id;close();other()}
  function guide(i){leaveTo('lesson',()=>guides.show(i))}
  function trajectory(){leaveTo('roundPanel',()=>roundUI.open(3))}
  document.addEventListener('close',e=>{if(e.target.id===returnFrom){returnFrom=null;open(true)}else if(e.target.id==='learnV3')vis.stop()},true)
- return {up,must:openMust,mustKnow:must,pic:showPic,leavePic,zoom,cards,tool:k=>cik.test(k),order,redraw,at,wiped:()=>completed.clear(),open,close,index,show,topic,caseGo,answer,guide,trajectory,pocket:openPocket,resetSearch,forget:()=>{returnFrom=null}}
+ return {up,must:openMust,rest:openRest,mustKnow:must,pic:showPic,leavePic,zoom,cards,tool:k=>cik.test(k),order,redraw,at,wiped:()=>completed.clear(),open,close,index,show,topic,caseGo,answer,guide,trajectory,pocket:openPocket,resetSearch,forget:()=>{returnFrom=null}}
 })()
