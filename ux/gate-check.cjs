@@ -46,7 +46,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  await step('bag level follows the number and is never read as a volume',async()=>{const p=await open(),f=()=>p.evaluate("+$('gate').style.getPropertyValue('--fill')");await p.click('[data-kg="50"]');const a=await f();await p.click('[data-kg="90"]');assert(await f()>a);assert.doesNotMatch(await p.innerText('#gate'),/\d+ ?mL/)})
  await step('asked once: not again on Home, a new assessment or a result; asked again for a new patient',async()=>{
   const p=await open();await p.click('[data-kg="60"]');await p.click('[data-height="160"]');await p.keyboard.press('Tab');await p.click('.go');await p.waitForFunction("!$('gate').open");await p.evaluate('shell33.start(2);answer(0);shell33.home();shell33.start(8);shell33.home()');await p.waitForTimeout(60);assert(!await up(p))
-  await p.click('#appFoot >> text=More');await Promise.all([p.waitForNavigation(),p.click('#moreList >> text=New patient')]);await p.waitForTimeout(60);assert(await up(p));assert.equal(await p.evaluate("v.kg||''"),'')
+  await p.click('#appFoot >> text=More');await Promise.all([p.waitForNavigation(),p.click('#moreList >> text=New patient')]);await p.waitForFunction("typeof $==='function'&&$('gate')?.open");assert(await up(p));assert.equal(await p.evaluate("v.kg||''"),'')
  })
  await step('fits, reads and works at every size, with a keyboard and with reduced motion',async()=>{
   for(const [w,h] of [[320,640],[360,740],[390,844],[768,1024],[1366,768],[683,384],[390,430]]){
