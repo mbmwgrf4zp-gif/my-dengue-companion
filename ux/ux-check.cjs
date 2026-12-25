@@ -102,13 +102,13 @@ const screens={
  await step('paediatric guard holds in the medication index',async()=>{
   const p=await open();await p.evaluate("v.age='9'");await p.click('#rail [data-key=medPanel]');assert(!await p.isVisible('#medIndex'));assert.match(await p.innerText('#medPanel'),/Adult references only/);await p.context().close()
  })
- await step('Learn: 63 lessons, search, filters, cases, 21 guides, return from guide',async()=>{
+ await step('Learn: 70 lessons, search, filters, cases, 21 guides, return from guide',async()=>{
   for(const width of [390,1366]){
-   const p=await open({viewport:{width,height:800}});await p.evaluate("learnV3.open();learnV3.show('lessons')");assert.equal(await p.locator('.lessonRow').count(),63)
+   const p=await open({viewport:{width,height:800}});await p.evaluate("learnV3.open();learnV3.show('lessons')");assert.equal(await p.locator('.lessonRow').count(),70)
    await p.fill('#learnSearch','HLH');const n=await p.locator('.lessonRow').count();assert(n>0&&n<19);await p.evaluate('learnV3.resetSearch()')
-   for(let i=0;i<63;i++){await p.evaluate('learnV3.topic('+i+')');await p.evaluate('learnV3.answer(dengueLessons['+i+'].correct)');assert.match(await p.innerText('#learnFeedback'),/Correct/)}
+   for(let i=0;i<70;i++){await p.evaluate('learnV3.topic('+i+')');await p.evaluate('learnV3.answer(dengueLessons['+i+'].correct)');assert.match(await p.innerText('#learnFeedback'),/Correct/)}
    await p.evaluate('learnV3.topic(18)');await p.click('.learnAside .guideLink[onclick*="guide("] >> nth=0');assert(await p.evaluate("$('lesson').open||$('roundPanel').open"));await p.evaluate("$('lesson').open?$('lesson').close():$('roundPanel').close()");await p.waitForTimeout(60);assert(await p.evaluate("$('learnV3').open&&!!$('lessonTitle')"))
-   await p.evaluate("learnV3.show('cases')");assert.match(await p.innerText('.learnProgress'),/63 of 63/);await p.evaluate("learnV3.show('guides')");assert.equal(await p.locator('.guideGrid .guideLink').count(),21);await p.context().close()
+   await p.evaluate("learnV3.show('cases')");assert.match(await p.innerText('.learnProgress'),/63 of 70/);await p.evaluate("learnV3.show('guides')");assert.equal(await p.locator('.guideGrid .guideLink').count(),21);await p.context().close()
   }
  })
  await step('trajectory: labelled illustrative, pauses, and starts paused with reduced motion',async()=>{
@@ -326,7 +326,7 @@ const screens={
    assert(await p.evaluate("navigator.serviceWorker.getRegistration().then(r=>!!r.waiting)"),'update should wait');assert(!(await p.content()).includes('app.css'),'open client must keep the old shell')
    await p.close();await new Promise(r=>setTimeout(r,800));const q=await c.newPage();await q.goto(s.url);await q.waitForTimeout(800);if(!(await q.content()).includes('app.css')){await q.reload()}
    assert((await q.content()).includes('app.css'),'new shell after reopening')
-   const keys=await q.evaluate('caches.keys()');await c.setOffline(true);s.srv.closeAllConnections();s.srv.close();await q.goto(s.url);assert(await q.isVisible('text=Which phase?'));await q.evaluate('shell33.start(2);answer(0)');await q.click('.stepSkip');assert.match(await q.innerText('.dose'),/20 mL\/kg/);await q.evaluate("learnV3.open();learnV3.show('lessons')");assert.equal(await q.locator('.lessonRow').count(),63)
+   const keys=await q.evaluate('caches.keys()');await c.setOffline(true);s.srv.closeAllConnections();s.srv.close();await q.goto(s.url);assert(await q.isVisible('text=Which phase?'));await q.evaluate('shell33.start(2);answer(0)');await q.click('.stepSkip');assert.match(await q.innerText('.dose'),/20 mL\/kg/);await q.evaluate("learnV3.open();learnV3.show('lessons')");assert.equal(await q.locator('.lessonRow').count(),70)
    await c.close();return keys.filter(k=>k.startsWith('dengue-my')).length+' shell cache kept'
   })
   was.srv.close()

@@ -21,4 +21,5 @@ Shown in the app: 0.x while it is a clinical preview. 1.0 is reserved for the fi
 - 0.14: Learn stage 1. 18 interactive drawings, 14 new lessons on the disease and tests, and the CPG figure atlas.
 - 0.15: Learn stage 2. Emergency, ultrasound, ward, shock and complications: 20 new lessons, 32 more drawings, algorithms step by step.
 - 0.16: Learn stage 3. Special patients: 10 new lessons, 11 drawings.
-- Next small fixes are 0.16.1 and so on. The next Learn stage is 0.17.
+- 0.17: Learn stage 4, the last. Recovery, prevention, vaccines and forms: 7 new lessons, 8 drawings, all forms in the atlas.
+- Next small fixes are 0.17.1 and so on. A larger change is 0.18.

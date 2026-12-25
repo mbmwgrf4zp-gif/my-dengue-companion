@@ -761,3 +761,6 @@ body.tooled #rgResult{background:var(--tool);color:#fff;border:0;border-radius:2
 .t8{--card:#18202e}
 .cPur{color:#6a4aa8}.cAmb{color:#a4651a}.tri1{fill:#00000009}
 .cmp{width:100%;border-collapse:collapse;font-size:17px}.cmp th,.cmp td{text-align:left;padding:11px 8px;border-top:1px solid var(--line)}.cmp thead th{border:0;font-size:15px;color:var(--soft)}.cmp td{font-weight:600}.cmp tbody th{font-weight:500}.cmp .new{background:#a5122b;color:#fff}
+/* Stage 4 drawings */
+.t9{--card:#0f5f6b}.noneV{fill:#fff;stroke:#a5122b;stroke-width:3;stroke-dasharray:7 6}.hatch{stroke:#2f7d57;stroke-width:4;fill:none}.oddsL{stroke:#2f7d57;stroke-width:5;fill:none}.legs{stroke:#33475f;stroke-width:2.5;fill:none;stroke-linecap:round}.larva{stroke:#18202e;stroke-width:3;fill:none;stroke-linecap:round}.no2{stroke:#17633f;stroke-width:7;stroke-linecap:round}
+.rows.sheet button b{display:block;font-size:14px}

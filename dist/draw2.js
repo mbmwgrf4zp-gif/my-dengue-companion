@@ -5,6 +5,7 @@
  const sorter=(quiz,bins,o)=>({quiz,start:{i:0,ok:0,hit:null},live:true,note:o.note,controls:()=>'',
   scene:s=>s.i<quiz.length?'<div class="sortIt"><small>'+(s.i+1)+' of '+quiz.length+'</small><p class="small">'+quiz[s.i][0]+'</p></div><div class="visTabs four" role="group" aria-label="'+o.ask+'">'+bins.map((t,i)=>'<button type="button" onclick="vis.sort('+i+')">'+t+'</button>').join('')+'</div>':o.end+'<button type="button" class="visGo" onclick="vis.again()">Try again</button>',
   say:s=>!s.i?h(o.ask,o.intro):h(s.hit?'Correct':'Not that one','<b>'+bins[quiz[s.i-1][1]]+'.</b> '+quiz[s.i-1][2],s.i===quiz.length?'You had '+s.ok+' of '+quiz.length+' right.':'')})
+ vis.kit.sorter=sorter
  // An algorithm, one decision at a time.
  const walker=(nodes,note)=>({nodes,start:{at:'start',path:[]},live:true,note,controls:()=>'',
   scene:s=>{const n=nodes[s.at];return '<div class="walkD">'+(s.path.length?'<ol class="trail">'+s.path.map(([at,l])=>'<li>'+nodes[at].t+' <b>'+l+'</b></li>').join('')+'</ol>':'')+'<div class="now'+(n.red?' red':'')+'"><h4 id="visStep" tabindex="-1">'+n.t+'</h4>'+n.d.map(x=>'<p>'+x+'</p>').join('')+'</div>'+(n.to?'<div class="visTabs" role="group" aria-label="Choose">'+n.to.map(([l],i)=>'<button type="button" onclick="vis.step('+i+')">'+l+'</button>').join('')+'</div>':'')+(s.path.length?'<div class="visTabs back"><button type="button" onclick="vis.undo()">Undo last step</button>'+(n.to?'':'<button type="button" onclick="vis.again()">Start again</button>')+'</div>':'')+'</div>'},

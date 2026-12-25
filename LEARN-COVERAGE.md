@@ -1,4 +1,5 @@
 # CPG coverage in Learn
+Final report, v0.17, 25 Dec 2026. Every clinical section, figure, table, algorithm and appendix now has a place in Learn or the Atlas. Not covered on purpose: the introduction, the search questions (Appendices 1 and 2), implementing the guidelines, references and the lists of names.
 Malaysia, Management of Dengue in Adults, 4th ed., 2026. "PDF" is the page in the bundled file (printed page + 22).
 Status: **Full** = lesson with an interactive drawing, bedside meaning, mistakes, fictional patient, recall cards and CPG page. **Text** = an existing lesson or cards, without a new drawing yet. **To do** = planned stage.
 
@@ -48,7 +49,10 @@ Status: **Full** = lesson with an interactive drawing, bedside meaning, mistakes
 | 10.7 Older adults | 77-78 | 99-100 | Older adults: dengue in a whisper | Full |
 | 10.8 Obesity | 78-79 | 100-101 | Obesity: which weight, how much fluid; Which weight? | Full |
 | 10.9 Haemoglobinopathies | 79-80 | 101-102 | Thalassaemia: leave the haematocrit out | Full |
-| 11-13 Vaccination, prevention, discharge | 80-84 | 102-106 | Cards; Recovery and discharge | Text; stage 4 |
+| 11 Complementary treatment | 80 | 102 | Papaya leaf: what the evidence shows | Full |
+| 12.1 Vaccination | 81-83 | 103-105 | Qdenga: who, when, and against what; Three vaccines, one lesson learned | Full |
+| 12 Vector control | 81 | 103 | Breaking the chain | Full |
+| 13 Discharge criteria and advice | 84 | 106 | Recovery and discharge; The words the patient takes home | Full |
 
 | Figures, tables, algorithms, appendices | Atlas | Interactive version |
 |---|---|---|
@@ -59,5 +63,5 @@ Status: **Full** = lesson with an interactive drawing, bedside meaning, mistakes
 | Tables 1-15 and the test thresholds | Original picture | Yes, except Table 7 (picture and text) |
 | Algorithms 1-4 | Original picture | Yes, step by step |
 | Appendices 3, 6, 7, 8, 11, 12, 13 | Original picture | Yes; HACOR is a tool, not a lesson |
-| Appendices 4, 5, 9, 10 (forms) | Opens the CPG page | Stage 4 |
+| Appendices 4, 5, 9, 10 (forms) | Original pictures, all ten pages | Yes: A clerking sheet that works; The words the patient takes home; The monitoring chart |
 | Appendices 1-2 (search questions) | Not listed | Not needed |
