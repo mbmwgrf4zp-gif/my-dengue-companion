@@ -246,8 +246,12 @@ const vis=(()=>{
   const go=()=>{raf=0;if(id!==mine||!el('vis'))return;s[k]=Math.min(z,s[k]+step);if(s[k]<z)raf=setTimeout(go,wait);paint()}
   raf=setTimeout(go,z-a>10?0:wait*.4);paint()
  }
- function sort(i){const s=S.ddx;if(s.i>=mimic.length)return;s.hit=mimic[s.i][1]===i;if(s.hit)s.ok++;s.i++;paint();el('visPic').querySelector('button')?.focus({preventScroll:true})}
- const again=()=>{S.ddx={...ddx.start};paint();el('visPic').querySelector('button')?.focus({preventScroll:true})}
+ function sort(i){const s=S[id],L=all[id].quiz||mimic;if(s.i>=L.length)return;s.hit=L[s.i][1]===i;if(s.hit)s.ok++;s.i++;paint();el('visPic').querySelector('button')?.focus({preventScroll:true})}
+ const again=()=>{S[id]={...all[id].start};paint();el('visPic').querySelector('button')?.focus({preventScroll:true})}
  const row=i=>{S.risk.i=i;paint();el('visPic').querySelector('[data-i="'+i+'"]').focus({preventScroll:true})}
- return {html,paint,set,flip,play,stop,sort,again,row,all,get state(){return S[id]},t5,odds,tubes}
+ // Step-by-step algorithms: path keeps what was chosen, so one tap goes back one step.
+ const step=i=>{const s=S[id],n=all[id].nodes[s.at];s.path=[...s.path,[s.at,n.to[i][0]]];s.at=n.to[i][1];paint();el('visStep')?.focus({preventScroll:true})}
+ const undo=()=>{const s=S[id],[at]=s.path.at(-1)||[];if(!at)return;s.at=at;s.path=s.path.slice(0,-1);paint();el('visStep')?.focus({preventScroll:true})}
+ const pick=i=>{S[id].i=i;paint();el('visPic').querySelector('[data-i="'+i+'"]').focus({preventScroll:true})}
+ return {kit:{clamp,ramp,mixN,svg,txt,arrow,cell,curve,valueAt,tabs,flips,slide,player,h,near},step,undo,pick,html,paint,set,flip,play,stop,sort,again,row,all,get state(){return S[id]},t5,odds,tubes}
 })()

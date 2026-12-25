@@ -743,3 +743,17 @@ body.tooled #rgResult{background:var(--tool);color:#fff;border:0;border-radius:2
 @media(min-width:1024px){.figRow{grid-template-columns:1fr}.figGrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.vis{margin-top:22px}}
 @media(prefers-reduced-motion:reduce){.drop,.blood{animation:none}}
 @media(max-width:359px){.vis text,.vis text.s{font-size:16.4px}}
+/* Stage 2 drawings */
+.t2{--card:#17603f}.t3{--card:#33475f}.t4{--card:#1d4e89}.t5{--card:#a5122b}.t6{--card:#4a3a78}.t7{--card:#6b3a12}
+.learnText .sortIt p.small{font-size:21px;line-height:1.35}
+.walkD .now{background:var(--page);border-radius:16px;padding:14px 16px;margin-bottom:12px}.walkD .now.red{background:#a5122b;color:#fff}.walkD .now h4{font:700 20px/1.3 var(--show);margin:0 0 6px;outline:0}.learnText .walkD .now p{font-size:16.5px;line-height:1.5}.walkD .now p+p{margin-top:8px}
+.trail{list-style:none;margin:0 0 12px;padding:0 0 0 14px;border-left:3px solid #c3ccd9;font-size:15px;line-height:1.4;color:var(--soft)}.trail li+li{margin-top:5px}.trail b{color:var(--ink)}
+.walkD .back{padding-top:10px}
+.rows{display:grid;gap:6px}#learnV3 .rows button{border:0;border-radius:12px;background:var(--page);text-align:left;padding:10px 14px;min-height:46px;font-size:16px}#learnV3 .rows [aria-pressed=true]{background:var(--burgundy)!important;color:#fff}
+.oral{fill:#5aa7cf}.pee{fill:#d3a52b}.peeOff{fill:#e8e2dc}.gl.fat{stroke-width:8}.crease{stroke:#00000026;stroke-width:3;fill:none}.thumb{fill:#c98a78;stroke:#9c6456;stroke-width:2}
+.usBg{fill:#0b1018}.usT{fill:#1c2532}.usL{fill:#59677c}.usW{fill:#c9d3e0}.usGap{fill:#56657b}.usF{fill:#04070c}.usD{stroke:#e8eef6;stroke-width:6;fill:none}.usLung{fill:#8c9ab0}.usAir{fill:#2a3547}.usK{fill:#7b899e;stroke:#c9d3e0;stroke-width:3}.usM{stroke:#fff;stroke-width:2;stroke-dasharray:4 5;fill:none}.bl{fill:#dfe8f3;opacity:.75}.vtiN{fill:#3a4a61}.vtiL{fill:#8fd0ff}
+.vis text.us{fill:#fff;font-size:14.5px}.v-usleak .usF+text,.v-usheart text.us{fill:#fff}
+.leakA{fill:#a5122b;opacity:.14}.gone{fill:#505c70;opacity:.22}.dimL{stroke:#8d99ad;stroke-width:2;stroke-dasharray:6 5;fill:none}.cv.dim{color:#c3ccd9}.gain{stroke:#a5122b;stroke-width:6;fill:none}
+.handS{stroke:#00000022;stroke-width:2}.body{stroke:#33475f;stroke-width:22;stroke-linecap:round;stroke-linejoin:round;fill:none}.headS{fill:#33475f}.man{fill:#c3ccd9}.ring{stroke:#fff;stroke-width:3}.dotO{fill:#7d2c42;opacity:.55}
+.plasma2{fill:#f6d6d2}.cryoF{fill:#d9b65a}.bagOff{fill:#e8e2dc}
+@media(max-width:359px){.vis text.us{font-size:16.4px}}

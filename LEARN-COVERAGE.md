@@ -12,30 +12,42 @@ Status: **Full** = lesson with an interactive drawing, bedside meaning, mistakes
 | 3.2 Bleeding | 7 | 29 | Why dengue bleeds | Full |
 | 3.3 Shock | 7-8 | 29-30 | Virus, leakage and shock | Full |
 | 4.1-4.2 Spectrum and clinical course | 9-11 | 31-33 | The three phases of dengue | Full |
-| 4.3 Severe dengue | 11-13 | 33-35 | Virus, leakage and shock; Compensated and decompensated shock | Full; shock drawing in stage 2 |
+| 4.3 Severe dengue | 11-13 | 33-35 | Virus, leakage and shock; Compensated and decompensated shock | Full |
 | 4.4 Differential diagnosis | 13 | 35 | What else could it be? | Full |
 | 5.1 Classification, reading warning signs | 14-15 | 36-37 | Warning signs and severity | Full |
-| 5.2 Expanded dengue syndrome | 15 | 37 | Expanded dengue and organ injury | Text; stage 2 |
+| 5.2 Expanded dengue syndrome | 15 | 37 | Expanded dengue and organ injury | Full |
 | 6 Notification and ICD-11 | 16 | 38 | Notify and code | Full |
 | 7.1 Disease monitoring tests | 17 | 39 | White cells, platelets and haematocrit | Full |
 | 7.2 Diagnostic tests | 17-21 | 39-43 | Tests and diagnostic timing; Reading the rapid test; How far to trust a test | Full |
 | 7.3 After vaccination | 21 | 43 | Fever after a dengue vaccine | Full |
 | 7.4 Post-mortem | 21-22 | 43-44 | Tubes, transport and post-mortem samples | Full |
-| 8.1.1-8.1.3 Predictors, early ultrasound | 23-24 | 45-46 | Who is likely to get worse? | Full; ultrasound drawings in stage 2 |
+| 8.1.1-8.1.3 Predictors, early ultrasound | 23-24 | 45-46 | Who is likely to get worse? | Full |
 | 8.1.4 APRI and leak scores | 25 | 47 | APRI and leak scores: handle with care | Full, teaching only |
-| 9 Primary care, emergency triage, monitoring, fluids, shock, bleeding, organs, ICU | 27-69 | 49-91 | Ward care, Shock and critical care, Complications | Text; stage 2 |
+| 9 Severity groups (Table 6) | 27-28 | 49-50 | Home, observe or admit? | Full |
+| 9.1 Outpatient care, medicines, home advice | 29-34 | 51-56 | Safe at home; Medication pitfalls in dengue | Full |
+| 9.2.1 Triage | 34-36 | 56-58 | Triage: ask, look, touch; Capillary refill, done properly | Full |
+| 9.2.2 Emergency tests, imaging, ultrasound | 36-37 | 58-59 | Triage; Seeing the leak; Heart, vena cava and lungs | Full (labelled drawings; space for real scans) |
+| 9.3.1 Inpatient monitoring | 37-39 | 59-61 | Outpatient and ward monitoring | Full |
+| 9.3.2 Fluids, febrile phase and pitfalls | 39-42 | 61-64 | Maintenance fluid; Which weight? | Full |
+| 9.3.2 Critical phase and quota | 42-46 | 64-68 | When does the leak start and stop?; Fluid quota; Warning signs, step by step | Full |
+| 9.3.2 Dengue shock and resuscitation | 47-49 | 69-71 | Compensated and decompensated shock; two step-by-step lessons; Which fluid? | Full |
+| 9.3.2 Responsiveness and tolerance | 49-53 | 71-75 | Three questions; The curve behind every bolus; Choosing the right test; The passive leg raise | Full |
+| 9.3.2 Refractory shock | 53 | 75 | Persistent shock: find the mechanism | Full |
+| 9.4.1 Acidosis | 53-54 | 75-76 | Acidosis that will not clear | Full |
+| 9.4.2 Bleeding | 54-59 | 76-81 | Bleeding and blood products (text); The bleed that hides; Which blood product? | Full |
+| 9.4.3 Organs, HLH, neurology | 59-64 | 81-86 | Expanded dengue and organ injury; HLH and recurrent fever | Full |
+| 9.5 Intensive care | 64-69 | 86-91 | Vasopressors; Respiratory failure; Kidney, electrolytes; ICU: who goes, and lines and tubes | Full |
 | 10 Pregnancy and comorbidities | 70-79 | 92-101 | One combined lesson; cards for each group | Text; stage 3, nine lessons |
 | 11-13 Vaccination, prevention, discharge | 80-84 | 102-106 | Cards; Recovery and discharge | Text; stage 4 |
 
 | Figures, tables, algorithms, appendices | Atlas | Interactive version |
 |---|---|---|
 | Figures 1-9 | Original picture | Yes |
-| Figure 10 (ultrasound) | Original picture | Stage 2 |
-| Figures 11-13 | Original picture | Stage 2 |
+| Figure 10 (ultrasound) | Original picture | Yes, as a drawing |
+| Figures 11-13 | Original picture | Yes |
 | Figure 14 (pregnancy) | Original picture | Stage 3 |
-| Tables 1-5 | Original picture | Table 2, 3 (warning signs), 4 and 5 yes; Table 1 stage 2 |
-| Tables 6-15 | Opens the CPG page | Stage 2 |
-| Algorithms 1-4 | Opens the CPG page | Stage 2 |
-| Appendix 3 | Original picture | Yes |
-| Appendices 4-13 | Opens the CPG page | Stages 2 and 4 |
+| Tables 1-15 and the test thresholds | Original picture | Yes, except Table 7 (picture and text) |
+| Algorithms 1-4 | Original picture | Yes, step by step |
+| Appendices 3, 6, 7, 8, 11, 12, 13 | Original picture | Yes; HACOR is a tool, not a lesson |
+| Appendices 4, 5, 9, 10 (forms) | Opens the CPG page | Stage 4 |
 | Appendices 1-2 (search questions) | Not listed | Not needed |
