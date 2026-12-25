@@ -154,7 +154,7 @@ const journey=(()=>{
    const t=page==='critical'&&c.classList.contains('wide')&&hours()
    if(t){const at=x=>mix(.3,.7,Math.min(48,x)/48);span=[at(t[0])-.07,at(t[1]??48)+.07]}
    if(span){const [a,b]=span,f=.09,m=g.createLinearGradient(0,0,L,0),cl=x=>Math.max(0,Math.min(1,x));for(const [x,o] of [[a-f/2,.74],[a+f,0],[b-f,0],[b+f/2,.74]])m.addColorStop(cl(x),'rgba(16,23,39,'+(x<0||x>1?0:o)+')')
-    g.fillStyle=m;g.fillRect(0,0,L,W)}
+    g.globalCompositeOperation='source-atop';g.fillStyle=m;g.fillRect(0,0,L,W);g.globalCompositeOperation='source-over'} // Dims the vessel only, never the page behind it.
   }
   function step(now){
    const c=document.querySelector('#companion canvas.vessel')

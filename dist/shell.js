@@ -29,7 +29,7 @@ const link=(label,fn)=>'<button type="button" onclick="'+fn+'">'+label+'</button
 function home(){
  if(typeof journey!=='undefined')journey.leave()
  leaveFocus();reference='';reviewing=editing=false;landing=true
- document.body.classList.add('home')
+ document.body.classList.add('home');document.body.dataset.phase=typeof journey!=='undefined'&&journey.state.at||''
  const hasSession=current!=='start',finished=done()
  const topic=hasSession&&typeof shown==='function'&&answers.start?shown('start'):''
  // One question, one screen. Calculators and reviews are in Tools, the guideline is in More, treatments sit behind the path and the shock bar.
@@ -39,7 +39,7 @@ function home(){
  $('companion').innerHTML='<section id="welcome"'+(hasSession?' class="again"':'')+'><div class="home-lead"><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'Which phase?')+'</h1>'+resume+'</div>'+
  (typeof journey!=='undefined'?journey.home():'')+
  '<div class="home-more">'+link('Bleeding or other problems',"journey.open('other')")+(typeof cik!=='undefined'?cik.home():'')+'</div>'+previousReadings()+
- '<p class="home-foot">Adult ICU clinical preview, v0.13. Check results against the Malaysian CPG before use.</p></section>'
+ '<p class="home-foot">Adult ICU clinical preview, v0.13.1. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0)
  if(typeof journey!=='undefined')journey.run()
  $('welcome').querySelector('h1').focus({preventScroll:true})

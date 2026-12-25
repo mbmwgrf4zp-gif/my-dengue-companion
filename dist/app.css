@@ -691,3 +691,9 @@ body.tooled #rgResult{background:var(--tool);color:#fff;border:0;border-radius:2
 @media(min-width:1024px){#shortCard>.perch{grid-column:1/-1;grid-row:5}}
 @media(max-width:374px){body:not([data-view=home]) #top33 .pill33{font-size:13px;max-width:92px;padding-inline:8px;gap:3px}}
 @media(max-width:429px){body[data-view=result]:not([data-view=home]) #top33 strong{font-size:15px;letter-spacing:-.02em}}@media(min-width:375px) and (max-width:429px){body:not([data-view=home]) #top33 .pill33{max-width:112px}}
+/* Home only: an ICU bay at night, barely there, with a faint tint of the phase the doctor has set. */
+[data-view=home]{--wash:#0b111e;background:none!important}html:has([data-view=home]){background:#0b111e}
+[data-view=home]::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(color-mix(in srgb,var(--wash) 86%,transparent),color-mix(in srgb,var(--wash) 81%,transparent) 45%,color-mix(in srgb,var(--wash) 92%,transparent)),url(drip.webp) 60% 30%/cover #0b111e}
+[data-view=home] :is(header,#top33){background:none}
+[data-view=home][data-phase=febrile]{--wash:#1c1613}[data-view=home][data-phase=start]{--wash:#1e1318}[data-view=home][data-phase=critical]{--wash:#1f101a}[data-view=home][data-phase=end]{--wash:#14181f}[data-view=home][data-phase=recovery]{--wash:#0a1a1c}
+@media(prefers-contrast:more){[data-view=home]::before{background:#0b111e}}@media print{[data-view=home]::before{display:none}}
