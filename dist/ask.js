@@ -250,7 +250,7 @@ const cik=(()=>{
  // An answer to the particular question. No joke on any of them.
  const TYPES={CPG:'Short answer summarised from the CPG.',MOH:'MOH reference, not the dengue CPG.',ICU:'Supplementary critical care guidance.',CALC:'A scoring or bedside tool.',APP:'A rule of this app.',JUDGEMENT:'Needs individual clinical judgement.'}
  function dress(x){
-  if(x.id==='drug'){const m=meds.rows.find(m=>m.name===x.drug),cpg=m.tags.includes('CPG');Object.assign(x,{text:(/insulin/i.test(m.name)?'Check glucose and potassium first: no insulin until potassium is above 3.5 mmol/L. ':'')+'Listed for: '+m.why+'.',src:cpg&&m.pages?'CPG p. '+m.pages:'Listed in Meds with its source',type:cpg?'CPG':m.tags.includes('MOH')?'MOH':'ICU'})}
+  if(x.id==='drug'){const m=meds.rows.find(m=>m.name===x.drug),cpg=m.tags.includes('CPG');Object.assign(x,{text:(/insulin/i.test(m.name)?'Check glucose and potassium first: no insulin until potassium is above 3.5 mmol/L. ':'')+'Listed for: '+m.why+'.',src:(cpg&&m.pages?'CPG p. '+m.pages:'Listed in Meds with its source')+(/insulin/i.test(m.name)?' · Potassium limit: 2024 ADA/EASD consensus, not the CPG':''),type:cpg?'CPG':m.tags.includes('MOH')?'MOH':'ICU'})}
   evidence['intent_'+x.id]=[x.src,TYPES[x.type],x.type]
   return {...x,intent:x.id,line:'',to:links_(x.to),near:x.also||[],also:null}
  }

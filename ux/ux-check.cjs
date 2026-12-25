@@ -240,7 +240,7 @@ const screens={
   await p.click('.decide >> text=In between');assert.equal(await p.evaluate('journey.state.at'),'start');assert.match(await p.innerText('.between'),/monitor as if critical[\s\S]*2–4 h[\s\S]*2–4 h[\s\S]*4–12 h/i)
   await p.click('.decide >> text=Critical');await p.click('.jNext');assert.equal(await p.evaluate('journey.state.at'),'critical','looking at the next border must not move the patient')
   await p.click('#top33 >> text=Back');assert.match(await p.innerText('h1'),/Critical phase/);await p.click('#top33 >> text=Back');assert.match(await p.innerText('.stops [aria-current]'),/Critical[\s\S]*Patient is here/)
-  assert.equal(await snap(),before);await p.reload();assert.equal(await p.evaluate('journey.state.at'),'');await p.context().close()
+  assert.equal(await snap(),before);await p.waitForTimeout(150);await p.reload();assert.equal(await p.evaluate('journey.state.at'),'');await p.context().close()
  })
  await step('journey: a patient who never leaks can go from Febrile straight to Recovery',async()=>{
   const p=await open({viewport:{width:390,height:844}});await p.click('.stop.febrile');await p.click('text=Go to Recovery');assert.equal(await p.evaluate('journey.state.at'),'recovery');assert.equal(await p.locator('.jNote').count(),0);await p.context().close()
