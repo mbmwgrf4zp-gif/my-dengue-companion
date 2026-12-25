@@ -65,7 +65,7 @@ const mate=(()=>{
   const old=document.querySelector('.perch')
   document.body.style.setProperty('--tool',s?.tint?'var(--tint'+s.tint+')':'transparent');document.body.classList.toggle('tooled',!!s?.tint)
   if(!s){if(old){old.remove()}last='';return}
-  const say=s.say,flagged=shown(document.querySelector('#flags .note')),mood=say?s.plain?'caught':'furious':flagged?'caught':'smug',mark=s.key+'|'+say+'|'+mood
+  const say=s.say,flagged=shown(document.querySelector('#flags .note,#shortInfo.held')),mood=say?s.plain?'caught':'furious':flagged?'caught':'smug',mark=s.key+'|'+say+'|'+mood
   let box=old
   if(!old||old.previousElementSibling!==s.at){old?.remove();box=document.createElement('div');box.className='perch';box.setAttribute('aria-hidden','true');box.innerHTML='<div class="mateBug"></div><p></p>';box.onclick=dodge;s.at.after(box);last=last.split('|')[0]===s.key?last:''}
   if(mark===last&&box.dataset.mark===mark)return
@@ -73,7 +73,7 @@ const mate=(()=>{
   box.classList.toggle('right',!!side);box.classList.toggle('plain',!!say&&s.plain)
   box.firstChild.innerHTML=cik.bug(mood);free(box.firstChild.firstChild)
   const p=box.lastChild;p.textContent='';if(say){const b=document.createElement('b');b.textContent=say.replace(/\.$/,'')+'.';p.append(b,' ')}
-  p.append(say?s.key==='drug'||s.key==='blood'?'Read it back to someone.':(s.plain?grave:quips)[turn++%(s.plain?grave:quips).length]:flagged?'Waiting for the numbers. Read the warning on this page.':idle[s.key])
+  p.append(say?s.key==='drug'||s.key==='blood'?'Read it back to someone.':(s.plain?grave:quips)[turn++%(s.plain?grave:quips).length]:flagged?document.querySelector('#shortInfo.held')?'Stop. Read the warning first.':'Waiting for the numbers. Read the warning on this page.':idle[s.key])
  }
  // Home: she knocks on the glass from inside, twice, then rests. Only the picture moves; the button stays still.
  // The Pause button beside the vessel stops her too, and she is still with reduced motion.

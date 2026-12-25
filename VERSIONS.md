@@ -30,4 +30,5 @@
 - 1.2: Learn has three doors: Learn, Practise and Look up. A must-know list of 12 lessons, one place to carry on, and small headings in the shock chapter. No lesson changed.
 - 1.2.1: new share message and link preview; the preview address no longer points to the old site.
 - 1.2.2: date boxes no longer overlap the box beside them on iPhone.
-- Next small fixes are 1.2.3 and so on. A larger change is 1.3.
+- 1.3: the old Full view pages are gone. The 48-hour quota is one check inside Fluid volume, and guided reviews can be saved to the handover. No dose or threshold changed.
+- Next small fixes are 1.3.1 and so on. A larger change is 1.4.

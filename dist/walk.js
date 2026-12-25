@@ -70,7 +70,7 @@ function walkDraw(){
  }else if(walkGroup===-2){
  html+='<h1>Review findings</h1><p>Current entries only. Missing values remain unknown. Confirm the findings on the chart before resuming.</p>'+walkAlerts()+$('result').innerHTML+[...$('flags').children].filter(e=>!e.classList.contains('alert')).map(e=>e.outerHTML).join('')
  if(icu&&$('result').innerHTML)html+=sections.map(([title],i)=>'<details><summary>'+title+'</summary>'+$('out'+i).innerHTML+'</details>').join('')
- html+='<button class=primary onclick="walkClose()">Resume question</button> <button onclick="walkGroup=-1;walkDraw()">Another section</button><p>Use the full form to record a timed observation. Your questionnaire answers remain separate.</p>'
+ html+='<button class=primary onclick="walkClose()">Resume question</button> <button onclick="walkGroup=-1;walkDraw()">Another section</button><div id="walkSave"><button onclick="handover.save()">Save to handover</button><p role="status">Saved reviews clear when the app closes. Your questionnaire answers remain separate.</p></div>'
  }else{
  const keys=walkFields(),key=keys[walkIndex],src=$(key),select=src.tagName==='SELECT'
  html+='<p>'+sections[walkGroup][0]+' · '+(walkIndex+1)+' of '+keys.length+'</p><h1 id=walkLabel>'+names[key]+'?</h1><div id=walkSlot></div>'

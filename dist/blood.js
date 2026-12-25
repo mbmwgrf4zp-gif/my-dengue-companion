@@ -97,16 +97,16 @@ function bloodCalculator(){
  if([0,3,4].includes(v.btReason))html+='<details class="btRef" '+(v.btReason!==0||p===1||p===2?'open':'')+'><summary>Current indication</summary>'+bloodGuidance()+badge(v.btReason===0?78:v.btReason===1?77:v.btReason===2&&v.btProc===1?'ob':79,v.btReason===2)+'</details>'
  if(p===0)html+=prbcPanel42()
  if(p===1)html+=(weights.length?bloodButtons('btWeight','Confirm transfusion weight',weights.map(([k,x])=>k+' · '+fmt(x,2)+' kg')):'')+'<button class="btLink" onclick="editWeight()">'+(weights.length?'Edit':'Set')+' weight ›</button><small>Confirm the basis locally, especially in obesity. The fluid weight and its 70 kg cap are not automatically applied.</small>'
- html+=(p===0?'':'<div class="btNote">'+bloodDose()+'</div>')+'<h3>Record '+bloodProducts[p]+' given</h3>'+fields('btMl:Actual volume (mL)')+'<label>Time given (MYT)<input id="btAt" type="datetime-local" value="'+textSafe(v.btAt||now())+'"></label><button class="btLink" onclick="bloodLog()">Add to fluid balance</button><small id="btStatus" role="status">Enter delivered mL once, here or in Fluids.</small>'
+ html+=(p===0?'':'<div class="btNote">'+bloodDose()+'</div>')+'<h3>Record '+bloodProducts[p]+' given</h3>'+fields('btMl:Actual volume (mL)')+'<label>Time given (MYT)<input id="btAt" type="datetime-local" value="'+textSafe(v.btAt||now())+'"></label><button class="btLink" onclick="bloodLog()">Record volume given</button><small id="btStatus" role="status">Enter delivered mL once. It counts towards the 48-hour quota.</small>'
  }
  return html+bloodTotals()
 }
 function bloodTotals(){
  const entries=events.filter(e=>e.k===3)
- return '<div class="btTotal"><b>Blood products · '+fmt(entries.reduce((s,e)=>s+e.a,0),1)+' mL</b><p>Net balance · '+fmt(ledger().a-ledger().o,1)+' mL across all recorded events</p>'+badge('balance')+entries.map(e=>'<div>'+textSafe(e.t.replace('T',' '))+' · '+e.label+' · '+fmt(e.a,1)+' mL <button onclick="bloodRemove('+events.indexOf(e)+')">Remove</button></div>').join('')+'</div>'
+ return '<div class="btTotal"><b>Blood products · '+fmt(entries.reduce((s,e)=>s+e.a,0),1)+' mL</b><p>Blood only, not the whole fluid balance.</p>'+entries.map(e=>'<div>'+textSafe(e.t.replace('T',' '))+' · '+e.label+' · '+fmt(e.a,1)+' mL <button onclick="bloodRemove('+events.indexOf(e)+')">Remove</button></div>').join('')+'</div>'
 }
 function bloodRemove(i){
- if(events[i]?.k===3&&confirm('Remove this entry from the shared fluid balance?')){events.splice(i,1);bloodPick('btPage',v.btPage)}
+ if(events[i]?.k===3&&confirm('Remove this entry?')){events.splice(i,1);bloodPick('btPage',v.btPage)}
 }
 function bloodLog(){
  const a=Number($('btMl').value),t=$('btAt').value,label=bloodProducts[v.btProduct]

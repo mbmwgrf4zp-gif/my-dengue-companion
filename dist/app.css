@@ -816,3 +816,9 @@ body:has(.flow.off) .askHome :is(.bug,.sheIs,.fist,.tap){animation-play-state:pa
 
 /* Other lessons: folded on a phone, always open beside the reader on a workstation */
 .must.rest{margin:0 0 14px}@media(max-width:1023px){.wallet.folded{display:none}}@media(min-width:1024px){.must.rest .mustHead{pointer-events:none}.must.rest .mustHead b::after{display:none}}
+
+/* 48-hour quota on the short fluid page */
+#quotaBox{margin-top:18px;background:var(--sheet);border-radius:20px;padding:18px}#quotaBox h2{font-size:21px;margin:0}#quotaBox>p{font-size:15px;color:var(--soft);margin:6px 0 12px;line-height:1.45}#quotaFields{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}#quotaFields input{font-size:21px;min-height:52px}
+#quotaTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}#quotaTiles>div{background:var(--tint1);border-radius:14px;padding:10px 12px;color:#fff}#quotaTiles small,#quotaTiles span{display:block;font-size:14px;color:#fff}#quotaTiles b{display:block;font:700 27px/1.15 var(--show);letter-spacing:-.02em;white-space:nowrap}#quotaTiles.over>div{background:var(--care);color:var(--care-ink)}#quotaTiles.over :is(small,span){color:var(--care-ink)}
+#shortCard>:is(p,details){margin-top:16px;font-size:16px}#walkSave{margin-top:18px}@media(min-width:1024px){#quotaBox,#shortCard>:is(p,details){grid-column:1/-1}}@media(max-width:359px){#quotaTiles b{font-size:22px}#quotaTiles>div{padding:9px}}
+#shortInfo.held{background:var(--care);color:var(--care-ink);border-left:5px solid var(--care-line);border-radius:14px;padding:14px 16px;font-size:17px;font-weight:600;line-height:1.4}.noHand{grid-column:1/-1;margin:0}.noHand+.primary{justify-self:start;grid-column:1/-1}

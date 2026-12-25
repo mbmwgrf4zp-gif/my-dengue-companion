@@ -27,7 +27,7 @@ function shortStart(i,quick,index){
  $('dock').classList.toggle('hlHidden',!w)
  const card=document.createElement('section')
  card.id='shortCard'
- card.innerHTML='<div class="qtHead"><h1>'+shortNames[i]+'</h1><button onclick="openTab('+i+',false)">Full view ›</button></div>'+
+ card.innerHTML='<div class="qtHead"><h1>'+shortNames[i]+'</h1></div>'+
  (groups.length>1?'<div class="qtTabs">'+groups.map(([s],j)=>'<button aria-pressed="'+(j===index)+'" onclick="openTab('+i+',true,'+j+')">'+s+'</button>').join('')+'</div>':'')+
  '<div id="shortFields"></div><div id="shortResult" aria-live="polite"></div><div id="shortInfo"></div>'
  $('form').prepend(card)
@@ -67,11 +67,11 @@ function shortStart(i,quick,index){
  strip.id='qtTime';strip.className='qtButtons'
  $(k).closest('label').after(strip)
  }
- if(i===5)$('shortInfo').textContent='Only mark confirmed findings. Full view includes discharge advice and follow-up.'
+ if(i===5)$('shortInfo').textContent='Only mark confirmed findings.'
  if(i===3)$('shortInfo').textContent='Use a measured volume and confirm the weight above.'
  if(i===2)$('shortInfo').textContent='Use the same unit for both samples.'
- if(i===1)$('shortInfo').textContent='Planned volume only. Open Full view for the 48-hour quota and intake record.'
- if(i===0&&title==='Warning signs')$('shortInfo').textContent='Record only assessed findings. Open Full view for the complete assessment.'
+ if(i===1)$('shortInfo').textContent='Planned volume only.'
+ if(i===0&&title==='Warning signs')$('shortInfo').textContent='Record only assessed findings.'
  if(i===6)$('shortInfo').textContent=getSections()[[1,1,2,3,5,4,0,6][index]][2]
  const key=i===6?['gas','lac','drive','ppv','flow','echo','bp','urine'][index]:i===0?['bp','day',71,32][index]:({1:'fluid',2:'hct',3:'urine',5:106})[i]
  if(key&&!(i===5&&index))$('shortInfo').innerHTML+=badge(key,key===106||key==='echo')+(i===6&&index!==5?badge(icuKeys[[1,1,2,3,5,4,0,6][index]],true):'')
