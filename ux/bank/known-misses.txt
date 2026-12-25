@@ -21,3 +21,4 @@ ph 7.1 refractory acidosis dialyse? | changed on purpose, owner's audit of v0.10
 belum kencing 5 jam, BP ok | changed on purpose: no urine for 4 hours or more now raises an alarm in Malay too
 dexa for low platelets | changed on purpose, owner's audit of v0.10: says no first, before the medicine card
 steroid for low platelet | changed on purpose, owner's audit of v0.10: says no first, before the medicine card
+glucose 28 ketones 5 | alarm on purpose: owner's limit, glucose above 15 mmol/L, 25 Dec 2026

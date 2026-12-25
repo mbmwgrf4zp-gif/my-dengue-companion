@@ -1,0 +1,46 @@
+# Owner's limits, 25 Dec 2026: sodium below 125, glucose above 15 mmol/L. Written before the code. expected | question
+lowna | Na 118
+lowna | sodium 124
+lowna | Na+ 110 mmol/L
+lowna | hyponatraemia 119
+lowna | natrium 121
+lowna | Na dropped from 136 to 122
+lowna | serum sodium is 115 and drowsy
+brain | serum sodium is 115 and drowsy
+lowna | Na 120 with seizure
+brain | Na 120 with seizure
+lowna | na:123
+calm | Na 125
+calm | sodium 132
+calm | Na 140, K 4.0
+calm | Na 119 corrected to 128
+calm | urine sodium 20
+calm | sodium chloride 0.9%
+calm | sodium bicarbonate 50 ml
+calm | Na 126 repeat tomorrow
+check | Na 1200
+highsugar | glucose 15.1
+highsugar | glucose 22 mmol/L
+highsugar | DXT 28
+highsugar | glucose 300 mg/dL
+highsugar | gula 19
+highsugar | glucose went from 9 to 21
+highsugar | glucometer HI
+highsugar | meter reads high, glucose unrecordable high
+highsugar | glucose 320
+highsugar | hyperglycaemia 25 mmol/L
+only:highsugar | capillary blood glucose 24 mmol/L
+highsugar | DKA glucose 30, K 4.5
+stop | glucose 26 K 3.0 start insulin
+lowk | glucose 26 K 3.0 start insulin
+only:sugar | glucose 2.6
+calm | glucose 15
+calm | glucose 15.0 mmol/L
+calm | glucose 270 mg/dL
+calm | glucose 14.8
+calm | glucose 24 to 11 on insulin
+calm | glucose 18 mmol/L now 180 mg/dL
+calm | HbA1c 16
+calm | urine glucose 3+
+calm | target glucose below 10
+calm | day 15 dengue, glucose 7
