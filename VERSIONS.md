@@ -24,4 +24,5 @@
 - 0.17: Learn stage 4, the last. Recovery, prevention, vaccines and forms: 7 new lessons, 8 drawings, all forms in the atlas.
 - 1.0 (25 Dec 2026): out of preview after the second specialist review and the iPhone and Android tests, as reported by the owner. Labels and the About page changed. No clinical rule, dose or threshold changed.
 - 1.0.1: Cik Aedes knocks on her glass on Home and no longer flies anywhere. The two ultrasound lessons show the CPG's own pictures first.
-- Next small fixes are 1.0.2 and so on. A larger change is 1.1.
+- 1.0.2: which weight in pregnancy now cites CPG Appendix 9, p. 111. Words and source labels only.
+- Next small fixes are 1.0.3 and so on. A larger change is 1.1.
