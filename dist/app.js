@@ -7,11 +7,16 @@ v.time=now();v.when=now()
 tabs.push('ICU volume');titles.push('ICU volume assessment');descriptions.push('Review perfusion, dynamic response and fluid tolerance together. Enter monitor readings manually.')
 const hlValues={
  temp:['Peak temperature','°C',2,1],hb:['Haemoglobin','g/dL',2,1],wbc:['WBC','×10⁹/L',3,2],plt:['Platelets','×10⁹/L',4,0],
- fer:['Ferritin','µg/L',6,0],tg:['Triglycerides','mmol/L',2,2],fib:['Fibrinogen','g/L',2,2],ast:['AST','U/L',5,0],
+ fer:['Ferritin','µg/L',6,0],tg:['Triglycerides','mmol/L',2,2],fib:['Fibrinogen','mg/dL',2,2],ast:['AST','U/L',5,0],
  anc:['ANC','×10⁹/L',3,2],cd:['Soluble CD25','U/mL',6,0]
 }
 const hlChoices={immune:'Immunosuppression',hep:'Hepatomegaly',spl:'Splenomegaly',mar:'Marrow haemophagocytosis',fever:'Persistent or recurrent fever',fast:'Fasting triglyceride sample',otherT:'Other tissue haemophagocytosis',nk:'Low or absent NK activity'}
 let hlTab=0,hlKey='',hlEditingKey=''
+// Fibrinogen is typed and shown in mg/dL, as laboratories here and the CPG report it. It is stored and scored in g/L, unchanged.
+const fibText=x=>Number.isFinite(+x)&&x!==''&&x!=null?String(Number((+x*100).toFixed(4))):'',fibStore=x=>String(Number((+x/100).toFixed(6)))
+const fibUnit=x=>+x>0&&+x<20 // too small for mg/dL: almost always g/L
+const fibAsk=x=>'Is '+x+' in g/L? Then enter '+fibText(x)+' mg/dL.'
+const hlShown=(k,x)=>k==='fib'?fibText(x):x
 const hlLabels=['HScore','HLH-2004']
 // Each interval carries the compatible category indices for the other system.
 // No approximate or synthetic result is written to the clinical inputs.
@@ -22,7 +27,7 @@ const hlBands={
  plt:[['≤110','>110'],['<100','≥100'],[[0,1],[1]],[true,false]],
  fer:[['<2,000','2,000–6,000','>6,000'],['<500','≥500'],[[0,1],[1],[1]],[0,35,50]],
  tg:[['<1.5','1.5–4','>4'],['<3','≥3'],[[0],[0,1],[1]],[0,44,64]],
- fib:[['≤2.5','>2.5'],['≤1.5','>1.5'],[[0,1],[1]],[30,0]],
+ fib:[['≤250','>250'],['≤150','>150'],[[0,1],[1]],[30,0]],
  ast:[['<30','≥30'],[],[],[0,19]],
  anc:[[],['<1','≥1'],[],[]],cd:[[],['<2,400','≥2,400'],[],[]]
 }
@@ -47,11 +52,11 @@ function hlRow(k){
  names[k]=name
  const band=data&&hlBand(k),exact=data&&Number.isFinite(n(k)),binary=!data&&yn(k)!=null
  const bandLabel=band&&band[2]!=null?hlBands[k][hlTab][band[0]===hlTab?band[1]:band[2]]:band?hlBands[k][band[0]][band[1]]:''
- const value=exact?textSafe(v[k]):band?bandLabel:binary?yn(k)?'Yes':'No':''
+ const value=exact?textSafe(hlShown(k,v[k])):band?bandLabel:binary?yn(k)?'Yes':'No':''
  const needs=band&&hlOptions(k,hlTab).length>1
  const toggle="hlEdit('"+k+"')",open="hlOpen('"+k+"')"
  const wrap=body=>'<div id="hl-'+k+'" class="hlEntry">'+body+'</div>'
- const trend=exact&&v['prev_'+k]!=null?'<small>Previous '+textSafe(v['prev_'+k])+' → </small>':''
+ const trend=exact&&v['prev_'+k]!=null?'<small>Previous '+textSafe(hlShown(k,v['prev_'+k]))+' → </small>':''
  if(value&&hlEditingKey!==k&&!needs)return wrap('<button class="hlCompact" onclick="'+toggle+'"><span>'+title+'</span><b>'+trend+value+' ›</b></button>')
  const labels=data?hlBands[k][hlTab]:['Yes','No','Unknown']
  const selected=data?band&&hlOptions(k,hlTab).length===1?hlOptions(k,hlTab)[0]:-1:binary?+v[k]-1:2
@@ -108,19 +113,22 @@ function hlOpen(k){
  hlKey=k
  const [name,unit]=hlValues[k]
  $('hlName').textContent=name+' · '+unit
- $('hlInput').value=Number.isFinite(n(k))?v[k]:''
+ $('hlInput').value=Number.isFinite(n(k))?hlShown(k,v[k]):''
  const prev=v['prev_'+k]
- $('hlPrev').textContent=prev!=null?'Previous entry · '+prev+' '+unit:''
+ $('hlPrev').textContent=prev!=null?'Previous entry · '+hlShown(k,prev)+' '+unit:''
  $('hlExactDialog').showModal();$('hlInput').focus();$('hlInput').select();hlValidate()
 }
 function hlValidate(){
  const x=$('hlInput').value.trim().replace(',','.')
- $('hlDone').disabled=!/^(?:\d+\.?\d*|\.\d+)$/.test(x)||!Number.isFinite(+x)
+ const ask=hlKey==='fib'&&fibUnit(x)
+ $('hlDone').disabled=!/^(?:\d+\.?\d*|\.\d+)$/.test(x)||!Number.isFinite(+x)||ask
+ if(hlKey==='fib'){const p=v.prev_fib;$('hlPrev').textContent=ask?fibAsk(x):p!=null?'Previous entry · '+fibText(p)+' mg/dL':''}
  return x
 }
 function hlSave(){
- const x=hlValidate()
+ const typed=hlValidate()
  if($('hlDone').disabled)return
+ const x=hlKey==='fib'?fibStore(typed):typed
  if(Number.isFinite(n(hlKey))&&n(hlKey)!==+x)v['prev_'+hlKey]=String(n(hlKey))
  delete v['band_'+hlKey];v[hlKey]=x
  $('hlExactDialog').close();hlEditingKey='';hlRender(hlKey)
@@ -128,7 +136,7 @@ function hlSave(){
 function hlSummary(target=$('result')){
  const {lo,hi,met,unknown,parts,criteria}=score()
  const count=parts.filter(x=>!x.includes('–')).length
- const labels=['Fever','Splenomegaly','Cytopenias','Fasting TG ≥3.0 mmol/L or fibrinogen ≤1.5 g/L','Haemophagocytosis','NK activity','Ferritin','Soluble CD25']
+ const labels=['Fever','Splenomegaly','Cytopenias','Fasting TG ≥3.0 mmol/L or fibrinogen ≤150 mg/dL','Haemophagocytosis','NK activity','Ferritin','Soluble CD25']
  target.innerHTML='<div class=hlScore><button aria-pressed="'+(hlTab===0)+'" onclick="hlSwitch(0)">HScore<b>'+(count===0&&lo===0&&hi===337?'–':lo===hi?lo:lo+'–'+hi)+'</b><small>'+count+'/9 scored'+(lo!==hi&&(count||lo||hi!==337)?' · range':'')+'</small></button><button aria-pressed="'+(hlTab===1)+'" onclick="hlSwitch(1)">HLH-2004<b>'+met+' / 8</b><small>'+unknown+' unknown</small></button></div>'+badge(hlTab?'hlh':'score')+badge(85)+(hlTab?'<p>Fasting TG ≥3.0 mmol/L · La Rosée et al., Blood 2019, Table 1.</p>':'')
  const message=(lo>=169?'Meets':hi>=169?'May reach':'Below')+' the general adult HScore threshold of 169. '+(met>=5?'At least five HLH-2004 criteria met. ':'')+'Dengue and sepsis can overlap. A low score cannot exclude HLH. '+(yn('fever')||lo>=169||met>=5?'Seek urgent senior and haematology review.':'Escalate ongoing suspicion promptly.')
  const urgent=yn('fever')||lo>=169||met>=5

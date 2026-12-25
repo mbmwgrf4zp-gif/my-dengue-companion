@@ -26,8 +26,8 @@ Piperacillin/tazobactam|6|8|MOH|Late HAP/VAP or pseudomonal risk · NAG option|4
 Cefepime|6|8|MOH|Late HAP/VAP or pseudomonal risk · NAG option|2 g IV every 8 h for 7 days.|Review renal clearance and new confusion, myoclonus or seizures.||12,9|pseudomonas
 Meropenem|6|8|MOH|Late HAP/VAP with high MDR risk · alternative|1 g IV every 8 h for 7 days.|Confirm resistance risk. Check renal dosing and concurrent valproate. Narrow therapy when possible.||12,9|carbapenem
 Packed red cells|7|9|CPG|Clinically significant bleeding|5–10 mL/kg PRBC. Check the labelled volume of each bag.|Reassess HCT and perfusion together. Control the source and include actual transfusion volume in balance.|56,57||prbc rbc blood
-Fresh frozen plasma|7|9|CPG MOH|Significant bleeding with clotting factor deficiency|General adult reference · 10–20 mL/kg. Confirm the indication separately.|Consider with fibrinogen ≥1 g/L and PT or aPTT above 1.5 times normal in significant bleeding. Recheck coagulation and congestion.|56,57||FFP
-Cryoprecipitate|7|9|CPG MOH|Significant bleeding with fibrinogen below 1 g/L|General adult reference · 10 individual units. Verify local pool size.|Check bleeding and repeat fibrinogen. Record actual volume.|56||cryo
+Fresh frozen plasma|7|9|CPG MOH|Significant bleeding with clotting factor deficiency|General adult reference · 10–20 mL/kg. Confirm the indication separately.|Consider with fibrinogen ≥100 mg/dL and PT or aPTT above 1.5 times normal in significant bleeding. Recheck coagulation and congestion.|56,57||FFP
+Cryoprecipitate|7|9|CPG MOH|Significant bleeding with fibrinogen below 100 mg/dL|General adult reference · 10 individual units. Verify local pool size.|Check bleeding and repeat fibrinogen. Record actual volume.|56||cryo
 Platelets|7|9|CPG MOH|Selected bleeding or procedural indications|General adult reference · 4–6 random donor concentrates. Verify pooled or apheresis equivalent.|Avoid routine prophylaxis for an isolated low count. Review procedure, bleeding and response.|57,69||thrombocytopenia
 Potassium chloride|8|10|ICU|Confirmed hypokalaemia requiring IV replacement|Use premixed fluid and a pump. Peripheral concentration generally ≤40 mmol/L, routine rate ≤10 mmol/h. Never IV push.|Choose amount from current potassium, magnesium, ECG, urine and renal function. Repeat potassium before additional replacement.||17|KCl
 Magnesium sulphate|8|10|ICU|Hypomagnesaemia when oral therapy is unsuitable|Initial IV reference 1–5 g (4–20 mmol) according to severity. Confirm dilution and rate locally.|Review renal clearance, calcium, potassium and ECG. Recheck magnesium after each IV dose. This is not an eclampsia protocol.||19|MgSO4
@@ -164,8 +164,8 @@ const checkpoints={
 12:'Acute liver failure assessed with hepatology, beyond isolated enzyme elevation?',
 13:'Overloaded and haemodynamically stable with ongoing leakage and renal function assessed?',
 20:'Significant bleeding suspected or established?',
-21:'Significant bleeding, fibrinogen ≥1 g/L and PT or aPTT >1.5 times normal?',
-22:'Significant bleeding and fibrinogen below 1 g/L?',
+21:'Significant bleeding, fibrinogen ≥100 mg/dL and PT or aPTT >1.5 times normal?',
+22:'Significant bleeding and fibrinogen below 100 mg/dL?',
 23:'Bleeding or a specific procedural indication beyond platelet count alone?',
 36:'DKA confirmed, potassium above 3.5 mmol/L and monitoring in place?',
 37:'Hypoglycaemia confirmed, oral route unsafe and IV access patent?'}

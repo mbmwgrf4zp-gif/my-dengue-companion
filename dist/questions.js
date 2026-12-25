@@ -680,7 +680,8 @@ function clinicalInput43(key,x){
   const w=num43(x)
   v.uw=w>0?w:'';v.ub=w>0?'Entered':'';if(typeof shell33!=='undefined')shell33.weight()
  }else if(key==='uml'||key==='uh')v[key==='uml'?'ml':'hours']=x
- else if(['fib','pt','aptt'].includes(key)){v[key]=x;delete v['band_'+key]}
+ else if(key==='fib'){const f=num43(x);v.fibTyped=x;v.fib=!Number.isFinite(f)?x:fibUnit(f)?'':fibStore(f);delete v.band_fib}
+ else if(['pt','aptt'].includes(key)){v[key]=x;delete v['band_'+key]}
  else clinical43[key]=x
  if(['flowBefore','flowAfter','ppv44','svv44','vti44'].includes(key))noteFlow45(page45)
  for(const [id,fn] of [['urine43',urineResult43],['dynamic43',dynamicResult43],['component43',componentResult43],['quota43',quotaResult43]]){
@@ -689,6 +690,7 @@ function clinicalInput43(key,x){
  if(key==='qused')live45()
 }
 function sharedInput44(key,initial=''){
+ if(key==='fib')return fibUnit(num43(v.fibTyped))&&!(num43(v.fib)>=0)?v.fibTyped:Number.isFinite(num43(v.fib))?fibText(num43(v.fib)):initial
  const map={uw:'uw',uml:'ml',uh:'hours',fib:'fib',pt:'pt',aptt:'aptt'}
  return map[key]?(v[map[key]]??initial):(clinical43[key]??initial)
 }
@@ -727,15 +729,16 @@ function dynamicPanel43(k='plr'){
 }
 function componentResult43(){
  const f=num43(v.fib),pt=num43(v.pt),aptt=num43(v.aptt)
- if(!Number.isFinite(f))return 'Enter fibrinogen in g/L. PT and aPTT ratios are optional.'
- if(f<1)return 'If clinically significant bleeding: give cryoprecipitate (fibrinogen <1 g/L). Adult reference: 10 individual units; confirm local pool size. Recheck fibrinogen and bleeding.'
- if(pt>1.5||aptt>1.5)return 'If clinically significant bleeding: consider FFP (fibrinogen ≥1 g/L and PT or aPTT >1.5× normal). General adult reference: 10–20 mL/kg of a confirmed transfusion weight. Recheck coagulation and congestion.'
- if(!(pt>0&&aptt>0))return 'Fibrinogen ≥1 g/L; enter PT and aPTT ratios to assess the FFP criterion.'
+ if(!Number.isFinite(f)&&fibUnit(num43(v.fibTyped)))return fibAsk(num43(v.fibTyped))+' If it really is '+num43(v.fibTyped)+' mg/dL, it is far below 100: give cryoprecipitate for clinically significant bleeding.'
+ if(!Number.isFinite(f))return 'Enter fibrinogen in mg/dL. PT and aPTT ratios are optional.'
+ if(f<1)return 'If clinically significant bleeding: give cryoprecipitate (fibrinogen <100 mg/dL). Adult reference: 10 individual units; confirm local pool size. Recheck fibrinogen and bleeding.'
+ if(pt>1.5||aptt>1.5)return 'If clinically significant bleeding: consider FFP (fibrinogen ≥100 mg/dL and PT or aPTT >1.5× normal). General adult reference: 10–20 mL/kg of a confirmed transfusion weight. Recheck coagulation and congestion.'
+ if(!(pt>0&&aptt>0))return 'Fibrinogen ≥100 mg/dL; enter PT and aPTT ratios to assess the FFP criterion.'
  return 'No cryoprecipitate or FFP criterion on these values alone. Treat clinically significant bleeding; recheck after intervention.'
 }
 function ffpVolume44(){const w=prbcWeight42();return w?fmt(w[1]*10,0)+'–'+fmt(w[1]*20,0)+' mL · '+w[0]+' '+fmt(w[1],2)+' kg (general adult reference)':'Confirm transfusion weight in PRBC panel above; use local component guidance.'}
 function component43(){
- return section43('Blood components · significant bleeding only','<p>Check PT, aPTT and fibrinogen in parallel with PRBC. Do not correct isolated laboratory abnormalities or thrombocytopenia routinely.</p><div class="pair41">'+input43('fib','Fibrinogen (g/L)')+input43('pt','PT / normal ratio')+input43('aptt','aPTT / normal ratio')+'</div>'+output43('component43',componentResult43())+'<p><b>Platelets:</b> consider for significant bleeding or a high-bleeding-risk procedure, not an isolated low count. General adult reference: 4–6 random donor concentrates or equivalent adult dose; confirm with blood bank. Use local major-bleeding component packs when activated.</p><p><b>If FFP indicated, calculated volume:</b> <span id="ffp44">'+ffpVolume44()+'</span></p><p>Count delivered blood and components in total intake, not planned volumes. Recheck bleeding and relevant labs after treatment.</p>'+badge(78,true)+badge('ffp')+badge('cryo')+badge('plt'))
+ return section43('Blood components · significant bleeding only','<p>Check PT, aPTT and fibrinogen in parallel with PRBC. Do not correct isolated laboratory abnormalities or thrombocytopenia routinely.</p><div class="pair41">'+input43('fib','Fibrinogen (mg/dL)')+input43('pt','PT / normal ratio')+input43('aptt','aPTT / normal ratio')+'</div>'+output43('component43',componentResult43())+'<p><b>Platelets:</b> consider for significant bleeding or a high-bleeding-risk procedure, not an isolated low count. General adult reference: 4–6 random donor concentrates or equivalent adult dose; confirm with blood bank. Use local major-bleeding component packs when activated.</p><p><b>If FFP indicated, calculated volume:</b> <span id="ffp44">'+ffpVolume44()+'</span></p><p>Count delivered blood and components in total intake, not planned volumes. Recheck bleeding and relevant labs after treatment.</p>'+badge(78,true)+badge('ffp')+badge('cryo')+badge('plt'))
 }
 function quotaWeight44(){
  if(yn('preg')&&!v.pw)return NaN

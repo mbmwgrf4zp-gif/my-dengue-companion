@@ -47,7 +47,7 @@ const modifiers=[
 ['Older adult','Classical symptoms may be absent. Consider dengue with acute illness and leucopenia. Reassess renal function, bleeding and fluid tolerance frequently.'],
 ['Obesity','BMI above 27.5 · review adjusted fluid weight in the weight selector. Reassess after each intervention. No additional extreme BMI multiplier.']]
 source('hacor','HACOR · original score','Sum heart rate (0–1), pH (0–4), GCS (0–10), P/F (0–6) and respiratory rate (0–4). Appendix 13, p. 117.','CALC')
-source('dic','ISTH · points in input order','Platelets below 50 score 2, 50 to below 100 score 1. PT prolonged by 6 s or more scores 2, 3 to below 6 s scores 1. Fibrinogen below 1 g/L scores 1. D-dimer above 7× scores 3, above 3× to 7× scores 2. Other values score zero.','CALC')
+source('dic','ISTH · points in input order','Platelets below 50 score 2, 50 to below 100 score 1. PT prolonged by 6 s or more scores 2, 3 to below 6 s scores 1. Fibrinogen below 100 mg/dL scores 1. D-dimer above 7× scores 3, above 3× to 7× scores 2. Other values score zero.','CALC')
 const panels={
 2:()=>cite(2)+para('Timing and mode','Where feasible, defer elective delivery through the critical phase until platelet recovery. Prefer vaginal delivery. Reserve Caesarean birth for obstetric indications.')+
 fold('Dengue or HELLP?',para('Look for overlap','Fever, leucopenia and leakage support dengue. Check BP, proteinuria and evidence of haemolysis including film and LDH. Low platelets and raised transaminases can occur in both. Assess for coexistence with obstetrics.')+cite('hellp',true))+
@@ -76,7 +76,7 @@ const fields={
 10:[['HR · beats/min',1,350,1],['Arterial pH',6,8.2],['GCS',3,15,1],['P/F · mmHg',1,1000,1],['RR · breaths/min',1,150,1]],
 11:[['Creatinine · highest acute change',['No qualifying rise','≥26.5 µmol/L in 48 h or 1.5 to <2× in 7 days','2 to <3× baseline in 7 days','≥3× in 7 days or acute rise to ≥353.6 µmol/L with AKI','Unknown']],['Urine · highest sustained criterion',['None','<0.5 mL/kg/h for 6 to <12 h','<0.5 mL/kg/h for ≥12 h','<0.3 mL/kg/h for ≥24 h or anuria ≥12 h','Unknown']],['New renal replacement for AKI?',['No','Yes','Unknown']]],
 12:[['Bladder pressure · mmHg',0,150,1],['MAP · mmHg',1,300]],
-13:[['Platelets · ×10⁹/L',0],['PT above control · seconds',0],['Fibrinogen · g/L',0],['D-dimer · × lab upper limit',0]]}
+13:[['Platelets · ×10⁹/L',0],['PT above control · seconds',0],['Fibrinogen · mg/dL',0],['D-dimer · × lab upper limit',0]]}
 const instructions={
 1:'Leakage → Reabsorption → Recovery',
 8:'Use all intake and output over the same period. Include blood products. Use actual admission weight.',
@@ -134,6 +134,8 @@ const after={
 function update(i){
  const x=fields[i].map((_,k)=>i===1?(document.querySelector('.rgPick input[name=question'+k+']:checked')?.value??''):$('rg'+k).value).map(v=>v===''?null:Number(v))
  if(i===11)x.forEach((v,j)=>{$('rgRead'+j).textContent=v==null?'':fields[i][j][1][v]})
+ // The score works in g/L; the box is in mg/dL.
+ if(i===13&&x[2]!=null){if(fibUnit(x[2])){$('rgResult').textContent=fibAsk(x[2]);return}x[2]/=100}
  $('rgResult').textContent=evaluate(i,x)
 }
 function phase(k){

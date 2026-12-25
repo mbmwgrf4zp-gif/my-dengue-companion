@@ -315,7 +315,7 @@ what is compensated shock|8.0`.replace('platelets low\n|','platelets low|').trim
    return out})
   for(const [q,k,t,same,self] of r){if(k)continue;assert(same!==false,q);assert.doesNotMatch(t,/\d\s*(mL\/kg|mg|micrograms|units|g\/kg)/i,q)}
   const all=await p.evaluate(()=>cik.topics.map(t=>cik.quote(t[0]).text));for(const t of all)assert.doesNotMatch(t,/\d\s*(mL|mg|micrograms|units)\b/,t)
-  for(const m of await p.evaluate("meds.rows.map(r=>r.name)")){const t=await p.evaluate(m=>cik.reply(m+' dose').text||'',m);assert.doesNotMatch(t,/\d\s*(mL|mg|micrograms|units|g)\b(?!\/L)/i,m+': '+t)}
+  for(const m of await p.evaluate("meds.rows.map(r=>r.name)")){const t=await p.evaluate(m=>cik.reply(m+' dose').text||'',m);assert.doesNotMatch(t,/\d\s*(mL|mg|micrograms|units|g)\b(?!\/d?L)/i,m+': '+t)}
   // Click every button reachable from the topics.
   const qs=await p.evaluate("cik.topics.map(t=>t[1][0])"),seen=new Set()
   for(const q of [...qs,'how much bolus','durian','norad dose']){

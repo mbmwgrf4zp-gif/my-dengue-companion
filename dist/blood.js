@@ -45,7 +45,7 @@ function bloodShock(){
 function bloodGuidance(){
  const r=v.btReason,f=v.btFib,c=v.btClot
  if(r===0){
- let coag=f===0?'Fibrinogen below 1 g/L · give cryoprecipitate.':f!==1?'Check fibrinogen, PT and aPTT.':c===1?'PT or aPTT above 1.5× normal with fibrinogen ≥1 g/L · consider FFP.':c===0?'These results do not meet the CPG thresholds for FFP or cryoprecipitate.':'Check PT and aPTT against the laboratory reference.'
+ let coag=f===0?'Fibrinogen below 100 mg/dL · give cryoprecipitate.':f!==1?'Check fibrinogen, PT and aPTT.':c===1?'PT or aPTT above 1.5× normal with fibrinogen ≥100 mg/dL · consider FFP.':c===0?'These results do not meet the CPG thresholds for FFP or cryoprecipitate.':'Check PT and aPTT against the laboratory reference.'
  return '<b>Significant bleeding</b><p>Start PRBC promptly, 5–10 mL/kg. Do not wait for a marked HCT fall. Control the source and activate the local major haemorrhage pathway when indicated.</p><p>'+coag+'</p><p>Consider platelets for significant bleeding. Review clinical response and fluid tolerance.</p>'
  }
  if(r===1)return '<b>Assess for concealed loss</b><p>Look for HCT lower than expected in shock, a fall without improvement after adequate fluid, or persistent severe acidosis with organ dysfunction. Review the bleeding source and crossmatch. If bleeding is clinically significant, start PRBC promptly.</p>'
