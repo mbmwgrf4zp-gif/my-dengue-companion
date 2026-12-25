@@ -20,18 +20,16 @@ const needIcu=(()=>{
   ['settled','Shock that has settled','After the first bolus.','dengue shock that settled after the first bolus',['shock']],
   ['frail','High risk with warning signs','Stable now. Pregnant, frail elderly, on dialysis or with heart failure.','warning signs in a high-risk patient, stable now',['warn','ill']],
   ['worse','Getting worse, nothing above fits','HCT and lactate rising, more oxygen needed, or less urine despite fluids.','getting worse',['rapid']]]
- // A bedside monitor in 3D. On Home its screen asks "ICU?". Inside: a trace for refer, a phone for call, standby for stay. A picture only, never a reading.
+ // A bedside monitor, seen from the front. On Home the button itself is the monitor and asks "Need ICU?". Inside: a trace for refer, a phone for call, standby for stay.
+ // A picture only, never a reading.
  const mid='transform="translate(43 31) scale(1.350) translate(-40.500 -14)"'
- const screens={ask:'<text class="asks" x="43" y="35" text-anchor="middle">ICU?</text><path class="line" d="M11 44h20l2-1.500 2 1.500h3l2-5 3 7 2-2.500h30"/>',
-  run:'<path class="breath" pathLength="1" d="M10 34h12l3-3 3 3h5l4-17 6 26 4-9h7l4-4 4 4h14"/>',
+ const screens={run:'<path class="breath" pathLength="1" d="M10 34h12l3-3 3 3h5l4-17 6 26 4-9h7l4-4 4 4h14"/>',
   call:'<path class="dial" '+mid+' d="M35 8.500h3l1.600 3.900-2 1.400a9 9 0 0 0 4.300 4.300l1.400-2 3.900 1.600v3a1.500 1.500 0 0 1-1.500 1.500A12.200 12.200 0 0 1 33.500 10 1.500 1.500 0 0 1 35 8.500z"/>',
   rest:'<path class="rest" '+mid+' d="M40.500 9v5.500M37 10.600a5.400 5.400 0 1 0 7 0"/>'}
  let drawn=0
  const art=(k='run')=>{
   const id='v'+(++drawn),u=x=>'fill="url(#'+id+x+')"',fade=(x,a,b)=>'<linearGradient id="'+id+x+'" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>'
-  return '<svg class="ventArt '+k+'" viewBox="0 0 96 66" aria-hidden="true" focusable="false"><defs>'+fade('f','#ffffff','#c3d0e0')+fade('s','#93a6be','#5c708b')+fade('g','#17384a','#07121c')+'<radialGradient id="'+id+'d"><stop offset="0" stop-opacity=".8"/><stop offset="1" stop-opacity="0"/></radialGradient></defs>'+
-   '<ellipse cx="46" cy="61" rx="38" ry="5" '+u('d')+'/><path d="M36 52h15v7H36z" '+u('s')+'/><path d="M27 60h34" stroke="#dbe5ef" stroke-width="4"/>'+
-   '<path d="M8 9l8-6h72q3 0 3 3L83 13z" fill="#fff"/><path d="M83 13l8-7q1 1 1 3v35q0 2-1.500 3L83 53z" '+u('s')+'/><rect x="3" y="9" width="80" height="46" rx="6" '+u('f')+'/><rect x="7.500" y="13.500" width="71" height="37" rx="3" '+u('g')+'/>'+screens[k]+'</svg>'
+  return '<svg class="ventArt '+k+'" viewBox="0 6 86 54" aria-hidden="true" focusable="false"><defs>'+fade('f','#ffffff','#d3dde9')+fade('g','#17384a','#07121c')+'</defs><rect y="11" width="86" height="49" rx="12" fill="#7d91ab"/><rect y="7" width="86" height="49" rx="12" '+u('f')+'/><rect x="5" y="12" width="76" height="39" rx="8" '+u('g')+'/>'+screens[k]+'</svg>'
  }
  const ticks=new Set();let none=false,at='',eye=null,last=''
  const clock=()=>new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
@@ -62,7 +60,7 @@ const needIcu=(()=>{
   // The bar is a pointer to the answer, so it goes once the answer is on screen.
   eye?.disconnect();if(k&&typeof IntersectionObserver!=='undefined'){eye=new IntersectionObserver(e=>{bar.hidden=e.at(-1).isIntersecting},{rootMargin:'0px 0px -150px 0px'});eye.observe(box)}
  }
- const home=()=>'<button type="button" class="icuHome" aria-label="Need ICU?" onclick="journey.open(\'icu\')">'+art('ask')+'</button>'
+ const home=()=>'<button type="button" class="icuHome" aria-label="Need ICU?" onclick="journey.open(\'icu\')">'+'<span>Need ICU?</span><svg viewBox="0 0 120 12" aria-hidden="true" focusable="false"><path d="M1 8h48l3-2 3 2h4l3-6 4 9 3-3h50"/></svg></button>'
  const body=()=>'<div class="icuTop"><p>Tick what the patient has now.</p>'+art()+'</div><fieldset class="icuSet refer"><legend>Refer now if any</legend>'+refer.map(row).join('')+'</fieldset><fieldset class="icuSet"><legend>Call to discuss if any</legend>'+call.map(row).join('')+'</fieldset>'+
   '<button type="button" id="icuNone" class="icuNone" aria-pressed="false" onclick="needIcu.no()">I checked. None of these</button><p id="icuSay" class="icuSay" role="status"></p><section id="icuAnswer" class="jCard" hidden></section>'+
   '<div class="jTools"><button type="button" onclick="journey.open(\'other\')">Bleeding or other problems</button><button type="button" onclick="journey.open(\'shock\')">Treat shock</button></div><button type="button" id="icuBar" class="icuBar" onclick="needIcu.see()" hidden></button>'

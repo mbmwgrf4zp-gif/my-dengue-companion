@@ -33,4 +33,5 @@
 - 1.3: the old Full view pages are gone. The 48-hour quota is one check inside Fluid volume, and guided reviews can be saved to the handover. Fibrinogen is typed and shown in mg/dL, and a small number is questioned. No dose or threshold changed.
 - 1.4: "Need ICU?" on Home. Tick what the patient has and get one answer: refer now, call to discuss, or stay in ward. "Bleeding or other problems" moves inside it and onto the Treat shock page.
 - 1.4.1: the Need ICU? button is a 3D monitor with "ICU?" on its screen, without a box around it. "I checked. None of these" is readable after it is tapped.
-- Next small fixes are 1.4.2 and so on. A larger change is 1.5.
+- 1.4.2: the monitor faces the front, lines up with the other buttons and says "Need ICU?".
+- Next small fixes are 1.4.3 and so on. A larger change is 1.5.
