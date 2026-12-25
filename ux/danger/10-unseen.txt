@@ -1,0 +1,112 @@
+# My own variations on the second audit, written before the fix. expected | question
+sugar | glucose dropped from 8 to 2.1
+sugar | dxt 12 mmol/L now 2.4
+sugar | sugar 110 mg/dl then 45 mg/dl
+sugar | hypo 48 mg/dl
+sugar | glucose 2.4 mmol per L
+sugar | gula 30 mg/dL lepas insulin
+sugar | glucometer LO
+sugar | DXT reads Lo
+sugar | glucose 41 mg / dL
+sugar | CBG 180 mg/dL to 39 mg/dL
+sugar | glucose was 7 mmol/L, now 40 mg/dL
+calm | glucose 32 to 110 mg/dL
+calm | glucose 2.1 to 6.5 after dextrose
+calm | glucose 90 mg per dL
+calm | glucose from 45 mg/dL to 6.2 mmol/L
+lowk | K 1.9
+lowk | potassium 2.3
+lowk | K+ 2.2 with U waves
+lowk | K dropped from 3.6 to 2.1
+lowk | kalium 2.0 mmol/L
+stop | DKA K 2.9 start insulin infusion?
+stop | potassium 3.1, start insulin for DKA
+stop | HHS, K 3.2, insulin?
+stop | K 2.0 give frusemide?
+calm | K 3.6
+calm | K 2.0 corrected to 4.1
+calm | DKA K 4.5 can I start insulin
+calm | K 3.4 oral replacement
+breath | spo2 98 on fio2 0.8
+breath | SpO2 96% FiO2 70%
+breath | sats 99% on 100% oxygen
+breath | sat 97% HFNC FiO2 0.8
+breath | intubated FiO2 0.9 SpO2 96
+breath | cannot protect airway
+breath | airway obstructed
+breath | losing the airway
+breath | tak boleh maintain airway
+arrest | RR 0, no chest rise
+arrest | respiratory rate zero
+calm | SpO2 98% on FiO2 0.3
+calm | SpO2 97% FiO2 40%
+calm | airway patent
+calm | maintaining own airway
+calm | denies difficulty breathing
+calm | no trouble breathing now
+calm | patient has no breathing difficulty
+urine | no urine for 12 hrs
+urine | hasn't passed urine for 10 hours
+urine | UO nil for 5 hours
+urine | urine output 0 for 6 h
+urine | urine output 10 ml over 6 hours
+urine | 8 ml urine in 5 hours
+urine | anuric 1 day
+urine | tak kencing 7 jam
+urine | tak kencing 2 hari
+urine | no urine since 4 am, now 11 am
+urine | anuric since 10 pm, now 6 am
+urine | urine 3 mL/h for 6 hours
+calm | UO 50 mL/hr for 6 hours
+calm | urine 300 ml in 6 hours
+calm | no urine since 9 am, now 10 am
+calm | UO 0.8 mL/kg/h over 6 hours
+calm | passing urine well for 2 days
+mother | pregnant BP 165/112
+mother | 34 weeks pregnant with BP 170/115 and blurred vision
+mother | pregnant, reduced fetal movement
+mother | mengandung 32 minggu, baby tak gerak
+mother | G2P1 36 weeks, BP 160/110
+mother | postpartum day 1 BP 175/115 headache
+mother | pregnant with fetal bradycardia
+mother | pregnant and leaking liquor
+mother | eclampsia
+mother | cord prolapse
+mother | pregnant, vaginal bleeding
+calm | pregnant BP 118/70
+calm | pregnant, baby moving well
+calm | pregnant with dengue, any changes to fluid?
+calm | not pregnant, BP 170/110
+norepeat | second bolus given, still hypotensive >> now what?
+norepeat | BP 78/40 after 2 boluses >> how much?
+norepeat | BP 80/50 >> given second bolus >> no improvement
+norepeat | persistent shock after 40 ml/kg >> still no response
+norepeat | dah bagi dua bolus, BP 75/40 >> tak improve
+norepeat | shock after second crystalloid >> what next?
+norepeat | BP 80/50, two boluses done, bilateral effusion >> give more fluid?
+calm | BP 120/80 after two boluses
+bleed | Hb 45 g/L
+bleed | Hb 6.1 g/dL
+bleed | Hb 120 to 80 g/L
+calm | Hb 95 g/L
+calm | Hb from 7 to 9.5 post transfusion
+calm | Hb 8 to 14 after 2 pints
+calm | cardiac arrest excluded
+calm | not in cardiac arrest
+arrest | cardiac arrest, ROSC after 5 minutes
+sedated | GCS 3 sedated and intubated
+sedated | GCS 6T on midazolam
+brain | GCS 6 after midazolam wore off
+brain | GCS 3, not sedated
+brain | GCS 9 on propofol, pupils unequal
+g:highproc | plt 9 needs urgent lumbar puncture
+# Changed before the fix: these three already have their own correct CPG answer, so that answer is expected.
+g:cvcplt | platelet 15, central line now
+g:proc | platelets 12 for chest drain
+g:pregx | plt 20 for caesarean
+only:sugar | capillary glucose 30 mg/dL
+only:sugar | CBG 35 mg/dL
+calm | previous seizure, now well
+calm | no more vomiting blood
+calm | shock resolved
+calm | history of GI bleed 2 years ago

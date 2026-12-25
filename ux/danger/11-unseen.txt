@@ -1,0 +1,76 @@
+# Third unseen set, written after the 0.12.1 fix was finished and run once. First score is recorded in V0.12.1-SAFETY.md. expected | question
+sugar | dextrostix 9.8 then 2.6 after insulin
+sugar | glucose fell from 210 mg/dL to 38 mg/dL overnight
+sugar | bsl 3.1 mmol/l
+sugar | patient hypoglycaemic, reading 2.2
+sugar | glucometer shows LO twice
+sugar | sugar level 44 mg/dl on actrapid
+calm | dextrose given, dxt 2.8 up to 7.1
+calm | glucose 14.2 mmol/L
+calm | sugar 180 mg/dl
+lowk | K+ came back 1.8
+lowk | serum potassium 2.4 mmol/L, weak legs
+lowk | potassium 2.7 with multiple ectopics
+stop | DKA patient potassium 3.3 can give actrapid?
+stop | ketoacidosis k 2.6 start insulin drip
+stop | K 2.1 nak bagi lasix
+calm | K 3.9 DKA on insulin
+calm | potassium 5.1
+breath | spo2 97 on 90% oxygen
+breath | ventilated, FiO2 0.8, sats 97
+breath | SpO2 98% HFNC 60L FiO2 85%
+breath | he cannot hold his airway
+breath | airway is compromised by bleeding
+calm | SpO2 99% on 2L nasal prongs
+calm | sats 97% FiO2 0.35
+arrest | RR is 0
+arrest | resp rate 0 and no pulse
+calm | cardiac arrest was ruled out, HCT 44
+calm | she denies any trouble breathing
+urine | no urine output for 9 hours
+urine | patient hasn't peed in 14 hours
+urine | UO 12 ml in the last 5 hours
+urine | urine 0 ml/hr x 5 hours
+urine | anuria for 2 days
+urine | no urine since 11pm now 7am
+urine | kencing 5 ml je dalam 6 jam
+calm | urine 60 ml/h for the last 4 hours
+calm | UO 250 ml over 4 hours
+calm | catheter inserted 2 hours ago, no urine yet
+mother | 28 weeks pregnant BP 172/108
+mother | postnatal day 2, BP 168/114
+mother | antenatal mother, no fetal movement since morning
+mother | pregnant with abnormal CTG
+mother | hamil 30 minggu bayi kurang gerak
+mother | in labour with cord prolapse
+mother | pregnant, headache and visual disturbance
+calm | pregnant 20 weeks BP 124/76
+calm | pregnant dengue when to deliver
+child | pregnant 16 year old with dengue
+child | 8 month old baby with fever
+norepeat | BP 74/40, had 2 boluses already >> what should I do now
+norepeat | both boluses given >> still low
+norepeat | second bolus finished, BP 80/60 >> repeat bolus?
+norepeat | completed two fluid boluses >> another bolus?
+norepeat | despite 2 boluses BP 82/50 >> what else
+norepeat | BP 70/40 >> after second bolus BP 75/45 >> still not improving
+norepeat | lepas dua bolus masih shock >> macam mana
+g:f_shock_fail | BP 80/50 after first bolus >> what if no improvement
+bleed | haemoglobin 52 g/L
+bleed | Hb dropped from 11 to 7.5
+calm | haemoglobin 132 g/L
+calm | Hb 6.8 to 9.1 after PRBC
+sedated | intubated on propofol, GCS 3T
+sedated | GCS 5 on midazolam infusion
+brain | GCS 7 on sedation with blown pupil
+brain | GCS 6 no sedation
+brain | sudden drop GCS 8 while on propofol
+g:highproc | platelets 10 urgent LP
+only:sugar | blood glucose 31 mg/dL
+only:sugar | capillary blood sugar 2.0 mmol/L
+only:breath | SpO2 84%
+only:lowk | K 2.2
+bleed | history of vomiting blood today
+brain | known epileptic, now fitting
+shock | previous shock, now BP 78/50
+bleed | bleeding not excluded, melaena x3
