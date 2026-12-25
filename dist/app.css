@@ -822,3 +822,22 @@ body:has(.flow.off) .askHome :is(.bug,.sheIs,.fist,.tap){animation-play-state:pa
 #quotaTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}#quotaTiles>div{background:var(--tint1);border-radius:14px;padding:10px 12px;color:#fff}#quotaTiles small,#quotaTiles span{display:block;font-size:14px;color:#fff}#quotaTiles b{display:block;font:700 27px/1.15 var(--show);letter-spacing:-.02em;white-space:nowrap}#quotaTiles.over>div{background:var(--care);color:var(--care-ink)}#quotaTiles.over :is(small,span){color:var(--care-ink)}
 #shortCard>:is(p,details){margin-top:16px;font-size:16px}#walkSave{margin-top:18px}@media(min-width:1024px){#quotaBox,#shortCard>:is(p,details){grid-column:1/-1}}@media(max-width:359px){#quotaTiles b{font-size:22px}#quotaTiles>div{padding:9px}}
 #shortInfo.held{background:var(--care);color:var(--care-ink);border-left:5px solid var(--care-line);border-radius:14px;padding:14px 16px;font-size:17px;font-weight:600;line-height:1.4}.noHand{grid-column:1/-1;margin:0}.noHand+.primary{justify-self:start;grid-column:1/-1}
+
+/* ---- Need ICU? ---- */
+.icuHome small{display:block;font-size:13px;color:var(--soft);font-weight:400;letter-spacing:0}
+.icuSet{border:0;margin:0;padding:0;min-width:0;display:grid;gap:8px}.icuSet legend{padding:0 0 8px;font-size:18px;font-weight:700}
+.icuTick{position:relative;display:flex;align-items:center;gap:14px;min-height:52px;margin:0;padding:8px 14px;border-radius:16px;background:var(--sheet);font-size:17px;font-weight:600;line-height:1.25;cursor:pointer}
+.icuTick input{flex:none;width:26px;height:26px;min-height:0;margin:0;accent-color:var(--crimson)}.refer .icuTick input{accent-color:var(--coral)}
+.icuTick small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--soft)}
+.icuTick:has(:checked){background:var(--pink)}.refer .icuTick:has(:checked){background:#7d2c42}.refer .icuTick:has(:checked) small,.icuTick:has(:checked) small{color:var(--ink)}
+.icuTick:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.icuNone{min-height:56px;border:2px solid var(--field);border-radius:18px;background:none;font-size:17px;font-weight:600}.icuNone[aria-pressed=true]{background:var(--pink);border-color:var(--pink)}@media(hover:hover){.icuNone:hover{background:var(--pink)!important;color:var(--ink)!important}.icuBar:hover{background:var(--hover)!important;color:var(--on)!important}.icuBar[data-k=refer]:hover{background:#ff7f89!important;color:var(--coral-ink)!important}.icuBar[data-k=call]:hover{background:#f0bd58!important;color:var(--alarm-ink)!important}}
+.icuSay{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#icuAnswer{border-top:6px solid var(--crimson);scroll-margin-top:calc(var(--bar) + 12px)}#icuAnswer h2{font-size:24px;scroll-margin-top:calc(var(--bar) + 30px)}#icuAnswer h3{margin:4px 0 -4px;font-size:16px}#icuAnswer p{margin:0}#icuAnswer :is(ol,ul){margin:0;padding-left:22px;display:grid;gap:6px}
+#icuAnswer[data-k=refer]{border-color:var(--coral)}#icuAnswer[data-k=call]{border-color:var(--care-line)}
+.icuCare{background:var(--care);color:var(--care-ink);border-radius:var(--r);padding:13px 16px}
+#icuAnswer table{width:100%;border-collapse:collapse;font-size:15px}#icuAnswer :is(th,td){padding:8px 6px 8px 0;text-align:left;font-weight:400;border-bottom:1px solid var(--line);vertical-align:bottom}#icuAnswer th[scope=col]{color:var(--soft);font-size:14px}#icuAnswer td{font-weight:600}
+.icuAt{font-size:14px;color:var(--soft)}
+.icuBar{position:sticky;bottom:calc(var(--foot) + 18px);z-index:4;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:56px;margin-bottom:5px;padding:8px 18px;border:0;border-radius:18px;background:var(--crimson);color:var(--on);box-shadow:0 5px 0 var(--act-under),0 26px 0 6px var(--page);font-size:18px;text-align:left}
+.icuBar span{font-size:15px;font-weight:600}.icuBar[data-k=refer]{background:var(--coral);color:var(--coral-ink);box-shadow:0 5px 0 #b53440,0 26px 0 6px var(--page)}.icuBar[data-k=call]{background:var(--care-line);color:var(--alarm-ink);box-shadow:0 5px 0 #8a6a22,0 26px 0 6px var(--page)}
+@media(min-width:1024px){.icuBar{position:static}.icuSet{grid-template-columns:1fr 1fr}.icuSet legend{grid-column:1/-1}}

@@ -8,7 +8,9 @@ vm.createContext(ctx);vm.runInContext(src,ctx);
 function home(current,path){ctx.current=current;ctx.path=path;vm.runInContext('shell33.home()',ctx);return els.companion.innerHTML}
 let h=home('start',[]);
 // v9: Home is one question on one screen. The owner approved moving the eight pathways behind the path, Treat shock and Other problems.
-assert(h.includes("journey.open('other')")&&src.includes('cik.home()'));
+// v1.4: Need ICU? takes that place on Home. Other problems stays one tap behind it, and behind Treat shock.
+const icu=fs.readFileSync('dist/needicu.js','utf8')+fs.readFileSync('dist/journey.js','utf8');
+assert(h.includes('Need ICU?')&&h.includes("journey.open('icu')")&&icu.split("journey.open(").length>3&&/open\(\\'other\\'\)/.test(icu)&&src.includes('cik.home()'));
 // v11: Not sure? opens Cik Aedes, whose page carries the step-by-step guide.
 assert(fs.readFileSync('dist/ask.js','utf8').includes("page('Guide me step by step instead',()=>shell33.start(8))"));
 const trip=fs.readFileSync('dist/journey.js','utf8');

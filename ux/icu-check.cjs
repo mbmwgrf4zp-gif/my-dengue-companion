@@ -1,0 +1,36 @@
+// Need ICU? Every combination of ticks gives the right answer, the wording is in place, and the bleeding steps stay reachable. node ux/icu-check.cjs   (needs Playwright)
+const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('path'),assert=require('assert/strict')
+;(async()=>{
+ const b=require('./no-gate.cjs')(await chromium.launch()),url='file://'+path.join(__dirname,'../dist/index.html'),err=[]
+ const open=async(w=390,h=844,o={})=>{const p=await(await b.newContext({viewport:{width:w,height:h},...o})).newPage();p.on('pageerror',e=>err.push(e.message));p.on('dialog',d=>d.accept());await p.goto(url);return p}
+ let p=await open()
+ // 1. All 2,048 combinations, against a rule written separately here.
+ const R=['shock','bleed','breath','brain','heart','liver','kidney','ill'],C=['settled','frail','worse']
+ assert.deepEqual(await p.evaluate(()=>[needIcu.refer.map(x=>x[0]),needIcu.call.map(x=>x[0])]),[R,C])
+ await p.click('text=Need ICU?');assert.equal(await p.evaluate('needIcu.verdict()'),'');assert.ok(!await p.locator('#icuAnswer').isVisible(),'no answer before anything is ticked')
+ const wrong=await p.evaluate(([R,C])=>{const all=[...R,...C],bad=[];for(let m=0;m<2048;m++){all.forEach((k,i)=>needIcu.tick(k,!!(m>>i&1)));const want=m&255?'refer':m?'call':'';const h=document.querySelector('#icuAnswer h2')?.textContent||'';if(needIcu.verdict()!==want||h!==({refer:'Refer to ICU now',call:'Call ICU to discuss','':''})[want])bad.push(m)}return bad},[R,C]);assert.deepEqual(wrong,[])
+ // 2. By hand: what each answer must say.
+ const text=()=>p.locator('#icuAnswer').innerText(),tick=async(id,on)=>p.locator(`.icuTick input[onchange*="'${id}'"]`).setChecked(on)
+ for(const id of R){await tick(id,true);const t=await text();assert.match(t,/^Refer to ICU now/);assert.match(t,/Start treatment now\. Do not wait for the bed/);assert.match(t,/Illness day/);assert.match(t,/Fluid given so far/);assert.ok(await p.locator('#icuAnswer .jTools button').count()>0,id);await tick(id,false)}
+ await tick('settled',true);assert.match(await text(),/Call now\. The CPG says dengue shock is managed in HDU or ICU/);await tick('shock',true);assert.match(await text(),/^Refer/);await tick('shock',false);await tick('settled',false)
+ for(const id of ['frail','worse']){await tick(id,true);const t=await text();assert.match(t,/^Call ICU to discuss/);assert.match(t,/Refer\. Do not wait for the discussion/);await tick(id,false)}
+ assert.ok(!await p.locator('#icuAnswer').isVisible(),'unticking everything never means stay')
+ await tick('worse',true);await p.click('#icuNone');const t=await text();assert.match(t,/^Stay in ward for now/);assert.match(t,/Tick again at once if/);assert.match(t,/Recheck/);assert.match(t,/Still worried\? Call ICU/);assert.equal(await p.locator('.icuTick :checked').count(),0)
+ await tick('bleed',true);assert.match(await text(),/^Refer/);assert.equal(await p.getAttribute('#icuNone','aria-pressed'),'false')
+ // 3. The way on and back. Ticks survive a look at the steps and go with the patient.
+ await p.locator('#icuAnswer .jTools button',{hasText:'Suspected bleeding'}).click();assert.equal(await p.evaluate("shell33.view()"),'question')
+ await p.evaluate("exits.step()");await p.waitForTimeout(80);assert.ok(await p.locator('.icuTick :checked').count()===1,'back returns to the ticks')
+ await p.locator('#companion>.jPage>.jTools button',{hasText:'Bleeding or other'}).click();assert.equal(await p.locator('.jKey').count(),3);await p.evaluate("exits.step()");assert.match(await p.locator('h1').first().innerText(),/Need ICU/)
+ await p.evaluate("exits.step()");assert.match(await p.locator('h1').first().innerText(),/Which phase/)
+ await p.evaluate("journey.open('shock')");await p.click('text=Bleeding or other problems');await p.evaluate("exits.step()");assert.match(await p.locator('h1').first().innerText(),/Which shock/)
+ await p.reload();await p.evaluate("journey.open('icu')");assert.equal(await p.locator('.icuTick :checked').count(),0,'a new patient starts clean')
+ assert.ok(!await p.evaluate(()=>JSON.stringify({...localStorage,...sessionStorage}).match(/icu|settled/i)),'nothing stored')
+ // 4. Cik Aedes stays away, and points here when asked.
+ assert.equal(await p.locator('#companion .bug,#companion .mate').count(),0)
+ for(const q of ['when to refer icu','need icu?'])assert.ok(await p.evaluate(q=>JSON.stringify((cik.reply(q).to||[]).map(x=>x.label||x[0]||x)).includes('Need ICU?')||!!cik.reply(q).kind,q),q)
+ // 5. Fits, can be read and pressed, at every width.
+ for(const [w,h] of [[320,568],[375,667],[390,844],[768,1024],[1280,800]]){const q=await open(w,h);await q.evaluate("journey.open('icu');needIcu.tick('settled',true);journey.show(true)")
+  const r=await q.evaluate(()=>{const see=[...document.querySelectorAll('#companion *')].filter(e=>e.checkVisibility()&&e.id!=='icuSay');return {wide:document.documentElement.scrollWidth>innerWidth,small:see.filter(e=>[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim())&&parseFloat(getComputedStyle(e).fontSize)<13).length,tap:see.filter(e=>e.matches('button,.icuTick')&&e.getBoundingClientRect().height<44).map(e=>e.textContent)}});assert.deepEqual(r,{wide:false,small:0,tap:[]},w+' '+JSON.stringify(r))
+  await q.click('#icuNone');await q.waitForTimeout(700);assert.ok(await q.evaluate(()=>{const h=document.querySelector('#icuAnswer h2').getBoundingClientRect();return h.top>50&&h.bottom<innerHeight-60}),'answer in view '+w);assert.ok(!await q.locator('#icuBar').isVisible(),'bar covers the answer '+w);await q.context().close()}
+ assert.deepEqual(err,[]);await b.close();console.log('All ICU card checks passed · 2,048 combinations')
+})().catch(e=>{console.log('FAIL',e.message.slice(0,700));process.exit(1)})

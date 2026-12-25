@@ -153,7 +153,7 @@ fever day 9 with new consolidation
 CRP 200 wbc 18
 concurrent bacterial infection in dengue
 demam panjang WCC tinggi
-= ICU referral | U | rapid,organ,monitor,persist,others,+4
+= ICU referral | U | needicu,rapid,organ,monitor,persist,others,+4
 when to refer ICU
 criteria for ICU admission dengue
 bila nak panggil ICU

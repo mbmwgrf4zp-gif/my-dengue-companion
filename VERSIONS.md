@@ -31,4 +31,5 @@
 - 1.2.1: new share message and link preview; the preview address no longer points to the old site.
 - 1.2.2: date boxes no longer overlap the box beside them on iPhone.
 - 1.3: the old Full view pages are gone. The 48-hour quota is one check inside Fluid volume, and guided reviews can be saved to the handover. Fibrinogen is typed and shown in mg/dL, and a small number is questioned. No dose or threshold changed.
-- Next small fixes are 1.3.1 and so on. A larger change is 1.4.
+- 1.4: "Need ICU?" on Home. Tick what the patient has and get one answer: refer now, call to discuss, or stay in ward. "Bleeding or other problems" moves inside it and onto the Treat shock page.
+- Next small fixes are 1.4.1 and so on. A larger change is 1.5.
