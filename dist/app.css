@@ -81,8 +81,9 @@ body>header,.focusBar{position:sticky;top:0;z-index:6;background:var(--page);col
 :is(#appFoot,.footBar) svg{width:23px;height:23px}
 :is(#appFoot,.footBar) [aria-current]{color:var(--crimson);font-weight:700}
 @media(max-width:1023px){html:has(.jPage>.shockNow){scroll-padding-bottom:calc(var(--foot) + 104px)}}
-:is(#appFoot,.footBar) .hub{position:relative;overflow:visible}:is(#appFoot,.footBar) .hub::before{content:"";position:absolute;left:50%;top:-12px;width:64px;height:64px;transform:translateX(-50%);box-sizing:border-box;border-radius:50%;background:var(--sheet);border:4px solid var(--deep);box-shadow:0 0 0 1px #223050}
-.hub img{position:absolute;left:50%;top:-4px;width:44px;height:48px;object-fit:contain;transform:translateX(-50%)}:is(#appFoot,.footBar) .hub[aria-current]::before{border-color:var(--crimson);box-shadow:none}:is(#appFoot,.footBar) .hub:active::before{background:var(--pink)}:is(#appFoot,.footBar) .hub:focus-visible{outline:0}:is(#appFoot,.footBar) .hub:focus-visible::before{outline:3px solid var(--ink);outline-offset:2px}
+:is(#appFoot,.footBar) .hub{position:relative;overflow:visible}:is(#appFoot,.footBar) .hubLogo{position:absolute;left:50%;top:-20px;width:64px;height:64px;transform:translateX(-50%);fill:none}
+:is(#appFoot,.footBar) .hub[aria-current]::after{content:"";position:absolute;left:50%;bottom:3px;width:22px;height:4px;border-radius:2px;background:var(--crimson);transform:translateX(-50%)}:is(#appFoot,.footBar) .hub:focus-visible{outline:0}:is(#appFoot,.footBar) .hub:focus-visible .hubLogo{outline:3px solid var(--ink);outline-offset:-2px;border-radius:18px}
+.hubWing{transform-box:fill-box;transform-origin:100% 8%}@media(prefers-reduced-motion:no-preference){.hub.buzz .hubWing{animation:hubWing .07s linear 6 alternate}}@keyframes hubWing{from{transform:rotate(9deg)}to{transform:rotate(-20deg)}}
 body:has(#appFoot:not([hidden])){padding-bottom:var(--foot)}
 
 /* ---- Home: one question, one screen ---- */

@@ -26,4 +26,5 @@
 - 1.0.1: Cik Aedes knocks on her glass on Home and no longer flies anywhere. The two ultrasound lessons show the CPG's own pictures first.
 - 1.0.2: which weight in pregnancy now cites CPG Appendix 9, p. 111. Words and source labels only.
 - 1.1: a 1-minute guide for first-time users, offered on the weight screen and kept in More.
-- Next small fixes are 1.1.1 and so on. A larger change is 1.2.
+- 1.1.1: the Home logo stands alone, without the circle. A blue line marks Home, and the wings flutter when it is tapped.
+- Next small fixes are 1.1.2 and so on. A larger change is 1.2.

@@ -18,7 +18,8 @@ const lines={
  share:'M8 6l4-4 4 4M12 2v13M7 10H4v11h16V10h-3',
  info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 7v.2',
  person:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 21q0-8 9-8l3 1m4 1v7m-3.5-3.5h7'}
-const btn=(icon,s,fn,attr='')=>'<button type="button" '+attr+' onclick="'+fn+'"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(icon==='more'?3.4:1.85)+'"><path d="'+lines[icon]+'"/></svg><span>'+s+'</span></button>'
+const hubLogo='<svg class="hubLogo" aria-hidden="true" viewBox="-6 -6 132 132"><path fill="#e02e4b" d="M60 3 C49 24 15 51 15 75 A45 43 0 0 0 105 75 C105 51 71 24 60 3Z"/><g transform="translate(24 34) scale(.6)"><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M57 45L36 34L30 12M56 51L27 50L11 38M56 57L30 80L32 105"/><path class="hubWing" fill="#fff" d="M50 56C17 53 2 68 10 78C18 88 39 69 50 56"/><g transform="translate(120 0) scale(-1 1)"><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M57 45L36 34L30 12M56 51L27 50L11 38M56 57L30 80L32 105"/><path class="hubWing" fill="#fff" d="M50 56C17 53 2 68 10 78C18 88 39 69 50 56"/></g><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M60 7V32"/><circle cx="60" cy="33" r="6" fill="#fff"/><path fill="#fff" d="M52 50Q52 40 60 40Q68 40 68 50L65 70H55ZM55 74H65V82H55ZM55 86H65Q64 107 60 113Q56 107 55 86"/></g></svg>' // the shapes of icon.svg, inline so the wings can move
+ const btn=(icon,s,fn,attr='')=>'<button type="button" '+attr+' onclick="'+fn+'"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(icon==='more'?3.4:1.85)+'"><path d="'+lines[icon]+'"/></svg><span>'+s+'</span></button>'
 let landing=false,journeyTitle='',mode='',oldKey='',reverse=false
 const done=()=>current.startsWith('@')&&path.length>1
 const tools=['tools','Tools','libraryOpen()']
@@ -39,7 +40,7 @@ function home(){
  $('companion').innerHTML='<section id="welcome"'+(hasSession?' class="again"':'')+'><div class="home-lead"><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'Which phase?')+'</h1>'+resume+'</div>'+
  (typeof journey!=='undefined'?journey.home():'')+
  '<div class="home-more">'+link('Bleeding or other problems',"journey.open('other')")+(typeof cik!=='undefined'?cik.home():'')+'</div>'+previousReadings()+
- '<p class="home-foot">Adult ICU reference, v1.1. Check results against the Malaysian CPG before use.</p></section>'
+ '<p class="home-foot">Adult ICU reference, v1.1.1. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0)
  if(typeof journey!=='undefined')journey.run()
  $('welcome').querySelector('h1').focus({preventScroll:true})
@@ -91,7 +92,7 @@ function weight(){
 // Home is the logo in the middle, in the same place on every page. Its name is kept for screen readers.
 function bar(at,first='',res=false){
  const on=k=>at===k?' aria-current="page"':'',b=([icon,s,fn,attr=''])=>btn(icon,s,first+fn,attr+on(icon))
- const hub='<button type="button" class="hub" aria-label="Home"'+on('home')+' onclick="'+first+'shell33.home()"><img src="icon.svg" alt=""></button>'
+ const hub='<button type="button" class="hub" aria-label="Home"'+on('home')+' onclick="'+first+'shell33.home()">'+hubLogo+'</button>'
  return b(tools)+b(['meds','Meds','meds.open()','aria-label="Medications"'])+hub+b(res?['repeat','Reassess','shell33.reassess()']:['book','Learn','learnV3.open()','aria-label="Learn dengue"'])+b(['more','More','shell33.more()'])
 }
 function render(next){

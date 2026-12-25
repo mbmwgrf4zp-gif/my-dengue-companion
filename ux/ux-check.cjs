@@ -139,10 +139,13 @@ const screens={
    for(const js of ['shell33.home()',"journey.set('critical')","journey.set('febrile')",'tool(2)','shell33.start(2);answer(0)']){
     await p.evaluate(js);await p.waitForTimeout(30);assert.equal(await p.locator('#appFoot button').count(),5,js);assert.equal(await p.locator('#appFoot button').nth(2).getAttribute('aria-label'),'Home');assert.equal((await p.innerText('#appFoot .hub')).trim(),'')
     const b=await p.locator('.hub').boundingBox(),mid=Math.round(b.x+b.width/2);assert(Math.abs(mid-w/2)<=1,js+' off centre '+mid);spot??=mid;assert.equal(mid,spot)
-    if(await p.locator('#companion .shockNow').isVisible()){const s=await p.locator('#companion .shockNow').boundingBox();assert(s.y+s.height+5<=b.y-12+1||s.y>844,js+' logo touches Treat shock')}
+    if(await p.locator('#companion .shockNow').isVisible()){const s=await p.locator('#companion .shockNow').boundingBox();assert(s.y+s.height+5<=b.y-16+1||s.y>844,js+' logo touches Treat shock')}
     if(js!=='shell33.home()'){await p.click('.hub');assert.equal(await p.evaluate('shell33.view()'),'home');await p.evaluate('restart()')}
    }
-   assert.equal(await p.locator('.hub[aria-current]').count(),1);await p.context().close()
+   assert.equal(await p.locator('.hub[aria-current]').count(),1)
+   // No circle; a blue line on Home only; wings flutter on a tap, on the page that is now showing, and then stop.
+   const mark=()=>p.evaluate("[getComputedStyle(document.querySelector('#appFoot .hub'),'::before').content,getComputedStyle(document.querySelector('#appFoot .hub'),'::after').content]"),fly=()=>p.evaluate("document.querySelector('#appFoot .hub').getAnimations({subtree:true}).length")
+   assert.deepEqual(await mark(),['none','""']);await p.evaluate('tool(2)');await p.waitForTimeout(40);assert.deepEqual(await mark(),['none','none']);assert.equal(await fly(),0);await p.click('#appFoot .hub');await p.waitForTimeout(60);const n=await fly(),calm=await p.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches");assert.equal(n,calm?0:2);await p.waitForTimeout(700);assert.equal(await fly(),0);await p.context().close()
   }
  })
  await step('red bar never hides what the keyboard moves to',async()=>{

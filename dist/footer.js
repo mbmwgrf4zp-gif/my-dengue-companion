@@ -17,3 +17,9 @@ async function shareApp(copyOnly=false){
   note.textContent='Message and app link copied.'
  }catch(e){if(e.name!=='AbortError')prompt('Copy the message and app link',message)}
 }
+
+// The Home logo's wings flutter when it is tapped. The page changes at once; the flutter plays on the bar of the page that is now showing.
+document.addEventListener('click',e=>{
+ if(!e.target.closest?.('.hub'))return
+ setTimeout(()=>{const b=[...document.querySelectorAll('.hub')].find(x=>x.offsetParent||x.getClientRects().length);if(!b)return;b.classList.remove('buzz');void b.offsetWidth;b.classList.add('buzz');setTimeout(()=>b.classList.remove('buzz'),500)},0)
+},true)
