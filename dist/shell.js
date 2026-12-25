@@ -36,10 +36,10 @@ function home(){
  const resume=!hasSession?'':'<p>'+(topic?textSafe(topic)+(finished?'. Result ready.':'. Assessment in progress.'):'')+'</p><div class="home-go">'+
   (finished?btn('repeat','Reassess patient','shell33.reassess()','class="primary33"'):btn('list','Resume assessment','shell33.resume()','class="primary33"'))+
   '<div class="home-session-actions">'+(finished?link('Previous result'+(sky.resultTime()?' · '+textSafe(sky.resultTime()):''),'shell33.resume()'):'')+link('Start new assessment','shell33.start(8)')+'</div></div>'
- $('companion').innerHTML='<section id="welcome"'+(hasSession?' class="again"':'')+'><div class="home-lead"><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'Where is this patient?')+'</h1>'+resume+'</div>'+
+ $('companion').innerHTML='<section id="welcome"'+(hasSession?' class="again"':'')+'><div class="home-lead"><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'Which phase?')+'</h1>'+resume+'</div>'+
  (typeof journey!=='undefined'?journey.home():'')+
  '<div class="home-more">'+link('Bleeding or other problems',"journey.open('other')")+(typeof cik!=='undefined'?cik.home():'')+'</div>'+previousReadings()+
- '<p class="home-foot">Adult ICU clinical preview, v0.12. Check results against the Malaysian CPG before use.</p></section>'
+ '<p class="home-foot">Adult ICU clinical preview, v0.13. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0)
  if(typeof journey!=='undefined')journey.run()
  $('welcome').querySelector('h1').focus({preventScroll:true})
@@ -74,8 +74,8 @@ function basis(){
 }
 // When a weight cannot be used yet, the button says what is missing instead of asking for the weight again.
 function pill(m){
- const est=typeof estimated44==='function'&&estimated44()?' <small>Est.</small>':''
- const name=(k,x)=>(k==='Adjusted'?'Adj':typeof weightName44==='function'?weightName44(k):k)+' '+fmt(+x,2)+' kg'+est
+ const est=typeof estimated44==='function'&&estimated44()?'<small><i>, </i>estimated</small>':''
+ const name=(k,x)=>(x=>x==='Actual'?'':x+' ')(typeof weightName44==='function'?weightName44(k):k)+fmt(+x,2)+' kg'+est
  if(!(+v.kg>0))return m[0]&&+m[1]?name(...m):'Set weight'
  const b=typeof bodyMass==='function'?bodyMass(+v.kg,+v.height,+v.sex):{bmi:1},kg=fmt(+v.kg,2)+' kg, '
  if(typeof yn==='function'&&yn('preg')&&!v.pw)return kg+'which type?'
@@ -85,7 +85,7 @@ function pill(m){
 }
 function weight(){
  const box=$('weight33'),m=basis()
- if(box)box.innerHTML=m&&(mode!=='home'||+v.kg)?'<button class="pill33" onclick="editWeight()">'+pill(m)+' ⌄</button>':''
+ if(box)box.innerHTML=m&&(mode!=='home'||+v.kg)?'<button class="pill33" onclick="editWeight()">'+'<span>'+pill(m)+'</span> ⌄</button>':''
  if(typeof workspace!=='undefined')workspace.patient()
 }
 // Home is the logo in the middle, in the same place on every page. Its name is kept for screen readers.

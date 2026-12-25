@@ -70,7 +70,8 @@ const mate=(()=>{
  }
  function sync(){
   dressTools();dressMeds()
-  const s=where(),old=document.querySelector('.perch')
+  const s=where();panel.picture(s,art);homeFly()
+  const old=document.querySelector('.perch')
   document.body.style.setProperty('--tool',s?.tint?'var(--tint'+s.tint+')':'transparent');document.body.classList.toggle('tooled',!!s?.tint)
   if(!s){if(old){old.remove()}last='';return}
   const say=s.say,flagged=shown(document.querySelector('#flags .note')),mood=say?s.plain?'caught':'furious':flagged?'caught':'smug',mark=s.key+'|'+say+'|'+mood
@@ -85,11 +86,24 @@ const mate=(()=>{
   p.append(say?s.key==='drug'||s.key==='blood'?'Read it back to someone.':(s.plain?grave:quips)[turn++%(s.plain?grave:quips).length]:flagged?'Waiting for the numbers. Read the warning on this page.':idle[s.key])
   if(arrived)fly(box.firstChild)
  }
+ // Home, once each time the app is opened: she flies in and is caught on her own card. Touch goes through her.
+ let greeted=false,guest=null
+ function homeFly(){
+  const at=document.querySelector('.askHome .bug'),ready=document.body.dataset.view==='home'&&!document.querySelector('dialog[open]')&&at?.offsetParent!==null&&!!at
+  if(guest&&(!ready||!guest.at.isConnected)){guest.box.remove();guest.at.style.opacity='';guest=null;if($('gate')?.open)greeted=false}
+  if(greeted||!ready)return
+  greeted=true;if(calm())return
+  const r=at.getBoundingClientRect(),box=document.createElement('div');if(r.bottom>innerHeight)return
+  box.className='mateBug up loose';box.setAttribute('aria-hidden','true');box.innerHTML=cik.bug('smug');free(box.firstChild);box.style.cssText='left:'+(r.left+r.width/2-33)+'px;top:'+(r.top+r.height/2-33)+'px'
+  document.body.append(box);at.style.opacity='0';const mine=guest={box,at},x=a=>a*innerWidth-r.left-r.width/2,y=a=>a*innerHeight-r.top-r.height/2
+  const a=box.animate([[-.15,.12,14],[.45,.07,-12],[.9,.2,16],[.55,.36,-14],[.86,.55,10]].map(([a,b,d])=>({transform:'translate('+x(a).toFixed()+'px,'+y(b).toFixed()+'px) rotate('+d+'deg)',easing:'ease-in-out'})).concat({transform:'none'}),{duration:2200})
+  a.onfinish=()=>{box.remove();at.style.opacity='';if(guest===mine)guest=null}
+ }
  // Tap her and she escapes to the other side.
  function dodge(e){const box=e.currentTarget;if(box.querySelector('.up'))return;side^=1;box.classList.toggle('right',!!side);fly(box.firstChild)}
  const soon=()=>{clearTimeout(timer);timer=setTimeout(sync,document.querySelector('.perch')?450:60)}
- const ours=n=>n.nodeType===1&&n.closest?.('.perch')||n.parentElement?.closest('.perch')
- new MutationObserver(list=>{dressTools();dressMeds();if(list.some(m=>!ours(m.target)&&![...m.addedNodes,...m.removedNodes].some(x=>x.className==='perch')))soon()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['open','class']})
+ const ours=n=>n.nodeType===1&&n.closest?.('.perch,.resPic,.loose')||n.parentElement?.closest('.perch,.resPic,.loose')
+ new MutationObserver(list=>{dressTools();dressMeds();if(list.some(m=>!ours(m.target)&&![...m.addedNodes,...m.removedNodes].some(x=>/^(perch|resPic|mateBug up loose)$/.test(x.className))))soon()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['open','class']})
  sync()
  return {sync,where,look,shelves,art}
 })()

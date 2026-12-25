@@ -203,7 +203,7 @@ const screens={
  })
  await step('second audit, by touch: quota follows into the calculator, falling total is questioned, blood comes first even with no weight',async()=>{
   const p=await open({viewport:{width:390,height:844},hasTouch:true}),q='[data-input44=qused]',calc=()=>p.innerText('#shortCard')
-  const toCalc=async()=>{await p.click('#appFoot >> text=Tools');await p.click('#matches >> text=Fluid volume');await p.click('#shortCard button:has-text("Warning signs, no shock")');await p.fill('#shortCard input >> nth=0','5');await p.click('#shortCard button:text-is("1 h")')}
+  const toCalc=async()=>{await p.click('#appFoot >> text=Tools');await p.click('#matches >> text=Fluid volume');if(await p.locator('#askBar button').count())await p.click('#askBar button >> nth=0');await p.click('#shortCard .qtSelect button:has-text("Warning signs, no shock")');await p.fill('#rate','5');await p.click('#shortCard button:text-is("1 h")')}
   await p.evaluate("Object.assign(v,{kg:'60',height:'165'});weightRefresh44();shell33.start(0);answer(0);answer(0);answer(1)");await p.fill(q,'5600');assert.match(await p.innerText('#companion'),/Rate hidden: 48-hour quota/)
   await toCalc();assert.match(await calc(),/5600 of 5400 mL/);assert.doesNotMatch(await calc(),/300\s*mL/);await p.click('#top33 >> text=Back');await p.click('.stage40 >> text=Yes');assert.match(await p.innerText('#companion'),/Rate hidden: 48-hour quota/)
   await toCalc();assert.match(await calc(),/5600 of 5400 mL/);assert.doesNotMatch(await calc(),/300\s*mL/);await p.click('#top33 >> text=Back')
@@ -266,19 +266,19 @@ const screens={
   const cost=await p.evaluate("new Promise(ok=>{shell33.home();const a=performance.now();for(let i=0;i<200;i++)journey.run();ok((performance.now()-a)/200)})")
   const q=await open({viewport:{width:390,height:844},reducedMotion:'reduce'});assert(!await moves(q));assert(await q.evaluate("[...document.querySelector('.vessel').getContext('2d').getImageData(0,0,80,200).data].some(x=>x)"),'still frame is drawn');await p.context().close();await q.context().close();return cost.toFixed(2)+' ms a frame'
  })
- await step('dose clock: amount and time never break, arc matches the stated time, plain block otherwise',async()=>{
+ await step('dose bag: amount and time never break, the stated time is the one shown, plain block otherwise',async()=>{
   const p=await open({viewport:{width:320,height:640},hasTouch:true}),seen=[]
   for(const [kg,h] of [[45,160],[95,165],[180,170]])for(const id of await p.evaluate("Object.keys(plans).filter(k=>plans[k].dose)")){
    const r=await p.evaluate(([id,kg,h])=>{Object.assign(v,{kg:String(kg),height:String(h),sex:'1',ub:'Actual',uw:kg,measured:''});const m=bodyMass(kg,h,1);v.fb=m.bmi>27.5?'Adjusted':'Actual';v.dose=m[v.fb];current='@'+id;reference='';bedsideHome()
     const box=document.querySelector('.dose'),s=box?.querySelector('strong');if(!s)return null
     const plain=document.createElement('div');plain.innerHTML=fluidDoseDisplay44(plans[id])
     const head=box.querySelector('p>b').textContent,ring=decodeURIComponent(box.style.getPropertyValue('--ring'))
-    return {dial:box.classList.contains('dial'),same:s.textContent===plain.querySelector('strong').textContent,head,full:/<circle[^>]*#ff6470/.test(ring),quarter:/<path[^>]*A134/.test(ring),lines:[...s.querySelectorAll('.amt,.dur')].map(x=>[x.textContent,x.getClientRects().length,x.getBoundingClientRect().width])}},[id,kg,h])
+    return {dial:box.classList.contains('dial'),same:s.textContent===plain.querySelector('strong').textContent,head,bag:/<rect x="21"/.test(ring),lines:[...s.querySelectorAll('.amt,.dur')].map(x=>[x.textContent,x.getClientRects().length,x.getBoundingClientRect().width])}},[id,kg,h])
    if(!r)continue
    assert(r.same,id+' text changed')
-   if(r.dial){seen.push(id);assert(r.lines.length===2&&r.lines.every(l=>l[1]===1&&l[2]<=244),id+JSON.stringify(r.lines));assert.equal(r.quarter,r.head.endsWith('15–30 min'),id);assert.equal(r.full,r.head.endsWith(' 1 h'),id);assert(r.head.endsWith(r.lines[1][0].trim()),id+r.lines[1][0])}
+   if(r.dial){seen.push(id);assert(r.lines.length===2&&r.lines.every(l=>l[1]===1&&l[2]<=244),id+JSON.stringify(r.lines));assert(r.bag,id);assert(r.head.endsWith(r.lines[1][0].trim()),id+r.lines[1][0])}
   }
-  // Editing the weight redraws the dose; the clock must follow.
+  // Editing the weight redraws the dose; the bag must follow.
   await p.evaluate("Object.assign(v,{kg:'60',height:'165',fb:'Actual',dose:60});current='@dInitial';bedsideHome()");await p.evaluate("document.querySelector('[data-dose44]').innerHTML=fluidDoseDisplay44(plans.dInitial)");assert.equal(await p.innerText('.dial .amt'),'1200 mL')
   await p.context().close();assert(seen.includes('dInitial'));return [...new Set(seen)].join(', ')
  })

@@ -1,0 +1,59 @@
+// v0.13: phase colours, weight button, drip bag, fluid steps, result pictures. node ux/look-check.cjs   (needs Playwright)
+const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('path'),assert=require('assert/strict')
+const url='file://'+path.join(__dirname,'../dist/index.html')
+;(async()=>{
+ const raw=await chromium.launch(),err=[];let bad=0
+ const b=require('./no-gate.cjs')(await chromium.launch())
+ const open=async(w=390,h=844,kg=70,o={})=>{const c=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',...o}),p=await c.newPage();p.on('pageerror',e=>err.push(e.message));p.on('dialog',d=>d.accept());await p.goto(url);if(kg)await p.evaluate(kg=>{gate.open(true);gate.guess('kg',kg);gate.guess('height',170);if(kg>80){const s=document.querySelector('#gate [data-sex="1"]');s&&s.click()}gate.pass()},kg);await p.waitForTimeout(120);return p}
+ const step=async(n,fn)=>{try{const r=await fn();console.log('PASS',n,r?'· '+r:'')}catch(e){bad++;console.log('FAIL',n,'·',e.message.split('\n').slice(0,5).join(' ').slice(0,700))}}
+ const lum=c=>{const a=c.match(/[\d.]+/g).slice(0,3).map(x=>(x/=255)<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*a[0]+.7152*a[1]+.0722*a[2]},ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05)
+
+ await step('phases: three different colours, readable, and none looks like the shock bar',async()=>{
+  const p=await open(),r=await p.evaluate("[...document.querySelectorAll('.stop,.shockNow')].map(e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e).color,e.querySelector('small')?getComputedStyle(e.querySelector('small')).color:getComputedStyle(e).color])")
+  assert.equal(new Set(r.map(x=>x[0])).size,4);for(const [bg,a,c] of r)assert(ratio(bg,a)>=4.5&&ratio(bg,c)>=4.5,bg);const shock=lum(r[3][0]);for(const x of r.slice(0,3))assert(shock/lum(x[0])>3,'shock stands out from '+x[0])
+  await p.evaluate("journey.set('critical');shell33.home()");assert.equal(await p.locator('.stop.critical[aria-current]').count(),1)
+ })
+ await step('weight button: says the number once, names adjusted weight, drops the word when measured, lines up with the page',async()=>{
+  const p=await open(),t=async p=>(await p.innerText('.pill33')).replace(/\s+/g,' ').replace(' ⌄','');assert.equal(await t(p),'70 kg, estimated');const [a,c]=await p.evaluate("[document.querySelector('.pill33').getBoundingClientRect().right,document.querySelector('.shockNow').getBoundingClientRect().right]");assert(Math.abs(a-c)<=1,a+' '+c)
+  await p.evaluate("v.measured='1';shell33.home()");assert.equal(await t(p),'70 kg')
+  const q=await open(390,844,110);await q.evaluate("shell33.start(2);answer(0)");assert.match(await t(q),/^Adjusted [\d.]+ kg estimated$/);assert.equal(+(await t(q)).match(/[\d.]+/)[0],await q.evaluate("+(+v.dose).toFixed(2)"))
+ })
+ await step('page title is never cut by the weight button',async()=>{
+  for(const w of [320,360,390,430]){const p=await open(w,800,110);for(const js of ['shell33.start(1);answer(0)','shell33.start(2);answer(0)',"journey.open('shock')",'tool(1)','tool(3)']){await p.evaluate('restart();'+js);await p.waitForTimeout(80);const r=await p.evaluate(()=>{const s=document.querySelector('#top33 strong'),x=document.createRange();x.selectNodeContents(s);const t=x.getBoundingClientRect(),k=document.querySelector('.pill33')?.getBoundingClientRect(),b=document.querySelector('#top33 .bk').getBoundingClientRect();return [t.left-b.right,k?k.left-t.right:9,innerWidth-(k?k.right:0)]});assert(r.every(x=>x>=0),w+' '+js+' '+r)}}
+ })
+ await step('shock dose: the words are unchanged, bloods and rechecks are one tap away in full, both buttons on the first screen',async()=>{
+  const p=await open(390,844);await p.evaluate("shell33.start(2);answer(0)");await p.waitForTimeout(100);assert.match((await p.innerText('.dial')).replace(/\s+/g,' '),/IV crystalloid 1400 mL · 15–30 min Actual 70 kg · Estimated/)
+  const s=p.locator('.nextTwo details');assert.equal(await s.count(),2);for(const [i,t] of [[0,/if this causes no delay[\s\S]*FBC\/HCT[\s\S]*crossmatch/],[1,/capillary refill[\s\S]*every 15–30 min[\s\S]*Act sooner if perfusion worsens/]]){const x=s.nth(i);assert(!await x.getAttribute('open'));assert((await x.boundingBox()).y+(await x.boundingBox()).height<844-60,'on the first screen');await x.locator('summary').click();assert.match(await x.innerText(),t);await x.locator('summary').click()}
+  const w=await open(1280,800);await w.evaluate("shell33.start(2);answer(0)");await w.waitForTimeout(80);assert.equal(await w.locator('.nextTwo details[open]').count(),2,'open on wide screens')
+ })
+ await step('no dose page loses any words',async()=>{
+  const p=await open();const r=await p.evaluate(()=>{const o=[];for(const k of Object.keys(plans).filter(k=>plans[k].dose)){current='@'+k;reference='';bedsideHome();const again=document.querySelectorAll('.recheck37').length,send=/Send before the bolus/.test(document.querySelector('.newScreen').textContent);o.push([k,again,send])}return o});assert(r.some(x=>x[2]));for(const [k,n] of r)assert(n<=1,k);const shown=await p.evaluate(()=>{const o=[];for(const k of Object.keys(plans).filter(k=>plans[k].dose)){current='@'+k;bedsideHome();const e=document.querySelector('.recheck37'),d=e?.closest('details');if(e&&d&&!d.closest('.nextTwo'))o.push(k)}return o});assert.deepEqual(shown,[])
+ })
+ const btn=(p,t)=>p.click('#shortCard .qtSelect button:has-text("'+t+'")'),seen=p=>p.evaluate("[...document.querySelectorAll('#shortFields .qtSelect,#shortFields>label,#qtTime,#shortResult .metrics')].filter(e=>e.offsetParent).map(e=>e.querySelector('select,input')?.id||e.id||'answer').join()")
+ await step('fluid volume: one question at a time, then the numbers and the answer together',async()=>{
+  const p=await open();await p.evaluate('tool(1)');assert.equal(await seen(p),'purpose');await btn(p,'Shock resuscitation');assert.equal(await seen(p),'mode');await btn(p,'Infusion');assert.equal(await seen(p),'rate,dur,qtTime,answer');await p.fill('#rate','5');await p.click('#qtTime >> text=2 h');assert.match(await p.innerText('#shortResult'),/700\s*mL[\s\S]*350\s*mL\/h/)
+  await p.click('#askBar button >> nth=1');assert.equal(await seen(p),'mode');await btn(p,'Finite bolus');assert.equal(await seen(p),'rate,dur,qtTime,answer');assert.equal(await p.inputValue('#rate'),'','a changed calculation clears the old rate');await p.fill('#rate','20');await p.click('#qtTime >> text=30 min');assert.match(await p.innerText('#shortResult'),/1400\s*mL/)
+  await p.click('#askBar button >> nth=0');assert.equal(await seen(p),'purpose');await btn(p,'Warning signs, no shock');assert.equal(await seen(p),'rate,dur,qtTime,answer','hourly only, so no bolus question');assert.equal(await p.locator('#askBar button').count(),1);assert.equal(await p.evaluate('v.mode'),'0');assert.equal(await p.inputValue('#rate'),'')
+ })
+ await step('fluid volume: every refusal is still shown, whichever question is open',async()=>{
+  const p=await open();await p.evaluate("Object.assign(v,{sbp:'70',dbp:'55',shock:'1'});tool(1)");await btn(p,'Febrile maintenance');assert.match(await p.innerText('#shortInfo'),/Signs of shock[\s\S]*does not apply/);await p.fill('#rate','2');await p.click('#qtTime >> text=1 h');assert.doesNotMatch(await p.innerText('#shortResult'),/\d\s*mL/)
+  const q=await open(390,844,0);await q.evaluate('tool(1)');await btn(q,'Shock resuscitation');assert.match(await q.innerText('#shortInfo'),/weight|height/i)
+  const s=await open();await s.evaluate("Object.assign(v,{purpose:'2',mode:'0',rate:'10',dur:'1'});tool(1)");assert.match(await s.innerText('#shortResult'),/700/,'a running calculation opens on its answer')
+ })
+ await step('fluid volume: same answers as the full form',async()=>{
+  const p=await open();let c=0;for(const purpose of [1,2,3,4])for(const mode of [0,1])for(const [r,d] of [[3,1],[7,4],[20,.5]]){const [a,f]=await p.evaluate(([purpose,mode,r,d])=>{Object.assign(v,{purpose:''+purpose,mode:''+mode,rate:''+r,dur:''+d});openTab(1,true);const a=[...document.querySelectorAll('#shortResult .metric')].map(e=>e.textContent).join();openTab(1,false);return [a,[...document.querySelectorAll('#result .metric')].slice(0,2).map(e=>e.textContent).join()]},[purpose,mode,r,d]);assert.equal(a,f);c++}return c+' compared'
+ })
+ await step('pictures: levels are the typed numbers, hidden from screen readers, and stay inside the panel',async()=>{
+  for(const w of [320,390,1280]){const p=await open(w,844);const sc=()=>p.evaluate("[...document.querySelectorAll('.resPic .lv')].map(e=>+e.style.transform.match(/[\\d.]+/)[0])");const set=async x=>{await p.evaluate(x=>{const f=[...document.querySelectorAll('#shortFields input,#library .rg input')].filter(e=>e.offsetParent);x.forEach((y,i)=>{f[i].value=y;f[i].dispatchEvent(new Event('input',{bubbles:true}))})},x);await p.waitForTimeout(600)}
+   const inside=async()=>{const r=await p.evaluate(()=>{const a=document.querySelector('.resPic>div').getBoundingClientRect(),q=(document.querySelector('#library .rg #rgResult')||document.querySelector('#shortResult .metrics')),b=q.getBoundingClientRect(),x=[];for(const e of document.querySelectorAll('#shortResult .metric b,#shortResult .metric span')){const c=e.getBoundingClientRect();if(c.right>a.left+1&&c.bottom>a.top&&c.top<a.bottom)x.push(e.textContent)}return [a.top>=b.top-1&&a.bottom<=b.bottom+1&&a.left>=b.left&&a.right<=b.right+1,x.join(),document.querySelector('.resPic').getAttribute('aria-hidden')]});assert.deepEqual(r,[true,'','true'],w+' '+r)}
+   await p.evaluate('tool(3)');await set([400,4]);assert.deepEqual(await sc(),[.4]);await inside();await p.evaluate('tool(2)');await set([40,48]);assert.deepEqual(await sc(),[.4,.48]);await inside();await set(['','']);assert.deepEqual(await sc(),[0,0]);await p.evaluate('tool(0)');await set([120,80]);await inside();await p.evaluate('roundsGuide.show(8)');await set([4000,2000]);assert.deepEqual(await sc(),[1,.5]);await inside();await p.evaluate('roundsGuide.show(9)');await p.waitForTimeout(300);await inside()}
+ })
+ await step('Home: Cik Aedes flies in once after the weight screen, never blocks a tap, and never with reduced motion',async()=>{
+  const go=async o=>{const p=await(await raw.newContext({viewport:{width:390,height:844},...o})).newPage();p.on('pageerror',e=>err.push(e.message));await p.goto(url);await p.waitForTimeout(300);assert.equal(await p.locator('.loose').count(),0,'waits for the weight screen');await p.click('[data-kg="60"]');await p.click('[data-height="160"]');await p.click('.go');return p}
+  let p=await go({});await p.waitForSelector('.loose');assert.equal(await p.evaluate("getComputedStyle(document.querySelector('.loose')).pointerEvents"),'none');await p.click('.shockNow');await p.waitForTimeout(500);assert.equal(await p.locator('.loose').count(),0,'gone the moment another page opens');await p.evaluate('shell33.home()');await p.waitForTimeout(500);assert.equal(await p.locator('.loose').count(),0,'once only');assert.notEqual(await p.evaluate("document.querySelector('.askHome .bug').style.opacity"),'0')
+  p=await go({});await p.waitForSelector('.loose');await p.waitForTimeout(2600);assert.equal(await p.locator('.loose').count(),0);assert.equal(await p.evaluate("document.querySelector('.askHome .bug').style.opacity"),'')
+  p=await go({reducedMotion:'reduce'});await p.waitForTimeout(500);assert.equal(await p.locator('.loose').count(),0)
+ })
+ await step('Cik Aedes never covers the bottom bar',async()=>{const p=await open(390,700);await p.evaluate('tool(1)');await p.waitForTimeout(600);const r=await p.evaluate("(()=>{const m=document.querySelector('.mateBug'),z=getComputedStyle(m).zIndex;return [z,getComputedStyle($('appFoot')).zIndex]})()");assert(r[0]==='auto'||+r[0]<+r[1],r.join())})
+ assert.deepEqual(err,[]);await b.close();await raw.close();console.log(bad?bad+' FAILED':'All look checks passed');process.exit(bad?1:0)
+})()

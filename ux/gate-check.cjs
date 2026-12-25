@@ -26,7 +26,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
    await p.waitForTimeout(120);await p.reload();if(await p.locator('.newOne').count())await p.click('.newOne');await p.fill('#gate [data-weight44=kg]',String(kg));await p.fill('#gate [data-weight44=height]',String(h));const big=kg*1e4/h/h>27.5;assert.equal(await p.isVisible('.sexes'),big,kg+'/'+h)
    if(big){assert(await p.isDisabled('.go'));await p.click('[data-sex="'+s+'"]')}
    const r=await p.evaluate(([kg,h,s])=>{const m=bodyMass(kg,h,s);return [v.fb,v.dose,m.bmi>27.5?'Adjusted':'Actual',m.bmi>27.5?m.Adjusted:m.Actual,estimated44()]},[kg,h,s||0]);assert.equal(r[0],r[2]);assert.equal(r[1],r[3]);assert.equal(r[4],true)
-   await p.click('.go');await p.waitForFunction("!$('gate').open");assert.match(await p.innerText('#weight33'),/kg Est/)}
+   await p.click('.go');await p.waitForFunction("!$('gate').open");assert.match(await p.innerText('#weight33'),/kg,? *\s*estimated/)}
  })
  await step('No patient, just looking: opens the app with no weight, clears half-typed values, and a dose still asks',async()=>{
   const p=await open();await p.fill('#gate [data-weight44=kg]','60');await p.fill('#gate [data-weight44=height]','160');await p.check('#gate [data-preg44]');await p.click('text=No patient, just looking');assert(!await up(p));assert.deepEqual(await p.evaluate("[v.kg,v.height,v.fb,v.dose,v.pw,!!yn('preg'),estimated44()]"),['','','','','',false,false]);assert.equal(await p.locator('#weight33 button').count(),0)

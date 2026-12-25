@@ -95,13 +95,10 @@ const workspace=(()=>{
    sync();new MutationObserver(sync).observe(guard,{childList:true})
   }
  }
- // Draw the stated infusion time on a clock face. Any other wording keeps the plain block.
+ // The drip bag holds the dose and the stated time. Any other wording keeps the plain block. The fill level means nothing.
  function dial(box,text){
   const m=/^IV (?:crystalloid|colloid) · [^·]+ · (15–30 min|1 h)$/.exec(text.trim())
   if(!m)return
-  const at=(x,r)=>{const a=(x*6-90)*Math.PI/180;return (150+r*Math.cos(a)).toFixed(1)+' '+(150+r*Math.sin(a)).toFixed(1)}
-  const arc=m[1]==='1 h'?'<circle cx="150" cy="150" r="134" stroke="#ff6470" stroke-width="22"/>':'<path d="M'+at(15,134)+'A134 134 0 0 1 '+at(30,134)+'" stroke="#ff6470" stroke-width="22"/>'
-  const ticks=Array.from({length:12},(_,i)=>'<path d="M'+at(i*5,143)+'L'+at(i*5,i%3?134:125)+'" stroke="#f3f6fc" stroke-width="'+(i%3?2:4)+'"/>').join('')
   // Amount and time each keep their own line, so neither can break in the middle. The words are unchanged.
   const out=box.querySelector('[data-dose44]'),split=()=>{
    const strong=out.querySelector('strong'),t=strong?.lastChild,p=t?.nodeType===3&&/^([\d.,–]+ mL(?:\/h)?)( · )(.+)$/.exec(t.data.trim())
@@ -110,7 +107,15 @@ const workspace=(()=>{
    box.classList.toggle('dial',!!amount);box.classList.toggle('range',amount?.textContent.length>8);box.classList.toggle('longRange',amount?.textContent.length>13)
   }
   split();new MutationObserver(split).observe(out,{childList:true})
-  box.style.setProperty('--ring','url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" fill="none"><circle cx="150" cy="150" r="134" stroke="#26324e" stroke-width="22"/>'+arc+ticks+'</svg>')+'")')
+box.style.setProperty('--ring','url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" fill="none"><path d="M122 30V8H178V30M150 300V328" stroke="#93c8ff" stroke-width="6"/><path d="M138 298H162V310H138Z" stroke="#93c8ff" stroke-width="5"/><rect x="21" y="30" width="258" height="268" rx="34" fill="#0a0f1c"/><path d="M21 118C64 102 107 134 150 118S236 102 279 118V264Q279 298 245 298H55Q21 298 21 264Z" fill="#1f5582"/><rect x="21" y="30" width="258" height="268" rx="34" stroke="#93c8ff" stroke-width="6"/></svg>')+'")')
+  nextTwo(box)
+ }
+ // Under the bag: bloods and rechecks are one tap away, in full. Wide screens show them open.
+ function nextTwo(box){
+  const page=box.closest('.newScreen'),send=[...box.parentElement.children].find(e=>e.tagName==='P'&&/^Send before the bolus/.test(e.textContent.trim())),again=page.querySelector('.recheck37')
+  const row=document.createElement('div');row.className='nextTwo'
+  for(const [name,el] of [['Send bloods before the bolus',send],['What to recheck',again]])if(el){const d=document.createElement('details'),s=document.createElement('summary');s.textContent=name;d.open=innerWidth>=1024;d.append(s,el);row.append(d)}
+  if(row.children.length)box.after(row)
  }
  // Shock: ask for weight before the dose, with a one-tap way past it. A skip covers this treatment page only.
  function weightStep(){
