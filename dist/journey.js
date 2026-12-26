@@ -22,7 +22,7 @@ const journey=(()=>{
  const line=(a,b)=>'<div class="jLine"><b>'+a+'</b><p>'+b+'</p></div>'
  const canvas=(cls,label)=>'<canvas class="vessel '+cls+'" role="img" aria-label="'+label+'"></canvas>'
  const shockBar=()=>btn('shockNow','<span>Poor perfusion or low BP?</span><b>Treat shock</b>',"journey.open('shock')")
- const key=(i,name,ref,hint='')=>btn('jKey'+(i&&i<4?' shock':''),(ref?'<em>'+ref+'</em>':'')+'<span>'+name+(hint?'<small>'+hint+'</small>':'')+'</span>','shell33.start('+i+')')
+ const key=(i,name,ref,hint='')=>btn('jKey'+(i&&i<4?' shock':''),(ref&&i&&i<4?'<em></em>':'')+'<span>'+name+(hint?'<small>'+hint+'</small>':'')+'</span>','shell33.start('+i+')')
  const tools=list=>'<div class="jTools">'+list.map(([t,fn])=>btn('',t,fn)).join('')+'</div>'
 
  // Hours into leakage, always as a range. The doctor gives the likely start; the clock only moves the range along.
@@ -93,9 +93,9 @@ const journey=(()=>{
   critical:()=>{
    const t=timing()
    return '<p class="danger"><b>Danger: plasma leakage and shock.</b></p>'+
-   '<section class="onset">'+(t?'<div class="onsetNow"><h2 id="jTime">'+t[0]+'</h2>'+(hours()?'<span class="est44">Estimated</span>':'')+'</div><p id="jTimeNote">'+t[1]+'</p><details><summary>Change likely start</summary>':'<h2>When did leakage likely start?</h2><p>A best guess is enough. It is shown as a range and never as a countdown.</p>')+
-    '<div class="chips">'+asks.map(([x],i)=>btn('',x,'journey.onset('+i+')')).join('')+'</div>'+(t?'</details>':'')+'</section>'+
    '<div class="jKeys">'+key(1,'Compensated shock',2,'Reduced perfusion with maintained systolic pressure')+key(2,'Decompensated shock',3,'Hypotension with reduced perfusion')+key(3,'Persistent or recurrent shock',4,'More than one mechanism may be present')+key(0,'Warning signs without shock',1)+'</div>'+
+   '<section class="onset">'+(t?'<div class="onsetNow"><h2 id="jTime">'+t[0]+'</h2>'+(hours()?'<span class="est44">Estimated</span>':'')+'</div><p id="jTimeNote">'+t[1]+'</p><details><summary>Change likely start</summary>':'<details class="onsetAsk"><summary>When did leakage likely start?</summary><p>A best guess is enough. It is shown as a range and never as a countdown.</p>')+
+    '<div class="chips">'+asks.map(([x],i)=>btn('',x,'journey.onset('+i+')')).join('')+'</div>'+'</details>'+'</section>'+
    btn('jNext','Is leakage ending?',"journey.open('end')")+
    tools([['Fluid volume','tool(1)'],['HCT change','tool(2)'],['Urine output','tool(3)']])+
    '<div class="jCard">'+line('Vital signs','Every 2–4 h. In shock, every 15–30 min until stable, then every 1–2 h.')+line('Urine output','Every 2–4 h. In shock, hourly.')+line('FBC and HCT','Every 4–12 h. In shock, before and after each fluid resuscitation.')+badge('jCritical')+btn('','Critical phase review',"openReference('@critical')")+'</div>'},

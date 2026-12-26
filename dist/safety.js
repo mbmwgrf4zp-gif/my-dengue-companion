@@ -118,7 +118,7 @@ function quotaLine45(plan){
  const s=quotaState45(plan);if(!s)return ''
  if(!s.row)return '<p class="quota45"><b class="est44">No CPG quota below 30 kg</b> Individualise with senior review.</p>'
  const late=hoursIn45()>=48?'<p class="quota45"><b class="est44">Past 48 hours</b> Get senior review if IV fluid is still needed.</p>':''
- return '<p class="quota45">'+(s.known&&!s.old?'Quota '+fmt(s.q,0)+' mL. '+fmt(s.q-s.used,0)+' mL left before this infusion.':'<b class="est44">Quota not checked</b> '+(s.old?'Last total entered: '+fmt(s.used,0)+' mL. Update it below.':'Enter total oral and IV intake below.')+' Limit '+fmt(s.q,0)+' mL in 48 h.')+' CPG row: '+s.row+' kg'+(s.row===70?' or above':'')+'.</p>'+late
+ return '<p class="quota45">'+(s.known&&!s.old?'Quota '+fmt(s.q,0)+' mL. '+fmt(s.q-s.used,0)+' mL left before this infusion.':'<b class="est44">Quota not checked</b> '+(s.old?'Last total entered: '+fmt(s.used,0)+' mL. Update it.':'Enter total oral and IV intake.')+' Limit '+fmt(s.q,0)+' mL in 48 h.')+' CPG row: '+s.row+' kg'+(s.row===70?' or above':'')+'.</p>'+late
 }
 // Compensated shock means systolic pressure is maintained.
 function pressureHold45(k){return k[0]==='c'&&!!plans[k]?.dose&&lowBp45()}

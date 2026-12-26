@@ -56,9 +56,35 @@ const quota=(()=>{
   box.innerHTML='<h2>Total fluid needed, oral and IV together</h2>'+(Number.isFinite(rate)?'<div class="maintRate"><b>'+fmt(rate,0)+'</b> mL/h<small>'+fmt(rate*24,0)+' mL a day'+(estimated44()?', estimated weight':'')+'</small></div>':'')+'<p>Encourage drinking. Give IV only if the patient cannot drink enough or is dehydrated, and cut it back as drinking improves.</p>'+badge('maint')
  }
  evidence.maint=['Tables 11–12 · p. 41 · Recommendation 6','Holliday–Segar formula, weight limit 70 kg. Total of oral and IV fluid in the febrile phase.']
- const start=shortStart;shortStart=function(...a){start(...a);if(shortMode&&$('shortCard'))bring()}
- const draw=shortDraw;shortDraw=function(...a){draw(...a);paint();held();maint()}
- return {open,settle,paint}
+  // ICU measures: each tab shows the note, source and warning that belong to it. The words are the app's own.
+ function own(){
+  const note=$('shortInfo')?.firstChild;if(!shortMode||tab!==6||note?.nodeType!==3||shortIndex>1)return
+  const at=note.data.indexOf(' Lactate can also rise');if(at<0)return
+  note.data=shortIndex?note.data.slice(at+1):note.data.slice(0,at)
+  if(!shortIndex)[...$('shortInfo').children].slice(1).forEach(e=>e.remove())
+ }
+ const ppv=()=>{if(shortMode&&tab===6)for(const e of $('flags').children)if(/^PPV \/ SVV/.test(e.textContent.trim()))e.hidden=shortIndex!==3}
+ const start=shortStart;shortStart=function(...a){start(...a);if(shortMode&&$('shortCard')){bring();own()}}
+ const draw=shortDraw;shortDraw=function(...a){draw(...a);paint();held();maint();ppv()}
+ // Treatment page: the total goes in directly above the dose it decides, so the change is always in view.
+ function dock(page){
+  const out=$('quota43'),panel=out?.closest('.panel41'),treat=page.querySelector('#routeTreatment44')
+  if(!panel||!treat||panel.classList.contains('docked45')||!page.querySelector('[data-dose44]'))return
+  const p=panel.querySelector('p'),more=document.createElement('details'),line=document.createElement('p')
+  panel.classList.add('docked45');line.className='quotaNow';line.setAttribute('aria-live','polite');out.removeAttribute('aria-live')
+  more.innerHTML='<summary>Not for shock. What counts?</summary>';more.append(p,out,...panel.querySelectorAll('.source,.badge,details.src'))
+  panel.append(line,more)
+  const rest=[...panel.children].filter(e=>!['H2','LABEL'].includes(e.tagName)&&e!==line&&e!==more);more.append(...rest)
+  const show=()=>{
+   const q=quota45(quotaWeight44()),{used,old}=intake45(),left=q-used
+   line.classList.toggle('over',left<0)
+   line.innerHTML=!Number.isFinite(q)?textSafe(out.textContent):!Number.isFinite(used)?'<b>Limit '+fmt(q,0)+' mL</b> in 48 h':'<b>'+(old?'At least ':'')+fmt(used,0)+' of '+fmt(q,0)+' mL</b><span>'+(left<0?'Over by '+fmt(-left,0)+' mL':(old?'At most ':'')+fmt(left,0)+' mL left')+'</span>'+(estimated44()?'<span class="est44">Estimated weight</span>':'')
+   if(left<0)more.open=true
+  }
+  show();new MutationObserver(show).observe(out,{childList:true,characterData:true,subtree:true})
+  treat.before(panel)
+ }
+ return {open,settle,paint,dock}
 })()
 // Saves a guided review to the handover text, through the app's own record functions and checks.
 const handover=(()=>{

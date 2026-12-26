@@ -70,6 +70,7 @@ const workspace=(()=>{
  function layout(){
   const page=$('companion').querySelector('.newScreen')
   if(!page||page.querySelector(':scope > .lead'))return
+  if(typeof quota!=='undefined')quota.dock(page)
   const kids=[...page.childNodes],actions=page.querySelector(':scope > .resultActions')
   const treat=kids.find(n=>n.id==='routeTreatment44')
   const split=treat?kids.indexOf(treat)+1:kids.findIndex(n=>n.classList?.contains('cpgNote'))

@@ -865,3 +865,7 @@ body:has(.flow.off) .askHome :is(.bug,.sheIs,.fist,.tap){animation-play-state:pa
 /* ---- v1.4.8: sixteen tools still fit one phone screen ---- */
 @media(max-width:1023px) and (max-height:900px){#matches{gap:7px 8px}#matches h3{margin-top:7px}#matches#matches [class*=tint]{min-height:48px;padding-block:2px!important}#matches .askStrip{min-height:48px;padding-block:1px}#matches .askStrip .bug{width:34px}}
 [data-tapped] [data-back]:focus-visible{outline:0!important}
+
+/* ---- v1.4.9: intake beside the dose, calmer critical page ---- */
+.docked45{padding:14px 16px;margin:12px 0}.docked45 h2{font-size:17px;margin-bottom:6px}.docked45 label input{margin-top:4px}.quotaNow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;margin:10px 0 0;font-size:17px;font-variant-numeric:tabular-nums}.quotaNow.over{color:#ffdf8a}.docked45 summary{min-height:44px;display:flex;align-items:center;font-size:15px}.docked45 details{margin:0}
+.jKey em:empty{width:6px;height:40px;border-radius:3px}.onsetAsk{margin:0}.onsetAsk .chips{margin-top:10px}

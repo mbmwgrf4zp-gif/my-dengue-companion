@@ -40,4 +40,5 @@
 - 1.4.6: with the first bolus already running, the red card no longer says "Start fluid now".
 - 1.4.7: the More page has New patient on top, four tiles and one Update now button. It asks before restarting the app.
 - 1.4.8: High-risk patients has a button in Tools, and Cik Aedes finds it by name.
-- Next small fixes are 1.4.9 and so on. A larger change is 1.5.
+- 1.4.9: after a decluttering audit. The 48-hour intake box sits directly above the dose, each ICU measure shows only its own notes and warnings, and the four critical choices come before the leakage time.
+- Next small fixes are 1.4.10 and so on. A larger change is 1.5.
