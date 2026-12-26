@@ -36,4 +36,5 @@
 - 1.4.2: the monitor faces the front, lines up with the other buttons and says "Need ICU?".
 - 1.4.3: "Patient considerations" is now "High-risk patients": tap all that apply. Pregnancy & anaesthesia uses the same cards. No clinical word changed.
 - 1.4.4: safety fixes after a bedside audit. Recovery asks first when findings argue against it, Home shows the current status, Need ICU? remembers a shock or bleeding pathway, the first shock screen says who to call, Cik Aedes reads two HCT values in the right order, and maintenance fluid is worked out from the weight.
-- Next small fixes are 1.4.5 and so on. A larger change is 1.5.
+- 1.4.5: after a shock pathway, the "Not recovery yet" page gives the CPG monitoring times for shock.
+- Next small fixes are 1.4.6 and so on. A larger change is 1.5.

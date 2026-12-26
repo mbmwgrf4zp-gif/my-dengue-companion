@@ -73,11 +73,12 @@ const journey=(()=>{
  const checks=k=>'<div class="signs">'+signs[k].map(([id,name,note])=>'<fieldset><legend>'+name+'</legend>'+(note||entered(id)?'<p>'+[note,entered(id)&&'<b>'+entered(id)+'</b>'].filter(Boolean).join(' ')+'</p>':'')+'<div class="tri">'+['Yes','No','Not checked'].map((x,i)=>'<label><input type="radio" name="j-'+id+'" onchange="journey.mark(\''+id+'\','+i+')" '+((state.seen[id]??2)===i?'checked':'')+'><span>'+x+'</span></label>').join('')+'</div></fieldset>').join('')+'</div><p class="readout" role="status">'+readout(k)+'</p>'
  const verdict=(k,list)=>'<section class="decide"><h2>Your decision</h2><div>'+list.map(([to,label])=>btn('',label,"journey.decide('"+to+"')",'aria-pressed="'+(state.at===to)+'"')).join('')+'</div></section>'
  const leftover=k=>{const open=[...marked(k,1).map(x=>x+' (absent)'),...marked(k,2).map(x=>x+' (not checked)')];return open.length&&open.length<signs[k].length||marked(k,1).length?'<p class="jNote"><b>Not confirmed:</b> '+open.join(', ')+'.</p>':''}
+ evidence.jShockWatch=['Table 10, pp. 38–39 · Algorithms 2–3, pp. xv–xvi','Monitoring in shock. More often if the patient changes.']
  // Recovery with findings against it: asked once, and again only if a new finding appears.
  const doubts=()=>care.against(signs.end.filter(([id])=>state.seen[id]===1).map(x=>x[1])),asking=()=>{const d=doubts();return d.length&&d.join()!==state.sure?d:null}
  const settle=()=>{if(state.at==='recovery'&&asking())state.at='end'}
- const ask_=d=>'<div class="alert safe45"><strong>Not recovery yet: check these first</strong><ul>'+d.map(x=>'<li><span>'+x+'</span></li>').join('')+'</ul><p>Until you confirm, keep the critical phase monitoring.</p></div>'+
-  '<div class="jCard">'+line('Vital signs','Every 2–4 h.')+line('Urine output','Every 2–4 h.')+line('FBC and HCT','Every 4–12 h.')+badge('jBetween')+'</div>'+
+ const ask_=d=>'<div class="alert safe45"><strong>Not recovery yet: check these first</strong><ul>'+d.map(x=>'<li><span>'+x+'</span></li>').join('')+'</ul><p>Until you confirm, keep the '+(care.seen().shock?'shock':'critical phase')+' monitoring.</p></div>'+
+  '<div class="jCard">'+(care.seen().shock?line('Vital signs','Every 15–30 min until stable, then every 1–2 h.')+line('Urine output','Hourly.')+line('FBC and HCT','Before and after each fluid resuscitation. Once improving: every 4–6 h after compensated shock, every 2–4 h after decompensated shock.')+badge('jShockWatch'):line('Vital signs','Every 2–4 h.')+line('Urine output','Every 2–4 h.')+line('FBC and HCT','Every 4–12 h.')+badge('jBetween'))+'</div>'+
   btn('jNext','Check the recovery signs again',"journey.open('end')")+'<div class="jTools">'+btn('','Still critical',"journey.set('critical')")+btn('','I have checked. This is recovery','journey.sure()')+'</div>'
  function sure(){state.sure=doubts().join();state.at='recovery';page='recovery';show()}
  const bodies={
