@@ -88,6 +88,8 @@ const mate=(()=>{
   const box=c=>{const g=document.createElementNS(NS,'g');g.setAttribute('class',c);return g},she=box('sheIs'),fist=box('fist'),pane=[...bug.children].filter(e=>e.matches('path[fill-opacity=".55"],path[stroke="#8d9db5"],path[stroke="#fff"]'))
   for(const e of [...bug.children])if(!pane.includes(e)&&!e.matches('ellipse[fill="#cbd4e0"]'))she.append(e)
   pane[0].after(she)
+  // The shine on the glass lies behind her: in front, it cut off the tip of her antenna.
+  for(const e of pane)if(e.matches('path[stroke="#fff"]'))she.before(e)
   // Her right arm: upper part still, forearm swings to the glass.
   arm[2].setAttribute('d','M134 128L164 126');arm[3].setAttribute('d','M134 128L164 126')
   for(const e of [arm[2],arm[3]]){const f=e.cloneNode();f.setAttribute('d','M164 126L182 96');fist.append(f)}

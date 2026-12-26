@@ -73,7 +73,7 @@ const learnV3=(()=>{
  function turn(b,next,path){
   const go=()=>{clearTimeout(turning);turning=0;if(b.isConnected)topic(next,path)}
   if(turning||matchMedia('(prefers-reduced-motion: reduce)').matches)return go()
-  b.classList.add('opening');turning=setTimeout(go,480)
+  b.classList.add('opening');turning=setTimeout(go,290)
  }
  // Things to look up, not to study.
  function lookPage(){

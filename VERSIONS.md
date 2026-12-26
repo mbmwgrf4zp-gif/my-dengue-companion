@@ -52,4 +52,5 @@
 - 1.8: Copy handover opens a short card (last treatment, time, response, recheck) and makes a short message to copy or share.
 - 1.9: ICU measures, HCT change, urine and the HLH screen say what the result means and what to do next. HScore shows the percentage.
 - 1.9.1: Learn wears the CPG cover: the book beside Start here, and its blue and teal on tabs, buttons and lesson headers.
-- Next small fixes are 1.9.2 and so on. The numbering after 1.9 is the owner's choice.
+- 1.9.2: the bottom bar stays in Meds and Learn; no animation on the Learn icon; Cik Aedes hops to turn; no grey tap patch.
+- Next small fixes are 1.9.3 and so on. The numbering after 1.9 is the owner's choice.

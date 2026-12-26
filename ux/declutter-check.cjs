@@ -37,7 +37,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
   await p.evaluate("$('learnV3').close();tool(1)");await check('calculator');await p.context().close()}
  // v1.5.2: Learn icon
  for(const [w,h,m] of [[390,844,'no-preference'],[390,844,'reduce'],[1366,768,'no-preference']]){const p=await(await b.newContext({viewport:{width:w,height:h},reducedMotion:m})).newPage();p.on('pageerror',e=>err.push(e.message));await p.goto('file://'+path.join(__dirname,'../dist/index.html'));await p.evaluate("gate.look()");await p.waitForTimeout(900);const s=w<1000?'#appFoot':'#rail'
-  assert.equal(await p.locator(s+' .cpgIcon').count(),1);await p.click(s+' button:has(.cpgIcon)');assert(await p.evaluate("$('learnV3').open"),'opens at once');await p.waitForTimeout(60);if(w<1000)assert.equal(await p.locator('.cpgFly').count(),m==='reduce'?0:1);await p.waitForTimeout(1000);assert.equal(await p.locator('.cpgFly').count(),0,'nothing left behind')
+  assert.equal(await p.locator(s+' .cpgIcon').count(),1);await p.click(s+' button:has(.cpgIcon)');assert(await p.evaluate("$('learnV3').open"),'opens at once');for(const t of [30,150,400]){await p.waitForTimeout(t);assert.equal(await p.locator('.cpgFly,body>[popover]').count(),0,'nothing left behind on the new page')}
   if(w<1000){await p.evaluate("$('learnV3').close();shell33.start(2);answer(0)");await p.waitForTimeout(100);assert.equal(await p.locator('#appFoot .cpgIcon').count(),0,'Reassess keeps its own icon');assert.match(await p.innerText('#appFoot'),/Reassess/)}await p.context().close()}
  assert.deepEqual(err,[]);await b.close();console.log('All declutter checks passed')
 })().catch(e=>{console.log('FAIL',e.message.slice(0,900));process.exit(1)})
