@@ -4,7 +4,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg
 ;(async()=>{
  const dist=path.join(__dirname,'../dist'),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'upd')),next=path.join(tmp,'dist')
  // A later version, made with the real generator.
- fs.cpSync(dist,next,{recursive:true});for(const f of ['shell.js','index.html'])fs.writeFileSync(path.join(next,f),fs.readFileSync(path.join(next,f),'utf8').replace(/1\.4\.\d+/g,'9.9.9'))
+ fs.cpSync(dist,next,{recursive:true});for(const f of ['shell.js','index.html'])fs.writeFileSync(path.join(next,f),fs.readFileSync(path.join(next,f),'utf8').replace(/1\.\d+(?:\.\d+)?(?= ·|\. Check)/g,'9.9.9'))
  cp.execFileSync('node',[path.join(__dirname,'../build-offline.cjs')],{cwd:tmp})
  let dir=dist,cut=false
  const srv=http.createServer((q,r)=>{if(cut)return q.socket.destroy();let f=decodeURIComponent(new URL(q.url,'http://x').pathname);if(f==='/')f='/index.html';const p=path.join(dir,f);if(!fs.existsSync(p)){r.writeHead(404);return r.end()}r.writeHead(200,{'Content-Type':types[path.extname(p)]||'application/octet-stream','Cache-Control':'max-age=600'});fs.createReadStream(p).pipe(r)})
@@ -16,7 +16,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg
  const until=(p,re)=>p.waitForFunction(s=>new RegExp(s).test(document.querySelector('#upCard').innerText),re.source,{timeout:15000})
  await step('up to date, checked by itself on opening; nothing scrolls',async()=>{const {c,p}=await fresh();await more(p);await until(p,/Up to date/);assert.equal(await p.locator('#moreList button').count(),6);for(const [w,h] of [[390,844],[360,740],[320,640]]){await p.setViewportSize({width:w,height:h});assert(await p.evaluate("(e=>e.scrollHeight<=e.clientHeight+1&&e.scrollWidth<=e.clientWidth)($('sheet33'))"),w+'x'+h)}
   assert.equal(await p.evaluate('document.activeElement.tagName'),'H2','no ring round Back');await c.close()})
- await step('new version: offered, never taken by itself, even after reload',async()=>{const {c,p}=await fresh();dir=next;await more(p);await until(p,/Update ready/);await p.reload();await p.waitForTimeout(500);assert.match(await p.innerText('.home-foot'),/v1\.4/);await more(p);await until(p,/Update ready/);await c.close()})
+ await step('new version: offered, never taken by itself, even after reload',async()=>{const {c,p}=await fresh();dir=next;await more(p);await until(p,/Update ready/);await p.reload();await p.waitForTimeout(500);assert.match(await p.innerText('.home-foot'),/v1\./);await more(p);await until(p,/Update ready/);await c.close()})
  await step('asks first; Later changes nothing; agreeing restarts into the new version with the signal gone',async()=>{const {c,p}=await fresh();dir=next
   await p.evaluate("gate.open();gate.guess('kg',60);gate.guess('height',160);gate.pass();shell33.start(2);answer(0)");const was=await p.evaluate('current')
   await p.evaluate('shell33.more()');await until(p,/Update ready/);await p.dblclick('#upCard .yes');await p.waitForTimeout(400);assert.match(await card(p),/answers are cleared/,'a double tap only asks');await p.waitForTimeout(700);await p.click('#upCard >> text=Later');assert.equal(await p.evaluate('current'),was);assert.match(await card(p),/Update ready/)

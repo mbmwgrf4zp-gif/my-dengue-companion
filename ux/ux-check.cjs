@@ -68,7 +68,7 @@ const screens={
   await p.focus('#rail [data-key=medPanel]');await p.keyboard.press('Enter');assert(await p.evaluate("$('medPanel').open&&$('companion').inert"))
   await p.keyboard.press('Escape');assert(await p.evaluate("!$('medPanel').open&&!$('companion').inert"))
   assert.equal(await p.evaluate('document.activeElement.dataset.key'),'medPanel')
-  await p.evaluate('shell33.home()');await p.focus('#rail [data-key=walk0]');await p.keyboard.press('Enter');await p.keyboard.press('Escape');assert.equal(await p.evaluate("$('walk').open"),false);await p.evaluate('shell33.home()')
+  await p.evaluate('shell33.home()');await p.focus('#rail [data-key=assess]');await p.keyboard.press('Enter');assert(await p.evaluate("$('hub').open"));await p.keyboard.press('Escape');assert.equal(await p.evaluate("$('hub').open"),false);await p.evaluate('walkOpen(0)');await p.keyboard.press('Escape');assert.equal(await p.evaluate("$('walk').open"),false);await p.evaluate('shell33.home()')
   const outline=await p.evaluate(()=>{const e=document.querySelector('#welcome .shockNow');e.focus({focusVisible:true});return getComputedStyle(e).outlineStyle+getComputedStyle(e).outlineWidth});assert.equal(outline,'solid3px')
   await p.context().close()
  })
@@ -87,10 +87,10 @@ const screens={
   await p.context().close()
  })
  await step('patient pane mirrors entered values and never keeps them after reload',async()=>{
-  const p=await open();await p.click('#casePane >> text=Set weight');await p.fill('#gate [data-weight44=kg]','95');await p.fill('#gate [data-weight44=height]','165');await p.click('#gate [data-sex="2"]')
+  const p=await open();await p.evaluate('workspace.panel(true)');await p.click('#casePane >> text=Set weight');await p.fill('#gate [data-weight44=kg]','95');await p.fill('#gate [data-weight44=height]','165');await p.click('#gate [data-sex="2"]')
   await p.click('#gate .go')
   const t=await p.innerText('#casePane'),want=await p.evaluate("v.fb+' '+fmt(v.dose,2)");assert(t.includes(want)&&t.includes('95 kg'),t)
-  assert.equal(await p.evaluate("[...Object.keys(localStorage).filter(k=>k!=='dengue-patient'),...Object.keys(sessionStorage)].join()"),'');assert.doesNotMatch(await p.evaluate("localStorage.getItem('dengue-patient')||''"),/sbp|dbp|hct|hr"|plt/);await p.reload();assert.match(await p.innerText('#casePane'),/Not entered/)
+  assert.equal(await p.evaluate("[...Object.keys(localStorage).filter(k=>k!=='dengue-patient'),...Object.keys(sessionStorage)].join()"),'');assert.doesNotMatch(await p.evaluate("localStorage.getItem('dengue-patient')||''"),/sbp|dbp|hct|hr"|plt/);await p.reload();assert.match(await p.innerText('#casePane'),/No weight/);await p.evaluate('workspace.panel(true)');assert.match(await p.innerText('#casePane'),/Not entered/)
   await p.context().close();return want+' kg'
  })
  await step('HCT conflict hides treatment and links back to the warning',async()=>{

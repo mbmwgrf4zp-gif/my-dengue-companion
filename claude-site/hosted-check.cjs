@@ -10,7 +10,7 @@ srv.listen(0,async()=>{const url='http://localhost:'+srv.address().port,b=requir
   await p.goto(url+'/frame');const f=p.frames()[1];await f.waitForSelector('#welcome')
   await step(w+' new patient asks in the page, cancels, then clears',async()=>{
    await f.evaluate("v.kg='60';shell33.start(2);answer(0);shell33.home()")
-   const go=w<1024?async()=>{await f.click('#appFoot >> text=More');await f.click('#moreList >> text=New patient')}:()=>f.click('#casePane >> text=New patient')
+   const go=w<1024?async()=>{await f.click('#appFoot >> text=More');await f.click('#moreList >> text=New patient')}:async()=>{await f.evaluate('workspace.panel(true)');await f.click('#casePane >> text=New patient')}
    await go();assert(await f.isVisible('#hostAsk'));if(w===390)await p.screenshot({path:process.env.SHOT||'/tmp/ask.png'});await f.click('#hostNo');assert.equal(await f.evaluate('v.kg'),'60')
    if(w<1024)await f.click('#moreList >> text=New patient');else await go()
    await Promise.all([f.waitForNavigation(),f.click('#hostYes')]);await f.waitForSelector('#welcome');assert.equal(await f.evaluate("v.kg===undefined&&current==='start'"),true)})

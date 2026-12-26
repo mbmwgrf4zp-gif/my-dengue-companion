@@ -1,23 +1,25 @@
 // Presentation layer only. Reads the existing session state; never writes clinical values.
 const workspace=(()=>{
  const wide=matchMedia('(min-width:1024px)')
- const panes=['library','medPanel','learnV3','roundPanel','walk','lesson','sourcesApp','ask']
+ const panes=['hub','library','medPanel','learnV3','roundPanel','walk','lesson','sourcesApp','ask']
  const behind=()=>[document.querySelector('header'),document.querySelector('.focusBar'),$('companion'),document.querySelector('main'),$('casePane'),$('appFoot')]
  let depth=20,ready=false,skipped=''
  const item=(key,label,fn)=>'<button type="button" data-key="'+key+'" onclick="workspace.go(()=>'+fn+')">'+label+'</button>'
- const railGroups=[
-  ['Calculators',[['t1','Fluid volume','tool(1)'],['t2','HCT change','tool(2)'],['t3','Urine output','tool(3)'],['t7','Blood products','tool(7)'],['t4','HLH screen','tool(4)'],['t6','ICU measures','tool(6)'],['medPanel','Medications','meds.open()']]],
-  ['Assess and review',[['walk0','Guided assessment','walkOpen(0)'],['walk6','ICU assessment','walkOpen(6)'],['round0','Consultant round','roundUI.open(0)'],['round1','What am I missing?','roundUI.open(1)'],['t0','Observation record','(leaveFocus(),openTab(0,false))'],['t5','Discharge review','tool(5)']]],
-  ['Reference',[['learnV3','Learn','learnV3.open()'],['round3','Disease trajectory','roundUI.open(3)'],['sourcesApp','CPG and sources',"showInfo('sourcesApp')"]]]]
+ const icons={home:'M4 11l8-7 8 7M6 10v10h12V10',assess:'M7 5H4v16h16V5h-3M8 3h8v4H8zM8 12h8M8 16h5',icu:'M3 5h18v11H3zM9 20h6M6 11h3l2-3 2 5 2-2h3',library:'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01',medPanel:'M5 13l8-8a4.2 4.2 0 0 1 6 6l-8 8a4.2 4.2 0 0 1-6-6zM9 9l6 6',learnV3:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',ask:'M4 5h16v11h-8l-5 4v-4H4zM9 10h.01M12 10h.01M15 10h.01'}
+ // Seven places. Assess and ICU open a short list; everything else opens as before. Nothing was removed.
+ const places=[['home','Home','shell33.home()'],['assess','Assess',"workspace.hub('assess')"],['icu','ICU',"workspace.hub('icu')"],['library','Tools','libraryOpen()'],['medPanel','Meds','meds.open()'],['learnV3','Learn','learnV3.open()'],['ask','Cik Aedes','cik.open()']]
+ const hubs={
+  assess:['Assess',[['Guided assessment','Bedside findings, one question at a time','walkOpen(0)'],['What am I missing?','When the patient is not following the plan','roundUI.open(1)'],['Observation record','Enter and save a set of observations','(leaveFocus(),openTab(0,false))'],['Discharge review','Ready to go home?','tool(5)'],['Disease trajectory','Where the patient is in the illness','roundUI.open(3)'],['CPG and sources','The full guideline',"showInfo('sourcesApp')"]]],
+  icu:['ICU',[['Need ICU?','Call, discuss or stay in ward',"journey.open('icu')"],['ICU assessment','Perfusion, gases, ventilation, echo','walkOpen(6)'],['ICU measures','P/F, lactate, driving pressure, PPV','tool(6)'],['Consultant round','Questions for the round','roundUI.open(0)'],['ICU scores and all tools','ROX, HACOR, AKI, DIC, HLH','libraryOpen()']]]}
+ const under={t0:'assess',walk0:'assess',round1:'assess',t5:'assess',round3:'assess',sourcesApp:'assess',walk6:'icu',t6:'icu',round0:'icu',t1:'library',t2:'library',t3:'library',t4:'library',t7:'library'}
  const openPanes=()=>panes.map($).filter(d=>d.open)
  const docked=()=>openPanes().filter(d=>!d.matches(':modal'))
 
  function init(){
   $('rail').innerHTML='<div class="railBrand"><img src="icon.svg" alt="" width="30" height="36"><strong>MY Dengue Companion</strong></div>'+
    '<button type="button" id="railResume" class="primary" hidden onclick="workspace.go(()=>shell33.resume())">Resume assessment</button>'+
-   '<div class="railTop">'+item('home','Home','shell33.home()')+item('ask','Ask Cik Aedes','cik.open()')+item('library','All tools','libraryOpen()')+'</div>'+
-   railGroups.map(([title,list])=>'<h2>'+title+'</h2>'+list.map(x=>item(...x)).join('')).join('')+
-   '<div class="railEnd">'+'<button type="button" onclick="shell33.more()">More</button></div>'
+   '<div class="railTop">'+places.map(([k,t,fn])=>item(k,'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>'+t,fn)).join('')+'</div>'+
+   '<div class="railEnd"><button type="button" onclick="shell33.more()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>More</button></div>'
   // On a workstation these panels sit beside the rail instead of covering the page.
   for(const id of panes){
    const d=$(id),modal=d.showModal
@@ -43,6 +45,14 @@ const workspace=(()=>{
   for(const d of openPanes())d.id==='walk'?walkClose():d.close()
  }
  function go(fn){closeAll();fn();settle()}
+ function hub(k){
+  const [title,list]=hubs[k],d=$('hub');d.dataset.key=k;d.setAttribute('aria-label',title)
+  d.innerHTML='<div class="rgNav">'+backButton("$('hub').close()")+'<i></i></div><h1 tabindex="-1" autofocus>'+title+'</h1><div class="hubList">'+list.map(([t,hint,fn])=>'<button type="button" onclick="workspace.go(()=>'+fn.replaceAll('"','&quot;')+')">'+t+'<small>'+hint+'</small></button>').join('')+'</div>'
+  if(!d.open)d.showModal()
+ }
+ // The patient panel starts folded. It is remembered only while the app is open.
+ let unfolded=false
+ function panel(on=!unfolded){unfolded=on;document.body.classList.toggle('caseOpen',on);patient();$('casePane').querySelector('.caseTab')?.focus({preventScroll:true})}
  function settle(){
   const dock=docked(),on=dock.length>0
   for(const el of behind())el.inert=on
@@ -56,8 +66,9 @@ const workspace=(()=>{
  }
  function mark(){
   const top=openPanes().sort((a,b)=>(+a.style.zIndex)-(+b.style.zIndex)).at(-1)
-  let key=shell33.view()==='tool'?'t'+tab:['home','journey'].includes(shell33.view())?'home':''
-  if(top)key=top.id==='walk'?'walk'+tab:top.id==='roundPanel'?'round'+['Consultant round','What am I missing?','','Disease trajectory'].indexOf(top.querySelector('h2')?.textContent):top.id==='lesson'?'learnV3':top.id
+  let key=shell33.view()==='tool'?'t'+tab:shell33.view()==='journey'&&journey.page()==='icu'?'icu':['home','journey'].includes(shell33.view())?'home':''
+  if(top)key=top.id==='walk'?'walk'+tab:top.id==='roundPanel'?'round'+['Consultant round','What am I missing?','','Disease trajectory'].indexOf(top.querySelector('h2')?.textContent):top.id==='lesson'?'learnV3':top.id==='hub'?top.dataset.key:top.id
+  key=under[key]||key
   for(const b of $('rail').querySelectorAll('[data-key]'))b.dataset.key===key?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')
  }
  function render(){
@@ -163,7 +174,8 @@ box.style.setProperty('--ring','url("data:image/svg+xml,'+encodeURIComponent('<s
   if(Number.isFinite(d))read.push(row('HCT',fmt(b)+' to '+fmt(c)+'%'),row('HCT change',fmt(d/b*100)+'% relative'))
   if(Number.isFinite(u))read.push(row('Urine',fmt(u,2)+' mL/kg/h'))
   const steps_=path.filter(k=>answers[k])
-  const html='<section><h2>Weight</h2>'+(+v.kg>0?'<dl>'+row(weightName44('Actual')+(estimated44()?' (estimated)':' (measured)'),fmt(+v.kg,2)+' kg')+row('Fluid',v.dose>0?textSafe(weightName44(v.fb))+' '+fmt(+v.dose,2)+' kg':'Not set')+row('Urine',v.uw>0?textSafe(weightName44(v.ub||''))+' '+fmt(+v.uw,2)+' kg':'Not set')+'</dl>':'<p>Not entered. Needed for volumes and rates.</p>')+'<button type="button" onclick="editWeight()">'+(+v.kg>0?'Edit weight':'Set weight')+'</button></section>'+
+  const kg=+v.kg>0?fmt(+v.kg,1)+' kg':'No weight',tag='<button type="button" class="caseTab" aria-expanded="'+unfolded+'" onclick="workspace.panel()"><span>'+(unfolded?'Fold patient panel':'Patient: '+kg+(+v.kg>0&&estimated44()?', estimated':''))+'</span></button>'
+  const html=tag+'<section><h2>Weight</h2>'+(+v.kg>0?'<dl>'+row(weightName44('Actual')+(estimated44()?' (estimated)':' (measured)'),fmt(+v.kg,2)+' kg')+row('Fluid',v.dose>0?textSafe(weightName44(v.fb))+' '+fmt(+v.dose,2)+' kg':'Not set')+row('Urine',v.uw>0?textSafe(weightName44(v.ub||''))+' '+fmt(+v.uw,2)+' kg':'Not set')+'</dl>':'<p>Not entered. Needed for volumes and rates.</p>')+'<button type="button" onclick="editWeight()">'+(+v.kg>0?'Edit weight':'Set weight')+'</button></section>'+
    (journey.state.at?'<section><h2>Journey</h2>'+journey.summary()+'</section>':'')+
    '<section><h2>Assessment</h2>'+(steps_.length?'<ol>'+steps_.map(k=>'<li>'+textSafe(steps[k].title)+'<b>'+textSafe(shown(k))+'</b></li>').join('')+'</ol>'+(shell33.done()&&!reviewing?'<button type="button" onclick="workspace.go(()=>reviewAnswers(true))">Edit answers</button>':''):'<p>Not started.</p>')+'</section>'+
    (read.length?'<section><h2>Entered readings</h2><dl>'+read.join('')+'</dl></section>':'')+
@@ -234,5 +246,5 @@ box.style.setProperty('--ring','url("data:image/svg+xml,'+encodeURIComponent('<s
    e.preventDefault();list[Math.max(0,Math.min(list.length-1,at+(e.key==='ArrowDown'?1:-1)))]?.focus()
   }
  }
- return {init,go,render,patient,med,guides:guides_,fold:setFold}
+ return {init,go,hub,panel,render,patient,med,guides:guides_,fold:setFold}
 })()
