@@ -13,7 +13,7 @@ const lowUrine=(()=>{
   if(yn('shock'))out.push('suspected shock')
   return out
  }
- const branch=(k,cls,title,signs,body)=>'<details class="uoWay '+cls+'" name="uoWay"'+(open===k?' open':'')+' ontoggle="lowUrine.set(\''+k+'\',this.open)"><summary><span>'+title+'<small>'+signs+'</small></span></summary><div>'+body+'</div></details>'
+ const branch=(k,cls,title,signs,body)=>'<details class="uoWay '+cls+'" data-k="'+k+'" name="uoWay"'+(open===k?' open':'')+' ontoggle="lowUrine.set(\''+k+'\',this.open)"><summary><span>'+title+'<small>'+signs+'</small></span></summary><div>'+body+'</div></details>'
  function html(u,h){
   const s=seen(),long=h>=4
   // A new finding of poor perfusion opens that branch, whatever was open before. After that the user's choice stands.
@@ -31,6 +31,8 @@ const lowUrine=(()=>{
   const u=here?facts().u:NaN
   if(!Number.isFinite(u)){box?.remove();open=null;last='';return}
   const low=u<.5;if(!low)open=null
+  // What is open on the page now is the truth, even if its event has not arrived yet.
+  else if(box?.classList.contains('low')&&open!==null)open=[...box.querySelectorAll('.uoWay')].find(e=>e.open)?.dataset.k||''
   const want=low?html(u,n('hours')):'<p class="uoSmall">Diabetic or high sugar? Urine can look falsely good. Check glucose and perfusion.</p>'+badge('sugarUrine')
   if(!box){box=document.createElement('section');box.id='uoCard';at.after(box);last=''}
   box.className=low?'low':''

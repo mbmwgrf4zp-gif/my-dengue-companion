@@ -918,3 +918,4 @@ body:has(.flow.off) :is(.bug,.sheIs,.fist,.tap,.bug .wing){animation-play-state:
 @media(max-width:374px){body[data-view=result]:not([data-view=home]) #top33 strong{font-size:13px!important}#top33>.aeHead{margin-right:4px;width:42px}}
 /* The narrowest phones: the page's own heading is just below, so the bar leaves its copy out. */
 @media(max-width:374px){body:is([data-view=result],[data-view=tool]):not([data-view=home]) #top33 strong{font-size:0!important}}
+#learnV3 .learnHead>.aeHead{height:44px;min-height:44px;width:44px;align-self:center}
