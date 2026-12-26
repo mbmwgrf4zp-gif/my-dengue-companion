@@ -22,6 +22,6 @@
 ## Build and verification
 - Static HTML/CSS/JS; no package installation. Start a local HTTP server serving dist (see START_HERE.md).
 - Baseline: node run-checks.cjs. After changing any deployed asset: node build-offline.cjs; node run-checks.cjs. This regenerates the offline shell hash and script references. Never hand-edit generated sw.js instead of changing the generator.
-- Test online first, then offline/reopen, update from an earlier shell, app resume and new patient reset (only synthetic cases). Keep cached CPG handling and don't force an in-progress older client to update.
+- Test online first, then offline/reopen, update from an earlier shell, app resume and new patient reset (only synthetic cases). Keep cached CPG handling and don't force an in-progress older client to update. The only exception, approved by the owner on 26 Dec 2026: the user taps Update now in More and agrees to the restart.
 - Manually exercise the eight home clinical pathways, weight selector, initial questionnaire, review and next-action screen, HCT change, fluid context/B2, blood, medications, HLH, rounds, Learn search/filter, practice, trajectory and CPG. Test narrow mobile, tablet, laptop, standard desktop and wide desktop. Record actual viewport/device and untested conditions.
 - Return complete source plus a patch, annotated summary, exact test log, desktop/mobile screenshots, and any clinical change proposals separately. No production deployment until the owner gives separate approval.

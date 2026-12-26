@@ -16,6 +16,7 @@ const lines={
  chart:'M3 4v16h18M6 15l4-6 4 3 6-8',
  book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
  share:'M8 6l4-4 4 4M12 2v13M7 10H4v11h16V10h-3',
+ help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9.5 9.7a2.5 2.5 0 1 1 3.7 2.2Q12 12.6 12 13.8M12 16.8v.2',
  info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 7v.2',
  person:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 21q0-8 9-8l3 1m4 1v7m-3.5-3.5h7'}
 const hubLogo='<svg class="hubLogo" aria-hidden="true" viewBox="-6 -6 132 132"><path fill="#e02e4b" d="M60 3 C49 24 15 51 15 75 A45 43 0 0 0 105 75 C105 51 71 24 60 3Z"/><g transform="translate(24 34) scale(.6)"><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M57 45L36 34L30 12M56 51L27 50L11 38M56 57L30 80L32 105"/><path class="hubWing" fill="#fff" d="M50 56C17 53 2 68 10 78C18 88 39 69 50 56"/><g transform="translate(120 0) scale(-1 1)"><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M57 45L36 34L30 12M56 51L27 50L11 38M56 57L30 80L32 105"/><path class="hubWing" fill="#fff" d="M50 56C17 53 2 68 10 78C18 88 39 69 50 56"/></g><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M60 7V32"/><circle cx="60" cy="33" r="6" fill="#fff"/><path fill="#fff" d="M52 50Q52 40 60 40Q68 40 68 50L65 70H55ZM55 74H65V82H55ZM55 86H65Q64 107 60 113Q56 107 55 86"/></g></svg>' // the shapes of icon.svg, inline so the wings can move
@@ -40,7 +41,7 @@ function home(){
  $('companion').innerHTML='<section id="welcome"'+(hasSession?' class="again"':'')+'><div class="home-lead"><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'Which phase?')+'</h1>'+resume+'</div>'+
  (typeof journey!=='undefined'?journey.home():'')+
  '<div class="home-more">'+(typeof needIcu!=='undefined'?needIcu.home():'')+(typeof cik!=='undefined'?cik.home():'')+'</div>'+previousReadings()+
- '<p class="home-foot">Adult ICU reference, v1.4.6. Check results against the Malaysian CPG before use.</p></section>'
+ '<p class="home-foot">Adult ICU reference, v1.4.7. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0)
  if(typeof journey!=='undefined')journey.run()
  $('welcome').querySelector('h1').focus({preventScroll:true})
@@ -149,23 +150,10 @@ function apply(){
 }
 function more(){
  $('offCard').innerHTML=navigator.onLine===false?cik.bug()+'<p><b>You’re offline. I still work.</b>Pathways, calculators and lessons are here. The full CPG PDF needs its own download.</p>':''
- $('footNote').textContent='';$('sheet33').classList.remove('expanded');$('sheet33').showModal();$('sheet33').scrollTop=0
+ $('footNote').textContent='';$('sheet33').classList.remove('expanded');$('sheet33').showModal();$('sheet33').scrollTop=0;appUpdate.open()
 }
-async function action(i){
- if(i===2||i===6)return shareApp(i===6)
- if(i===3){
- const note=$('footNote')
- if(!navigator.onLine){note.textContent='Offline. Session unchanged.';return}
- note.textContent='Checking…'
- try{
- const r=await navigator.serviceWorker?.getRegistration()
- if(!r)throw Error()
- const old=r.active
- await r.update()
- note.textContent=r.installing||r.waiting||r.active!==old||navigator.serviceWorker.controller!==r.active?'Update available. Reopen after the session.':'No update found.'
- }catch{note.textContent='Unable to check for updates. Session unchanged.'}
- return
- }
+function action(i){
+ if(i===2)return shareApp()
  if(i===5){if(confirm('New patient? Clear this session, including all measurements, weights and answers?')){gate.forget();exits.leave();location.reload()};return}
  $('sheet33').close()
  if(i===1)learnV3.open()
@@ -190,7 +178,8 @@ function init(){
  const native=Object.getOwnPropertyDescriptor(Document.prototype,'fullscreenEnabled')
  if(native)Object.defineProperty(document,'fullscreenEnabled',{configurable:true,get:()=>innerWidth<1024&&native.get.call(document)})
  if(typeof workspace!=='undefined')workspace.init()
- $('moreList').innerHTML=['Clinical resources','Application','Session'].map((s,j)=>'<h3>'+s+'</h3><div class="list33">'+[[0,1],[2,6,3,4],[5]][j].map(i=>(i===6?btn('book','1-minute guide','newHere.open()'):'')+btn(['book','chart','share','repeat','info','person','list'][i],['CPG and references','Visual guides','Share app','Check for updates','About','New patient','Copy message'][i],'shell33.action('+i+')')).join('')+'</div>').join('')
+ const tile=(icon,label,i)=>btn(icon,label,typeof i==='string'?i:'shell33.action('+i+')')
+ $('moreList').innerHTML=tile('person','New patient',5).replace('<button','<button class="newPt"')+'<div id="upCard" class="upCard"></div><div class="moreTiles">'+tile('book','CPG and references',0)+tile('chart','Visual guides',1)+tile('help','1-minute guide','newHere.open()')+tile('share','Share app',2)+'</div>'
  sheet($('sheet33'))
 }
 return {init,bar,view:()=>mode,done,home,start,back,resume,reassess,sync,render,weight,prepare,apply,medPill,more,action,animate,refresh:()=>landing?sync():bedsideHome(),journey:t=>{leaveFocus();reference='';reviewing=editing=false;landing=current==='start';document.body.classList.add('home');journeyTitle=t;render('journey')}}

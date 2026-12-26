@@ -6,7 +6,7 @@ const context={self:{registration:{scope:'https://example.test/'},addEventListen
 vm.createContext(context);vm.runInContext(src+'\nthis.filesTest=files;this.pdfHashTest=pdfHash;this.pdfNameTest=pdfName;this.cacheTest=cache;',context)
 const files=context.filesTest
 for(const m of html.matchAll(/(?:src|href)="([a-zA-Z0-9_-]+\.(?:js|css|svg|webmanifest)\?v=[^"]+)"/g)){assert(files.includes('./'+m[1]),m[1]);const [f,h]=m[1].split('?v=');assert.equal(hash(fs.readFileSync('dist/'+f)).slice(0,12),h,f)}
-assert(files.includes('./icon.svg'));assert(!files.includes('./cpg-2026.pdf'));assert.equal(context.pdfHashTest,hash(fs.readFileSync('dist/cpg-2026.pdf')));assert(!src.includes('skipWaiting'))
+assert(files.includes('./icon.svg'));assert(!files.includes('./cpg-2026.pdf'));assert.equal(context.pdfHashTest,hash(fs.readFileSync('dist/cpg-2026.pdf')));let taken=0;context.self.skipWaiting=()=>{taken++};assert.equal(src.split('skipWaiting').length,2);assert(!/clients\.claim/.test(src));events.message({data:'other'});events.message({});assert.equal(taken,0);events.message({data:'dengue-update-confirmed'});assert.equal(taken,1);taken=0;process.on('exit',()=>assert.equal(taken,0,'install must not take over an open app'))
 const manifest=JSON.parse(fs.readFileSync('dist/manifest.webmanifest','utf8'));for(const i of manifest.icons)assert(files.includes('./'+i.src))
 async function fetchSW(req){let response;events.fetch({request:req,respondWith:p=>{response=p}});assert(response);return await response}
 ;(async()=>{

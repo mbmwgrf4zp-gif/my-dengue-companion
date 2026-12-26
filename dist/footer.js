@@ -5,14 +5,14 @@ function showInfo(id){
  dialog.showModal()
  dialog.scrollTop=0
 }
-async function shareApp(copyOnly=false){
+async function shareApp(){
  const url=new URL('./',location.href).href
  const title='MY Dengue Companion'
  const text=title+'\n\nAdult dengue at the bedside, for clinicians. Based on the Malaysian CPG 2026.\n\nShock doses in mL, help for each phase, and 70 short lessons.\n\nOpen it, then Add to Home Screen. Works offline.\n\nStuck on the ward? Ask Cik Aedes. She started it.'
  const message=text+'\n\n'+url
  const note=document.getElementById('footNote')
  try{
-  if(!copyOnly&&navigator.share){await navigator.share({text:message});return}
+  if(navigator.share){await navigator.share({text:message});return}
   await navigator.clipboard.writeText(message)
   note.textContent='Message and app link copied.'
  }catch(e){if(e.name!=='AbortError')prompt('Copy the message and app link',message)}

@@ -32,7 +32,7 @@ async function savePdf44(){
 if('serviceWorker' in navigator){
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(async reg=>{
   const status=document.getElementById('offline')
-  function waiting(){if(reg.waiting&&status)status.textContent='Update ready. Close all app windows and reopen to use it. '}
+  function waiting(){if(reg.waiting&&status)status.textContent='Update ready. Open More and tap Update now. '}
   if(reg.waiting)waiting()
   reg.addEventListener('updatefound',()=>{const w=reg.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')waiting()})})
   await navigator.serviceWorker.ready

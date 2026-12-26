@@ -28,7 +28,8 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
   }
  }catch(err){await caches.delete(cache);throw err}
 })()))
-// Do not activate over an open older client: keep its assets coherent until it closes.
+// Never activates by itself over an open older client. The one exception is the user agreeing to Update now in More.
+self.addEventListener('message',e=>{if(e.data==='dengue-update-confirmed')self.skipWaiting()})
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>(k.startsWith('dengue-my-')&&k!==cache)||(k.startsWith('dengue-cpg-')&&k!==pdfCache)).map(k=>caches.delete(k))))))
 const pdfUrl=()=>new URL(pdfName,self.registration.scope).href
 async function readPdf(req){
