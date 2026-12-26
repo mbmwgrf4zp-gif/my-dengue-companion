@@ -24,6 +24,16 @@ document.addEventListener('click',e=>{
  setTimeout(()=>{const b=[...document.querySelectorAll('.hub')].find(x=>x.offsetParent||x.getClientRects().length);if(!b)return;b.classList.remove('buzz');void b.offsetWidth;b.classList.add('buzz');setTimeout(()=>b.classList.remove('buzz'),500)},0)
 },true)
 
+// Learn: the cover opens when tapped. The page opens at once; on a phone it covers the bar, so a copy of the icon finishes on top.
+document.addEventListener('click',e=>{
+ const svg=e.target.closest?.('button')?.querySelector('.cpgIcon')
+ if(!svg||matchMedia('(prefers-reduced-motion: reduce)').matches||!svg.animate)return
+ const flick=(x,after)=>{x.querySelector('.cpgCover').animate([{transform:'none'},{transform:'scaleX(.12) skewY(-9deg)',offset:.45},{transform:'scaleX(.12) skewY(-9deg)',offset:.6},{transform:'none'}],{duration:520,easing:'ease-in-out'}).onfinish=after}
+ const r=svg.getBoundingClientRect(),low=innerWidth<1024;if(!low)return flick(svg,()=>{})
+ const g=svg.cloneNode(true);g.classList.add('cpgGhost');const box=document.createElement('div');box.className='cpgFly';box.setAttribute('aria-hidden','true');box.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';box.append(g)
+ setTimeout(()=>{if('popover' in box)box.setAttribute('popover','manual');document.body.append(box);try{box.showPopover?.()}catch{};flick(g,()=>box.remove());setTimeout(()=>box.remove(),900)},0)
+},true)
+
 // The ring round Back is for people using a keyboard. After a tap it looked like a fault, so it waits for the Tab key.
 addEventListener('pointerdown',()=>{document.documentElement.dataset.tapped='1'},true)
 addEventListener('keydown',e=>{if(e.key==='Tab')delete document.documentElement.dataset.tapped},true)

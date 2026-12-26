@@ -18,7 +18,7 @@ const workspace=(()=>{
  function init(){
   $('rail').innerHTML='<div class="railBrand"><img src="icon.svg" alt="" width="30" height="36"><strong>MY Dengue Companion</strong></div>'+
    '<button type="button" id="railResume" class="primary" hidden onclick="workspace.go(()=>shell33.resume())">Resume assessment</button>'+
-   '<div class="railTop">'+places.map(([k,t,fn])=>item(k,'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>'+t,fn)).join('')+'</div>'+
+   '<div class="railTop">'+places.map(([k,t,fn])=>item(k,(k==='learnV3'?shell33.cpg:'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>')+t,fn)).join('')+'</div>'+
    '<div class="railEnd"><button type="button" onclick="shell33.more()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>More</button></div>'
   // On a workstation these panels sit beside the rail instead of covering the page.
   for(const id of panes){

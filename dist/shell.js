@@ -19,6 +19,8 @@ const lines={
  help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9.5 9.7a2.5 2.5 0 1 1 3.7 2.2Q12 12.6 12 13.8M12 16.8v.2',
  info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 7v.2',
  person:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 21q0-8 9-8l3 1m4 1v7m-3.5-3.5h7'}
+// Learn: a small drawing in the colours of the CPG cover, with no logos. The letters are drawn, so they look the same on every phone.
+const cpgIcon='<svg class="cpgIcon" aria-hidden="true" viewBox="0 0 24 24"><path fill="#fff" d="M6 2H20Q21 2 21 3V21Q21 22 20 22H6Z"/><path stroke="#8d9db5" stroke-width="1.1" stroke-linecap="round" d="M9 8H18M9 11.500H18M9 15H15"/><g class="cpgCover"><path fill="#f4f8ff" d="M5.500 1H19.500Q21 1 21 2.500V21.500Q21 23 19.500 23H5.500Q4 23 4 21.500V2.500Q4 1 5.500 1Z"/><path fill="#2457b3" d="M5.500 1H19.500Q21 1 21 2.500V11.500H4V2.500Q4 1 5.500 1Z"/><path fill="#1c98a4" d="M4 16.500Q8.500 13.500 12.500 16.300T21 15.500V21.500Q21 23 19.500 23H5.500Q4 23 4 21.500Z"/><path transform="translate(-.9 0)" fill="none" stroke="#fff" stroke-width="1.250" stroke-linecap="round" stroke-linejoin="round" d="M10.200 5Q8.300 3.300 7.300 5.300V7.300Q8.300 9.300 10.200 7.600M12.300 8.700V4H13.700Q15.300 4 15.300 5.500T13.700 7H12.300M19.500 5Q17.600 3.300 16.700 5.300V7.300Q17.600 9.300 19.500 7.700V6.500H18.500"/></g></svg>'
 const hubLogo='<svg class="hubLogo" aria-hidden="true" viewBox="-6 -6 132 132"><path fill="#e02e4b" d="M60 3 C49 24 15 51 15 75 A45 43 0 0 0 105 75 C105 51 71 24 60 3Z"/><g transform="translate(24 34) scale(.6)"><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M57 45L36 34L30 12M56 51L27 50L11 38M56 57L30 80L32 105"/><path class="hubWing" fill="#fff" d="M50 56C17 53 2 68 10 78C18 88 39 69 50 56"/><g transform="translate(120 0) scale(-1 1)"><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M57 45L36 34L30 12M56 51L27 50L11 38M56 57L30 80L32 105"/><path class="hubWing" fill="#fff" d="M50 56C17 53 2 68 10 78C18 88 39 69 50 56"/></g><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M60 7V32"/><circle cx="60" cy="33" r="6" fill="#fff"/><path fill="#fff" d="M52 50Q52 40 60 40Q68 40 68 50L65 70H55ZM55 74H65V82H55ZM55 86H65Q64 107 60 113Q56 107 55 86"/></g></svg>' // the shapes of icon.svg, inline so the wings can move
  const btn=(icon,s,fn,attr='')=>'<button type="button" '+attr+' onclick="'+fn+'"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(icon==='more'?3.4:1.85)+'"><path d="'+lines[icon]+'"/></svg><span>'+s+'</span></button>'
 let landing=false,journeyTitle='',mode='',oldKey='',reverse=false
@@ -41,7 +43,7 @@ function home(){
  $('companion').innerHTML='<section id="welcome"'+(hasSession?' class="again"':'')+'><div class="home-lead"><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'Which phase?')+'</h1>'+resume+'</div>'+
  (typeof journey!=='undefined'?journey.home():'')+
  '<div class="home-more">'+(typeof needIcu!=='undefined'?needIcu.home():'')+(typeof cik!=='undefined'?cik.home():'')+'</div>'+previousReadings()+
- '<p class="home-foot">Adult ICU reference, v1.5.1. Check results against the Malaysian CPG before use.</p></section>'
+ '<p class="home-foot">Adult ICU reference, v1.5.2. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0)
  if(typeof journey!=='undefined')journey.run()
  $('welcome').querySelector('h1').focus({preventScroll:true})
@@ -94,7 +96,7 @@ function weight(){
 function bar(at,first='',res=false){
  const on=k=>at===k?' aria-current="page"':'',b=([icon,s,fn,attr=''])=>btn(icon,s,first+fn,attr+on(icon))
  const hub='<button type="button" class="hub" aria-label="Home"'+on('home')+' onclick="'+first+'shell33.home()">'+hubLogo+'</button>'
- return b(tools)+b(['meds','Meds','meds.open()','aria-label="Medications"'])+hub+b(res?['repeat','Reassess','shell33.reassess()']:['book','Learn','learnV3.open()','aria-label="Learn dengue"'])+b(['more','More','shell33.more()'])
+ return b(tools)+b(['meds','Meds','meds.open()','aria-label="Medications"'])+hub+b(res?['repeat','Reassess','shell33.reassess()']:['book','Learn','learnV3.open()','aria-label="Learn dengue"']).replace(/<svg[\s\S]*?<\/svg>/,x=>res?x:cpgIcon)+b(['more','More','shell33.more()'])
 }
 function render(next){
  mode=next;document.body.dataset.view=next
@@ -182,5 +184,5 @@ function init(){
  $('moreList').innerHTML=tile('person','New patient',5).replace('<button','<button class="newPt"')+'<div id="upCard" class="upCard"></div><div class="moreTiles">'+tile('book','CPG and references',0)+tile('chart','Visual guides',1)+tile('help','1-minute guide','newHere.open()')+tile('share','Share app',2)+'</div>'
  sheet($('sheet33'))
 }
-return {init,bar,view:()=>mode,done,home,start,back,resume,reassess,sync,render,weight,prepare,apply,medPill,more,action,animate,refresh:()=>landing?sync():bedsideHome(),journey:t=>{leaveFocus();reference='';reviewing=editing=false;landing=current==='start';document.body.classList.add('home');journeyTitle=t;render('journey')}}
+return {init,bar,cpg:cpgIcon,view:()=>mode,done,home,start,back,resume,reassess,sync,render,weight,prepare,apply,medPill,more,action,animate,refresh:()=>landing?sync():bedsideHome(),journey:t=>{leaveFocus();reference='';reviewing=editing=false;landing=current==='start';document.body.classList.add('home');journeyTitle=t;render('journey')}}
 })()
