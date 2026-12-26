@@ -54,14 +54,16 @@ const mate=(()=>{
   const key=tab===1?'fluid':tab===2?'hct':tab===3?'urine':tab===4?'hlh':tab===5?'home':tab===6?'icu':'pp',scored=tab!==4||!/^0\//.test((text(box).match(/\d+\/9/)||['0/9'])[0])
   const say=tab===4?(scored&&ms[0]?ms[0].join(' '):''):ms.map(([a,b])=>a+(b?(b==='%'?'':' ')+b:'')).join(', ')
   const f=facts(),pct=tab===2&&ms[1]?parseFloat(ms[1][0].replace('−','-')):0,moved=pct<0||pct>=20||f.d<0 // the percentage on the screen
-  return {key,at:box,say,tint:tab===4||tab===6?tab===4?2:3:tab===0||tab===5?3:1,plain:tab===4||tab===6||moved||tab===0&&f.pp<=30||shown(document.querySelector('#flags .note'))}
+  // What the page itself says about the result comes first, so she never contradicts it.
+  const vd=tab===4?box.querySelector('.vdHl')?.dataset.vd:$('shortCard')?.dataset.vd,line=text(box.querySelector('.vdSay'))
+  return {key,vd,top:box,at:$('vdNext')||box,say:say||line,tint:tab===4||tab===6?tab===4?2:3:tab===0||tab===5?3:1,plain:vd?/bad|watch/.test(vd):tab===6||moved||tab===0&&f.pp<=30||shown(document.querySelector('#flags .note'))}
  }
  const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('stillAir')
  // Out of the glass: only here is she loose.
  const free=svg=>{for(const e of [...svg.children])if(e.matches('ellipse[fill="#cbd4e0"],path[fill-opacity=".55"],path[stroke="#8d9db5"],path[stroke="#fff"]'))e.remove();svg.setAttribute('viewBox','20 22 200 200')}
  function sync(){
   dressTools();dressMeds()
-  const s=where();panel.picture(s,art);knock()
+  const s=where();panel.picture(s?.top?{...s,at:s.top}:s,art);knock()
   const old=document.querySelector('.perch')
   document.body.style.setProperty('--tool',s?.tint?'var(--tint'+s.tint+')':'transparent');document.body.classList.toggle('tooled',!!s?.tint)
   if(!s){if(old){old.remove()}last='';return}
@@ -73,7 +75,7 @@ const mate=(()=>{
   box.classList.toggle('right',!!side);box.classList.toggle('plain',!!say&&s.plain)
   box.firstChild.innerHTML=cik.bug(mood);free(box.firstChild.firstChild)
   const p=box.lastChild;p.textContent='';if(say){const b=document.createElement('b');b.textContent=say.replace(/\.$/,'')+'.';p.append(b,' ')}
-  p.append(say?s.key==='drug'||s.key==='blood'?'Read it back to someone.':s.key==='icu'&&!flagged?'I read it. You decide.':(s.plain?grave:quips)[turn++%(s.plain?grave:quips).length]:flagged?document.querySelector('#shortInfo.held')?'Stop. Read the warning first.':'Waiting for the numbers. Read the warning on this page.':idle[s.key])
+  p.append(say?s.key==='drug'||s.key==='blood'?'Read it back to someone.':s.key==='icu'&&!s.vd&&!flagged?'I read it. You decide.':(s.plain?grave:quips)[turn++%(s.plain?grave:quips).length]:flagged?document.querySelector('#shortInfo.held')?'Stop. Read the warning first.':'Waiting for the numbers. Read the warning on this page.':idle[s.key])
  }
  // Everywhere she is under the glass, she knocks on it from inside. Only the picture moves; buttons and words stay still.
  // The Pause button beside the vessel stops her too, and she is still with reduced motion.

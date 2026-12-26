@@ -28,3 +28,4 @@
 
 - Cik Aedes, owner's decision of 26 Dec 2026: she writes no dose of her own, but shows the Meds text for a drug the user names, worked out for the weight shown (`directdose.js`). Alarms still come first. Dexamethasone stays guarded. Her button is in every page header.
 - Handover card (`dist/handcard.js`, 26 Dec 2026): stores nothing. A planned dose is never written as given without a tap, and no planned dose is sent once a treatment or response is changed on the card. The recheck time is never preselected. Share opens the phone's own share menu, only on a tap.
+- Verdicts (`dist/verdict.js`, 26 Dec 2026): reads the approved calculations, changes none. Every cut-off is in V1.9-VERDICTS.md with its source; any new or changed one needs the owner's yes. Fluid responsiveness is never green and always says it is not a reason to give fluid. HScore percentages come from the published table only, never interpolated.

@@ -50,4 +50,5 @@
 - 1.7.1: Cik Aedes stands in the header in her glass, bigger and without the circle, and no page touches her.
 - 1.7.2: Cik Aedes no longer calls a normal ICU number serious.
 - 1.8: Copy handover opens a short card (last treatment, time, response, recheck) and makes a short message to copy or share.
-- Next small fixes are 1.8.1 and so on. A larger change is 1.9.
+- 1.9: ICU measures, HCT change, urine and the HLH screen say what the result means and what to do next. HScore shows the percentage.
+- Next small fixes are 1.9.1 and so on. The numbering after 1.9 is the owner's choice.
