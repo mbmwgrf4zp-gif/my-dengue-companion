@@ -46,4 +46,5 @@
 - 1.5.2: the Learn icon is a small CPG cover, blue and teal, that opens when tapped.
 - 1.6: what to do when urine is below 0.5 mL/kg/h, under the urine result: poor perfusion, wet lungs, or neither.
 - 1.6.1: links in Cik Aedes' answers open on top when Meds, Tools or a guide was already open behind her.
-- Next small fixes are 1.6.2 and so on. A larger change is 1.7.
+- 1.7: name a drug and Cik Aedes shows the Meds dose at once, worked out for the weight. Her button is at the top right of every page.
+- Next small fixes are 1.7.1 and so on. A larger change is 1.8.

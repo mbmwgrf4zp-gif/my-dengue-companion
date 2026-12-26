@@ -17,7 +17,7 @@ const newHere=(()=>{
   {h:'Not in shock? Pick the phase',pic:()=>'<div class="nhPic nhPhases" aria-hidden="true"><b class="f">Febrile</b><i>Is leakage starting?</i><b class="c">Critical</b><i>Is leakage ending?</i><b class="r">Recovery</b></div>',
    p:['On Home, tap the phase that fits your patient.','Between two phases? Tap the blue question.','The app shows you the signs. <b>You decide the phase.</b>']},
   {h:'Can’t find it? Ask me',pic:()=>'<div class="nhPic nhAsk" aria-hidden="true">'+says('caught','Say it the way you’d say it on the ward: “plt low”, “when to send IgM”.')+'</div>',
-   p:['<b>Cik Aedes</b> finds the page. She is not AI and never gives a dose.'],
+   p:['<b>Cik Aedes</b> finds the page. She is not AI. Doses she shows are copied from Meds.'],
    more:'<ul class="nhBar">'+icon('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1M16 16h0"/>','Tools','Calculators and scores')+icon('<path d="m10 20 10-10a5 5 0 0 0-7-7L3 13a5 5 0 0 0 7 7Z"/><path d="m8.500 8.500 7 7"/>','Meds','Drugs and infusions')+icon('<path d="M12 6v14M12 6C9 4 6 4 3 5v13c3-1 6-1 9 2 3-3 6-3 9-2V5c-3-1-6-1-9 1Z"/>','Learn','Lessons, cases and CPG pictures')+'</ul><p class="nhLast">Check results against the Malaysian CPG before use.</p>'}]
  function draw(){
   const c=cards[at],last=at===cards.length-1
