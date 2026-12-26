@@ -66,7 +66,7 @@ LVOT VTI change | Guide: echo and VTI | lvot vti ; VTI 14 to 17 ; velocity time 
 PPV in AF | Guide: passive leg raise | ppv atrial fibrillation ; can use PPV if AF ; svv in arrhythmia ; pulse pressure variation in af
 SVV spontaneous breathing | Guide: passive leg raise | svv patient breathing spontaneously ; PPV spontaneous ; svv bernafas sendiri ; stroke volume variation spontanous breathing
 Tidal volume challenge | Further fluid? | tvc ; tidal volume chalenge ; VT challenge ; tidal volume challenge PPV
-IVC collapsibility | Echo measurements | ivc collapsability ; ivc collapse index ; collapsible IVC ; inferior vena cava collapsibility
+IVC collapsibility | Bedside ultrasound | ivc collapsability ; ivc collapse index ; collapsible IVC ; inferior vena cava collapsibility
 Lung ultrasound B-lines | Guide: lung ultrasound | b lines ; lung scan b lines ; B-line bilateral ; uss paru b-lines
 VExUS | Fluid accumulation | venous excess ultrasound ; vexus score ; vexus grade 2 ; VEXUS dengue
 Fluid responsiveness versus tolerance | Further fluid? | fluid responsive vs tolerance ; fluid responsivness tolerance ; beza fluid responsiveness dan tolerance ; is patient fluid tolerant or responsive

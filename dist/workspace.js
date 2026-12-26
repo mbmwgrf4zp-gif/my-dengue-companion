@@ -1,7 +1,7 @@
 // Presentation layer only. Reads the existing session state; never writes clinical values.
 const workspace=(()=>{
  const wide=matchMedia('(min-width:1024px)')
- const panes=['hub','library','medPanel','usPanel','learnV3','roundPanel','walk','lesson','sourcesApp','ask']
+ const panes=['hub','library','medPanel','usPanel','cxPanel','learnV3','roundPanel','walk','lesson','sourcesApp','ask']
  const behind=()=>[document.querySelector('header'),document.querySelector('.focusBar'),$('companion'),document.querySelector('main'),$('casePane'),$('appFoot')]
  let depth=20,ready=false,skipped=''
  const item=(key,label,fn)=>'<button type="button" data-key="'+key+'" onclick="workspace.go(()=>'+fn+')">'+label+'</button>'
@@ -10,8 +10,8 @@ const workspace=(()=>{
  const places=[['home','Home','shell33.home()'],['assess','Assess',"workspace.hub('assess')"],['icu','ICU',"workspace.hub('icu')"],['library','Tools','libraryOpen()'],['medPanel','Meds','meds.open()'],['learnV3','Learn','learnV3.open()'],['ask','Cik Aedes','cik.open()']]
  const hubs={
   assess:['Assess',[['Guided assessment','Bedside findings, one question at a time','walkOpen(0)'],['What am I missing?','When the patient is not following the plan','roundUI.open(1)'],['Observation record','Enter and save a set of observations','(leaveFocus(),openTab(0,false))'],['Discharge review','Ready to go home?','tool(5)'],['Disease trajectory','Where the patient is in the illness','roundUI.open(3)'],['CPG and sources','The full guideline',"showInfo('sourcesApp')"]]],
-  icu:['ICU',[['Need ICU?','Call, discuss or stay in ward',"journey.open('icu')"],['ICU assessment','Perfusion, gases, ventilation, echo','walkOpen(6)'],['Bedside ultrasound','Tap what you see, with moving pictures','pocus.open()'],['ICU measures','P/F, lactate, driving pressure, PPV','tool(6)'],['Consultant round','Questions for the round','roundUI.open(0)'],['ICU scores and all tools','ROX, HACOR, AKI, DIC, HLH','libraryOpen()']]]}
- const under={usPanel:'icu',t0:'assess',walk0:'assess',round1:'assess',t5:'assess',round3:'assess',sourcesApp:'assess',walk6:'icu',t6:'icu',round0:'icu',t1:'library',t2:'library',t3:'library',t4:'library',t7:'library'}
+  icu:['ICU',[['Need ICU?','Call, discuss or stay in ward',"journey.open('icu')"],['ICU assessment','Perfusion, gases, ventilation, echo','walkOpen(6)'],['Bedside ultrasound','Tap what you see, with moving pictures','pocus.open()'],['Chest X-ray','Tap what you see, with real films','cxr.open()'],['ICU measures','P/F, lactate, driving pressure, PPV','tool(6)'],['Consultant round','Questions for the round','roundUI.open(0)'],['ICU scores and all tools','ROX, HACOR, AKI, DIC, HLH','libraryOpen()']]]}
+ const under={usPanel:'icu',cxPanel:'icu',t0:'assess',walk0:'assess',round1:'assess',t5:'assess',round3:'assess',sourcesApp:'assess',walk6:'icu',t6:'icu',round0:'icu',t1:'library',t2:'library',t3:'library',t4:'library',t7:'library'}
  const openPanes=()=>panes.map($).filter(d=>d.open)
  const docked=()=>openPanes().filter(d=>!d.matches(':modal'))
 
@@ -184,10 +184,12 @@ box.style.setProperty('--ring','url("data:image/svg+xml,'+encodeURIComponent('<s
  }
  // Search results arrive as one long list; add headings that match what each entry opens.
  // Tools: only what turns a number into an answer, or a short bedside check. Name, plain-words hint, action.
+ // Size follows importance (owner's decision, 26 Dec 2026): xl the volume, pic the two picture pages, md the two asked for most, sm the rest.
  const toolbox=[
-  ['Most used',[['Fluid volume','mL/kg to mL/h','tool(1)'],['HCT change','Rise or fall','tool(2)'],['Urine output','mL/kg/h','tool(3)'],['Blood products','Cells, plasma','tool(7)']]],
-  ['ICU scores',[['ROX','Is HFNC failing?','roundsGuide.show(9)'],['HACOR','Is NIV failing?','roundsGuide.show(10)'],['AKI stage','KDIGO','roundsGuide.show(11)'],['Abdominal pressure','IAP and perfusion','roundsGuide.show(12)'],['DIC score','Overt DIC, ISTH','roundsGuide.show(13)'],['HLH screen','HScore','tool(4)']]],
-  ['Checks',[['Bedside ultrasound','Tap what you see','pocus.open()'],['Reduce or stop IV?','Leak, overload','roundsGuide.show(1)'],['Fluid accumulation','In against out','roundsGuide.show(8)'],['High-risk patients','Pregnancy, CKD…','roundsGuide.show(3)'],['Pulse pressure','And illness day','tool(0)'],['ICU measures','Gas, vent, flow','tool(6)'],['Discharge','Ready to go?','tool(5)']]]]
+  ['','xl',[['Fluid volume','Bolus and drip rate in mL','tool(1)']]],
+  ['','pic',[['Ultrasound','Tap what you see','pocus.open()'],['Chest X-ray','Tap what you see','cxr.open()']]],
+  ['','md',[['Blood products','Cells, plasma','tool(7)'],['HCT change','Leak or bleed','tool(2)']]],
+  ['More tools','sm',[['Urine output','mL/kg/h','tool(3)'],['Pulse pressure','And illness day','tool(0)'],['Reduce or stop IV?','Leak, overload','roundsGuide.show(1)'],['Fluid accumulation','In against out','roundsGuide.show(8)'],['ICU measures','Gas, vent, flow','tool(6)'],['High-risk patients','Pregnancy, CKD…','roundsGuide.show(3)'],['ROX','Is HFNC failing?','roundsGuide.show(9)'],['HACOR','Is NIV failing?','roundsGuide.show(10)'],['AKI stage','KDIGO','roundsGuide.show(11)'],['Abdominal pressure','IAP and perfusion','roundsGuide.show(12)'],['DIC score','Overt DIC, ISTH','roundsGuide.show(13)'],['HLH screen','HScore','tool(4)'],['Discharge','Ready to go?','tool(5)']]]]
  // Everything that is read rather than calculated. Shown on "Bleeding or other problems".
  const ref=(...ks)=>ks.map(k=>[refs[k][0],"openReference('@"+k+"')"])
  const rounds=(...xs)=>xs.map(([t,i])=>[t,'roundsGuide.show('+i+')'])
@@ -203,7 +205,7 @@ box.style.setProperty('--ring','url("data:image/svg+xml,'+encodeURIComponent('<s
  function groupLibrary(){
   const box=$('matches');if(!box||box.dataset.tools)return
   box.dataset.tools='1';$('look').hidden=true;$('library').querySelector('h2').textContent='Tools'
-  box.innerHTML=toolbox.map(([t,rows])=>'<h3>'+t+'</h3>'+rows.map(([s,hint,fn])=>'<button type="button" class="choice" onclick="'+fn+'">'+s+'<small>'+hint+'</small></button>').join('')).join('')
+  box.innerHTML=toolbox.map(([t,size,rows])=>(t?'<h3>'+t+'</h3>':'')+rows.map(([s,hint,fn])=>'<button type="button" class="choice '+size+'" onclick="'+fn+'">'+s+'<small>'+hint+'</small></button>').join('')).join('')
   box.insertAdjacentHTML('afterend','<nav class="footBar" aria-label="Main">'+shell33.bar('tools','closeLibrary();')+'</nav>')
  }
  function medList(){

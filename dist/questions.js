@@ -471,6 +471,7 @@ function cpgPage(p,id=''){
  }else if(['neuro','neuroCheck'].includes(id)){
  label='Neurological involvement'
  body='Review acute neurological changes alongside circulation, oxygenation, glucose and other metabolic causes.'
+ more=typeof cxr==='object'?cxr.mri():''
  }else if(['plr','eeot','variation','challenge','dynamicResult'].includes(id)){
  label='Figure 13 · Dynamic tests'
  body=({plr:'With passive leg raising, look for a rise of at least 10% in cardiac output or stroke volume.',eeot:'End-expiratory occlusion uses a rise in cardiac output of at least 5%. Passive leg raising uses a rise in cardiac output or stroke volume of at least 10%.',variation:'When conditions are valid, the thresholds are PPV ≥12%, SVV ≥12% or LVOT VTI variation ≥16%.',challenge:'With a tidal volume challenge, the figure lists an absolute PPV increase of 1–3 points. Interpret this only under valid test conditions.',dynamicResult:'Use the threshold for the test performed. Review congestion and perfusion separately.'})[id]

@@ -156,14 +156,14 @@ const screens={
   }
  })
  const landed="shell33.view()==='tool'||shell33.view()==='result'||!!document.querySelector('dialog[open]:not(#library)')||!!($('library').open&&$('library').querySelector('.rg'))"
- await step('tools: one screen, 17 tools, two taps, nothing cut or overlapping, own bottom bar',async()=>{
+ await step('tools: one screen, 18 tools, two taps, nothing cut or overlapping, own bottom bar',async()=>{
   for(const [w,h] of [[320,700],[360,800],[390,844],[430,932],[1366,820]]){
    const p=await open({viewport:{width:w,height:h},hasTouch:w<1000});await p.evaluate('libraryOpen()');await p.waitForTimeout(80)
    const r=await p.evaluate(()=>({n:document.querySelectorAll('#matches .choice').length,cut:[...document.querySelectorAll('#matches .choice,#matches small')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.innerText),over:$('library').scrollWidth>$('library').clientWidth+1,scroll:$('library').scrollHeight-$('library').clientHeight,bar:getComputedStyle(document.querySelector('.footBar')).display}))
-   assert.equal(r.n,17);assert.deepEqual(r.cut,[]);assert(!r.over);if(w>=360)assert(r.scroll<=1,w+' scrolls '+r.scroll);assert.equal(r.bar,w<1000?'flex':'none');await p.context().close()
+   assert.equal(r.n,18);assert.deepEqual(r.cut,[]);assert(!r.over);if(w>=360)assert(r.scroll<=1,w+' scrolls '+r.scroll);assert.equal(r.bar,w<1000?'flex':'none');await p.context().close()
   }
   const p=await open({viewport:{width:390,height:844},hasTouch:true})
-  for(let i=0;i<16;i++){await p.reload();await p.click('#appFoot >> text=Tools');const b=p.locator('#matches .choice').nth(i),t=await b.innerText();await b.click();assert(await p.evaluate(landed),t);if(await p.locator('.rgNav').isVisible()){await p.click('.rgNav >> text=Back');assert.equal(await p.locator('#matches .choice').count(),17,'back to Tools from '+t)}await p.waitForTimeout(120)}
+  for(let i=0;i<18;i++){await p.reload();await p.click('#appFoot >> text=Tools');const b=p.locator('#matches .choice').nth(i),t=await b.innerText();await b.click();assert(await p.evaluate(landed),t);if(await p.locator('.rgNav').isVisible()){await p.click('.rgNav >> text=Back');assert.equal(await p.locator('#matches .choice').count(),18,'back to Tools from '+t)}await p.waitForTimeout(120)}
   for(const [t,ok] of [['Meds',"$('medPanel').open"],['Learn',"$('learnV3').open"],['More',"!!document.querySelector('dialog[open]:not(#library)')"]]){await p.reload();await p.evaluate('libraryOpen()');await p.click('.footBar >> text='+t);assert(await p.evaluate(ok+"&&!$('library').open"),t)}
   await p.reload();await p.evaluate('tool(2);libraryOpen()');await p.click('.footBar .hub');assert.equal(await p.evaluate("shell33.view()+$('library').open"),'homefalse');await p.context().close()
  })
