@@ -65,8 +65,15 @@ const learnV3=(()=>{
  function overview(){
   const [next,word,path]=going(),card=party?cik.done(party,size(party)):'',first=!completed.size&&play.first();if(active===null)party=''
   return '<div class="learnOverview">'+card+'<p class="learnCount"><b>'+completed.size+' of '+topics.length+'</b> lessons complete</p>'+
-   (next>=0?'<button type="button" class="hero nextUp t0" onclick="learnV3.topic('+next+','+path+')"><small>'+(completed.size?path?'Next must-know lesson':word:word)+'</small><b>'+topics[next].title+'</b><span>'+topics[next].intro+'</span></button>':'<p><b>All lessons complete.</b></p>')+play.dueRow()+
+   (next>=0?'<button type="button" class="hero nextUp book" onclick="learnV3.turn(this,'+next+','+path+')"><i class="bookCover" aria-hidden="true"><i class="bookPage"></i><img src="cpg-cover.webp" alt="" width="336" height="518"></i><span class="bookText"><small>'+(completed.size?path?'Next must-know lesson':word:word)+'</small><b>'+topics[next].title+'</b><span>'+topics[next].intro+'</span></span></button>':'<p><b>All lessons complete.</b></p>')+play.dueRow()+
    (first?'<button type="button" class="firstOne" onclick="play.start(\''+first.id+'\')"><span>Rather meet a patient first?<small>'+first.title+', about 3 minutes</small></span></button>':'')+mustList()+note+'</div>'
+ }
+ // The cover opens, then the lesson shows. A second tap, or reduced motion, goes straight in.
+ let turning=0
+ function turn(b,next,path){
+  const go=()=>{clearTimeout(turning);turning=0;if(b.isConnected)topic(next,path)}
+  if(turning||matchMedia('(prefers-reduced-motion: reduce)').matches)return go()
+  b.classList.add('opening');turning=setTimeout(go,480)
  }
  // Things to look up, not to study.
  function lookPage(){
@@ -163,5 +170,5 @@ const learnV3=(()=>{
  function guide(i){leaveTo('lesson',()=>guides.show(i))}
  function trajectory(){leaveTo('roundPanel',()=>roundUI.open(3))}
  document.addEventListener('close',e=>{if(e.target.id===returnFrom){returnFrom=null;open(true)}else if(e.target.id==='learnV3')vis.stop()},true)
- return {up,must:openMust,rest:openRest,mustKnow:must,pic:showPic,leavePic,zoom,cards,tool:k=>cik.test(k),order,redraw,at,wiped:()=>completed.clear(),open,close,index,show,topic,caseGo,answer,guide,trajectory,pocket:openPocket,resetSearch,forget:()=>{returnFrom=null}}
+ return {up,must:openMust,rest:openRest,mustKnow:must,pic:showPic,leavePic,zoom,cards,tool:k=>cik.test(k),order,redraw,at,wiped:()=>completed.clear(),open,close,index,show,topic,turn,caseGo,answer,guide,trajectory,pocket:openPocket,resetSearch,forget:()=>{returnFrom=null}}
 })()
