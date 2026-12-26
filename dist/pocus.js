@@ -77,9 +77,9 @@ const pocus=(()=>{
  // Leaves for a page; a guide opens on top and Back returns here.
  function go(k){const [,fn,leave]=links[k];if(leave)steadyBar.leave();new Function(fn)()}
  // ---- moving pictures ---- [columns, frames, length of one loop in ms, frame shown when still]
- const reel={normal:[5,20,820,0],strong:[5,20,520,7],weak:[5,20,600,0],tamponade:[5,20,560,11],flat:[8,32,3800,14],full:[8,32,3800,0],wet:[8,32,3800,0],dry:[8,32,3800,0]},sheet={}
+ const reel={normal:[5,20,820,0],strong:[5,20,520,7],weak:[5,20,600,0],tamponade:[5,20,560,11],flat:[8,32,3800,14],full:[8,32,3800,0],wet:[8,32,3800,0],dry:[8,32,3800,0]},sheet={},file={normal:'echo-normal.webp',strong:'echo-strong.webp',weak:'echo-weak.webp',tamponade:'echo-tamponade.webp',flat:'echo-flat.webp',full:'echo-full.webp',wet:'echo-wet.webp',dry:'echo-dry.webp'}
  let raf=0,moving=false
- const pic=k=>sheet[k]||=Object.assign(new Image(),{src:'echo-'+k+'.webp',onload:()=>play()})
+ const pic=k=>sheet[k]||=Object.assign(new Image(),{src:file[k],onload:()=>play()})
  function paint(c,t,go){
   const k=c.dataset.film,[cols,n,ms,rest]=reel[k],im=pic(k);if(!im.complete||!im.naturalWidth)return
   const i=go?Math.floor(t/ms*n)%n:rest;if(c.dataset.i===String(i))return

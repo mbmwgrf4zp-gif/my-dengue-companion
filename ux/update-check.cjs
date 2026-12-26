@@ -4,7 +4,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg
 ;(async()=>{
  const dist=path.join(__dirname,'../dist'),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'upd')),next=path.join(tmp,'dist')
  // A later version, made with the real generator.
- fs.cpSync(dist,next,{recursive:true});for(const f of ['shell.js','index.html'])fs.writeFileSync(path.join(next,f),fs.readFileSync(path.join(next,f),'utf8').replace(/\b[1-8]\.\d+(?:\.\d+)?(?= ·|\. Check)/g,'9.9.9'))
+ fs.cpSync(dist,next,{recursive:true});for(const f of ['shell.js','index.html'])fs.writeFileSync(path.join(next,f),fs.readFileSync(path.join(next,f),'utf8').replace(/[1-8]\.\d+(?:\.\d+)?(?= ·|\. Check)/g,'9.9.9'))
  cp.execFileSync('node',[path.join(__dirname,'../build-offline.cjs')],{cwd:tmp})
  let dir=dist,cut=false
  const srv=http.createServer((q,r)=>{if(cut)return q.socket.destroy();let f=decodeURIComponent(new URL(q.url,'http://x').pathname);if(f==='/')f='/index.html';const p=path.join(dir,f);if(!fs.existsSync(p)){r.writeHead(404);return r.end()}r.writeHead(200,{'Content-Type':types[path.extname(p)]||'application/octet-stream','Cache-Control':'max-age=600'});fs.createReadStream(p).pipe(r)})
