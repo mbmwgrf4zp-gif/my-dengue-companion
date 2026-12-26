@@ -39,4 +39,5 @@
 - 1.4.5: after a shock pathway, the "Not recovery yet" page gives the CPG monitoring times for shock.
 - 1.4.6: with the first bolus already running, the red card no longer says "Start fluid now".
 - 1.4.7: the More page has New patient on top, four tiles and one Update now button. It asks before restarting the app.
-- Next small fixes are 1.4.8 and so on. A larger change is 1.5.
+- 1.4.8: High-risk patients has a button in Tools, and Cik Aedes finds it by name.
+- Next small fixes are 1.4.9 and so on. A larger change is 1.5.

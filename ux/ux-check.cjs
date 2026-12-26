@@ -156,14 +156,14 @@ const screens={
   }
  })
  const landed="shell33.view()==='tool'||shell33.view()==='result'||!!document.querySelector('dialog[open]:not(#library)')||!!($('library').open&&$('library').querySelector('.rg'))"
- await step('tools: one screen, 15 tools, two taps, nothing cut or overlapping, own bottom bar',async()=>{
+ await step('tools: one screen, 16 tools, two taps, nothing cut or overlapping, own bottom bar',async()=>{
   for(const [w,h] of [[320,700],[360,800],[390,844],[430,932],[1366,820]]){
    const p=await open({viewport:{width:w,height:h},hasTouch:w<1000});await p.evaluate('libraryOpen()');await p.waitForTimeout(80)
    const r=await p.evaluate(()=>({n:document.querySelectorAll('#matches .choice').length,cut:[...document.querySelectorAll('#matches .choice,#matches small')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.innerText),over:$('library').scrollWidth>$('library').clientWidth+1,scroll:$('library').scrollHeight-$('library').clientHeight,bar:getComputedStyle(document.querySelector('.footBar')).display}))
-   assert.equal(r.n,15);assert.deepEqual(r.cut,[]);assert(!r.over);if(w>=360)assert(r.scroll<=1,w+' scrolls '+r.scroll);assert.equal(r.bar,w<1000?'flex':'none');await p.context().close()
+   assert.equal(r.n,16);assert.deepEqual(r.cut,[]);assert(!r.over);if(w>=360)assert(r.scroll<=1,w+' scrolls '+r.scroll);assert.equal(r.bar,w<1000?'flex':'none');await p.context().close()
   }
   const p=await open({viewport:{width:390,height:844},hasTouch:true})
-  for(let i=0;i<15;i++){await p.reload();await p.click('#appFoot >> text=Tools');const b=p.locator('#matches .choice').nth(i),t=await b.innerText();await b.click();assert(await p.evaluate(landed),t);if(await p.locator('.rgNav').isVisible()){await p.click('.rgNav >> text=Back');assert.equal(await p.locator('#matches .choice').count(),15,'back to Tools from '+t)}await p.waitForTimeout(120)}
+  for(let i=0;i<16;i++){await p.reload();await p.click('#appFoot >> text=Tools');const b=p.locator('#matches .choice').nth(i),t=await b.innerText();await b.click();assert(await p.evaluate(landed),t);if(await p.locator('.rgNav').isVisible()){await p.click('.rgNav >> text=Back');assert.equal(await p.locator('#matches .choice').count(),16,'back to Tools from '+t)}await p.waitForTimeout(120)}
   for(const [t,ok] of [['Meds',"$('medPanel').open"],['Learn',"$('learnV3').open"],['More',"!!document.querySelector('dialog[open]:not(#library)')"]]){await p.reload();await p.evaluate('libraryOpen()');await p.click('.footBar >> text='+t);assert(await p.evaluate(ok+"&&!$('library').open"),t)}
   await p.reload();await p.evaluate('tool(2);libraryOpen()');await p.click('.footBar .hub');assert.equal(await p.evaluate("shell33.view()+$('library').open"),'homefalse');await p.context().close()
  })
@@ -171,7 +171,7 @@ const screens={
   const p=await open({viewport:{width:390,height:844},hasTouch:true});await p.evaluate("journey.open('other')")
   // The old list is still built by the app. Every entry must have a home.
   const lost=await p.evaluate(async()=>{const old=[],add=(t,h,fn)=>old.push(fn);roundUI.add(add);roundsGuide.add(add);for(let i=0;i<8;i++)old.push('tool('+i+')');for(const k of ['comp','decomp','shock','fluid','blood','urine','resp','hlh','recovery','cardiac','neuro','liver','muscle','infection','metabolic','critical','febrile'])old.push("openReference('@"+k+"')");old.push('walkOpen(0)','walkOpen(6)');const has=[...document.querySelectorAll('.shelf button')].map(b=>b.getAttribute('onclick'));libraryOpen();await new Promise(r=>setTimeout(r,60));has.push(...[...document.querySelectorAll('#matches .choice')].map(b=>b.getAttribute('onclick')),'roundUI.open(3)');closeLibrary();return {lost:old.filter(f=>!has.includes(f)),twice:has.filter((f,i)=>has.indexOf(f)!==i),n:old.length}})
-  assert.equal(lost.lost.join(),'');assert.equal(lost.twice.join(),'');assert.equal(lost.n,45)
+  assert.equal(lost.lost.join(),'');assert.equal(lost.twice.join(),'roundsGuide.show(3)','only High-risk patients is in both places, since 1.4.8');assert.equal(lost.n,45)
   await p.evaluate("learnV3.open();learnV3.show('guides')");assert.equal(await p.locator('.guideGrid .guideLink').count(),21);await p.evaluate("learnV3.show('lookup')");assert(await p.locator('.lookCard >> text=Disease trajectory').isVisible())
   const total=await p.locator('.shelf button').count();assert.equal(total,29)
   for(let i=0;i<total;i++){

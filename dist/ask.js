@@ -341,6 +341,8 @@ const cik=(()=>{
   }
   const near_=cikIntent.closest(raw)
   const unsure=!cikDanger.general(cikDanger.canon(raw))
+  // The page asked for by its own name, and nothing else in the question.
+  if(/^\W*(pesakit )?(high[ -]?risk|(be)?risiko tinggi|co-?morbid\w*)( (patients?|groups?|conditions?|cases?|dengue))*\W*$/i.test(raw))return {line:'',text:'Closest pages in this app:',plain:true,unsure,to:[to.others,to.preg]}
   if(near_.length)return {line:'',ask:true,unsure,head:'Did you mean one of these?',text:'I am not sure I understood.'+(unsure?'':' If you are worried about the patient, start a rapid assessment.'),options:near_,to:[to.rapid]}
   const list=titles(raw)
   if(list.length)return {line:'',text:'Closest pages in this app:',plain:true,unsure,to:list}

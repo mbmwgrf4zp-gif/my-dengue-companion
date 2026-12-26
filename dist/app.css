@@ -666,7 +666,7 @@ body.tooled main,body.tooled #library>.rg{border-top:5px solid var(--tool);trans
 .perch p{margin:0;background:#eef1f6;color:#18202e;border-radius:18px 18px 18px 4px;padding:10px 14px;font-size:15.500px;line-height:1.4;max-width:min(30em,calc(100% - 76px));overflow-wrap:anywhere}.perch.right p{border-radius:18px 18px 4px 18px}.perch b{font-weight:700}.perch.plain p{background:var(--sheet);color:var(--ink);border:1px solid var(--field)}
 @media(max-width:359px){:is(#matches,#mdList .medPair) :is(.tint1,.tint2,.tint3,.tint4){gap:6px!important;padding:6px 7px!important;font-size:14px}.ico{width:20px;height:20px}}
 @media print{.perch,.askStrip{display:none}}
-#matches .askStrip{grid-column:auto;margin:0;gap:7px;padding:3px 8px;min-height:56px;border-radius:14px}#matches .askStrip .bug{width:40px}#matches .askStrip b{font-size:14.500px;line-height:1.2}#matches .askStrip small{font-size:13px}
+#matches .askStrip{grid-column:1/-1;margin:0;gap:7px;padding:3px 8px;min-height:56px;border-radius:14px}#matches .askStrip .bug{width:40px}#matches .askStrip b{font-size:14.500px;line-height:1.2}#matches .askStrip small{font-size:13px}
 #matches [class*=tint] small{font-size:13px;line-height:1.15;letter-spacing:-.015em}#matches .ico{width:22px;height:22px}#matches [class*=tint]{gap:8px!important;padding:5px 8px!important;letter-spacing:-.01em}
 @media(max-width:389px){#matches .ico{width:19px;height:19px}#matches [class*=tint]{gap:6px!important;padding:3px 6px!important;min-height:52px}#matches .askStrip{min-height:52px;padding:2px 6px}#matches .askStrip .bug{width:36px}}
 
@@ -861,3 +861,7 @@ body:has(.flow.off) .askHome :is(.bug,.sheIs,.fist,.tap){animation-play-state:pa
 .moreTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.moreTiles button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:84px;padding:13px 14px;border:0;border-radius:14px;background:var(--rose);text-align:left;font-size:16px}.moreTiles svg{color:var(--crimson)}
 .upCard{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;min-height:66px;padding:10px 12px 10px 16px;border-radius:14px;background:var(--page);border:1.5px solid transparent}.upCard p{flex:1 1 150px;line-height:1.35}.upCard b,.upCard small{display:block}.upCard small:empty{display:none}.upCard button{border:0;border-radius:999px;background:var(--rose);padding:9px 18px}.upCard.ready{border-color:#ffdf8a}.upCard .yes{background:#ffdf8a;color:#2b2205}.upCard.asking p{flex-basis:100%}
 #sheet33 .aboutLink{display:block;margin:12px auto 0;border:0;background:none;color:var(--ruby)}#sheet33 .build33{margin:0;text-align:center}#footNote:empty{display:none}#footNote{text-align:center}
+
+/* ---- v1.4.8: sixteen tools still fit one phone screen ---- */
+@media(max-width:1023px) and (max-height:900px){#matches{gap:7px 8px}#matches h3{margin-top:7px}#matches#matches [class*=tint]{min-height:48px;padding-block:2px!important}#matches .askStrip{min-height:48px;padding-block:1px}#matches .askStrip .bug{width:34px}}
+[data-tapped] [data-back]:focus-visible{outline:0!important}

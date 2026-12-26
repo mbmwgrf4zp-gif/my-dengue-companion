@@ -23,3 +23,7 @@ document.addEventListener('click',e=>{
  if(!e.target.closest?.('.hub'))return
  setTimeout(()=>{const b=[...document.querySelectorAll('.hub')].find(x=>x.offsetParent||x.getClientRects().length);if(!b)return;b.classList.remove('buzz');void b.offsetWidth;b.classList.add('buzz');setTimeout(()=>b.classList.remove('buzz'),500)},0)
 },true)
+
+// The ring round Back is for people using a keyboard. After a tap it looked like a fault, so it waits for the Tab key.
+addEventListener('pointerdown',()=>{document.documentElement.dataset.tapped='1'},true)
+addEventListener('keydown',e=>{if(e.key==='Tab')delete document.documentElement.dataset.tapped},true)
