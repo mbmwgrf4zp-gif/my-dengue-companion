@@ -386,7 +386,10 @@ const cik=(()=>{
  function pick(n,i){const [label,q,t]=log[n].choices[i];log.push({q:label+': '+q,at:Date.now(),...followUp(q,t)});render(true)}
  function anyway(n){const q=log[n].q,{topic}=find(q),x=intent(q),r=x?{...x,to:[to.shock,...x.to.filter(t=>t!==to.shock)]}:topic?(x=>({...x,to:[to.shock,...(x.fact?[]:[lessonLink(x.lesson)])]}))(quote(topic[0])):{none:true,to:[to.shock,to.cpg]};log.push({q,...r});render(true)}
  function also(i,j){const x=quote([i,j]);log.push({q:x.head,...x,to:x.fact?[to.blood]:[lessonLink(i)]});render(true)}
- function go(n){const [,fn,leaves]=links[n];if(leaves){for(const id of ['ask','library','learnV3'])if($(id).open)$(id).close()}fn()}
+ function go(n){const [,fn,leaves]=links[n];if(leaves){for(const id of ['ask','library','learnV3'])if($(id).open)$(id).close()}
+  // A page already open behind her would only change there, out of sight. Close it first, so it opens again on top.
+  else for(const id of ['library','medPanel'])if($(id).open)$(id).close()
+  fn()}
  function open(){buzz=!log.length;render();if(!$('ask').open)$('ask').showModal();const l=$('ask').querySelector('.askLog');l.scrollTop=log.length?l.scrollHeight:0;if(matchMedia('(min-width:1024px)').matches)$('askQ').focus({preventScroll:true})}
  function close(){$('ask').close()}
  function all(){close();if(!$('library').open)libraryOpen()}
