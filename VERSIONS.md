@@ -48,4 +48,5 @@
 - 1.6.1: links in Cik Aedes' answers open on top when Meds, Tools or a guide was already open behind her.
 - 1.7: name a drug and Cik Aedes shows the Meds dose at once, worked out for the weight. Her button is at the top right of every page.
 - 1.7.1: Cik Aedes stands in the header in her glass, bigger and without the circle, and no page touches her.
-- Next small fixes are 1.7.2 and so on. A larger change is 1.8.
+- 1.7.2: Cik Aedes no longer calls a normal ICU number serious.
+- Next small fixes are 1.7.3 and so on. A larger change is 1.8.
