@@ -32,8 +32,8 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
   await p.evaluate('openTab(4)');const bad=await p.evaluate(()=>{const T={90:1,100:1,110:3,120:5,130:9,140:16,150:25,160:40,170:54,180:70,190:80,200:88,210:93,220:96,230:98,240:99,250:99},old=score,out=[];hlTab=0
    for(let s=1;s<=337;s++){score=()=>({lo:s,hi:s,met:3,unknown:3,parts:Array(9).fill('x  1'),criteria:[]});const r=verdict.hlh(),a=T[Math.floor(s/10)*10],c=T[Math.ceil(s/10)*10],want=s<90?'under 1%':s>250?'over 99%':a===c?'about '+a+'%':'about '+a+' to '+c+'%',word=s>=169?'HLH likely: ':s>130?'HLH possible: ':'HLH unlikely: ',lv=s>=169?'bad':s>130?'watch':'info';if(r.say!==word+want||r.level!==lv||!/averaged 166/.test(r.next))out.push([s,r.say,want])}
    score=old;return out});assert.deepEqual(bad,[])
-  await p.evaluate("Object.assign(v,{temp:'38',immune:'2',hep:'2',spl:'1',mar:'1',hb:'8',wbc:'4',plt:'50',tg:'1',fib:'300',ast:'50'});delete v.ferr;hlTab=0;openTab(4)");let t=await p.innerText('main');assert.match(t,/Not complete\./);assert.match(t,/Still missing: ferritin\./)
-  await p.evaluate("v.ferr='1000';openTab(4)");t=await p.innerText('main');assert.match(t,/HLH (unlikely|possible|likely): /);assert.match(t,/In dengue, read it with care/);assert.equal(await p.evaluate('document.documentElement.scrollWidth>innerWidth+1'),false)
+  await p.evaluate("Object.assign(v,{temp:'38',immune:'2',hep:'2',spl:'1',mar:'1',hb:'8',wbc:'4',plt:'50',tg:'1',fib:'3',ast:'50'});delete v.;hlTab=0;openTab(4)");let t=await p.innerText('main');assert.match(t,/Not complete\./);assert.match(t,/Still missing: ferritin\./)
+  await p.evaluate("v.='1000';openTab(4)");t=await p.innerText('main');assert.match(t,/HLH unlikely: about 3 to 5%/);assert.match(t,/In dengue, read it with care/);assert.equal(await p.evaluate('document.documentElement.scrollWidth>innerWidth+1'),false)
   await p.evaluate('hlSwitch(1)');assert.match(await p.innerText('.vdHl'),/Not met|Criteria met/);await p.context().close()}
  assert.deepEqual(err,[]);await b.close();console.log('All verdict checks passed')
 })().catch(e=>{console.log('FAIL',e.stack.slice(0,900));process.exit(1)})
