@@ -4,7 +4,7 @@ const P='Special patients'
 const add=x=>dengueLessons.push({guides:[],art:'v3-learn.webp',figs:[],group:P,...x}),grow=(i,x)=>Object.assign(dengueLessons[i],{figs:[],...x})
 
 // The combined lesson keeps every word and becomes the way in. Recovery stands on its own.
-grow(17,{group:P,draw:'mask',cards:'hfa',at:'Ask every patient three things before you read the numbers: what is your usual blood pressure, what was your last blood count, and what medicines do you take? In these groups the old value matters more than the normal range.',slips:['Using “normal” as the baseline for a patient who was never normal.','One plan for “comorbidities”. Each illness bends a different sign.'],tool:['Patient considerations','others']})
+grow(17,{group:P,draw:'mask',cards:'hfa',at:'Ask every patient three things before you read the numbers: what is your usual blood pressure, what was your last blood count, and what medicines do you take? In these groups the old value matters more than the normal range.',slips:['Using “normal” as the baseline for a patient who was never normal.','One plan for “comorbidities”. Each illness bends a different sign.'],tool:['High-risk patients','others']})
 grow(18,{group:'Recovery and prevention'})
 
 add({title:'Pregnancy: the numbers have already moved',tags:'pregnancy pregnant obstetric physiological changes haemodilution gestational thrombocytopenia trimester',draw:'preg',pp:'70–72',pdf:92,cards:'prg',figs:['fig-14','tab-preg','tab-preg2'],
@@ -45,7 +45,7 @@ at:'Weigh him, listen to his lungs and write down his oxygen need before the fir
 slips:['The standard 48-hour quota copied onto the chart.','Stopping dual antiplatelets by reflex one month after a stent.','A diuretic for leg swelling while he is leaking and underfilled.'],
 take:'Small volumes, short intervals, one senior in charge.',
 q:'Ejection fraction 25%, day 4, no warning signs, eating a little. What fits the CPG?',
-options:['Home with 200 ml an hour of oral fluid.','Early admission, a fluid plan made for him, and early cardiology advice.','Full maintenance by drip as for others.'],correct:1,why:'Heart failure is a reason for early admission even without warning signs. The usual oral and IV volumes may be too much for him.',tool:['Patient considerations','others']})
+options:['Home with 200 ml an hour of oral fluid.','Early admission, a fluid plan made for him, and early cardiology advice.','Full maintenance by drip as for others.'],correct:1,why:'Heart failure is a reason for early admission even without warning signs. The usual oral and IV volumes may be too much for him.',tool:['High-risk patients','others']})
 
 add({title:'Kidney disease: use his own haematocrit',tags:'chronic kidney disease CKD ESKD dialysis haemodialysis renal failure baseline anaemia nephrologist',draw:'own',pp:'74–75',pdf:96,cards:'ckd',
 intro:'The same result read with the wrong baseline and with the right one.',
@@ -69,7 +69,7 @@ at:'Put the last clinic results beside today’s, line by line. Then ask: what i
 slips:['“His platelets are always low.” How low, and how fast did they fall?','“He always has ascites.” Is it bigger, and is there a new effusion?','Long INR treated with plasma when he is not bleeding.'],
 take:'Compare him with his last clinic visit.',
 q:'Known cirrhosis. Usual platelets 70, INR 1.4, HCT 31%. Day 5: platelets 58, INR 1.5, HCT 38%, pulse pressure 26. Which change matters most?',
-options:['Platelets 58.','HCT up 23% with a narrow pulse pressure: leakage with early shock.','INR 1.5.'],correct:1,why:'Platelets and INR have hardly moved from his usual. The haematocrit has risen 7 ÷ 31 = 23% and the pulse pressure is narrow. That is the new and dangerous part.',tool:['Patient considerations','others']})
+options:['Platelets 58.','HCT up 23% with a narrow pulse pressure: leakage with early shock.','INR 1.5.'],correct:1,why:'Platelets and INR have hardly moved from his usual. The haematocrit has risen 7 ÷ 31 = 23% and the pulse pressure is narrow. That is the new and dangerous part.',tool:['High-risk patients','others']})
 
 add({title:'Diabetes: when good urine lies',tags:'diabetes diabetic DKA HHS ketoacidosis hyperglycaemia osmotic diuresis insulin metformin SGLT2 euglycaemic',draw:'sugar',pp:'75–76',pdf:97,cards:'dmx',
 intro:'Raise the glucose and watch the urine go up while the vessels go down.',

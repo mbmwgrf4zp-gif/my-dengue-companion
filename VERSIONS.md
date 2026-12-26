@@ -34,4 +34,5 @@
 - 1.4: "Need ICU?" on Home. Tick what the patient has and get one answer: refer now, call to discuss, or stay in ward. "Bleeding or other problems" moves inside it and onto the Treat shock page.
 - 1.4.1: the Need ICU? button is a 3D monitor with "ICU?" on its screen, without a box around it. "I checked. None of these" is readable after it is tapped.
 - 1.4.2: the monitor faces the front, lines up with the other buttons and says "Need ICU?".
-- Next small fixes are 1.4.3 and so on. A larger change is 1.5.
+- 1.4.3: "Patient considerations" is now "High-risk patients": tap all that apply. Pregnancy & anaesthesia uses the same cards. No clinical word changed.
+- Next small fixes are 1.4.4 and so on. A larger change is 1.5.

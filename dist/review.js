@@ -1,7 +1,7 @@
 // Bedside references are transient. No answers are written to the patient record.
 const roundsGuide=(()=>{
-const titles=['Monitoring schedule','Reduce or stop IV?','Pregnancy & anaesthesia','Patient considerations','Medication review','Respiratory support','Acute liver failure','Myocarditis','Fluid accumulation','ROX · HFNC','HACOR · NIV','KDIGO · AKI','Abdominal pressure','Overt DIC · ISTH']
-const tags=['FBC HCT frequency shock timing vitals','fluids de-escalation recovery reabsorption','HELLP labour spinal delivery platelets postpartum','heart failure kidney CKD dialysis ESKD cirrhosis diabetes DKA hypertension elderly obesity','anticoagulant antiplatelet aspirin insulin metformin antihypertensive SGLT2','intubation hypoxia ARDS ventilation oxygen','NAC hepatitis INR transplant','cardiac ECG echo troponin','balance overload percent','oxygen failure','GCS failure','renal urine creatinine','IAP APP compartment bladder','coagulation fibrinogen platelet D-dimer']
+const titles=['Monitoring schedule','Reduce or stop IV?','Pregnancy & anaesthesia','High-risk patients','Medication review','Respiratory support','Acute liver failure','Myocarditis','Fluid accumulation','ROX · HFNC','HACOR · NIV','KDIGO · AKI','Abdominal pressure','Overt DIC · ISTH']
+const tags=['FBC HCT frequency shock timing vitals','fluids de-escalation recovery reabsorption','HELLP labour spinal delivery platelets postpartum','heart failure kidney CKD dialysis ESKD cirrhosis diabetes DKA hypertension elderly obesity patient considerations comorbidity','anticoagulant antiplatelet aspirin insulin metformin antihypertensive SGLT2','intubation hypoxia ARDS ventilation oxygen','NAC hepatitis INR transplant','cardiac ECG echo troponin','balance overload percent','oxygen failure','GCS failure','renal urine creatinine','IAP APP compartment bladder','coagulation fibrinogen platelet D-dimer']
 const source=(id,ref,note,type)=>{evidence['rg'+id]=[ref,note,type]}
 source(0,'Tables 9–10 · pp. 38–39 · Recommendation 5','Use illness phase and severity to set the frequency. Reassess earlier if the patient changes.')
 source(1,'Table 9 · p. 38 · Algorithms 1–4 · pp. xiv–xvii','Reassess IV requirements as leakage resolves. The questions below combine the algorithms with fluid tolerance assessment.')
@@ -26,6 +26,10 @@ const cite=(id,adapt=false)=>badge('rg'+id,adapt)
 const btn=i=>'<button type="button" onclick="roundsGuide.show('+i+')">'+titles[i]+' ›</button>'
 const para=(a,b)=>'<div class="rgLine"><b>'+a+'</b><p>'+b+'</p></div>'
 const fold=(a,b)=>'<details class="rgFold"><summary>'+a+'</summary>'+b+'</details>'
+// One sentence, one line. The wording itself is never changed here.
+const points=b=>'<ul>'+b.match(/.+?\.(?=\s|$)/g).map(x=>'<li>'+x.trim()+'</li>').join('')+'</ul>'
+const card=(a,b)=>'<section class="rgCard"><h3>'+a+'</h3>'+b+'</section>'
+const part=(a,b)=>'<h4>'+a+'</h4>'+points(b)
 const phases=['Febrile','Critical','Shock','Reabsorption']
 function schedule(i){
  const critical=i===1||i===2
@@ -42,18 +46,27 @@ const modifiers=[
 ['Heart failure','Tailor volume to perfusion and congestion. Recheck electrolytes and ischaemia. Consider early cardiology input. Loop diuresis is a consideration only with overload and haemodynamic stability.'],
 ['CKD / ESKD','Compare Hb and HCT with the patient’s baseline. Adjust fluid for excretory capacity. Discuss renal support early with nephrology if oliguric and at risk of overload.',11],
 ['Cirrhosis','Review GI bleeding, hepatic decompensation and fluid tolerance together. Check cumulative paracetamol exposure.',6],
-['Diabetes','Check glucose, ketones, pH and osmolality as indicated. Distinguish DKA or HHS from leakage and consider coexistence. Use the relevant DKA or HHS regimen with close reassessment.',4],
-['Hypertension','Compare BP with usual values. A seemingly normal reading can represent relative hypotension. Trend pulse pressure, peripheral perfusion and urine output.',4],
+['Diabetes','Check glucose, ketones, pH and osmolality as indicated. Distinguish DKA or HHS from leakage and consider coexistence. Use the relevant DKA or HHS regimen with close reassessment.'],
+['Hypertension','Compare BP with usual values. A seemingly normal reading can represent relative hypotension. Trend pulse pressure, peripheral perfusion and urine output.'],
 ['Older adult','Classical symptoms may be absent. Consider dengue with acute illness and leucopenia. Reassess renal function, bleeding and fluid tolerance frequently.'],
 ['Obesity','BMI above 27.5 · review adjusted fluid weight in the weight selector. Reassess after each intervention. No additional extreme BMI multiplier.']]
 source('hacor','HACOR · original score','Sum heart rate (0–1), pH (0–4), GCS (0–10), P/F (0–6) and respiratory rate (0–4). Appendix 13, p. 117.','CALC')
 source('dic','ISTH · points in input order','Platelets below 50 score 2, 50 to below 100 score 1. PT prolonged by 6 s or more scores 2, 3 to below 6 s scores 1. Fibrinogen below 100 mg/dL scores 1. D-dimer above 7× scores 3, above 3× to 7× scores 2. Other values score zero.','CALC')
+// High-risk patients: the conditions tapped, newest first. Kept while the app is open, never stored, gone with New patient.
+let chosen=[]
+const riskCards=()=>chosen.map(k=>{const [a,b,i]=modifiers[k];return card(a,points(b)+(i!=null?btn(i):''))}).join('')
+function risk(k){
+ const on=!chosen.includes(k)
+ chosen=on?[k,...chosen]:chosen.filter(x=>x!==k)
+ $('rgRisk'+k).setAttribute('aria-pressed',on);$('rgCards').innerHTML=riskCards()
+ $('rgSay').textContent=modifiers[k][0]+(on?' shown below':' removed')
+}
 const panels={
-2:()=>cite(2)+para('Timing and mode','Where feasible, defer elective delivery through the critical phase until platelet recovery. Prefer vaginal delivery. Reserve Caesarean birth for obstetric indications.')+
-fold('Dengue or HELLP?',para('Look for overlap','Fever, leucopenia and leakage support dengue. Check BP, proteinuria and evidence of haemolysis including film and LDH. Low platelets and raised transaminases can occur in both. Assess for coexistence with obstetrics.')+cite('hellp',true))+
-fold('Platelets and anaesthetic plan',para('CPG suggested counts · ×10⁹/L','Uncomplicated vaginal delivery >30. Instrumental delivery, Caesarean and spinal anaesthesia >50. Avoid routine prophylactic transfusion without bleeding. Individualise procedural support.')+cite(2)+para('No automatic neuraxial clearance','Review platelet trajectory, bleeding, coagulopathy, antithrombotics and urgency. Balance neuraxial haematoma risk against airway and haemodynamic risks of general anaesthesia. The spinal figure does not establish an epidural threshold.')+cite('ob',true))+
-para('Prepare for haemorrhage','Cross-match early, minimise trauma and actively manage the third stage. Monitor closely for 24–48 h postpartum or longer as needed. Trend HCT and platelets alongside leakage, occult loss and postpartum bleeding.')+btn(0),
-3:()=>cite(3)+modifiers.map(([a,b,i])=>fold(a,b+(i!=null?btn(i):''))).join('')+btn(4),
+2:()=>cite(2)+card('Timing and mode',points('Where feasible, defer elective delivery through the critical phase until platelet recovery. Prefer vaginal delivery. Reserve Caesarean birth for obstetric indications.'))+
+card('Dengue or HELLP?',part('Look for overlap','Fever, leucopenia and leakage support dengue. Check BP, proteinuria and evidence of haemolysis including film and LDH. Low platelets and raised transaminases can occur in both. Assess for coexistence with obstetrics.')+cite('hellp',true))+
+card('Platelets and anaesthetic plan',part('CPG suggested counts · ×10⁹/L','Uncomplicated vaginal delivery >30. Instrumental delivery, Caesarean and spinal anaesthesia >50. Avoid routine prophylactic transfusion without bleeding. Individualise procedural support.')+cite(2)+part('No automatic neuraxial clearance','Review platelet trajectory, bleeding, coagulopathy, antithrombotics and urgency. Balance neuraxial haematoma risk against airway and haemodynamic risks of general anaesthesia. The spinal figure does not establish an epidural threshold.')+cite('ob',true))+
+card('Prepare for haemorrhage',points('Cross-match early, minimise trauma and actively manage the third stage. Monitor closely for 24–48 h postpartum or longer as needed. Trend HCT and platelets alongside leakage, occult loss and postpartum bleeding.'))+btn(0),
+3:()=>'<p>Tap all that apply.</p><div class="rgPicks">'+modifiers.map(([a],k)=>'<button type="button" id="rgRisk'+k+'" aria-pressed="'+chosen.includes(k)+'" onclick="roundsGuide.risk('+k+')">'+a+'</button>').join('')+'</div><p id="rgSay" class="icuSay" role="status"></p><div id="rgCards">'+riskCards()+'</div>'+cite(3)+btn(4),
 4:()=>cite(4,true)+para('Diabetes · inpatient','Stop oral glucose-lowering drugs in acute hospitalised illness and consider insulin. Review lactate and renal function with metformin exposure. Consider euglycaemic DKA after SGLT2 inhibitors.')+
 para('Antihypertensives','Consider withholding during the acute phase if hypotension is a concern. Review beta-blockade masking tachycardia and renal risk with ACE inhibitors, ARBs or diuretics. Reintroduce gradually after stabilisation.')+
 para('Antiplatelets and anticoagulants','Review indication, latest dose, bleeding, platelet trend and planned procedures. Balance recent stent thrombosis against bleeding risk with cardiology. Monitor anticoagulated patients closely. Heart failure advice on p. 74 is context specific.')+
@@ -167,5 +180,5 @@ function links(k){
  const special=({resp:5,cardiac:7,liver:6,urine:11,metabolic:4,blood:13,major:13,occult:13})[k]
  return '<div class="rgLinks">'+btn(0)+btn(1)+(special!=null?btn(special):'')+btn(3)+'</div>'
 }
-return {show,back,update,phase,links,evaluate,schedule,add:add=>titles.forEach((t,i)=>add(t,tags[i],'roundsGuide.show('+i+')'))}
+return {show,risk,back,update,phase,links,evaluate,schedule,add:add=>titles.forEach((t,i)=>add(t,tags[i],'roundsGuide.show('+i+')'))}
 })()

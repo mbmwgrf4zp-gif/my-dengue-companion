@@ -39,7 +39,7 @@ Tender hepatomegaly | Warning signs without shock | tender hepatomegely ; liver 
 Gallbladder wall thickening | Is leakage starting? | gall bladder wall thickened ; GB wall thickening ; galbladder oedema ; dinding hempedu tebal
 Rapid platelet fall with rising PCV | Is leakage starting? | plt dropping hct rising ; platelet drop with hematocrit up ; plt turun pcv naik ; platlet falling hct going up
 Pregnant NS1 positive | Pregnancy & anaesthesia | pregnancy ns1 pos ; mengandung NS1 positif ; G2P1 pregnant dengue confirmed ; pregnent ns1 positive
-Dengue without warning signs when to admit | Patient considerations | when to admit no warning signs ; bila nak admit tanpa warning sign ; who needs admission without warning signs ; admision criteria
+Dengue without warning signs when to admit | High-risk patients | when to admit no warning signs ; bila nak admit tanpa warning sign ; who needs admission without warning signs ; admision criteria
 M+5% quota | Warning signs without shock | M + 5% ; maintenance plus 5% deficit ; kuota M+5 ; fluid quota
 Holliday-Segar formula | Fluid volume | holiday segar ; Holliday Segar maintenance ; formula holliday segar ; halliday-segar
 Total oral plus IV intake | 48-hour intake | total oral + IV ; jumlah minum dan IV ; count oral and IV total ; total intake oral and drip
@@ -97,6 +97,6 @@ Furosemide during reabsorption | Open Furosemide in Meds | frusemide in recovery
 Dexa for HLH | HLH screen | dexamethasone HLH ; steroid for HLH ; dexa untuk HLH ; HLH treatment steroids
 Antibiotic indication in dengue | Possible secondary infection (bacterial) | when antibiotics in dengue ; antibiotics dengue ; bila bagi antibiotik ; antibotic indication dengue
 Platelet threshold for epidural | Pregnancy & anaesthesia | plt for epidural ; plt level spinal ; platelet berapa untuk epidural ; platlet treshold epidural
-Dengue with ESRF | Patient considerations | dengue ESKD ; dengue CKD stage 5 ; esrf patient with dengue ; sakit buah pinggang dengue
+Dengue with ESRF | High-risk patients | dengue ESKD ; dengue CKD stage 5 ; esrf patient with dengue ; sakit buah pinggang dengue
 Afebrile 24 hours discharge | Discharge checks | afebrile 24h can discharge? ; no fever 24 hours boleh balik ; tak demam 24 jam nak discharge ; afebril 24 hours discharge
 HCT stable off IV fluid | Discharge checks | pcv stable off drip ; hct stabil tanpa drip ; stable haematocrit without IV fluids ; hct stable no fluids

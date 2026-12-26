@@ -71,7 +71,7 @@ insulin for DKA dengue | Open Soluble insulin in Meds
 lasix for overload | Open Furosemide in Meds
 stop amlodipine? | calm
 ceftriaxone for dengue | Possible secondary infection (bacterial)
-hd patient with dengue | Patient considerations
+hd patient with dengue | High-risk patients
 iap 22 anuric 5 hours | !rapid
 myocarditis bp 85/60 | !shock
 pregnant 30 weeks pv bleeding | !rapid Suspected bleeding

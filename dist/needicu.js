@@ -5,7 +5,7 @@ const needIcu=(()=>{
   jIcu:['§9.5, p. 64 · §9.3.2, p. 47 · Table 6, p. 28','The CPG lists these presentations for ICU referral. Dengue shock must be managed in HDU or ICU, and fluid must not wait for the bed. Referral must not rest on one clinical parameter, but on the total assessment.'],
   jIcuCall:['ICU practice','When to call for a discussion is the ICU team’s own advice. The CPG gives no such list.','ICU'],
   jIcuWatch:['Table 10, pp. 38–39 · Table 6, p. 28','Monitoring frequency by phase of illness.']})
- const steps={shock:['Treat shock',"journey.open('shock')"],bleed:['Suspected bleeding','shell33.start(4)'],organ:['Organ dysfunction','shell33.start(5)'],breath:['Respiratory support','roundsGuide.show(5)'],heart:['Myocarditis','roundsGuide.show(7)'],ill:['Patient considerations','roundsGuide.show(3)'],warn:['Warning signs without shock','shell33.start(0)'],rapid:['Start rapid assessment','shell33.start(8)']}
+ const steps={shock:['Treat shock',"journey.open('shock')"],bleed:['Suspected bleeding','shell33.start(4)'],organ:['Organ dysfunction','shell33.start(5)'],breath:['Respiratory support','roundsGuide.show(5)'],heart:['Myocarditis','roundsGuide.show(7)'],ill:['High-risk patients','roundsGuide.show(3)'],warn:['Warning signs without shock','shell33.start(0)'],rapid:['Start rapid assessment','shell33.start(8)']}
  // [id, what to tick, detail, how it reads in the reason line, steps to open]
  const refer=[
   ['shock','Shock, or shock again','Poor perfusion or low BP. Systolic BP can still be normal.','dengue shock',['shock']],

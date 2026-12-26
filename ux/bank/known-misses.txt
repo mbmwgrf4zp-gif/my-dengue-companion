@@ -11,7 +11,7 @@ tak kencing 5 jam | alarm kept: no urine for 4 hours or more
 restless and vomiting day 5 | alarm kept: restless
 papaya leaf for platelets | opens Medication review, expected a blood page
 pleural effusion on lung scan anechoic | opens Is leakage starting?, expected the lung guide
-ascites chronic or leak? | opens Fluid accumulation, expected Patient considerations
+ascites chronic or leak? | opens Fluid accumulation, expected High-risk patients
 urine output good but sugar 30 | opens Urine output, expected the diabetes page
 bradycardia in recovery normal? | opens Cardiac review, expected a recovery page
 stays far away, plt 90, no warning signs | opens Is leakage starting?, expected admission advice

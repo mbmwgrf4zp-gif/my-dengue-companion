@@ -182,7 +182,7 @@ box.style.setProperty('--ring','url("data:image/svg+xml,'+encodeURIComponent('<s
   ['Shock, fluid and HCT',[...ref('comp','decomp','shock','fluid','blood','urine'),['Fluid paradox','roundUI.open(2)']]],
   ['Lungs, heart, brain, liver',[...ref('resp'),...rounds(['Respiratory support',5]),...ref('cardiac'),...rounds(['Myocarditis',7]),...ref('neuro','liver'),...rounds(['Acute liver failure',6]),...ref('muscle','metabolic')]],
   ['Fever and infection',ref('hlh','infection')],
-  ['Pregnancy and other conditions',rounds(['Pregnancy & anaesthesia',2],['Patient considerations',3],['Medication review',4])],
+  ['Pregnancy and other conditions',rounds(['Pregnancy & anaesthesia',2],['High-risk patients',3],['Medication review',4])],
   ['Review the whole patient',[...rounds(['Monitoring schedule',0]),['Consultant round','roundUI.open(0)'],['What am I missing?','roundUI.open(1)'],...[['Guided assessment',0],['ICU assessment',6]].map(([t,i])=>[t,'walkOpen('+i+')']),...ref('febrile','critical','recovery')]]]
  let fold=-1
  const guides_=()=>'<h2>Read a guide</h2><div class="shelf">'+shelf().map(([t,rows],i)=>'<details name="shelf"'+(i===fold?' open':'')+' ontoggle="workspace.fold('+i+',this.open)"><summary>'+t+'</summary><div>'+rows.map(([s,fn])=>'<button type="button" onclick="'+fn+'">'+s+'</button>').join('')+'</div></details>').join('')+'</div>'
