@@ -351,7 +351,7 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 .pdfOpen{display:block;text-align:center;padding:14px;border-radius:var(--r);font-weight:650;text-decoration:none}
 #sourcesApp h3~a:not(.jumpPage){display:inline-block;padding:4px 0}
 #aboutApp{width:min(92vw,520px);max-height:88dvh;border-radius:12px;padding:20px}#aboutApp p{margin:12px 0}
-:is(#sheet33,#hlExactDialog){position:fixed;inset:auto 0 0;width:100%;max-width:560px;max-height:92dvh;margin:0 auto;overflow:auto;overscroll-behavior:contain;border-radius:14px 14px 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom))}
+:is(#sheet33,#hlExactDialog,#handCard){position:fixed;inset:auto 0 0;width:100%;max-width:560px;max-height:92dvh;margin:0 auto;overflow:auto;overscroll-behavior:contain;border-radius:14px 14px 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom))}
 .grab33{height:16px;display:grid;place-items:center;touch-action:none}.grab33::after{content:"";width:40px;height:4px;border-radius:2px;background:var(--rose-line)}
 .sheetTitle,.hlBar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.sheetTitle h2{font-size:23px}
 #moreList h3{margin:14px 0 4px;color:var(--soft);font-size:15px}
@@ -537,7 +537,7 @@ body:has(dialog:modal),body.docked{overflow:hidden}
  /* Trajectory with every phase spelled out */
  .phaseWords{display:flex}.phaseWords i{flex:1;text-align:center;font-style:normal;font-size:14px;font-weight:500;color:var(--soft)}#rows34 em{display:none}#rows34 svg{height:42px}#rows34>button{padding:8px 0 10px}#rows34>button>small{display:none!important}
  /* Short forms open centred, not from the bottom edge */
- :is(#sheet33,#hlExactDialog){inset:0;margin:auto;height:fit-content;border-radius:20px;padding:20px 24px}.grab33{display:none}
+ :is(#sheet33,#hlExactDialog,#handCard){inset:0;margin:auto;height:fit-content;border-radius:20px;padding:20px 24px}.grab33{display:none}
 }
 @container (min-width:760px){
  .newScreen>.lead{float:left;width:calc(100% - 344px)}
@@ -921,3 +921,11 @@ body:has(.flow.off) :is(.bug,.sheIs,.fist,.tap,.bug .wing){animation-play-state:
 #learnV3 .learnHead>.aeHead{height:44px;min-height:44px;width:44px;align-self:center}
 .learnHead.reading{padding-bottom:12px}@media(min-width:1024px){.learnHead.reading{padding-bottom:0}}
 .learnHead>.aeHead,.sheetTitle>.aeHead{padding:0;place-items:center}
+/* 1.8 handover card */
+#handCard{color:#18202e;background:#fff;color-scheme:light;height:auto}#handCard::backdrop{background:#0009}#handCard .sheetTitle{position:sticky;top:-8px;z-index:2;background:#fff;margin:0 -16px 4px;padding:8px 16px}
+#handCard .hcLead{margin:0;color:#4b5563;font-size:15px}.hcWho{margin:2px 0 0;font-weight:600}#handCard section{margin-top:18px}#handCard h3{margin:0 0 8px;font-size:17px}
+.hcRow,.hcAmt{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.hcAmt{margin-top:10px}#handCard [data-k]{min-height:44px;padding:8px 14px;border:1px solid #8ea3c0;border-radius:12px;background:#fff;color:#18202e;font-size:15.5px;font-weight:600}#handCard [data-k][aria-pressed=true]{background:#18202e;border-color:#18202e;color:#fff}
+#handCard label{display:block;font-size:14.5px;color:#36435f;font-weight:500}#handCard input{display:block;min-height:44px;margin-top:4px;border:1px solid #8ea3c0;border-radius:12px;background:#fff;color:#18202e;font-size:16px;padding:8px 12px}.hcAmt input{width:150px}.hcTime{margin-top:10px}.hcNote{margin-top:18px!important}.hcNote input{width:100%}.hcNote small{display:block;margin-top:4px;font-size:13.5px;color:#4b5563}
+#handCard :is(.hcIs,.hcTip,.hcLate,.hcBad){margin:8px 0 0;font-size:14.5px;line-height:1.4}.hcIs{font-weight:700}.hcTip{color:#4b5563}#handCard .hcLate{background:#ffdf8a;color:#2b2205;border-radius:10px;padding:8px 12px}.hcBad{color:#a5122b;font-weight:600}.hcBad:empty,#hcSay:empty{display:none}
+.hcSee{margin:18px 0 0}.hcSee summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:#a5122b;cursor:pointer}#hcText{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.45 inherit;font-family:inherit;background:#eef1f6;color:#18202e;border-radius:12px;padding:12px 14px;margin:0;user-select:text;-webkit-user-select:text}
+.hcEnd{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px;background:#fff;margin:14px -16px 0;padding:12px 16px calc(16px + env(safe-area-inset-bottom));border-top:1px solid #d5dce6}.hcEnd button{flex:1;min-height:48px;margin:0;border-radius:12px;font-weight:700;border:1px solid #18202e;background:#fff;color:#18202e}#handCard .hcEnd .primary{background:#a5122b;border-color:#a5122b;color:#fff}#hcSay{flex:1 0 100%;margin:0;font-weight:600;font-size:15px}

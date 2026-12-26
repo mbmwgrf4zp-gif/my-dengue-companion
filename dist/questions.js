@@ -957,8 +957,9 @@ function findings(k){
 
 
 
- return html+'<div class=resultActions><button onclick="copyResult44()">Copy handover</button><output id="handover44" aria-live="polite"></output><button onclick="reviewAnswers(true)">Edit answers</button><button class=primary onclick="reviewAnswers(false)">Reassess</button><button onclick="restart()">Other problem</button></div>'
+ return html+'<div class=resultActions><button onclick="handCard.open()">Copy handover</button><button onclick="reviewAnswers(true)">Edit answers</button><button class=primary onclick="reviewAnswers(false)">Reassess</button><button onclick="restart()">Other problem</button></div>'
 }
+// No longer on a button. Kept as it was for the original safety checks; handcard.js makes the handover now.
 async function copyResult44(){
  if(v.age!==''&&v.age!=null&&+v.age<18){$('handover44').textContent='Adult pathway unavailable.';return}
  const {pp,u,b,c,d,day}=facts()
