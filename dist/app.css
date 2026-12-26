@@ -558,7 +558,7 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 }
 @media(min-width:1600px){:root{--rail:236px;--case:300px;--gap:40px}@container (min-width:980px){.newScreen>.lead,.newScreen>.resultActions{width:calc(100% - 424px)}.newScreen>.side{width:384px}}}
 #shortCard{border:0!important;background:none!important;padding-inline:0!important}#casePane h2{font-size:20px!important}
-@media(max-width:359px){.chart{--label:88px}.seasons>*{font-size:11.5px;padding-inline:0}.fields,#shortFields{grid-template-columns:minmax(0,1fr)}.qtBinary{grid-template-columns:1fr}:is(#appFoot,.footBar) button{font-size:12px}}
+@media(max-width:359px){.chart{--label:88px}.seasons>*{font-size:11.5px;padding-inline:0}.fields,#shortFields{grid-template-columns:minmax(0,1fr)}.qtBinary{grid-template-columns:1fr}:is(#appFoot,.footBar) button{font-size:13px;letter-spacing:-.02em}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){button[aria-pressed=true],.choice.picked,#rail [aria-current]{forced-color-adjust:none}}
 

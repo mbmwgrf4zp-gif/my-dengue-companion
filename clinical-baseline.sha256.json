@@ -28,7 +28,7 @@
   "dist/safety.js": "61b71b6a9ffbccc0a2d7e148bc107795ca54ab5dd19097b10a3f2370d1f98633",
   "pathway-safety-check.cjs": "9c0dbf7938dd6a6c6fc7861f9f6073ef357e9a105c2492abf1e1fa1e9d397be0",
   "dist/intent.js": "54df04d7e09171e430e8c7d60615f7f2c8026035fc0a267f66c406beac39923f",
-  "dist/answers.js": "6843d087b1590b5b15ac34c89c1b10e41d1a7701d7504af9a35d12c253b7e637",
+  "dist/answers.js": "e7e32070807f958ae37ae4e51f432245bd1d60ed93efbfbf258346e6a837753d",
   "dist/danger.js": "6ff558f0f4786fa0bc0663ab8bfad0849013fed347fd8e29abbb041bf555c238",
   "dist/stories.js": "7143c2b7f4a36488c8e23159499cedcb6ca91d277aa0e7c96cb0c6fa812c0491"
 }
