@@ -70,7 +70,7 @@ const cikIntent=(()=>{
    const wet=/\b(overload\w*|crackles|creps|crepitant|wet|pulmonary oedema|frothy|effusion|b ?-?lines|[3-9] ?l positive|congest\w*)\b/.test(q),clue=/\b(hct|pcv)\b.{0,12}\b(not (as )?high|not raised|only|lower than|3\d)\b|\bout of proportion\b/.test(q)
    if(wet&&!/\btamponade|pericard\w*/.test(q))return {why:'Poor perfusion with congestion. More fluid may harm. Call ICU, scan heart and lungs, and look for other causes.',to:['persist','congest','shock','resp']}
    if(clue&&!bleeding(q))return {why:'HCT is lower than this shock would explain. Suspect bleeding, which may be hidden.',to:['bleed','persist','shock']}
-   const b=bleeding(q),fell=/\b(hct|pcv|ha?ematocrit)\b/.test(q)&&(/\b(fall\w*|drop\w*|turun|down|low\w*)\b/.test(q)||hctFall(q.replace(/\b(pcv|ha?ematocrit)\b/g,'hct')))
+   const b=bleeding(q),fell=!hctRise(q)&&(!!hctFall(q)||hctWord(q,'fall\\w*|fell|drop\\w*|turun|down|low\\w*|decreas\\w*|reduc\\w*'))
    if(fell)return {why:'HCT falling while unstable: suspect bleeding, which may be hidden. Do not wait for a larger fall.',to:['bleed','persist','shock']}
    if(again.test(q)||more.test(q)||press.test(q))return {why:'Shock that persists or returns after treatment. Look for hidden bleeding and other causes now.',to:['persist','shock',...(b?['bleed']:[]),...(press.test(q)?['=Noradrenaline']:[])]}
    if(b)return {why:'Assess the patient now. Treat shock and bleeding together.',to:['bleed','shock','rapid']}
@@ -135,8 +135,31 @@ const cikIntent=(()=>{
 
  // [id, words that must all be there, button keys, answer]. First match wins, so the particular comes before the general.
  // Answer: [heading, text, source, type]. Text can depend on the typed numbers. Types: CPG, MOH (blood handbook), ICU (supplementary), CALC.
- const hctFall=q=>{const m=/hct\D{0,14}(\d{2}(?:\.\d)?)\D{1,14}(\d{2}(?:\.\d)?)\b/.exec(q);if(!m||+m[1]<=+m[2])return '';const p=Math.round((m[1]-m[2])/m[1]*100);return 'From '+m[1]+' to '+m[2]+' is a relative fall of '+p+'%. '}
- const hctRise=q=>{const m=/hct\D{0,14}(\d{2}(?:\.\d)?)\D{1,14}(\d{2}(?:\.\d)?)\b/.exec(q);if(!m||+m[2]<=+m[1])return '';const p=Math.round((m[2]-m[1])/m[1]*100);return 'From '+m[1]+' to '+m[2]+' is a relative rise of '+p+'%. '}
+ // Two HCT readings, older first. A number that belongs to another test (HCT 40, platelets 22) is never taken as the second HCT.
+ const other='plts?|plat\\w*|trombosit|bp|sbp|hr|pr|crt|hb|haemoglobin|hemoglobin|urine|uo|day|hari|age|temp|spo2|wbc|twc|wcc|lactate|gcs|ast|alt|kg|weight|rr|pp|map|glucose|sugar|crp|na|k|ph',hctName='(?:hct|pcv|ha?ematocrit|hematokrit|hmt)'
+ const near2='(?:(?!\\b(?:'+other+')\\b)\\D)',num2='(\\d{2}(?:\\.\\d+)?)(?![\\d.]*\\d)'
+ const two=new RegExp('\\b'+hctName+'\\b('+near2+'{0,18})'+num2+'('+near2+'{1,18}?)'+num2+'(?! ?(?:kg|ml|h\\b|hrs?|hours?|jam|years?|yo|mins?|\\/))','i')
+ function hctPair(q){
+  const m=two.exec(q);if(!m)return null
+  const a=+m[2],b=+m[4];if(a<10||b<10||a>75||b>75)return null
+  return {was:a,now:b,unsure:/^[\s,;&\/%]*(?:and|dan)?[\s%]*$/i.test(m[3])&&!/\b(?:baseline|from|was|yesterday|semalam)\b/i.test(m[1])}
+ }
+ // “48 from 40”, “48, was 40”, “48 (baseline 40)”, “48 today, 40 yesterday”: written newest first. Turned into “40 to 48” before anything reads them.
+ function hctOrder(raw){
+  const n='(\\d{2}(?:\\.\\d+)?|0\\.\\d{2,3})(?![\\d.]*\\d) ?%?',head='(\\b'+hctName+'\\b'+near2+'{0,18}?)',end='(?! ?%? ?(?:now|today|currently|hari ini|sekarang|after\\b|\\/))'
+  const old='(?:previously|prev(?:ious)?(?: was)?|earlier|before(?: that)?|last|baseline|usual|usually|initially|initial|yesterday|semalam|sebelum(?: ini)?|asal)(?: (?:hct|pcv|was|of|is|value))*'
+  const rules=[
+   head+n+'(?: (?:now|today|currently|hari ini|sekarang))?(?: (?:after|post)(?: the)?(?: first| second)? bolus)?[ ,;(]*(?:up |down |increased |decreased |risen |rise |fallen |fall |naik |turun )?(?:from|dari|drpd|daripada|was)(?: yesterday(?:.s)?)?(?: (?:a |the |his |her )?(?:baseline|usual|initial|previous)(?: hct)?(?: of)?)?[ :=]*'+n+end,
+   head+n+'(?: (?:now|today|currently|hari ini|sekarang))[ ,;(]+(?:(?:from|was|and) )?'+n+' ?(?:yesterday|semalam|before|previously|earlier|baseline|initially|at baseline|on admission|masa admit|ago)',
+   head+n+'(?: (?:now|today|currently|hari ini|sekarang))?[ ]*[,;(]+ ?'+old+'[ :=]*'+n+end,
+   head+n+' '+old+'[ :=]*'+n+end]
+  for(const x of rules){const t=raw.replace(new RegExp(x,'i'),(_,h,now,was)=>h.replace(/\b(?:today|now|hari ini|sekarang|up|down|is)\b/gi,'')+was+' to '+now);if(t!==raw)return t}
+  return raw
+ }
+ // “Falling” or “rising” counts only when it is said about the HCT, not about platelets or BP in the same question.
+ const hctWord=(q,w)=>new RegExp('\\b'+hctName+'\\b(?:(?!\\b(?:'+other+'|platelets?)\\b)[^,;.\\n]){0,24}\\b(?!(?:low|high) (?:platelets?|plts?|bp|urine|hr|hb)\\b)(?:'+w+')\\b|\\b(?:'+w+')\\b(?: (?:in|of|the))* '+hctName+'\\b','i').test(q.replace(/\b(bp|sbp|(blood )?pressure|pp|platelets?|plts?|urine( output)?|uo|hb)( (is|are|very|so|still|quite|now|\d+))* (low\w*|down|fall\w*|fell|drop\w*|high|rise|rising|turun|naik)\b/gi,' '))
+ const hctFall=q=>{const x=hctPair(q),m=x&&!x.unsure?[0,x.was,x.now]:null;if(!m||+m[1]<=+m[2])return '';const p=Math.round((m[1]-m[2])/m[1]*100);return 'From '+m[1]+' to '+m[2]+' is a relative fall of '+p+'%. '}
+ const hctRise=q=>{const x=hctPair(q),m=x&&!x.unsure?[0,x.was,x.now]:null;if(!m||+m[2]<=+m[1])return '';const p=Math.round((m[2]-m[1])/m[1]*100);return 'From '+m[1]+' to '+m[2]+' is a relative rise of '+p+'%. '}
  // CPG Table 5, row by row: [under 5 days?, NS1, IgM, IgG, printed interpretation].
  const table5=[[1,1,0,0,'acute dengue'],[1,1,1,0,'acute dengue'],[1,1,0,1,'acute dengue or a second infection'],[1,0,0,0,'not dengue, but repeat the rapid test if the story still fits'],[0,1,1,0,'acute dengue, with a high risk of severe dengue'],[0,0,1,0,'acute or recent dengue'],[0,0,1,1,'acute, recent or second dengue'],[0,0,0,1,'a second dengue cannot be ruled out, so go on to a high-titre dengue IgG'],[0,0,0,0,'not dengue']]
  function results(q){const got={};let wait=[],pre=null;for(const w of q.trim().split(/[ ,]+/)){if(/^(nsone|igm|igg)$/.test(w)){if(pre!=null){got[w]=pre;pre=null}else wait.push(w)}else if(w==='positive'||w==='negative'){const x=+(w==='positive');if(wait.length){for(const m of wait)got[m]=x;wait=[]}else pre=x}}return got}
@@ -153,7 +176,7 @@ const cikIntent=(()=>{
   ['alg3',[/algorithm.{0,4}(3|iii|three|tiga)\b/],['decomp','hct'],['Algorithm 3: decompensated shock','For hypotension with reduced perfusion: fast or slow pulse, cold clammy skin, refill over 3 seconds, pulse pressure below 20 or a thready pulse.','Algorithm 3 · p. xvi']],
   ['alg4',[/algorithm.{0,4}(4|iv|four|empat|fluid)\b/],['persist','bleed'],['Algorithm 4: persistent shock','Use ultrasound and haemodynamic assessment to find the type of shock: bleeding or leakage, sepsis or cytokine storm, heart, or tamponade. There may be more than one.','Algorithm 4 · p. xvii']],
   ['hctfall',[/\bhct\b/,q=>(/\bfall\b/.test(q)||hctFall(q))&&(treated.test(q)||sick.test(q)||/\bsecond\b/.test(q))&&!/\bdischarge\b|\brecovery\b|\bnoshock\b/.test(q)],['bleed','persist','hct'],['HCT falling after fluid: think bleeding',q=>hctFall(q)+'If the patient is not clearly better, suspect significant bleeding, which may be hidden. Do not wait for a large fall before giving blood. If perfusion is improving, the fall may be dilution.','§9.4.2(c) and (e) · pp. 55–56 · Algorithms 2–3']],
-  ['hctrise',[/\bhct\b/,q=>(/\brise\b|\bhigh\b/.test(q)||hctRise(q))&&(/\bbolus\b|\bml\/kg|\bdespite fluid/.test(q)||sick.test(q))],['shock','hct','need'],['HCT rising after a bolus: ongoing leakage',q=>hctRise(q)+'Check perfusion first. If shock persists, a rise of 20% or more supports continuing the second bolus in Algorithms 2 and 3. Then reassess, and check that more fluid is tolerated.','Algorithms 2–3 · pp. xv–xvi']],
+  ['hctrise',[/\bhct\b/,q=>!hctFall(q)&&(hctWord(q,'rise|rising|high')||hctRise(q))&&(/\bbolus\b|\bml\/kg|\bdespite fluid/.test(q)||sick.test(q))],['shock','hct','need'],['HCT rising after a bolus: ongoing leakage',q=>hctRise(q)+'Check perfusion first. If shock persists, a rise of 20% or more supports continuing the second bolus in Algorithms 2 and 3. Then reassess, and check that more fluid is tolerated.','Algorithms 2–3 · pp. xv–xvi']],
   ['hctsame',[/\bhct\b/,/\bunchanged\b|\b(less|low) than 20|<=? ?20/,q=>treated.test(q)||sick.test(q)||/20/.test(q)],['shock','persist','bleed'],['HCT unchanged after resuscitation','The CPG calls a change of less than 20% either way “unchanged”. If shock persists, Algorithm 2 continues the second bolus and Algorithm 3 moves to Algorithm 4. An HCT lower than the shock would explain suggests hidden bleeding.','Algorithms 2–3 · pp. xv–xvi · §9.4.2(c), p. 55']],
   ['colloid',[/\bcolloid\b/],['shock','persist'],['Albumin in dengue','Crystalloid comes first. Colloid may be considered when shock persists after adequate fluid, and the CPG prefers albumin 5% over gelatin. Do not use it for maintenance.','§9.3.2 · p. 47 · Recommendation 8, p. 53']],
   ['rebolus',[/\bbolus\b/,/\b(repeat|second|unstable|another|again|more)\b/],['shock','need','bleed'],['No response to a bolus','Repeat HCT now. Algorithms 2 and 3 run a second bolus while waiting for it. Before going further, look for bleeding, and check fluid responsiveness and tolerance.','Algorithms 2–3 · pp. xv–xvi · Recommendation 8, p. 53']],
@@ -230,7 +253,7 @@ const cikIntent=(()=>{
   ['over48',[/\bcritical\b/,q=>/\b(beyond|exceed|more than|longer|lebih|>|lama|prolonged)\b|>/.test(q)&&/\b(48|2 (day|hari)|72|3 (day|hari))/.test(q)],['ending','rapid','stop'],['Critical phase beyond 48 hours','Leakage usually settles within 48 hours. Recheck when it really started: poor hydration in the febrile phase or late presentation can shift the timing. Review whether IV fluid is still needed. If still unstable, look for bleeding and other causes.','§9.3.2 · pp. 42–43 · Algorithms 2–3']],
   // Phase, warning signs and admission
   ['admit',[/\badmit\b/,q=>/\b(warningsign|when|siapa|who|bila|criteria|need|should|perlu|comorbid\w*|without|kena)\b/.test(q)],['others','monitor','warn'],['When to admit without warning signs','Consider referral for other illnesses, blood thinners, pregnancy, age 65 or over, obesity, special needs, or social risk: living alone, far from care or no transport. Confirmed dengue in pregnancy is admitted. Decide on the whole picture, not one number.','Table 6 · p. 28 · §10.1, p. 72']],
-  ['pltpcv',[/\bplatelet\b/,/\bhct\b/,/\b(rise|high)\b/],['starting','warn','hct'],['Platelets falling with HCT rising','Together these are a warning sign and suggest plasma leakage. Check perfusion now and trend both. A rise in HCT of 20% or more from baseline marks leakage.','§4.2.2 · p. 10 · §9.3.2, p. 42']],
+  ['pltpcv',[/\bplatelet\b/,/\bhct\b/,q=>hctWord(q,'rise|rising|high')||!!hctRise(q)],['starting','warn','hct'],['Platelets falling with HCT rising','Together these are a warning sign and suggest plasma leakage. Check perfusion now and trend both. A rise in HCT of 20% or more from baseline marks leakage.','§4.2.2 · p. 10 · §9.3.2, p. 42']],
   ['gallbladder',[/\bgallbladder\b/],['starting','warn'],['Gallbladder wall thickening','Wall oedema or more than 3 mm is an early ultrasound sign of leakage and is linked to severe dengue. It can appear before laboratory changes. Check perfusion and warning signs.','§8.1.3 · p. 24 · §9.3.2, p. 42']],
   ['postural',[/\bpostural\b/],['warn','rapid'],sign('Postural hypotension')],
   ['abdo',[/\babdopain\b/],['warn','rapid'],sign('Intense abdominal pain or tenderness')],
@@ -274,6 +297,6 @@ const cikIntent=(()=>{
   const idf=w=>deck.df[w]?Math.log(deck.length/deck.df[w]):0,all=ws.reduce((s,w)=>s+Math.max(idf(w),1.5),0)
   return deck.map(([id,head,h,b])=>[ws.reduce((s,w)=>s+(h.has(w)?idf(w)*1.6:b.has(w)?idf(w):0),0)/all,id,head]).filter(x=>x[0]>=.45).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>[x[1],x[2]])
  }
- return {plain,tidy,clear,study,shock,rapid,sugar,brain,lungs,loss,aim,norm,find,byId,closest,rules:every}
+ return {plain,tidy,clear,study,shock,rapid,sugar,brain,lungs,loss,aim,norm,find,byId,closest,rules:every,hctPair,hctOrder,hctWord}
 })()
 if(typeof module!=='undefined')module.exports=cikIntent

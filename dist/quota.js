@@ -44,8 +44,20 @@ const quota=(()=>{
   const why=fluid36().why,x=/^(Would pass|More than 48|Total intake|Signs of shock)/.test(why);s.classList.toggle('held',x)
   if(x)s.textContent=why.replace('Settle this on the assessment page first.','Settle this below.')
  }
+ // Febrile maintenance: CPG Tables 11–12 (4, 2, 1 mL/kg/h for the first 10 kg, the next 10 kg and the rest, up to 70 kg). The rate is worked out, never typed.
+ const upkeep=w=>Math.min(w,10)*4+Math.min(Math.max(w-10,0),10)*2+Math.max(Math.min(w,70)-20,0)
+ function maint(){
+  if(!shortMode||tab!==1||!$('shortCard'))return
+  const on=n('purpose')===1&&$('shortCard').dataset.ask==='amount';$('shortCard').classList.toggle('upkeep',on)
+  let box=$('maintBox');if(!on){box?.remove();return}
+  if(!box){box=document.createElement('section');box.id='maintBox';$('shortFields').after(box)}
+  if(n('mode')===1)v.mode='0' // Maintenance is always a rate.
+  const f=fluid36(),rate=f.w>0?upkeep(f.w):NaN
+  box.innerHTML='<h2>Total fluid needed, oral and IV together</h2>'+(Number.isFinite(rate)?'<div class="maintRate"><b>'+fmt(rate,0)+'</b> mL/h<small>'+fmt(rate*24,0)+' mL a day'+(estimated44()?', estimated weight':'')+'</small></div>':'')+'<p>Encourage drinking. Give IV only if the patient cannot drink enough or is dehydrated, and cut it back as drinking improves.</p>'+badge('maint')
+ }
+ evidence.maint=['Tables 11–12 · p. 41 · Recommendation 6','Holliday–Segar formula, weight limit 70 kg. Total of oral and IV fluid in the febrile phase.']
  const start=shortStart;shortStart=function(...a){start(...a);if(shortMode&&$('shortCard'))bring()}
- const draw=shortDraw;shortDraw=function(...a){draw(...a);paint();held()}
+ const draw=shortDraw;shortDraw=function(...a){draw(...a);paint();held();maint()}
  return {open,settle,paint}
 })()
 // Saves a guided review to the handover text, through the app's own record functions and checks.

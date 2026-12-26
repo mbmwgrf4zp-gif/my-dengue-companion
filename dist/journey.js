@@ -16,7 +16,7 @@ const journey=(()=>{
   start:[['temp','Rapid drop in temperature','Low-grade fever can persist early in leakage.'],['hct','HCT up 20% or more','Compared with baseline.'],['plt','Platelets below 100 × 10⁹/L','Earliest and most useful indicator.'],['us','Fluid on ultrasound','Around the gallbladder, ascites or pleural effusion. A thickened gallbladder wall also counts.']],
   end:[['well','Condition and appetite improving',''],['diuresis','Diuresis',''],['stable','HCT stable',''],['rising','Platelets rising',''],['organ','Organ function returning to normal','']]}
  const asks=[['Under 6 h ago',0,6],['6–12 h ago',6,12],['12–24 h ago',12,24],['Over 24 h ago',24,null],['Not known']]
- const state={at:'',seen:{},onset:null}
+ const state={at:'',seen:{},onset:null,sure:''}
  let page='',from='',paused=matchMedia('(prefers-reduced-motion: reduce)').matches
  const btn=(cls,label,fn,attr='')=>'<button type="button" class="'+cls+'" onclick="'+fn+'" '+attr+'>'+label+'</button>'
  const line=(a,b)=>'<div class="jLine"><b>'+a+'</b><p>'+b+'</p></div>'
@@ -40,6 +40,7 @@ const journey=(()=>{
    late||(hi??0)>=48?'Leakage usually resolves within 48 h, but not always. Check whether it is ending.':'Leakage peaks at about 24 h and usually resolves within 48 h. Patients vary.']
  }
  function summary(){
+  settle()
   if(!state.at)return ''
   const t=state.at==='critical'&&timing()
   return '<p><b>'+names[state.at]+'</b>'+(t?'<br>'+t[0]+(hours()?' (estimated)':''):'')+'</p>'
@@ -47,6 +48,7 @@ const journey=(()=>{
 
  // Home: the path itself.
  function path_(){
+  settle()
   const phase=(k,danger)=>btn('stop '+k,'<b>'+names[k]+(state.at===k?'<i>Patient is here</i>':'')+'</b><small>'+danger+'</small>',"journey.set('"+k+"')",state.at===k?'aria-current="step"':'')
   const turn=k=>btn('turn','<b>'+heads[k]+(state.at===k?'<i>Patient is here</i>':'')+'</b>',"journey.open('"+k+"')",state.at===k?'aria-current="step"':'')
   return '<section class="path" aria-label="Dengue journey"><div class="stream">'+canvas('tall','Illustration of a blood vessel along the illness. Leakage is small when febrile, greatest in the critical phase and small again in recovery.')+
@@ -71,6 +73,13 @@ const journey=(()=>{
  const checks=k=>'<div class="signs">'+signs[k].map(([id,name,note])=>'<fieldset><legend>'+name+'</legend>'+(note||entered(id)?'<p>'+[note,entered(id)&&'<b>'+entered(id)+'</b>'].filter(Boolean).join(' ')+'</p>':'')+'<div class="tri">'+['Yes','No','Not checked'].map((x,i)=>'<label><input type="radio" name="j-'+id+'" onchange="journey.mark(\''+id+'\','+i+')" '+((state.seen[id]??2)===i?'checked':'')+'><span>'+x+'</span></label>').join('')+'</div></fieldset>').join('')+'</div><p class="readout" role="status">'+readout(k)+'</p>'
  const verdict=(k,list)=>'<section class="decide"><h2>Your decision</h2><div>'+list.map(([to,label])=>btn('',label,"journey.decide('"+to+"')",'aria-pressed="'+(state.at===to)+'"')).join('')+'</div></section>'
  const leftover=k=>{const open=[...marked(k,1).map(x=>x+' (absent)'),...marked(k,2).map(x=>x+' (not checked)')];return open.length&&open.length<signs[k].length||marked(k,1).length?'<p class="jNote"><b>Not confirmed:</b> '+open.join(', ')+'.</p>':''}
+ // Recovery with findings against it: asked once, and again only if a new finding appears.
+ const doubts=()=>care.against(signs.end.filter(([id])=>state.seen[id]===1).map(x=>x[1])),asking=()=>{const d=doubts();return d.length&&d.join()!==state.sure?d:null}
+ const settle=()=>{if(state.at==='recovery'&&asking())state.at='end'}
+ const ask_=d=>'<div class="alert safe45"><strong>Not recovery yet: check these first</strong><ul>'+d.map(x=>'<li><span>'+x+'</span></li>').join('')+'</ul><p>Until you confirm, keep the critical phase monitoring.</p></div>'+
+  '<div class="jCard">'+line('Vital signs','Every 2–4 h.')+line('Urine output','Every 2–4 h.')+line('FBC and HCT','Every 4–12 h.')+badge('jBetween')+'</div>'+
+  btn('jNext','Check the recovery signs again',"journey.open('end')")+'<div class="jTools">'+btn('','Still critical',"journey.set('critical')")+btn('','I have checked. This is recovery','journey.sure()')+'</div>'
+ function sure(){state.sure=doubts().join();state.at='recovery';page='recovery';show()}
  const bodies={
   febrile:()=>'<p class="danger"><b>Danger ahead: missing the turn.</b> Leakage can start before the fever has fully gone.</p>'+
    (marked('start',0).length?'<p class="jNote"><b>Marked present:</b> '+marked('start',0).join(', ')+'. Check whether leakage is starting.</p>':'')+
@@ -102,19 +111,20 @@ const journey=(()=>{
  }
  function show(keep){
   const y=scrollY
-  $('companion').innerHTML='<section class="jPage j-'+page+'"><h1 tabindex="-1">'+heads[page]+'</h1>'+(['shock','other','icu'].includes(page)?'':strip())+(page==='recovery'&&signs45().stop?stopCard45('recovery'):(page==='recovery'?recheckNote45('recovery'):'')+bodies[page]())+(['critical','shock','icu'].includes(page)?'':shockBar())+'</section>'
+  $('companion').innerHTML='<section class="jPage j-'+page+'"><h1 tabindex="-1">'+heads[page]+'</h1>'+(['shock','other','icu'].includes(page)?'':strip())+(page==='recovery'&&signs45().stop?stopCard45('recovery'):(page==='recovery'?recheckNote45('recovery'):'')+(page==='recovery'&&asking()?ask_(asking()):bodies[page]()))+(['critical','shock','icu'].includes(page)?'':shockBar())+'</section>'
   if(page==='icu')needIcu.draw()
   shell33.journey(heads[page]);vessel.run()
   if(keep)scrollTo(0,y);else{scrollTo(0,0);$('companion').querySelector('h1').focus({preventScroll:true})}
  }
  function open(k){from=page==='critical'&&k==='end'||page==='febrile'&&k==='start'||page==='recovery'&&k==='end'||k==='shock'||page==='icu'&&k==='other'||page==='shock'&&/^(icu|other)$/.test(k)?page:'';page=k;show()}
- function set(k){state.at=k;open(k)}
+ function set(k){if(k!=='recovery'||!asking())state.at=k;else settle();open(k)}
  function decide(k){
+  if(k==='recovery'&&asking()){settle();return open(k)}
   state.at=k
   if(k===page){show(true);const el=$('companion').querySelector('.between');el.querySelector('h2').tabIndex=-1;el.querySelector('h2').focus({preventScroll:true});el.scrollIntoView({block:'center'})}
   else open(k)
  }
- function mark(id,i){state.seen[id]=i;$('companion').querySelector('.readout').innerHTML=readout(page);workspace.patient()}
+ function mark(id,i){state.seen[id]=i;settle();$('companion').querySelector('.readout').innerHTML=readout(page);workspace.patient()}
  function onset(i){const [,lo,hi]=asks[i];state.onset=lo==null?{unknown:true}:{lo,hi,when:Date.now()};show(true);workspace.patient();const h=$('jTime');h.tabIndex=-1;h.focus({preventScroll:true})}
  function back(){if(from){const k=from;from='';page=k;show()}else shell33.home()}
  function toggle(b){paused=!paused;b.classList.toggle('off',paused);b.setAttribute('aria-label',(paused?'Play':'Pause')+' animation');vessel.run()}
@@ -171,5 +181,5 @@ const journey=(()=>{
   document.addEventListener('visibilitychange',run);document.addEventListener('close',()=>setTimeout(run,0),true);addEventListener('resize',run)
   return {run,clock:()=>clock}
  })()
- return {home:path_,open,set,decide,mark,onset,back,toggle,show,summary,run:vessel.run,clock:vessel.clock,state,page:()=>page,leave:()=>{page=from=''},timing}
+ return {sure,home:path_,open,set,decide,mark,onset,back,toggle,show,summary,run:vessel.run,clock:vessel.clock,state,page:()=>page,leave:()=>{page=from=''},timing}
 })()

@@ -32,15 +32,15 @@ function home(){
  leaveFocus();reference='';reviewing=editing=false;landing=true
  document.body.classList.add('home');document.body.dataset.phase=typeof journey!=='undefined'&&journey.state.at||''
  const hasSession=current!=='start',finished=done()
- const topic=hasSession&&typeof shown==='function'&&answers.start?shown('start'):''
+ const topic=hasSession&&typeof shown==='function'&&answers.start?(typeof care!=='undefined'?care.now():shown('start')):'',also=topic&&typeof care!=='undefined'?care.line():''
  // One question, one screen. Calculators and reviews are in Tools, the guideline is in More, treatments sit behind the path and the shock bar.
- const resume=!hasSession?'':'<p>'+(topic?textSafe(topic)+(finished?'. Result ready.':'. Assessment in progress.'):'')+'</p><div class="home-go">'+
+ const resume=!hasSession?'':'<p>'+(topic?textSafe(topic)+(finished?'. Result ready.':'. Assessment in progress.'):'')+(also?'<br><small>'+also+'</small>':'')+'</p><div class="home-go">'+
   (finished?btn('repeat','Reassess patient','shell33.reassess()','class="primary33"'):btn('list','Resume assessment','shell33.resume()','class="primary33"'))+
   '<div class="home-session-actions">'+(finished?link('Previous result'+(sky.resultTime()?' · '+textSafe(sky.resultTime()):''),'shell33.resume()'):'')+link('Start new assessment','shell33.start(8)')+'</div></div>'
  $('companion').innerHTML='<section id="welcome"'+(hasSession?' class="again"':'')+'><div class="home-lead"><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'Which phase?')+'</h1>'+resume+'</div>'+
  (typeof journey!=='undefined'?journey.home():'')+
  '<div class="home-more">'+(typeof needIcu!=='undefined'?needIcu.home():'')+(typeof cik!=='undefined'?cik.home():'')+'</div>'+previousReadings()+
- '<p class="home-foot">Adult ICU reference, v1.4.3. Check results against the Malaysian CPG before use.</p></section>'
+ '<p class="home-foot">Adult ICU reference, v1.4.4. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0)
  if(typeof journey!=='undefined')journey.run()
  $('welcome').querySelector('h1').focus({preventScroll:true})
@@ -97,10 +97,11 @@ function bar(at,first='',res=false){
 }
 function render(next){
  mode=next;document.body.dataset.view=next
+ if(typeof care!=='undefined')care.note()
  const root=next==='home',trip=next==='journey',q=next==='question',res=next==='result'
  const title=trip?journeyTitle:res&&$('companion').querySelector('h1')?$('companion').querySelector('h1').textContent.replace(/^(Warning signs, no shock):.*/,'$1'):next==='tool'?(shortMode?shortNames[tab]:namesQuick[tab]):reviewing?'Reassessment':reference?'Clinical guide':current==='@mixed'||path.includes('mechanism')?'Persistent shock':path.includes('dStage')?'Decompensated shock':path.includes('cStage')?'Compensated shock':path.includes('cRepeat')&&answers.cRepeat?.[0]===3?'Decompensated shock':answers.start?shown('start'):'Clinical result'
  $('top33').innerHTML=(root?'<strong><span>MY</span> Dengue Companion</strong>':backButton('shell33.back()',{cells:trip})+'<strong>'+textSafe(title)+'</strong>')+'<div id="weight33"></div>'
- $('step33').innerHTML=(q&&answers.start?textSafe(shown('start')):'')+'<small>Question '+Math.max(1,path.length)+'</small>'
+ $('step33').innerHTML=(q&&answers.start?textSafe(typeof care!=='undefined'&&care.now()||shown('start')):'')+'<small>Question '+Math.max(1,path.length)+'</small>'
  const foot=$('appFoot')
  foot.hidden=!(root||trip||next==='tool'||res&&!reference&&done())
  foot.innerHTML=foot.hidden?'':bar(root?'home':next==='tool'?'tools':'','',res)

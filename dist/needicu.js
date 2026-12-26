@@ -33,18 +33,20 @@ const needIcu=(()=>{
  }
  const ticks=new Set();let none=false,at='',eye=null,last=''
  const clock=()=>new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
- const verdict=()=>refer.some(x=>ticks.has(x[0]))?'refer':call.some(x=>ticks.has(x[0]))?'call':none?'stay':''
+ // A shock or bleeding pathway opened for this patient means "None of these" is never answered with "Stay in ward" (owner's decision, 26 Dec 2026).
+ const used=()=>{const s=care.seen();return s.shock&&s.bleed?'dengue shock and bleeding':s.shock?'dengue shock':s.bleed?'suspected significant bleeding':''}
+ const verdict=()=>refer.some(x=>ticks.has(x[0]))?'refer':call.some(x=>ticks.has(x[0]))?'call':none?(used()?'call':'stay'):''
  const heads={refer:'Refer to ICU now',call:'Call ICU to discuss',stay:'Stay in ward for now'}
  const row=([id,name,small])=>'<label class="icuTick"><input type="checkbox" '+(ticks.has(id)?'checked':'')+' onchange="needIcu.tick(\''+id+'\',this.checked)"><span>'+name+(small?'<small>'+small+'</small>':'')+'</span></label>'
  const go=ids=>'<div class="jTools">'+[...new Set(ids)].map(k=>'<button type="button" onclick="'+steps[k][1]+'">'+steps[k][0]+'</button>').join('')+'</div>'
  const part=(h,b)=>'<h3>'+h+'</h3>'+b
  function answer(){
   const k=verdict();if(!k)return ''
-  const on=[...refer,...call].filter(x=>ticks.has(x[0])),why=on.map(x=>x[3]).join('; ')
+  const on=[...refer,...call].filter(x=>ticks.has(x[0])),past=!on.length&&used(),why=past?past+' treated earlier, nothing on the list now':on.map(x=>x[3]).join('; ')
   const say=part('Say when you call','<ol><li><b>Why:</b> '+why+'.</li><li><b>Illness day.</b></li><li><b>Fluid given so far.</b></li><li><b>What has not improved.</b></li></ol>')
   const body={
    refer:()=>'<p><b>Start treatment now.</b> Do not wait for the bed.</p>'+say+go(on.flatMap(x=>x[4]))+badge('jIcu'),
-   call:()=>(ticks.has('settled')?'<p class="icuCare"><b>Call now.</b> The CPG says dengue shock is managed in HDU or ICU. Leakage can last 24 to 48 hours, so shock can come back.</p>':'<p><b>Call early.</b> Recheck perfusion while you wait.</p>')+say+'<p><b>Any item under “Refer now” appears?</b> Refer. Do not wait for the discussion.</p>'+go(on.flatMap(x=>x[4]))+badge('jIcuCall')+(ticks.has('settled')?badge('jIcu'):''),
+   call:()=>(past?'<p class="icuCare"><b>You ticked none, but a '+(care.seen().shock?'shock':'bleeding')+' pathway was opened for this patient.</b> Call ICU even if it has settled.'+(care.seen().shock?' The CPG says dengue shock is managed in HDU or ICU.':'')+'</p>':ticks.has('settled')?'<p class="icuCare"><b>Call now.</b> The CPG says dengue shock is managed in HDU or ICU. Leakage can last 24 to 48 hours, so shock can come back.</p>':'<p><b>Call early.</b> Recheck perfusion while you wait.</p>')+say+'<p><b>Any item under “Refer now” appears?</b> Refer. Do not wait for the discussion.</p>'+go(on.flatMap(x=>x[4]))+badge('jIcuCall')+(ticks.has('settled')||past&&care.seen().shock?badge('jIcu'):''),
    stay:()=>'<p>Nothing on this list now. Look at the whole patient, not one number. A low platelet count without bleeding is not a reason on its own.</p>'+
     part('Tick again at once if','<ul><li>Poor perfusion or low BP</li><li>Bleeding</li><li>Breathless or needs more oxygen</li><li>Drowsy, confused or seizure</li><li>Less urine despite fluids, or HCT rising</li></ul>')+
     part('Recheck','<table><tr><td></td><th scope="col">Critical, or not sure</th><th scope="col">Febrile or recovery</th></tr><tr><th scope="row">Vital signs</th><td>2–4 h</td><td>4–6 h</td></tr><tr><th scope="row">Urine output</th><td>2–4 h</td><td>6–8 h</td></tr><tr><th scope="row">FBC and HCT</th><td>4–12 h</td><td>Daily</td></tr></table>')+

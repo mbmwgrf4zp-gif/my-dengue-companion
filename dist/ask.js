@@ -305,7 +305,11 @@ const cik=(()=>{
   }
   return {...r,bed:P.bed,...(P.fresh?{fresh:true}:{})}
  }
+ // Two HCT readings said newest first (“48 from 40”) are put in order before any rule reads them.
+ const hctText=x=>{const p=cikIntent.hctPair(x);if(!p||p.unsure||p.was===p.now)return null;const d=(p.now-p.was)/p.was*100,up=d>0,big=Math.abs(d)>=19.95
+  return {line:'',head:'HCT '+p.was+' to '+p.now+': a '+(up?'rise':'fall')+' of '+Math.abs(d).toFixed(0)+'%',text:up?'I read '+p.was+' as the earlier value and '+p.now+' as the latest. '+(big?'The CPG treats a relative rise of 20% or more as a marker of plasma leakage.':'This is below the 20% rise the CPG uses as a marker of plasma leakage, but the trend matters.')+' Check perfusion and warning signs now.':'I read '+p.was+' as the earlier value and '+p.now+' as the latest. If the patient is not clearly better, suspect bleeding, which may be hidden. If the patient is well and passing urine, leaked fluid may be returning. Check perfusion first.',to:up?[to.starting,to.hct,to.warn]:[to.bleed,to.hct,to.ending],cite_:'hct',unsure:cikDanger.bedside(x)}}
  function answer(raw){
+  raw=cikIntent.hctOrder(raw)
   const kind=urgent(raw)
   if(kind){quiet=true;return kind==='arrest'||kind==='child'?{kind,raw}:{raw,...alarmFor(raw,kind)}}
   const bad=cikDanger.read(raw).odd;raw=cikDanger.light(raw)
@@ -313,6 +317,9 @@ const cik=(()=>{
   const q=tidy(raw)
   for(const [re,line,text] of chat)if(re.test(q)&&q.trim().split(' ').length<6)return {line,text,plain:true}
   if(cikDanger.read(raw).sedated)return {line:'',check_:true,head:'GCS cannot be read under sedation',text:'A low score may be the sedative and the tube, so it does not prove coma, and it does not rule it out. Check pupils, both sides moving, glucose and perfusion. Ask the ICU senior about a sedation break. If anything is new or one-sided, treat it as an emergency.',to:[to.rapid,to.neuro]}
+  const pair_=cikIntent.hctPair(raw);if(pair_?.unsure&&pair_.was!==pair_.now&&!/\b(or|vs|versus|\d ?%? ?(difference|change))\b/i.test(raw))return {line:'',check_:true,head:'Which HCT came first?',text:'I see '+pair_.was+' and '+pair_.now+' but not which is the latest. Type it oldest first, like this: “HCT 40 to 48”. If the patient looks unwell, assess now.',to:[to.hct,to.rapid]}
+  // Nothing but the two readings: answer with the change itself.
+  if(pair_&&raw.replace(/[^a-z]+/gi,' ').replace(/\b(hct|pcv|ha?ematocrit|to|now|was|from|yesterday|today|day|ke|baseline|previously|semalam|hari ini|then|is|the|and)\b/gi,' ').trim()===''){const t=hctText(raw);if(t)return t}
   const two=afterTwo(raw);if(two)return two
   // Insulin asked about after a low glucose or low potassium in the same chat: the warning comes before the medicine.
   if(/\b(insulin|actrapid)\b/i.test(raw)&&!fresh&&!cikDanger.values(cikDanger.canon(raw),'k').length&&!cikDanger.values(cikDanger.canon(raw),'sugar').length){
@@ -322,9 +329,10 @@ const cik=(()=>{
     if(cikDanger.values(c,'k').length||cikDanger.values(c,'sugar').length||r.fresh)break}}
   const fu=followUp(raw);if(fu)return fu
   const asked=intent(raw);if(asked&&!asked.soft)return asked
+  const trend_=/\b(hct|pcv|ha?ematocrit)\b/i.test(raw)&&hctText(raw);if(trend_)return trend_
   const {set,topic,also}=find(raw),named=drugs().filter(([w])=>q.split(/[^a-z0-9-]+/).includes(w)||w.length>5&&q.split(/[^a-z0-9-]+/).some(x=>x.length>5&&near(x,w))).map(x=>x[1])
   if(asked&&!/^(paracetamol|nsaid|steroid)$/.test(topic?.[1][0]))return asked
-  const wantsDose=/\b(dose|doses|dosage|dosing|how much|how many|berapa|rate|ml\/kg|mcg|mg|bolus)\b/.test(q),med=named[0]
+  const wantsDose=/\b(dose|doses|dosage|dosing|how much|how many|berapa|rate|ml\/kg|mcg|mg|bolus)\b/.test(q.replace(/\b(urine|uo|u\/o|kencing)\b[^,;?]{0,18}?\d[\d.]* ?(ml\/kg(\/h\w*)?|ml\/h\w*)/g,' urine ')),med=named[0]
   if(med&&!['NSAIDs','Aspirin','Dexamethasone','Hydrocortisone','Paracetamol','Platelets','Fresh frozen plasma','Cryoprecipitate','Packed red cells','Potassium chloride'].includes(med.name)&&(wantsDose||!topic||topic[0][0]!==12))return {line:'',text:(/insulin/i.test(med.name)?'Check glucose and potassium first: no insulin until potassium is above 3.5 mmol/L. ':'')+'<b>'+med.name+'</b> is listed for: '+med.why+'.',plain:true,to:[drug(med.name)]}
   if(wantsDose&&!(topic&&/paracetamol|nsaid|steroid|quota/.test(topic[1][0]))){return {line:say('I don’t do doses. The app does, with a weight.'),text:'Doses are calculated inside each pathway or medicine page, using the patient’s weight.',plain:true,to:[to.shock,to.warn,to.fluid,to.meds]}}
   if(topic){
