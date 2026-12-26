@@ -896,3 +896,11 @@ body:has(.flow.off) :is(.bug,.sheIs,.fist,.tap,.bug .wing){animation-play-state:
 .cpgIcon{fill:none;overflow:visible}.cpgCover{transform-box:view-box;transform-origin:4px 12px}:is(#appFoot,.footBar) .cpgIcon{width:25px;height:25px;margin:-1px 0}#rail .cpgIcon{width:24px;height:24px;margin-inline:-1px -2px;stroke:none}
 .cpgFly{position:fixed;inset:auto;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none;z-index:99}.cpgFly .cpgIcon{display:block;width:100%;height:100%}
 .cpgFly .cpgIcon{filter:drop-shadow(0 1px 3px #18202e8c)}
+
+/* ---- v1.6: low urine output ---- */
+#uoCard{margin:14px 0}#uoCard h2{font-size:19px;margin:0 0 10px}#uoCard.low~.perch,#shortCard:has(#uoCard.low) .perch{display:none}.uoSmall{font-size:14px;color:var(--soft);margin:8px 0}
+.uoWarn{background:#ffdf8a;color:#2b2205;border-radius:12px;padding:10px 14px;margin:0 0 10px;font-size:15px}
+.uoWay{background:var(--sheet);border-radius:16px;margin:0 0 10px;padding:0;overflow:hidden;border:0;border-left:6px solid}.uoWay.red{border-left-color:var(--coral)}.uoWay.yel{border-left-color:#ffdf8a}.uoWay.blu{border-left-color:var(--crimson)}
+.uoWay>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:10px 6px 10px 14px;font-size:18px;font-weight:600;cursor:pointer;color:var(--ink)}.uoWay>summary::-webkit-details-marker{display:none}.uoWay>summary::after{content:"+";flex:none;font-size:24px;font-weight:400;padding:0 12px;color:var(--crimson)}.uoWay[open]>summary::after{content:"–"}.uoWay small{display:block;font-size:14.5px;font-weight:400;line-height:1.35;margin-top:2px}
+.uoWay>div{padding:0 14px 14px;font-size:16px}.uoWay p{margin:0 0 10px}.uoWay ol{margin:0 0 12px;padding-left:22px;list-style:decimal}.uoWay li{margin:0 0 7px;padding-left:2px}.uoWay button{display:block;width:100%;margin-top:8px;text-align:left}.uoWay .uoMain{background:var(--ruby);color:var(--on);border-color:var(--ruby)}.uoWay.red .uoMain{background:var(--coral);border-color:var(--coral);color:var(--coral-ink)}
+@media(min-width:1024px){#uoCard{grid-column:1/-1;grid-row:6;max-width:760px}#shortCard:has(#uoCard)>p{grid-row:7}}

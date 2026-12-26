@@ -44,4 +44,5 @@
 - 1.5: desktop sidebar of seven places with Assess and ICU pages, a patient panel that folds away, and quick entry for the ICU assessment.
 - 1.5.1: blood page leads with the red cell volume and folds the rest, Learn chapters are compact rows, and each Cik Aedes answer has one main button.
 - 1.5.2: the Learn icon is a small CPG cover, blue and teal, that opens when tapped.
-- Next small fixes are 1.5.3 and so on. A larger change is 1.6.
+- 1.6: what to do when urine is below 0.5 mL/kg/h, under the urine result: poor perfusion, wet lungs, or neither.
+- Next small fixes are 1.6.1 and so on. A larger change is 1.7.
