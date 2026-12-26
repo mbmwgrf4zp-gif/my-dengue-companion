@@ -16,7 +16,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
   await p.click('.uoWay >> text=48-hour quota >> nth=-1');assert(await p.isVisible('#quotaBox'));await p.evaluate('tool(3)');await p.waitForTimeout(200)
   // Findings already entered open the shock branch and are named.
   await p.evaluate("v.crt='4';tool(3)");await put(60,4);assert.deepEqual(await ways(),[true,false,false]);assert.match(await T(),/You entered: refill 4 s/);await p.click('.uoWay >> text=Treat shock');assert.equal(await p.evaluate('journey.page()'),'shock')
-  await p.evaluate("v.crt='';tool(3)");await put(60,4);await p.click('.uoWay>summary >> nth=0');await p.click('.uoWay >> text=Suspected bleeding');assert.equal(await p.evaluate('answers.start[0]'),4)
+  await p.evaluate("v.crt='';tool(3)");await put(60,4);assert.doesNotMatch(await T(),/You entered/);if(!(await ways())[0])await p.click('.uoWay>summary >> nth=0');await p.click('.uoWay >> text=Suspected bleeding');assert.equal(await p.evaluate('answers.start[0]'),4)
   await p.evaluate("openTab(6,true,7)");await put(60,4);assert.match(await T(),/Urine is low/);await p.evaluate("openTab(6,true,0)");assert.equal(await p.locator(card).count(),0);await p.evaluate("tool(2)");assert.equal(await p.locator(card).count(),0)
   await p.context().close()}
  assert.deepEqual(err,[]);await b.close();console.log('All low urine checks passed')
