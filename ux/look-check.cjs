@@ -51,12 +51,12 @@ const url='file://'+path.join(__dirname,'../dist/index.html')
  await step('Home: Cik Aedes knocks on her glass, rests, never flies, never moves the button, stops with Pause, and is still with reduced motion',async()=>{
   const names="document.querySelector('.askHome').getAnimations({subtree:true}).map(a=>a.animationName+':'+a.playState).sort().join()"
   const go=async o=>{const p=await(await raw.newContext({viewport:{width:390,height:844},...o})).newPage();p.on('pageerror',e=>err.push(e.message));await p.goto(url);await p.click('[data-kg="60"]');await p.click('[data-height="160"]');await p.click('.go');await p.waitForTimeout(300);return p}
-  let p=await go({});assert.equal(await p.evaluate(names),'knockHit:running,knockTap:running,leanIn:running,rockGlass:running');assert.equal(await p.locator('.loose').count(),0)
+  let p=await go({});assert.equal(await p.evaluate(names),'flutter:running,flutter:running,knockHit:running,knockTap:running,leanIn:running,rockGlass:running');assert.equal(await p.locator('.loose').count(),0)
   const box=()=>p.evaluate("JSON.stringify(document.querySelector('.askHome').getBoundingClientRect())"),a=await box();for(let i=0;i<6;i++){await p.waitForTimeout(170);assert.equal(await box(),a)}
   // The hand reaches the glass at the knock and is away from it at rest.
   const gap=t=>p.evaluate(t=>{for(const x of document.querySelector('.askHome').getAnimations({subtree:true})){x.pause();x.currentTime=t}const s=document.querySelector('.askHome .bug'),f=s.querySelector('.fist').getBoundingClientRect(),g=s.querySelector('path[stroke="#8d9db5"]').getBoundingClientRect(),k=s.clientWidth/240;return [(g.right-f.right)/k,+getComputedStyle(s.querySelector('.tap')).opacity]},t)
   const hit=await gap(360),rest=await gap(2000);assert(hit[0]<14&&hit[1]===1,'hit '+hit);assert(rest[0]>18&&rest[1]===0,'rest '+rest)
-  p=await go({});await p.click('.flow');await p.waitForTimeout(60);assert.match(await p.evaluate(names),/^knockHit:paused,knockTap:paused,leanIn:paused,rockGlass:paused$/);await p.click('.flow');await p.waitForTimeout(60);assert.match(await p.evaluate(names),/running/)
+  p=await go({});await p.click('.flow');await p.waitForTimeout(60);assert.match(await p.evaluate(names),/^flutter:paused,flutter:paused,knockHit:paused,knockTap:paused,leanIn:paused,rockGlass:paused$/);await p.click('.flow');await p.waitForTimeout(60);assert.match(await p.evaluate(names),/running/)
   await p.click('.askHome');await p.waitForTimeout(500);assert(await p.evaluate("$('ask').open"),'opens');await p.evaluate("$('ask').close();shell33.home()");await p.waitForTimeout(200);assert.equal(await p.locator('.askHome .fist').count(),1)
   p=await go({reducedMotion:'reduce'});assert.equal(await p.evaluate(names),'')
  })

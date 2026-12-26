@@ -42,4 +42,5 @@
 - 1.4.8: High-risk patients has a button in Tools, and Cik Aedes finds it by name.
 - 1.4.9: after a decluttering audit. The 48-hour intake box sits directly above the dose, each ICU measure shows only its own notes and warnings, and the four critical choices come before the leakage time.
 - 1.5: desktop sidebar of seven places with Assess and ICU pages, a patient panel that folds away, and quick entry for the ICU assessment.
-- Next small fixes are 1.5.1 and so on. A larger change is 1.6.
+- 1.5.1: blood page leads with the red cell volume and folds the rest, Learn chapters are compact rows, and each Cik Aedes answer has one main button.
+- Next small fixes are 1.5.2 and so on. A larger change is 1.6.

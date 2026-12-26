@@ -75,11 +75,11 @@ const mate=(()=>{
   const p=box.lastChild;p.textContent='';if(say){const b=document.createElement('b');b.textContent=say.replace(/\.$/,'')+'.';p.append(b,' ')}
   p.append(say?s.key==='drug'||s.key==='blood'?'Read it back to someone.':(s.plain?grave:quips)[turn++%(s.plain?grave:quips).length]:flagged?document.querySelector('#shortInfo.held')?'Stop. Read the warning first.':'Waiting for the numbers. Read the warning on this page.':idle[s.key])
  }
- // Home: she knocks on the glass from inside, twice, then rests. Only the picture moves; the button stays still.
+ // Everywhere she is under the glass, she knocks on it from inside. Only the picture moves; buttons and words stay still.
  // The Pause button beside the vessel stops her too, and she is still with reduced motion.
  const NS='http://www.w3.org/2000/svg'
- function knock(){
-  const bug=document.querySelector('.askHome .bug');if(!bug||bug.dataset.knock)return
+ function knock(){for(const bug of document.querySelectorAll('.bug:not([data-knock])'))if(!bug.closest('.mateBug'))rouse(bug)}
+ function rouse(bug){
   const arms=bug.querySelectorAll(':scope>g[fill="none"]')[1],arm=arms?.querySelectorAll('path')
   if(arm?.length!==4)return
   bug.dataset.knock='1'
@@ -95,7 +95,7 @@ const mate=(()=>{
  // Tap her and she moves to the other side.
  function dodge(e){side^=1;e.currentTarget.classList.toggle('right',!!side)}
  const soon=()=>{clearTimeout(timer);timer=setTimeout(sync,document.querySelector('.perch')?450:60)}
- const ours=n=>n.nodeType===1&&n.closest?.('.perch,.resPic,.askHome')||n.parentElement?.closest('.perch,.resPic,.askHome')
+ const ours=n=>n.nodeType===1&&n.closest?.('.perch,.resPic,.bug')||n.parentElement?.closest('.perch,.resPic,.bug')
  new MutationObserver(list=>{dressTools();dressMeds();if(list.some(m=>!ours(m.target)&&![...m.addedNodes,...m.removedNodes].some(x=>/^(perch|resPic)$/.test(x.className))))soon()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['open','class']})
  sync()
  return {sync,where,look,shelves,art}

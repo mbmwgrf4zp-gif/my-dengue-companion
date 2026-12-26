@@ -37,8 +37,8 @@ const url='file://'+path.join(__dirname,'../dist/index.html')
  await step('she stays away from the shock, bleeding and phase pages',async()=>{
   const p=await open();await p.evaluate("restart()");for(const s of ["shell33.start(0)","restart();shell33.start(1)","restart()"]){await p.evaluate(s).catch(()=>{});await p.waitForTimeout(500);assert.equal((await her(p)).n,0,s)}
  })
- await step('she just appears: no flying at any calculator, stays on her side when the number changes, moves over when tapped',async()=>{
-  const p=await open(390,844,{reducedMotion:'no-preference'}),side=()=>p.evaluate("document.querySelector('.perch').classList.contains('right')"),moving=()=>p.evaluate("document.querySelector('.perch').getAnimations({subtree:true}).length")
+ await step('she hovers on the spot: no flying across at any calculator, stays on her side when the number changes, moves over when tapped',async()=>{
+  const p=await open(390,844,{reducedMotion:'no-preference'}),side=()=>p.evaluate("document.querySelector('.perch').classList.contains('right')"),moving=()=>p.evaluate("document.querySelector('.perch').getAnimations({subtree:true}).filter(a=>!/^(hoverHere|flutter)$/.test(a.animationName)).length")
   await tool(p,1);await p.waitForTimeout(600);const a=await side();assert.equal(await moving(),0);for(const x of [[40,44],[40,48],[45,35]]){await fill(p,x);await p.waitForTimeout(600);assert.equal(await moving(),0);assert.equal(await side(),a)}
   await p.evaluate("document.querySelector('.perch').click()");assert.notEqual(await side(),a);assert.equal(await moving(),0);assert.equal(await p.getAttribute('.perch','aria-hidden'),'true')
  })

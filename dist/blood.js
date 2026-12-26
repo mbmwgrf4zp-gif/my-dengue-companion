@@ -8,6 +8,7 @@ function bloodButtons(key,label,items){
 function bloodPick(k,i){
  if(k==='btWeight'||k==='btReason')delete v.btPrbc42
  if(k==='btReason'&&i!==v[k]){
+ bloodOpen={}
  for(const key of ['btFib','btClot','btState','btTrend','btProc','btPlatelet','btProduct','btWeight','btMl','btAt'])delete v[key]
  }
  if(k==='btProduct'&&v[k]!==i){delete v.btMl;delete v.btAt}
@@ -31,6 +32,7 @@ function bloodBody(){
 function bloodClear(){
  if(!confirm('Clear Blood selections and readings? Recorded volumes stay in the fluid balance.'))return
  for(const k of Object.keys(v))if(k.startsWith('bt'))delete v[k]
+ bloodOpen={}
  openTab(7)
 }
 function bloodSources(){
@@ -59,6 +61,11 @@ function bloodGuidance(){
  if(r===4)return 'Without clinically significant bleeding, do not correct coagulation tests alone. Avoid routine prophylactic plasma.'
  return ''
 }
+// The red cell volume leads. The rest is one tap away, and stays open once opened or filled in.
+let bloodOpen={}
+function bloodFold(k,title,hint,body,used){
+ return '<details class="btFold"'+(bloodOpen[k]??used?' open':'')+' ontoggle="bloodOpen.'+k+'=this.open"><summary><span>'+title+'<small>'+hint+'</small></span></summary>'+body+'</details>'
+}
 function bloodIndication(){
  const r=v.btReason
  let html=bloodButtons('btReason','Clinical context',bloodReasons)
@@ -67,10 +74,11 @@ function bloodIndication(){
  if(r===2)html+=bloodButtons('btProc','Procedure',['Neurosurgery / ophthalmic','Obstetric','Other high risk','Other / unsure'])+(v.btProc===0?bloodButtons('btPlatelet','Platelets · ×10⁹/L',['≤100','>100','Unknown']):'')
 
  html+='<div class="btNote">'+bloodGuidance()+badge(v.btReason===0?78:v.btReason===1?77:v.btReason===2&&v.btProc===1?'ob':79,v.btReason===2)+'</div>'
- if(r===0)html+=prbcPanel42()+component43()
+ if(r===0)html+=prbcPanel42()+bloodFold('coag','FFP, cryoprecipitate and platelets','Fibrinogen, PT and aPTT',component43(),['fibTyped','fib','pt','aptt'].some(k=>v[k]!=null&&v[k]!==''))
  if(r<2){
- html+=bloodButtons('btState','Circulation',['Stable','Unstable','Persistent shock'])+bloodButtons('btTrend','HCT trend',['Rising','Stable','Falling','Unknown'])
- if(v.btState===1||v.btState===2)html+='<p>Review haemodynamics and ongoing loss now. '+(v.btTrend===2?'Falling HCT with instability raises concern for significant blood loss.':'A stable or rising HCT does not exclude blood loss.')+'</p>'+btShock
+ let flow=bloodButtons('btState','Circulation',['Stable','Unstable','Persistent shock'])+bloodButtons('btTrend','HCT trend',['Rising','Stable','Falling','Unknown'])
+ if(v.btState===1||v.btState===2)flow+='<p>Review haemodynamics and ongoing loss now. '+(v.btTrend===2?'Falling HCT with instability raises concern for significant blood loss.':'A stable or rising HCT does not exclude blood loss.')+'</p>'+btShock
+ html+=r===0?bloodFold('flow','Circulation and HCT trend','Unstable, or HCT falling?',flow,v.btState!=null||v.btTrend!=null):flow
  if(r===1)html+='<button class="btLink" onclick="bloodPick(\'btReason\',0)">Bleeding is clinically significant ›</button>'
  }
  if(r===2)html+='<p>Platelet adult reference if indicated: 4–6 random donor concentrates or equivalent adult therapeutic dose. Confirm product and procedural target with the treating team.</p>'+badge('plt')
@@ -165,5 +173,5 @@ function prbcPanel42(){
  // Until another weight is chosen, the fluid weight is used and named (owner decision, 0.9.3). The CPG gives mL/kg without naming a weight.
  const weights=bloodWeights(),chosen=prbcWeight42(),w=chosen||(v.btPrbc42===undefined&&Number.isFinite(quotaWeight44())?[v.fb,v.dose]:null)
  const buttons=weights.map(([label,kg],i)=>'<button type="button" aria-pressed="'+(label===w?.[0])+'" onclick="prbcEdit42(this,'+i+')">'+label+' · '+fmt(kg,2)+' kg</button>').join('')
- return '<section class="prbc42"><h2>Packed red cells</h2><p>For clinically significant bleeding · 5–10 mL/kg</p><output aria-live="polite">'+prbcResult42(w?.[1],w?.[0])+'</output><label>Transfusion weight (kg)<input type="text" inputmode="decimal" autocomplete="off" value="'+(w?fmt(w[1],2).replaceAll(',',''):'')+'" oninput="prbcEdit42(this)"></label><div>'+buttons+'</div><small>'+(!chosen&&w?'Uses the fluid weight. Change it below if another basis is intended. ':'')+'Calculated range only. Check the labelled bag volume. Count only blood given in the fluid balance.</small>'+badge(78)+'</section>'
+ return '<section class="prbc42"><h2>Packed red cells</h2><p>For clinically significant bleeding · 5–10 mL/kg</p><output aria-live="polite">'+prbcResult42(w?.[1],w?.[0])+'</output><label>Transfusion weight (kg)<input type="text" inputmode="decimal" autocomplete="off" value="'+(w?fmt(w[1],2).replaceAll(',',''):'')+'" oninput="prbcEdit42(this)"></label><div>'+buttons+'</div><small>'+(!chosen&&w?'Uses the fluid weight. Change it if another basis is intended. ':'')+'Calculated range only. Check the labelled bag volume. Count only blood given in the fluid balance.</small>'+badge(78)+'</section>'
 }
