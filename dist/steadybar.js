@@ -1,7 +1,7 @@
 // The bottom bar stays on every page of Meds and Learn, as it does in Tools (owner's decision, 26 Dec 2026).
 // Navigation only. Both pages redraw themselves, so the bar is put back in the same moment, before the screen is painted.
 const steadyBar=(()=>{
- const tabs={medPanel:'meds',learnV3:'book'},wide=matchMedia('(min-width:1024px)')
+ const tabs={medPanel:'meds',learnV3:'book',usPanel:'tools'},wide=matchMedia('(min-width:1024px)')
  // Every open page closes first, so one tap always lands on the page it names.
  function leave(){for(const d of document.querySelectorAll('dialog[open]'))d.close();learnV3.forget?.()}
  function place(){
