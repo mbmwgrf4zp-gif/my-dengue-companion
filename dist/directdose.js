@@ -57,7 +57,7 @@ const aedesHead=(()=>{
    if(bar.id==='top33'&&document.body.dataset.view==='home'||bar.closest('#ask,#gate,#newHere')){bar.querySelector(':scope>.aeHead')?.remove();continue}
    if(bar.querySelector(':scope>.aeHead'))continue
    bar.querySelector(':scope>i:empty:last-child')?.remove()
-   const b=document.createElement('button');b.type='button';b.className='aeHead';b.setAttribute('aria-label','Ask Cik Aedes');b.innerHTML='<span>'+cik.bug('smug')+'</span>';b.onclick=()=>cik.open();bar.append(b)
+   const b=document.createElement('button');b.type='button';b.className='aeHead';b.setAttribute('aria-label','Ask Cik Aedes');b.innerHTML='<span>'+cik.bug('smug').replace(/viewBox="[^"]*"/,'viewBox="14 6 212 240"')+'</span>';b.onclick=()=>cik.open();bar.append(b)
   }
  }
  let due=0;const soon=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;place()})}
