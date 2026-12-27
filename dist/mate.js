@@ -53,7 +53,7 @@ const mate=(()=>{
   dressTools();dressMeds()
   const s=where(),page=s?.key||'';if(page!==placed){placed=page;redraw()};panel.picture(s?.top?{...s,at:s.top}:s,art);knock()
   const old=document.querySelector('.perch')
-  document.body.style.setProperty('--tool',s?.tint?'var(--tint'+s.tint+')':'transparent');document.body.classList.toggle('tooled',!!s?.tint)
+  document.body.style.setProperty('--tool',s?.tint?'var(--calc)':'transparent');document.body.classList.toggle('tooled',!!s?.tint)
   if(!s){if(old){old.remove()}last='';return}
   const say=s.say,flagged=shown(document.querySelector('#flags .note,#shortInfo.held')),mood=say?s.plain?'caught':'furious':flagged?'caught':'smug',mark=s.key+'|'+say+'|'+mood
   let box=old

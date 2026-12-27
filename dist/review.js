@@ -190,5 +190,5 @@ function links(k){
  const special=({resp:5,cardiac:7,liver:6,urine:11,metabolic:4,blood:13,major:13,occult:13})[k]
  return '<div class="rgLinks">'+btn(0)+btn(1)+(special!=null?btn(special):'')+btn(3)+'</div>'
 }
-return {has:k=>chosen.includes(k),names:()=>chosen.map(k=>modifiers[k][0]),clear:()=>{chosen=[]},show,risk,back,update,phase,links,evaluate,schedule,add:add=>titles.forEach((t,i)=>add(t,tags[i],'roundsGuide.show('+i+')'))}
+return {has:k=>chosen.includes(k),names:()=>chosen.map(k=>modifiers[k][0]),clear:()=>{chosen=[]},put:(k,on)=>{chosen=on?[k,...chosen.filter(x=>x!==k)]:chosen.filter(x=>x!==k)},show,risk,back,update,phase,links,evaluate,schedule,add:add=>titles.forEach((t,i)=>add(t,tags[i],'roundsGuide.show('+i+')'))}
 })()

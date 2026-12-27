@@ -26,3 +26,17 @@ const care=(()=>{
  }
  return {now,note,seen,line,against}
 })()
+// Decoration stops while shock or bleeding is being managed: its page, or a pathway in progress. Moving pictures that teach, such as the ultrasound loops, still play.
+const stillAir=(()=>{
+ const shock=()=>{const v=document.body.dataset.view;return v==='journey'&&journey.page()==='shock'||/shock|bleeding/i.test(care.now())}
+ // The vessel is stopped once per shock episode, on whichever page. Play on Home still works, and it runs again after shock.
+ const flip=()=>{const b=document.querySelector('#companion .flow')||document.createElement('i');journey.toggle(b);return b.classList.contains('off')}
+ let mine=false
+ function check(){
+  const on=shock();if(on===document.body.classList.contains('stillAir'))return
+  document.body.classList.toggle('stillAir',on)
+  if(on){mine=flip();if(!mine)flip()} // It was already paused: leave it paused.
+  else if(mine){if(flip())flip();mine=false}}
+ new MutationObserver(check).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['data-view','open']})
+ return {check,shock}
+})()

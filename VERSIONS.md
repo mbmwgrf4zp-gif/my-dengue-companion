@@ -62,4 +62,5 @@
 - 2.5: PPV / SVV checks the patient first. Eight problems to tap, then the number, or the test to do instead.
 - 2.6: High-risk conditions now warn on the pages they mislead. New pages: Rapid test, Lines, Heart and brain signs. Two Cik Aedes answers corrected.
 - 2.7: One source line, last on every page, instead of the CPG, ICU, MOH and CALC labels. It names each source with its page number. A blue Learn card opens the matching lesson.
-- Next small fixes are 2.7.1 and so on. A larger change is 2.8.
+- 2.8 (waiting for review): one amber pill per condition with Yes, No or Not known; one blue Learn link and one grey Clinical references row per page; one set of colours; decoration still during shock.
+- Next small fixes are 2.8.1 and so on. A larger change is 2.9.
