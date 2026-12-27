@@ -47,6 +47,7 @@ const clot=(()=>{
  function draw(focus){
   at='';const d=box(),y=d.scrollTop,h0=d.querySelector('.usAnswer')?.offsetHeight||0
   d.innerHTML=bar('What is missing?')+'<div class="usTop" aria-live="polite">'+verdictHtml()+'</div><div class="usBody"><div class="clTabs" role="group" aria-label="Which tests do you have?">'+['Blood tests','ROTEM / TEG'].map((t,i)=>'<button type="button" aria-pressed="'+(tab===i)+'" onclick="clot.show('+i+')">'+t+'</button>').join('')+'</div>'+(tab?traces():labs())+'</div>'
+  srcLine.run() // the source line is part of the height, so it is there before the scroll is put back
   if(focus!==undefined){const h1=d.querySelector('.usAnswer')?.offsetHeight||0;d.scrollTop=y+(y>40?h1-h0:0);d.querySelector('[data-cl="'+focus+'"]')?.focus({preventScroll:true})}}
  function tap(k){if(has(k))own.delete(k);else{if(k==='ok')own.clear();else own.delete('ok');own.add(k)}tab=1;draw(k)}
  const ranges=k=>'<table class="clNorm"><caption>Published normal ranges</caption><thead><tr><th>ROTEM delta</th><th>TEG 5000</th></tr></thead><tbody>'+F[k][7].map(([a,b,c,d])=>'<tr><td>'+a+'<b>'+b+'</b></td><td>'+c+'<b>'+d+'</b></td></tr>').join('')+'</tbody></table><p class="usNote">Not in the CPG. Machines differ, so use your own laboratory’s limits.</p>'+badge('vClotNorm',true)

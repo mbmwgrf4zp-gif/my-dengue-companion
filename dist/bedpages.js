@@ -60,6 +60,7 @@ const bedPages=(()=>{
  function draw(focus){
   const d=box(),y=d.scrollTop,h0=d.querySelector('.usAnswer')?.offsetHeight||0
   d.innerHTML='<div class="medNav">'+backButton('bedPages.back()')+'<strong tabindex="-1">'+pages[at]+'</strong><i></i></div><div class="usTop" aria-live="polite">'+top()+'</div><div class="usBody bpBody">'+body[at]()+'</div>'
+  srcLine.run() // the source line is part of the height, so it is there before the scroll is put back
   if(focus!==undefined){const h1=d.querySelector('.usAnswer')?.offsetHeight||0;d.scrollTop=y+(y>40?h1-h0:0);d.querySelector('[data-bp="'+focus+'"]')?.focus({preventScroll:true})}}
  function open(p=at){at=p;open_=false;const d=box();draw();if(!d.open)d.showModal();d.scrollTop=0}
  return {open,read,answer,

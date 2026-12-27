@@ -59,6 +59,7 @@ const pocus=(()=>{
    '<h3>Emergency</h3><div class="usWide">'+tile('ta')+'</div>'+
    (Object.keys(F).some(has)?'<button type="button" class="usClear" onclick="pocus.clear()">Clear all</button>':'')+
    '<p class="usNote">Scans add to the bedside, they do not replace it. Repeat them. Hearts are animations, not a patient.</p>'+badge('vPocus')+'</div>'
+  srcLine.run() // the source line is part of the height, so it is there before the scroll is put back
   if(focus!==undefined){
    // Keep the tapped picture under the finger when the answer appears above it.
    const h1=d.querySelector('.usAnswer')?.offsetHeight||0;d.scrollTop=y+(y>40?h1-h0:0)

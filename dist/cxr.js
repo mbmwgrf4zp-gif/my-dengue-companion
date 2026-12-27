@@ -39,6 +39,7 @@ const cxr=(()=>{
   d.innerHTML=bar('Chest X-ray')+'<div class="usTop" aria-live="polite">'+verdictHtml()+'</div><div class="usBody"><h2>What do you see?</h2><p class="usLead">Tap all that match. Do one when the patient is breathless, not as routine.</p><div class="usGrid cxGrid">'+['fl','ov','pn','ar'].map(tile).join('')+'</div><div class="usWide cxClear">'+tile('ok')+'</div>'+
    (own.size?'<button type="button" class="usClear" onclick="cxr.clear()">Clear all</button>':'')+
    '<p class="usNote">Real X-rays, not dengue patients. Tap the magnifier for the source.</p>'+badge('vCxr')+'</div>'
+  srcLine.run() // the source line is part of the height, so it is there before the scroll is put back
   if(focus!==undefined){
    const h1=d.querySelector('.usAnswer')?.offsetHeight||0;d.scrollTop=y+(y>40?h1-h0:0)
    d.querySelector('[data-cx="'+focus+'"]')?.focus({preventScroll:true})}}
