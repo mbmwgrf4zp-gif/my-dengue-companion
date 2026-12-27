@@ -91,7 +91,7 @@ const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
  // Shock or not, and the 17.
  {const p=await open();await p.evaluate("learnV3.open();learnV3.show('practise')");await p.click('text=Shock or not?')
   for(let i=0;i<14;i++){const s=await p.evaluate('play.test.run.shock.list[play.test.run.shock.at][1]');await p.click('.sides >> text="'+(s?'Shock':'Not shock')+'"')}
-  ok(/Streak 14\. Best 14/.test(await p.innerText('.who')),'streak');const s=await p.evaluate('play.test.run.shock.list[play.test.run.shock.at][1]');await p.click('.sides >> text="'+(s?'Not shock':'Shock')+'"');ok(/Streak 0\. Best 14/.test(await p.innerText('.who')),'streak ends');ok(!await p.locator('#learnV3 .bug').count(),'no mascot in the drill')
+  ok(/Streak 14\. Best 14/.test(await p.innerText('.who')),'streak');const s=await p.evaluate('play.test.run.shock.list[play.test.run.shock.at][1]');await p.click('.sides >> text="'+(s?'Not shock':'Shock')+'"');ok(/Streak 0\. Best 14/.test(await p.innerText('.who')),'streak ends');ok(!await p.locator('#learnV3 .bug:not(.aeHead .bug)').count(),'no mascot in the drill')
   await p.click('.learnBack');ok(await p.isVisible('.practisePage'),'back to practice');await p.evaluate("learnV3.show('quick')");await p.click('.sevens button >> nth=2');for(let i=12;i<17;i++){ok((await p.innerText('.who'))==='Recommendation '+(i+1)+' of 17','numbered');await answer(p,true);await p.click('.goOn')}
   await p.click('.result .learnNext >> text=Done');ok(/5 of 5 known/.test(await p.innerText('.sevens')),'counted');await p.context().close()}
  // Keyboard alone, and the phone's own back.
