@@ -70,41 +70,48 @@ const positive=x=>Number.isFinite(x)&&x>0
 const fmtM=x=>Number.isFinite(x)?Number(x.toPrecision(6)).toString():'–'
 const link=(name,url)=>'<a href="'+url+'" rel="noopener" target="_blank">'+name+' ↗</a>'
 const patient={kidney:0,liver:0,mode:0,flow:'',cr:''}
-let recent=[],active=-1,category=-1,byClass=false,query='',reverse=false
+let recent=[],active=-1,category=-1,query='',reverse=false
 const mass=()=>bodyMass(+v.kg,+v.height,+v.sex)
-const top=back=>'<div class="medNav">'+backButton(back?'meds.'+back:'this.closest(\'dialog\').close()')+'<strong>Medications</strong><i></i></div>'
+const top=back=>'<div class="medNav">'+backButton(back?'meds.'+back:'this.closest(\'dialog\').close()')+'<strong tabindex="-1">Medications</strong><i></i></div>'
 function paint(html){
  const d=portal(),previous=d.querySelector('h2')?.textContent
  d.innerHTML=html
  if(typeof shell33!=='undefined'&&previous&&active>=0)shell33.animate(d,'10px')
  if(!d.open)d.showModal()
  d.scrollTop=0
- d.querySelector('h2')?.focus({preventScroll:true})
+ ;(d.querySelector('h2')||d.querySelector('.medNav strong'))?.focus({preventScroll:true})
 }
 function open(g=-1){
  if(v.age!==''&&v.age!=null&&+v.age<18){paint(top()+'<p>Adult references only. Check the patient age in Assessment.</p>');return}
- query='';byClass=false;category=g;menu()
+ query='';category=g;menu()
 }
+// The first page: size follows importance (owner's decision, 27 Dec 2026). Shock drugs are one tap away, then what to avoid, then the problems.
+const names={1:'Shock',2:'Weak heart',3:'HLH',4:'Liver failure',5:'Overload',6:'Infection',7:'Bleeding',8:'Electrolytes',11:'Glucose',12:'Own medicines',13:'Avoid in dengue'}
+const cardFor=(i,ic,cls,hint='')=>btn('<span><b>'+(names[i]||groups[i])+'</b>'+(hint?'<small>'+hint+'</small>':'')+'</span>','browse('+i+')','class="'+cls+'" data-ic="'+ic+'"')
+const front=()=>'<div class="mdGrid">'+
+ '<div class="mdShock">'+cardFor(1,'gauge','mdHead','Tap a drug for the rate')+'<div>'+[3,5,4,6].map(i=>btn(rows[i].name+'<small>'+role[i]+'</small>','card('+i+')')).join('')+'</div></div>'+
+ cardFor(13,'stop','mdAvoid','Aspirin, NSAIDs, routine steroids')+
+ [[7,'bag',2],[10,'needle',3],[9,'brain',3],[4,'liver',3]].map(([i,k,c])=>cardFor(i,k,'mdMid tint'+c)).join('')+
+ [[6,'bug',3],[8,'salt',2],[11,'sugar',2],[5,'drop',1],[2,'heart',1],[3,'cell',2],[0,'temp',4]].map(([i,k,c])=>cardFor(i,k,'mdSmall tint'+c)).join('')+
+ cardFor(12,'pill','mdOwn tint4','Stop, hold or continue?')+'</div>'+(recent.length?'<div class="mdRecent"><span>Recent</span>'+recent.map(i=>btn(rows[i].name,'card('+i+')')).join('')+'</div>':'')
 function menu(){
  active=-1
- paint(top(category>=0?'browse(-1)':'')+'<h2 tabindex="-1">'+(category<0?'Adult ICU · '+rows.length+' entries':(byClass?classes:groups)[category])+'</h2><input id="mdSearch" type="search" placeholder="Drug, indication or class" aria-label="Search medications" oninput="meds.filter()"><div class="medPair">'+['By problem','By class'].map((s,i)=>btn(s,'mode('+i+')','aria-pressed="'+(+byClass===i)+'"')).join('')+'</div><div id="mdList"></div>')
+ paint(top(category>=0?'browse(-1)':'')+(category<0?'':'<h2 tabindex="-1">'+(names[category]||groups[category])+'</h2>')+'<input id="mdSearch" type="search" placeholder="Search drug, problem or class" aria-label="Search medications" oninput="meds.filter()"><div id="mdList"></div>')
  $('mdSearch').value=query;filter()
 }
-function matches(q){return rows.filter(r=>[r.name,r.alias,r.why,classes[r.c],...r.g.map(i=>groups[i])].join(' ').toLowerCase().includes(q.toLowerCase()))}
+function matches(q){return rows.filter(r=>[r.name,r.alias,r.why,classes[r.c],...r.g.map(i=>groups[i]+' '+(names[i]||''))].join(' ').toLowerCase().includes(q.toLowerCase()))}
 function entry(r){
  return btn('<span>'+r.name+'<small>'+(role[r.id]||r.why)+'</small></span><span>›</span>','card('+r.id+')','class="medRow"')
 }
 function filter(){
  query=get('Search').trim()
- const list=byClass?classes:groups
  let html=''
- if(query)html=matches(query).map(entry).join('')||'<p>No match in this library.</p>'
- else if(category<0)html=(recent.length?'<h3>Recent</h3><div class="medRecent">'+recent.map(i=>btn(rows[i].name,'card('+i+')')).join('')+'</div>':'')+'<div class="medPair">'+list.map((s,i)=>btn(s,'browse('+i+')')).join('')+'</div>'
- else html=(!byClass&&category===3?'<p>HLH treatment is specialist directed. The cytokine storm branch does not specify dexamethasone or its dose.</p>':'')+(!byClass&&category===6?'<p>For suspected bacterial co-infection. Select by focus and local susceptibility. The antibiotic examples here cover pneumonia only.</p>':'')+rows.filter(r=>byClass?r.c===category:r.g.includes(category)).map(entry).join('')
+ if(query)html=matches(query).map(entry).join('')||'<p>No match. Ask Cik Aedes, top right.</p>'
+ else if(category<0)html=front()
+ else html=(category===3?'<p>HLH treatment is specialist directed. The cytokine storm branch does not specify dexamethasone or its dose.</p>':'')+(category===6?'<p>For suspected bacterial co-infection. Select by focus and local susceptibility. The antibiotic examples here cover pneumonia only.</p>':'')+rows.filter(r=>r.g.includes(category)).map(entry).join('')
  $('mdList').innerHTML=html
 }
 function browse(i){query='';category=i;menu()}
-function mode(i){byClass=Boolean(i);browse(-1)}
 function references(r){
  const add=r.id===17||r.id===19
  return details('Evidence and sources', (r.pages?'<p>Malaysian adult dengue CPG · 4th ed. · printed pp. '+r.pages+'</p>'+r.pages.split(',').map(p=>link('CPG p. '+p,'./cpg-2026.pdf#page='+(+p+22))).join(''):'')+
@@ -295,7 +302,7 @@ function card(id){
  if(r.c===11)extra='Review seizure duration, prior drugs, glucose and airway. Reassess for persistent seizure activity and reversible causes.'
  if(id===8)extra='HScore and ferritin support assessment. Neither is a treatment threshold. Review the diagnosis and response with haematology before extending treatment.'
  const related=rows.filter(x=>x.id!==id&&x.g.includes(r.g[0])&&x.g[0]===r.g[0]).slice(0,5)
- const relatedHtml=related.length?details('Other entries for this problem',related.map(entry).join('')):''
+ const relatedHtml=related.length?details('Other drugs for this problem',related.map(entry).join('')):''
  const hlh=id===8
  paint('<div class="medNav">'+backButton('meds.menu()')+'<strong id="drug33">'+r.name+'</strong><button id="drugBasis33" class="pill33" hidden onclick="meds.weight()">Set weight</button></div>'+'<h2 tabindex="-1">'+r.name+'</h2>'+(hlh?'':tags(r.tags))+
  (hlh?tags(['Avoid'])+'<p>Routine dengue and dengue shock alone</p>'+tags(r.tags):'')+
@@ -312,5 +319,5 @@ function contextual(k,p){
  const g=({hlh:3,liver:4,cardiac:2,resp:10,neuro:9,metabolic:11,overload:5,infection:6,major:7,occult:7,blood:7,mixed:7,bloodReview:7,shock:1,comp:1,decomp:1,febrile:0,recovering:12,recovery:12})[k]??([20,21,22].includes(p)?1:-1)
  return g===-1?'':'<div class="rgLinks">'+btn('Medications · '+groups[g],'open('+g+')')+'</div>'
 }
-return {open,mode,browse,menu,filter,card,contextual,weight,direction,calc,dexa,check,leave,component,contextChange,saveContext,clearContext,rows,matches,convert,organNote}
+return {open,browse,menu,filter,card,contextual,weight,direction,calc,dexa,check,leave,component,contextChange,saveContext,clearContext,rows,matches,convert,organNote}
 })()

@@ -10,10 +10,6 @@ const mate=(()=>{
  const pic=k=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+art[k]+'</svg>'
  // Tools: picture and group colour. Red and yellow stay free for danger.
  const look={'Fluid volume':['drop',1],'HCT change':['tube',1],'Urine output':['jug',1],'Blood products':['bag',1],ROX:['lungs',2],HACOR:['mask',2],'AKI stage':['kidney',2],'Abdominal pressure':['belly',2],'DIC score':['clot',2],'HLH screen':['cell',2],'Pulse pressure':['gauge',3],'Reduce or stop IV?':['tap',3],'Fluid accumulation':['scale',3],'ICU measures':['screen',3],Ultrasound:['scan',3],'Chest X-ray':['film',3],Discharge:['home',3],'High-risk patients':['person',3]}
- // Meds: the same lists, gathered under four headings. [heading, colour, [[place in the app's list, picture]…]]
- const shelves=[
-  [['Circulation',1,[[1,'gauge'],[2,'heart'],[5,'drop']]],['Blood, salts, sugar',2,[[7,'bag'],[8,'salt'],[11,'sugar']]],['Organs and infection',3,[[4,'liver'],[3,'cell'],[9,'brain'],[6,'bug']]],['Comfort, airway, own medicines',4,[[0,'temp'],[10,'needle'],[12,'pill'],[13,'stop']]]],
-  [['Circulation',1,[[2,'gauge'],[3,'heart'],[7,'drop'],[15,'heart']]],['Blood, salts, sugar',2,[[9,'bag'],[16,'clot'],[10,'salt'],[14,'sugar'],[17,'sugar']]],['Organs and infection',3,[[6,'liver'],[4,'cell'],[5,'cell'],[11,'brain'],[8,'bug']]],['Comfort and airway',4,[[0,'temp'],[1,'pill'],[12,'needle'],[13,'needle']]]]]
  const strip=(text,hint)=>'<button type="button" class="askStrip" onclick="cik.open()">'+cik.bug('smug')+'<span><b>'+text+'</b><small>'+hint+'</small></span></button>'
  function dressTools(){
   const box=$('matches');if(!box?.dataset.tools||box.dataset.dressed)return
@@ -21,14 +17,8 @@ const mate=(()=>{
   for(const b of box.querySelectorAll('.choice')){const [k,t]=look[b.firstChild.textContent]||['drop',3],hint=b.querySelector('small');b.classList.add('tint'+t);const w=document.createElement('span');w.append(b.firstChild,hint);b.innerHTML=pic(k);b.append(w)}
   box.insertAdjacentHTML('beforeend',strip('Can’t choose?','Ask me.'))
  }
- function dressMeds(){
-  const list=$('mdList'),grid=list?.querySelector(':scope>.medPair');if(!grid||grid.dataset.dressed||!/browse\(/.test(grid.innerHTML))return
-  grid.dataset.dressed='1'
-  const all=[...grid.children],plan=shelves[all.length>14?1:0]
-  if(plan.reduce((n,s)=>n+s[2].length,0)!==all.length)return // the list has changed: leave it as the app drew it
-  for(const [name,t,rows] of plan){const h=document.createElement('h3');h.textContent=name;grid.append(h);for(const [i,k] of rows){const b=all[i];b.classList.add('tint'+t);b.innerHTML=pic(k)+'<span>'+b.innerHTML.replace('hyperinfl','hyper&shy;infl').replace('Immunomod','Immuno&shy;mod')+'</span>';grid.append(b)}}
-  list.insertAdjacentHTML('beforeend',strip('Not sure which drug? Ask me.','Say it the way you’d say it on the ward.'))
- }
+ // The Medications page draws its own cards; the pictures come from here.
+ function dressMeds(){for(const b of document.querySelectorAll('#mdList [data-ic]')){b.insertAdjacentHTML('afterbegin',pic(b.dataset.ic));b.removeAttribute('data-ic')}}
 
  // ---- at the calculators ----
  const idle={fluid:'Go on. Feed me numbers.',hct:'Baseline first. I love it when you forget.',urine:'Measure it. Don’t guess.',blood:'Right patient, right bag. Check both.',ROX:'High-flow, is it? Show me.',HACOR:'One hour in. How’s that mask?',KDIGO:'Kidneys next. I’m listening.',Abdominal:'Tight belly? Measure it properly.',Overt:'My favourite topic. Yours, less so.',hlh:'Nine questions. I’ll wait.',pp:'Two numbers. Mind the gap.',stop:'Seven answers. Then we talk.',accum:'In, out, weight. Simple.',icu:'Pick one. I’ll stay out of the way.',home:'Leaving me already?',drug:'I’ll read it back. You check it.'}
@@ -105,5 +95,5 @@ const mate=(()=>{
  const ours=n=>n.nodeType===1&&n.closest?.('.perch,.resPic,.bug')||n.parentElement?.closest('.perch,.resPic,.bug')
  new MutationObserver(list=>{dressTools();dressMeds();if(list.some(m=>!ours(m.target)&&![...m.addedNodes,...m.removedNodes].some(x=>/^(perch|resPic)$/.test(x.className))))soon()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['open','class']})
  sync()
- return {sync,where,look,shelves,art}
+ return {sync,where,look,art}
 })()

@@ -57,4 +57,5 @@
 - 2.1: Tools in three sizes, a Chest X-ray page with real films, and a brain MRI card in the brain guide.
 - 2.2: Bleeding, what is missing? Blood tests first, then ROTEM and TEG drawings to match.
 - 2.2.1: pages no longer open blank on iPhone. They open at once, with no zoom or fade.
-- Next small fixes are 2.2.2 and so on. A larger change is 2.3.
+- 2.3: Medications in three sizes. Shock drugs one tap away, what to avoid near the top, no By class, no entry count.
+- Next small fixes are 2.3.1 and so on. A larger change is 2.4.
