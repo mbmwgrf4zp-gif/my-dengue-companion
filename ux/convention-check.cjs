@@ -1,5 +1,5 @@
 // The shared design rules: modifiers, Learn, references, colours, calm in shock, and clinical words unchanged.
-// OLD=<earlier dist> node ux/convention-check.cjs   (needs Playwright)
+// OLD=<earlier dist> ADDED=<approved new texts, by key> node ux/convention-check.cjs   (needs Playwright)
 const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('path'),assert=require('assert/strict')
 ;(async()=>{
  const b=require('./no-gate.cjs')(await chromium.launch()),err=[],D=path.join(__dirname,'../dist')
@@ -86,7 +86,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
    const T=[[0,0,{sbp:'100',dbp:'75'}],[0,2,{hr:'120',crt:'4'}],[1,0,{kg:'60',dose:'60',fb:'1',purpose:'1',mode:'0',rate:'7',dur:'1'}],[2,0,{base:'40',cur:'50'}],[2,0,{base:'40',cur:'30'}],[3,0,{ml:'20',hours:'2',kg:'60',uw:'60'}],[6,0,{o2:'80',fio:'50'}],[6,1,{lac:'4',prior:'3'}],[6,2,{vent:'1',hold:'1',peak:'35',plat:'31',peep:'10'}],[6,4,{test:'1',method:'1',valid:'1',before:'10',after:'12'}]]
    for(const [t,i,x] of T){Object.assign(v,x);openTab(t,true,i);for(const k in x){v[k]=x[k];if($(k))$(k).value=x[k]}update();const c=$('shortCard');out['tool '+t+'.'+i+JSON.stringify(x)]=txt(c.querySelector('#shortResult'))+' | '+(c.querySelector('#vdNext')?txt(c.querySelector('#vdNext')):'')}
    return out})
-  const n=await say(N),o=await say(O),diff=Object.keys(o).filter(k=>n[k]!==o[k]).map(k=>{let i=0;while(o[k][i]===n[k]?.[i])i++;return k+': '+o[k].slice(Math.max(0,i-30),i+90)+' >>> '+(n[k]||'').slice(Math.max(0,i-30),i+90)});assert.deepEqual(diff,[]);assert.deepEqual(Object.keys(n).filter(k=>!(k in o)),[]);return Object.keys(o).length+' texts, '+Object.values(o).filter(x=>x==='-').length+' could not be drawn alone'})
+  const n=await say(N),o=await say(O),diff=Object.keys(o).filter(k=>n[k]!==o[k]).map(k=>{let i=0;while(o[k][i]===n[k]?.[i])i++;return k+': '+o[k].slice(Math.max(0,i-30),i+90)+' >>> '+(n[k]||'').slice(Math.max(0,i-30),i+90)});assert.deepEqual(diff,[]);assert.deepEqual(Object.keys(n).filter(k=>!(k in o)&&!(process.env.ADDED||'').split(',').includes(k)),[]);return Object.keys(o).length+' texts, '+Object.values(o).filter(x=>x==='-').length+' could not be drawn alone'})
  else console.log('(words not compared: set OLD)')
 
  if(process.env.OLD)await step('length of pages',async()=>{const N=await open(),O=await open({},process.env.OLD),r=[];for(const n of ['perf','pp','warn','hct','fluid','urine','lac','aki','rox','dic','med','signs','lines','crit','feb','rec']){const h=[];for(const p of [O,N]){await shut(p);await p.evaluate(pages[n]);await p.waitForTimeout(60);h.push(await p.evaluate(()=>{const d=[...document.querySelectorAll('dialog[open]')].at(-1);return d?d.scrollHeight:document.documentElement.scrollHeight}))}r.push(n+' '+h.join('→'))}return r.join(', ')})

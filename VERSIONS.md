@@ -64,4 +64,5 @@
 - 2.7: One source line, last on every page, instead of the CPG, ICU, MOH and CALC labels. It names each source with its page number. A blue Learn card opens the matching lesson.
 - 2.8: one amber pill per condition with Yes, No or Not known; one blue Learn link and one grey Clinical references row per page; one set of colours; decoration still during shock.
 - 2.8.1: the Learn button looks like the CPG cover, with the CPG icon. A tool's title is the name of its open tab.
-- Next small fixes are 2.8.2 and so on. A larger change is 2.9.
+- 2.8.2: Urinary catheter (CBD) added to Lines and tubes and to Cik Aedes (CPG p. 44; approved 27 Dec 2026).
+- Next small fixes are 2.8.3 and so on. A larger change is 2.9.
