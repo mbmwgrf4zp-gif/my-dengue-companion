@@ -56,7 +56,7 @@ const bedPages=(()=>{
    ['Arterial line','For continuous BP, repeated blood gases, or PPV.'],
    ['Platelets or FFP first?','<b>Not routine</b> for a central or arterial line. Bleeding risk is low. For a central line, consider them if platelets are under 20 × 10⁹/L or INR is above 2. If given, put the line in during or within 30–60 minutes.'],
    ['Gastric tube','<b>Through the mouth, not the nose.</b>']].map(([a,b])=>'<section><h2>'+a+'</h2><p>'+b+'</p></section>').join('')+'</div><div class="bpWays">'+go(['proc'])+'</div>'+badge('vLines'),
-  signs:()=>[['h','Heart'],['b','Brain, nerve and muscle']].map(([g,s])=>'<h2>'+s+'</h2><div class="bpGrid" role="group" aria-label="'+s+'">'+Object.entries(S).filter(([,x])=>x[0]===g).map(([k,x])=>'<button type="button" data-bp="'+k+'" aria-pressed="'+(sign===k)+'" onclick="bedPages.see(\''+k+'\')">'+x[1]+'</button>').join('')+'</div>').join('')+badge('vHeart')+badge('vBrain')}
+  signs:()=>[['h','Heart'],['b','Brain, nerve and muscle']].map(([g,s])=>'<h2>'+s+'</h2><div class="bpGrid" role="group" aria-label="'+s+'">'+Object.entries(S).filter(([,x])=>x[0]===g).map(([k,x])=>'<button type="button" data-bp="'+k+'" aria-pressed="'+(sign===k)+'" onclick="bedPages.see(\''+k+'\')">'+x[1]+'</button>').join('')+'</div>').join('')+badge('vHeart',true)+badge('vBrain',true)}
  function draw(focus){
   const d=box(),y=d.scrollTop,h0=d.querySelector('.usAnswer')?.offsetHeight||0
   d.innerHTML='<div class="medNav">'+backButton('bedPages.back()')+'<strong tabindex="-1">'+pages[at]+'</strong><i></i></div><div class="usTop" aria-live="polite">'+top()+'</div><div class="usBody bpBody">'+body[at]()+'</div>'
