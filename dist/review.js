@@ -161,6 +161,13 @@ function admission(){
  $('rg2').value=v.kg
  $('rgResult').insertAdjacentHTML('beforebegin','<p class="rgAsk"><b>Is '+fmt(+v.kg,2)+' kg the admission weight?</b> It is the weight you entered'+(estimated44()?', an estimate':'')+'. Change it if today’s weight includes extra fluid.</p>')
 }
+// The P/F ratio already worked out is carried into HACOR, says where it came from, and can be changed (owner's decision, 27 Dec 2026).
+function fromGas(){
+ if(typeof v==='undefined')return
+ const o=+v.o2,f=+v.fio;if(!(o>0&&f>=21&&f<=100))return
+ $('rg3').value=Math.round(100*o/f)
+ $('rgResult').insertAdjacentHTML('beforebegin','<p class="rgAsk"><b>P/F '+Math.round(100*o/f)+' is from your P/F ratio</b> (PaO₂ '+fmt(o)+', FiO₂ '+fmt(f)+'%). Change it if that was not the gas at one hour of NIV.</p>')
+}
 function show(i){
  const el=$('library'),fromList=el.open&&!!$('look')
  if(fromList){historyStack=[];returnList=true}
@@ -172,6 +179,7 @@ function show(i){
  if(!historyStack.length||historyStack.at(-1)!==i)historyStack.push(i)
  el.innerHTML='<div class="rg">'+html+'</div>'
  if(i===8)admission()
+ if(i===10)fromGas()
  el.scrollTop=0
 }
 let historyStack=[],returnList=false

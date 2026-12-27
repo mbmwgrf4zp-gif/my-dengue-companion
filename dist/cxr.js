@@ -15,7 +15,7 @@ const cxr=(()=>{
   ar:['Patchy white all over','ARDS?','cxr-ards.webp','Severe ARDS on a ventilator. The lines and tubes are not the finding','Patchy white through both lungs, out to the edges. The heart is often a normal size.','The lungs are inflamed and stiff. Think of ARDS.','Overload can look the same, and both can be present. Scan the heart, the lungs and the IVC.',[H,'CC BY-SA 4.0','ARDSSevere.png','https://creativecommons.org/licenses/by-sa/4.0/']],
   ok:['Looks clear','No white areas','cxr-normal.webp','Normal chest. Dx is right, Sin is left','Dark lungs to the edges, sharp corners at both bases, and a heart less than half the width of the chest.','No large effusion, wet lung or patch.','It does not rule out a leak. Ultrasound can show one earlier.',[M,'CC0','Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg','https://creativecommons.org/publicdomain/zero/1.0/']]}
  const own=new Set(),has=k=>own.has(k),box=()=>$('cxPanel')
- const links={scan:['Bedside ultrasound','pocus.open()',1],shock:['Treat shock',"journey.open('shock')",1],bleed:['Suspected bleeding','shell33.start(4)',1],icu:['Need ICU?',"journey.open('icu')",1],wet:['Fluid accumulation','roundsGuide.show(8)'],air:['Respiratory support','roundsGuide.show(5)'],lact:['ICU measures','tool(6)',1]}
+ const links={scan:['Bedside ultrasound','pocus.open()',1],shock:['Treat shock',"journey.open('shock')",1],bleed:['Suspected bleeding','shell33.start(4)',1],icu:['Need ICU?',"journey.open('icu')",1],wet:['Fluid accumulation','roundsGuide.show(8)'],air:['Respiratory support','roundsGuide.show(5)'],lact:['Lactate change','tool(6);openTab(6,true,1)',1]}
  // [colour, headline, one line to act on, more, links]. The most urgent finding answers first.
  function answer(){
   const h=has

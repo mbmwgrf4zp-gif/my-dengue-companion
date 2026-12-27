@@ -9,13 +9,11 @@ const mate=(()=>{
   scan:'<path d="M9 3h6l1 5H8zM5 21a9 9 0 0 1 14 0M8 17a6 6 0 0 1 8 0M11 13h2"/>',heart:'<path d="M12 20C5 15 3 12 3 8.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1c0 3.500-2 6.500-9 11.500z"/>',temp:'<path d="M10 4a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 9v7"/>',liver:'<path d="M3 9c5-4 13-4 18-1 0 5-5 6-8 7s-3 4-6 4-4-5-4-10zM12 7v5"/>',bug:'<circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.500 2.500M15.500 15.500L18 18M18 6l-2.500 2.500M8.500 15.500L6 18"/>',salt:'<path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"/>',brain:'<path d="M12 5a3 3 0 0 0-6 1 3 3 0 0 0-1 6 3 3 0 0 0 3 5 3 3 0 0 0 4 2zM12 5a3 3 0 0 1 6 1 3 3 0 0 1 1 6 3 3 0 0 1-3 5 3 3 0 0 1-4 2"/>',sugar:'<path d="M12 3l7 4v8l-7 4-7-4V7zM9 11h6"/>',pill:'<path d="M5 13l8-8a4.200 4.200 0 0 1 6 6l-8 8a4.200 4.200 0 0 1-6-6zM9 9l6 6"/>',stop:'<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',film:'<path d="M4 3h16v18H4zM12 6v12M12 9H8M12 9h4M12 12.500H7.500M12 12.500h4.500M12 16H8.500M12 16h3.500"/>',needle:'<path d="M4 20l4-4M7 13l4 4 8-8-4-4zM14 4l6 6M12 10l2 2"/>'}
  const pic=k=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+art[k]+'</svg>'
  // Tools: picture and group colour. Red and yellow stay free for danger.
- const look={'Fluid volume':['drop',1],'HCT change':['tube',1],'Urine output':['jug',1],'Blood products':['bag',1],ROX:['lungs',2],HACOR:['mask',2],'AKI stage':['kidney',2],'Abdominal pressure':['belly',2],'DIC score':['clot',2],'HLH screen':['cell',2],'Pulse pressure':['gauge',3],'Reduce or stop IV?':['tap',3],'Fluid accumulation':['scale',3],'ICU measures':['screen',3],Ultrasound:['scan',3],'Chest X-ray':['film',3],Discharge:['home',3],'High-risk patients':['person',3]}
- const strip=(text,hint)=>'<button type="button" class="askStrip" onclick="cik.open()">'+cik.bug('smug')+'<span><b>'+text+'</b><small>'+hint+'</small></span></button>'
+ const look={'Fluid volume':['drop',1],'HCT change':['tube',1],'Blood products':['bag',1],Ultrasound:['scan',3],'Chest X-ray':['film',3]}
  function dressTools(){
   const box=$('matches');if(!box?.dataset.tools||box.dataset.dressed)return
   box.dataset.dressed='1'
-  for(const b of box.querySelectorAll('.choice')){const [k,t]=look[b.firstChild.textContent]||['drop',3],hint=b.querySelector('small');b.classList.add('tint'+t);const w=document.createElement('span');w.append(b.firstChild,hint);b.innerHTML=pic(k);b.append(w)}
-  box.insertAdjacentHTML('beforeend',strip('Can’t choose?','Ask me.'))
+  for(const b of box.querySelectorAll('.choice:not(.ch)')){const [k,t]=look[b.firstChild.textContent]||['drop',3],hint=b.querySelector('small');b.classList.add('tint'+t);const w=document.createElement('span');w.append(b.firstChild,hint);b.innerHTML=pic(k);b.append(w)}
  }
  // The Medications page draws its own cards; the pictures come from here.
  function dressMeds(){for(const b of document.querySelectorAll('#mdList [data-ic]')){b.insertAdjacentHTML('afterbegin',pic(b.dataset.ic));b.removeAttribute('data-ic')}}

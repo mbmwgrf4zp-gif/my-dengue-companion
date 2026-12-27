@@ -1,4 +1,4 @@
-// Says what a result means and what to do next, for ICU measures, HCT change, urine and the HLH screen (owner's decisions, 26 Dec 2026).
+// Says what a result means and what to do next, for the blood gas, ventilator and flow pages, HCT change, urine and the HLH screen (owner's decisions, 26 Dec 2026).
 // It reads the approved calculations and changes none of them. Cut-offs that are not in the CPG say so.
 const verdict=(()=>{
  Object.assign(evidence,{

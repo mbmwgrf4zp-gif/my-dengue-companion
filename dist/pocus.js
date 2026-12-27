@@ -92,7 +92,5 @@ const pocus=(()=>{
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)play()})
  function run(b){moving=!moving;b.textContent=moving?'Stop':'Play';play()}
  box().addEventListener('close',()=>{at='';moving=false})
- // The Echo button in ICU measures opens this page.
- document.addEventListener('click',e=>{const b=e.target.closest?.('#shortCard .qtTabs button');if(b&&tab===6&&b.textContent.trim()==='Echo'){e.stopPropagation();e.preventDefault();open()}},true)
  return {open,tap,look,see,back,clear,go,run,answer,has,keep:x=>{open_=x}}
 })()

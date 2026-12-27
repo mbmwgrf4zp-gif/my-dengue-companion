@@ -8,7 +8,9 @@ const shortTools={
  5:[['Discharge checks','af well stable eat void dry rise off resolve breath'],['Handover','']],
  6:[['P/F ratio','o2 fio'],['Lactate','prior lac interval'],['Driving pressure','vent hold peak plat peep'],['PPV / SVV','pmax pmin ppv svv'],['Flow change','test method valid before after'],['Echo','lv rv eff lines vein'],['Perfusion','sbp dbp map crt'],['Urine','ml hours block']]
 }
-const shortNames={0:'Assessment',1:'Fluid volume',2:'HCT change',3:'Urine output',5:'Review',6:'ICU measures'}
+const shortNames={0:'Perfusion and signs',1:'Fluid volume',2:'HCT change',3:'Urine output',5:'Review',get 6(){return shortIndex<3?'ABG and ventilator':'Fluid responsive?'}}
+// Two pages share tab 6. Echo, perfusion and urine have their own pages, so they are not repeated here (owner's decision, 27 Dec 2026).
+const shortTabs=(i,index)=>shortTools[i].map((g,j)=>[g[0],j]).filter(([,j])=>i!==6||(index<3?j<3:j===3||j===4))
 function shortGroup(){return shortTools[tab][shortIndex]}
 function shortStart(i,quick,index){
  shortMode=!!(quick&&shortTools[i]);shortIndex=index
@@ -28,7 +30,7 @@ function shortStart(i,quick,index){
  const card=document.createElement('section')
  card.id='shortCard'
  card.innerHTML='<div class="qtHead"><h1>'+shortNames[i]+'</h1></div>'+
- (groups.length>1?'<div class="qtTabs">'+groups.map(([s],j)=>'<button aria-pressed="'+(j===index)+'" onclick="openTab('+i+',true,'+j+')">'+s+'</button>').join('')+'</div>':'')+
+ (groups.length>1?'<div class="qtTabs">'+shortTabs(i,index).map(([s,j])=>'<button aria-pressed="'+(j===index)+'" onclick="openTab('+i+',true,'+j+')">'+s+'</button>').join('')+'</div>':'')+
  '<div id="shortFields"></div><div id="shortResult" aria-live="polite"></div><div id="shortInfo"></div>'
  $('form').prepend(card)
  if(title==='Handover'){

@@ -58,4 +58,5 @@
 - 2.2: Bleeding, what is missing? Blood tests first, then ROTEM and TEG drawings to match.
 - 2.2.1: pages no longer open blank on iPhone. They open at once, with no zoom or fade.
 - 2.3: Medications in three sizes. Shock drugs one tap away, what to avoid near the top, no By class, no entry count.
-- Next small fixes are 2.3.1 and so on. A larger change is 2.4.
+- 2.4: Tools by body system, every calculator in one place and one tap away. ICU measures became ABG and ventilator and Fluid responsive?. Back returns to where the tool was opened. P/F carries into HACOR.
+- Next small fixes are 2.4.1 and so on. A larger change is 2.5.

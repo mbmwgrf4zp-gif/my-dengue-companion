@@ -89,7 +89,7 @@ function consult(){
 function trouble(){
  if(!state.length)return scenarios.map(([s],i)=>pick(s,i)).join('')
  const i=state[0],[q,text,src,target,label]=scenarios[i]
- return '<h3>'+q+'</h3><p>'+text+'</p>'+badge(src,true)+(i===0?'<details><summary>Equipment and delivery checks</summary><p>Verify the arterial signal, ventilation changes, drug delivery and infusion lines.</p></details>':'')+jump(label,target)+[go('Fluid paradox',2),jump('Blood products','t7'),go('Fluid paradox',2),grid(jump('KDIGO','r11')+jump('Abdominal pressure','r12')),jump('ICU measures','t6'),jump('Respiratory support','r5'),jump('HLH screen','t4')][i]+jump('Monitoring schedule','r0')
+ return '<h3>'+q+'</h3><p>'+text+'</p>'+badge(src,true)+(i===0?'<details><summary>Equipment and delivery checks</summary><p>Verify the arterial signal, ventilation changes, drug delivery and infusion lines.</p></details>':'')+jump(label,target)+[go('Fluid paradox',2),jump('Blood products','t7'),go('Fluid paradox',2),grid(jump('KDIGO','r11')+jump('Abdominal pressure','r12')),'<button onclick="follow(\'t6\');openTab(6,true,1)">Lactate change</button>',jump('Respiratory support','r5'),jump('HLH screen','t4')][i]+jump('Monitoring schedule','r0')
 }
 function fluid(){
  if(!state.length)return '<h3>Is perfusion adequate?</h3>'+['Adequate','Impaired','Uncertain'].map((s,i)=>pick(s,i)).join('')+badge(71)
@@ -98,7 +98,7 @@ function fluid(){
  const k=state[1],q=quadrants[k]
  return '<h3>Impaired perfusion</h3><p>Use a valid dynamic test and assess congestion. Choose the matching pair.</p>'+
  grid(quadrants.map(([s],j)=>pick(s.replace(' · ','<br>'),j,'aria-pressed="'+(k===j)+'"')).join(''))+pick('Test or tolerance uncertain',4,'aria-pressed="'+(k===4)+'"')+
- (q?'<p>'+q[1]+'</p>'+jump('Open assessment',q[2]):k===4?'<p>Check rhythm, ventilation, signal quality and the flow measurement. Reassess congestion with examination and ultrasound.</p>'+jump('ICU measures','t6'):'')+badge('fluidSources',true)
+ (q?'<p>'+q[1]+'</p>'+jump('Open assessment',q[2]):k===4?'<p>Check rhythm, ventilation, signal quality and the flow measurement. Reassess congestion with examination and ultrasound.</p>'+'<button onclick="follow(\'t6\');openTab(6,true,3)">PPV / SVV</button>':'')+badge('fluidSources',true)
 }
 function chart(){
  if(typeof sky!=='undefined')return sky.fullHTML(['Review intake and warning signs as fever settles.','Fever can settle as leakage worsens. Falling HCT with instability warrants a bleeding assessment.','Reabsorbed fluid can worsen congestion if IV fluid continues.'])+badge('trendSources',true)+jump('Monitoring schedule','r0')

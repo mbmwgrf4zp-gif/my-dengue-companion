@@ -56,7 +56,7 @@ const quota=(()=>{
   box.innerHTML='<h2>Total fluid needed, oral and IV together</h2>'+(Number.isFinite(rate)?'<div class="maintRate"><b>'+fmt(rate,0)+'</b> mL/h<small>'+fmt(rate*24,0)+' mL a day'+(estimated44()?', estimated weight':'')+'</small></div>':'')+'<p>Encourage drinking. Give IV only if the patient cannot drink enough or is dehydrated, and cut it back as drinking improves.</p>'+badge('maint')
  }
  evidence.maint=['Tables 11–12 · p. 41 · Recommendation 6','Holliday–Segar formula, weight limit 70 kg. Total of oral and IV fluid in the febrile phase.']
-  // ICU measures: each tab shows the note, source and warning that belong to it. The words are the app's own.
+  // ABG and ventilator, Fluid responsive?: each tab shows the note, source and warning that belong to it. The words are the app's own.
  function own(){
   const note=$('shortInfo')?.firstChild;if(!shortMode||tab!==6||note?.nodeType!==3||shortIndex>1)return
   const at=note.data.indexOf(' Lactate can also rise');if(at<0)return
