@@ -1068,3 +1068,5 @@ body.stillAir :is(.bug,.bug *,.mateBug,.mateBug *,.hubWing,.breath,.wing,.drop,.
 :is(.vdGo,.usGo,.uoWay,.found) button[onclick*="journey.open('shock')"]{background:var(--coral)!important;border-color:var(--coral)!important;color:var(--coral-ink)!important}
 @media(min-width:1024px){#shortCard>.hasTop{grid-area:1/1}#shortCard>.hasAsk{grid-area:1/1/2/3}#shortCard>.hasTop~.hasAsk{grid-area:1/2;align-self:center}#shortCard>.uiStrip{grid-column:1/-1}}
 @media(min-width:1024px){#shortCard>.srcPage{grid-column:1/-1;grid-row:20}}
+/* Beside a floated side column the row had only the gap between them. It goes below both. */
+#companion .srcPage{clear:both}
