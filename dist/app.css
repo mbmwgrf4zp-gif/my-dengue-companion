@@ -660,7 +660,7 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 .ico{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #mdList .medPair h3{grid-column:1/-1;margin:8px 0 0}
 .askStrip{grid-column:1/-1;display:flex;align-items:center;gap:12px;width:100%;margin:8px 0 0;padding:5px 14px;min-height:58px;border:0;border-radius:18px;background:#eef1f6;color:#18202e;text-align:left;box-shadow:0 4px 0 #aab5c6}.askStrip .bug{width:46px;flex:none}.askStrip b,.askStrip small{display:block;color:#18202e}.askStrip small{font-weight:400;font-size:14px;color:#46536a}.askStrip:hover{background:#fff}
-body.tooled main,body.tooled #library>.rg{border-top:5px solid var(--tool);transition:border-color .2s}
+body.tooled main,body.tooled #library>.rg{border-top:5px solid var(--tool)}
 .perch{display:flex;align-items:flex-end;gap:8px;margin:14px 0;min-height:66px;cursor:pointer;-webkit-tap-highlight-color:transparent}.perch.right{flex-direction:row-reverse}
 .mateBug{width:66px;flex:none;position:relative}.mateBug .bug{display:block;width:100%;filter:drop-shadow(1.5px 0 0 #eef1f6) drop-shadow(-1.5px 0 0 #eef1f6) drop-shadow(0 1.5px 0 #eef1f6) drop-shadow(0 -1.5px 0 #eef1f6)}@keyframes buzz{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
 .perch p{margin:0;background:#eef1f6;color:#18202e;border-radius:18px 18px 18px 4px;padding:10px 14px;font-size:15.500px;line-height:1.4;max-width:min(30em,calc(100% - 76px));overflow-wrap:anywhere}.perch.right p{border-radius:18px 18px 4px 18px}.perch b{font-weight:700}.perch.plain p{background:var(--sheet);color:var(--ink);border:1px solid var(--field)}

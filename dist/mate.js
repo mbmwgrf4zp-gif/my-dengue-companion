@@ -63,7 +63,7 @@ const mate=(()=>{
  const free=svg=>{for(const e of [...svg.children])if(e.matches('ellipse[fill="#cbd4e0"],path[fill-opacity=".55"],path[stroke="#8d9db5"],path[stroke="#fff"]'))e.remove();svg.setAttribute('viewBox','20 22 200 200')}
  function sync(){
   dressTools();dressMeds()
-  const s=where();panel.picture(s?.top?{...s,at:s.top}:s,art);knock()
+  const s=where(),page=s?.key||'';if(page!==placed){placed=page;redraw()};panel.picture(s?.top?{...s,at:s.top}:s,art);knock()
   const old=document.querySelector('.perch')
   document.body.style.setProperty('--tool',s?.tint?'var(--tint'+s.tint+')':'transparent');document.body.classList.toggle('tooled',!!s?.tint)
   if(!s){if(old){old.remove()}last='';return}
@@ -98,7 +98,10 @@ const mate=(()=>{
  }
  // Tap her and she moves to the other side.
  function dodge(e){side^=1;e.currentTarget.classList.toggle('right',!!side)}
- const soon=()=>{clearTimeout(timer);timer=setTimeout(sync,document.querySelector('.perch')?450:60)}
+ // A new page gets its coloured line and her place before it is first drawn. Adding them a moment later wiped the page on iPhone.
+ let placed=''
+ const redraw=()=>shell33.animate($('library').open?$('library').querySelector('.rg'):document.querySelector('main'))
+ const soon=()=>{if((where()?.key||'')!==placed){clearTimeout(timer);sync();return}clearTimeout(timer);timer=setTimeout(sync,document.querySelector('.perch')?450:60)}
  const ours=n=>n.nodeType===1&&n.closest?.('.perch,.resPic,.bug')||n.parentElement?.closest('.perch,.resPic,.bug')
  new MutationObserver(list=>{dressTools();dressMeds();if(list.some(m=>!ours(m.target)&&![...m.addedNodes,...m.removedNodes].some(x=>/^(perch|resPic)$/.test(x.className))))soon()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['open','class']})
  sync()

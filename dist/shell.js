@@ -26,8 +26,12 @@ const hubLogo='<svg class="hubLogo" aria-hidden="true" viewBox="-6 -6 132 132"><
 let landing=false,journeyTitle='',mode='',oldKey='',reverse=false
 const done=()=>current.startsWith('@')&&path.length>1
 const tools=['tools','Tools','libraryOpen()']
-function animate(el,x='0',scale=1){
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)el?.animate?.([{opacity:.62,transform:'translateX('+x+') scale('+scale+')'},{opacity:1,transform:'none'}],{duration:175,easing:'ease-out'})
+// Pages open at once. The old fade and zoom left pages half drawn on iPhone (owner's recording, 27 Dec 2026).
+// iPhone can also drop a page's picture just after it opens, so each new page is drawn once more: two frames at .999 opacity, which nobody can see.
+function animate(el){
+ if(!el)return
+ const frame=requestAnimationFrame
+ frame(()=>frame(()=>{el.style.opacity='.999';frame(()=>frame(()=>{el.style.opacity=''}))}))
 }
 const link=(label,fn)=>'<button type="button" onclick="'+fn+'">'+label+'</button>'
 function home(){
@@ -43,7 +47,7 @@ function home(){
  $('companion').innerHTML='<section id="welcome"'+(hasSession?' class="again"':'')+'><div class="home-lead"><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'Which phase?')+'</h1>'+resume+'</div>'+
  (typeof journey!=='undefined'?journey.home():'')+
  '<div class="home-more">'+(typeof needIcu!=='undefined'?needIcu.home():'')+(typeof cik!=='undefined'?cik.home():'')+'</div>'+previousReadings()+
- '<p class="home-foot">Adult ICU reference, v2.2. Check results against the Malaysian CPG before use.</p></section>'
+ '<p class="home-foot">Adult ICU reference, v2.2.1. Check results against the Malaysian CPG before use.</p></section>'
  render('home');window.scrollTo(0,0)
  if(typeof journey!=='undefined')journey.run()
  $('welcome').querySelector('h1').focus({preventScroll:true})

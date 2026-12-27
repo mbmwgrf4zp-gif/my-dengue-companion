@@ -56,4 +56,5 @@
 - 2.0: Bedside ultrasound in Tools. Tap the pictures that match, read what it means and what to do. Moving hearts, IVC and lungs.
 - 2.1: Tools in three sizes, a Chest X-ray page with real films, and a brain MRI card in the brain guide.
 - 2.2: Bleeding, what is missing? Blood tests first, then ROTEM and TEG drawings to match.
-- Next small fixes are 2.2.1 and so on. A larger change is 2.3.
+- 2.2.1: pages no longer open blank on iPhone. They open at once, with no zoom or fade.
+- Next small fixes are 2.2.2 and so on. A larger change is 2.3.
