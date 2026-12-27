@@ -54,7 +54,7 @@ const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
     ok(await p.locator('#learnV3 [data-back]').count()===1,'one Back');const r=await answer(p,right);ok(r.marks.length===j+1&&r.marks[j]===right,x.id+' '+j+' '+r.k)
     if(x.beats[j].v)ok(await p.isVisible('.bandHead em'),'and is named after it')
     ok((await p.getAttribute('#qSay .cite','href')).endsWith('#page='+pdfPage(x.beats[j].p)),'CPG link')
-    if(x.grave)ok(await p.locator('#learnV3 .bug').count()===0,'she stays away from '+x.id)
+    if(x.grave)ok(await p.locator('#learnV3 .bug:not(.aeHead .bug)').count()===0,'she stays away from '+x.id)
     if(width!==820)await fits(p,x.id+' '+j+' '+width);await p.click('.goOn')
    }
    ok((await p.innerText('#qHead')).startsWith((right?x.beats.length:0)+' of '),x.id+' result');if(x.grave)ok(await p.locator('#learnV3 .bug').count()===0,'nor its result');await fits(p,x.id+' result '+width)

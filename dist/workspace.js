@@ -1,7 +1,7 @@
 // Presentation layer only. Reads the existing session state; never writes clinical values.
 const workspace=(()=>{
  const wide=matchMedia('(min-width:1024px)')
- const panes=['hub','library','medPanel','usPanel','cxPanel','learnV3','roundPanel','walk','lesson','sourcesApp','ask']
+ const panes=['hub','library','medPanel','usPanel','cxPanel','clPanel','learnV3','roundPanel','walk','lesson','sourcesApp','ask']
  const behind=()=>[document.querySelector('header'),document.querySelector('.focusBar'),$('companion'),document.querySelector('main'),$('casePane'),$('appFoot')]
  let depth=20,ready=false,skipped=''
  const item=(key,label,fn)=>'<button type="button" data-key="'+key+'" onclick="workspace.go(()=>'+fn+')">'+label+'</button>'
@@ -11,7 +11,7 @@ const workspace=(()=>{
  const hubs={
   assess:['Assess',[['Guided assessment','Bedside findings, one question at a time','walkOpen(0)'],['What am I missing?','When the patient is not following the plan','roundUI.open(1)'],['Observation record','Enter and save a set of observations','(leaveFocus(),openTab(0,false))'],['Discharge review','Ready to go home?','tool(5)'],['Disease trajectory','Where the patient is in the illness','roundUI.open(3)'],['CPG and sources','The full guideline',"showInfo('sourcesApp')"]]],
   icu:['ICU',[['Need ICU?','Call, discuss or stay in ward',"journey.open('icu')"],['ICU assessment','Perfusion, gases, ventilation, echo','walkOpen(6)'],['Bedside ultrasound','Tap what you see, with moving pictures','pocus.open()'],['Chest X-ray','Tap what you see, with real films','cxr.open()'],['ICU measures','P/F, lactate, driving pressure, PPV','tool(6)'],['Consultant round','Questions for the round','roundUI.open(0)'],['ICU scores and all tools','ROX, HACOR, AKI, DIC, HLH','libraryOpen()']]]}
- const under={usPanel:'icu',cxPanel:'icu',t0:'assess',walk0:'assess',round1:'assess',t5:'assess',round3:'assess',sourcesApp:'assess',walk6:'icu',t6:'icu',round0:'icu',t1:'library',t2:'library',t3:'library',t4:'library',t7:'library'}
+ const under={usPanel:'icu',cxPanel:'icu',clPanel:'library',t0:'assess',walk0:'assess',round1:'assess',t5:'assess',round3:'assess',sourcesApp:'assess',walk6:'icu',t6:'icu',round0:'icu',t1:'library',t2:'library',t3:'library',t4:'library',t7:'library'}
  const openPanes=()=>panes.map($).filter(d=>d.open)
  const docked=()=>openPanes().filter(d=>!d.matches(':modal'))
 

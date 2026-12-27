@@ -55,4 +55,5 @@
 - 1.9.2: the bottom bar stays in Meds and Learn; no animation on the Learn icon; Cik Aedes hops to turn; no grey tap patch.
 - 2.0: Bedside ultrasound in Tools. Tap the pictures that match, read what it means and what to do. Moving hearts, IVC and lungs.
 - 2.1: Tools in three sizes, a Chest X-ray page with real films, and a brain MRI card in the brain guide.
-- Next small fixes are 2.1.1 and so on. A larger change is 2.2.
+- 2.2: Bleeding, what is missing? Blood tests first, then ROTEM and TEG drawings to match.
+- Next small fixes are 2.2.1 and so on. A larger change is 2.3.

@@ -76,7 +76,7 @@ PRBC dose significant bleeding | PRBC calculator | prbc dose ; packed cell dose 
 FFP dose | FFP calculator | ffp dosing ; fresh frozen plasma dose ; how much FFP ; dos FFP
 Fibrinogen 0.7 | Cryoprecipitate reference | fibrinogen 0.7 g/L ; fibrinogen low ; fibrinogen 70 mg/dL ; fibrinogen rendah 0.8
 PT ratio 1.6 | FFP calculator | pt ratio 1.7 ; APTT ratio 1.8 ; prothrombin time ratio 1.6 ; aptt ratio 2
-ROTEM FIBTEM | Blood products: indication | rotem ; FIBTEM low ; TEG ; viscoelastic test
+ROTEM FIBTEM | Bleeding: what is missing? | rotem ; FIBTEM low ; TEG ; viscoelastic test
 ISTH DIC score | Overt DIC · ISTH | dic score ; isth score DIC ; DIC skor ; overt dic
 GXM | Suspected bleeding | group and cross match ; crossmatch ; GSH ; cross-match blood bila
 Major haemorrhage protocol | !rapid Suspected bleeding | major hemorrhage protocol ; MHP ; activate massive haemorrhage ; massive bleeding protocol

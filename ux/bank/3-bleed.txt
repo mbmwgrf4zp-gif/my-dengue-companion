@@ -102,7 +102,7 @@ repeat transfusion when
 breathless after 3 units blood
 TACO risk
 transfusing patient already overloaded
-= TEG or ROTEM | R | bloodind,blood
+= TEG or ROTEM | R | clotpage,bloodind,blood
 ROTEM guided transfusion dengue
 flat FIBTEM amplitude
 teg r time prolonged
