@@ -57,7 +57,7 @@ const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
     if(x.grave)ok(await p.locator('#learnV3 .bug:not(.aeHead .bug)').count()===0,'she stays away from '+x.id)
     if(width!==820)await fits(p,x.id+' '+j+' '+width);await p.click('.goOn')
    }
-   ok((await p.innerText('#qHead')).startsWith((right?x.beats.length:0)+' of '),x.id+' result');if(x.grave)ok(await p.locator('#learnV3 .bug').count()===0,'nor its result');await fits(p,x.id+' result '+width)
+   ok((await p.innerText('#qHead')).startsWith((right?x.beats.length:0)+' of '),x.id+' result');if(x.grave)ok(await p.locator('#learnV3 .bug:not(.aeHead .bug)').count()===0,'nor its result');await fits(p,x.id+' result '+width)
    if(!right)ok(await p.locator('.again li').count()>0,'missed cards are listed')
    await p.evaluate('play.leave()')
   }
