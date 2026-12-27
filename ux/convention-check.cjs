@@ -66,6 +66,13 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
      return {bad,low,wide:document.documentElement.scrollWidth>innerWidth+1||r.scrollWidth>r.clientWidth+1}});low=Math.min(low,g.low);assert.deepEqual([g.bad,g.wide],[[],false],[scheme,w,n].join(' '))}
    await p.context().close()}return 'lowest contrast '+low.toFixed(1)})
 
+ await step('Learn button: CPG icon and wave everywhere; last on every tool, with the tool named in the header',async()=>{
+  for(const [w,h] of [[320,640],[390,844],[1024,768],[1366,800]]){const p=await open({viewport:{width:w,height:h}})
+   for(const [t,i] of [[0,0],[0,1],[0,2],[0,3],[1,0],[2,0],[3,0],[5,0],[6,0],[6,1],[6,2],[6,3],[6,4]]){await p.evaluate(([t,i])=>openTab(t,true,i),[t,i]);await p.waitForTimeout(30)
+    const g=await p.evaluate(()=>{const c=$('shortCard'),s=c.querySelector('.srcPage'),b=c.querySelector('.uiLearn'),y=e=>e.getBoundingClientRect(),tab=c.querySelector('.qtTabs [aria-pressed=true]');return {top:s?y(s).top>=y($('shortFields')).bottom-1&&y(s).top>=y($('shortResult')).bottom-1:true,icon:b?!!b.querySelector('.cpgIcon'):true,wave:b?/svg/.test(getComputedStyle(b,'::after').backgroundImage):true,name:tab?tab.innerText===document.querySelector('#top33 strong').innerText&&tab.innerText===c.querySelector('.qtHead h1').textContent:true}})
+    assert.deepEqual(g,{top:true,icon:true,wave:true,name:true},[w,t,i].join(' '))}
+   await p.context().close()}})
+
  if(process.env.OLD)await step('clinical words, numbers and steps: the same as before',async()=>{
   const N=await open(),O=await open({},process.env.OLD);const say=async p=>p.evaluate(()=>{
    const out={},drop='.srcWrap,.uiStrip,.uiCaution,.uiPills,.uiAsk,.hasTop,.hasAsk,.hasPath,.hasWarn,#hasList,.perch,details.origin,.medTags,.medRefs,.btRef,script,style,.footBar,nav',txt=e=>{const c=e.cloneNode(true);c.querySelectorAll(drop).forEach(x=>x.remove());[...c.querySelectorAll('button')].filter(b=>/^(Lesson|Learn): /.test(b.textContent)).forEach(b=>b.remove());return c.textContent.replace(/ Blank means not known\./,'').replace(/reference, v[\d.]+/,'reference').replace(/\s+/g,' ').trim()}

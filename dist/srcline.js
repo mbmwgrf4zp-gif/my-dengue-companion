@@ -70,7 +70,7 @@ const srcLine=(()=>{
   const L=[...f.querySelectorAll(':scope>button')].filter(b=>/^Lesson: /.test(b.textContent));if(!L.length)return
   // A list of closest pages is a choice of results, so every lesson found stays.
   const list=/Closest pages in this app/.test(f.textContent),own=list?null:L.filter(b=>!/: (Virus, leakage and shock|Persistent shock)/.test(b.textContent)).at(-1)||L[0]
-  L.forEach(b=>{if(own&&b!==own){b.remove();return}const t=b.textContent.slice(8);b.className='uiLearn';b.innerHTML=ui.book+'<span><b>Learn:</b> '+t+'</span><i aria-hidden="true"></i>';f.append(b)})
+  L.forEach(b=>{if(own&&b!==own){b.remove();return}const t=b.textContent.slice(8);b.className='uiLearn';b.innerHTML=ui.cpg+'<span><b>Learn:</b> '+t+'</span><i aria-hidden="true"></i>';f.append(b)})
   const first=[...f.querySelectorAll(':scope>button.side')][0];if(first&&!f.querySelector(':scope>button.lead'))first.className='lead'}
  // Lines under earlier answers must not push the newest one, or its emergency button, down the screen.
  function answers(){
