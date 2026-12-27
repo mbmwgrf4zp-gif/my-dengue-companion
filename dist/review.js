@@ -45,7 +45,7 @@ const modifiers=[
 ['Pregnancy','Admit confirmed cases. Coordinate obstetrics, anaesthesia, critical care and neonatal support.',2],
 ['Heart failure','Tailor volume to perfusion and congestion. Recheck electrolytes and ischaemia. Consider early cardiology input. Loop diuresis is a consideration only with overload and haemodynamic stability.'],
 ['CKD / ESKD','Compare Hb and HCT with the patient’s baseline. Adjust fluid for excretory capacity. Discuss renal support early with nephrology if oliguric and at risk of overload.',11],
-['Cirrhosis','Review GI bleeding, hepatic decompensation and fluid tolerance together. Check cumulative paracetamol exposure.',6],
+['Cirrhosis','Review GI bleeding, hepatic decompensation and fluid tolerance together. Check cumulative paracetamol exposure. IV vitamin K may be needed if PT or INR is prolonged.',6],
 ['Diabetes','Check glucose, ketones, pH and osmolality as indicated. Distinguish DKA or HHS from leakage and consider coexistence. Use the relevant DKA or HHS regimen with close reassessment.'],
 ['Hypertension','Compare BP with usual values. A seemingly normal reading can represent relative hypotension. Trend pulse pressure, peripheral perfusion and urine output.'],
 ['Older adult','Classical symptoms may be absent. Consider dengue with acute illness and leucopenia. Reassess renal function, bleeding and fluid tolerance frequently.'],
@@ -69,15 +69,13 @@ card('Dengue or HELLP?',part('Look for overlap','Fever, leucopenia and leakage s
 card('Platelets and anaesthetic plan',part('CPG suggested counts · ×10⁹/L','Uncomplicated vaginal delivery >30. Instrumental delivery, Caesarean and spinal anaesthesia >50. Avoid routine prophylactic transfusion without bleeding. Individualise procedural support.')+cite(2)+part('No automatic neuraxial clearance','Review platelet trajectory, bleeding, coagulopathy, antithrombotics and urgency. Balance neuraxial haematoma risk against airway and haemodynamic risks of general anaesthesia. The spinal figure does not establish an epidural threshold.')+cite('ob',true))+
 card('Prepare for haemorrhage',points('Cross-match early, minimise trauma and actively manage the third stage. Monitor closely for 24–48 h postpartum or longer as needed. Trend HCT and platelets alongside leakage, occult loss and postpartum bleeding.'))+btn(0),
 3:()=>'<p>Tap all that apply.</p><div class="rgPicks">'+modifiers.map(([a],k)=>'<button type="button" id="rgRisk'+k+'" aria-pressed="'+chosen.includes(k)+'" onclick="roundsGuide.risk('+k+')">'+a+'</button>').join('')+'</div><p id="rgSay" class="icuSay" role="status"></p><div id="rgCards">'+riskCards()+'</div>'+cite(3)+btn(4),
-4:()=>cite(4,true)+para('Diabetes · inpatient','Stop oral glucose-lowering drugs in acute hospitalised illness and consider insulin. Review lactate and renal function with metformin exposure. Consider euglycaemic DKA after SGLT2 inhibitors.')+
-para('Antihypertensives','Consider withholding during the acute phase if hypotension is a concern. Review beta-blockade masking tachycardia and renal risk with ACE inhibitors, ARBs or diuretics. Reintroduce gradually after stabilisation.')+
-para('Antiplatelets and anticoagulants','Review indication, latest dose, bleeding, platelet trend and planned procedures. Balance recent stent thrombosis against bleeding risk with cardiology. Monitor anticoagulated patients closely. Heart failure advice on p. 74 is context specific.')+
-para('Analgesia','Avoid NSAIDs for dengue symptoms. Review liver injury and total paracetamol exposure.')+btn(3),
+4:()=>(typeof ward==='object'?ward.home():'')+btn(3),
 5:()=>cite(5)+para('Why is oxygen demand rising?','Assess effusion, pulmonary oedema, ARDS and cardiac dysfunction. Review respiratory effort and perfusion alongside ultrasound and blood gas.')+
 para('HFNC / NIV','Consider in selected patients with a protected airway and stable circulation. Avoid NIV during vomiting, high aspiration risk or arrest. Upper airway obstruction precludes HFNC.')+
 btn(9)+btn(10)+para('Review for intubation','Airway compromise, altered consciousness, increasing effort, persistent shock or deteriorating gas exchange warrant immediate review irrespective of score.')+
 para('Invasive ventilation','Use lung protection with 4–8 mL/kg predicted body weight, plateau pressure below 30 cmH₂O and appropriate PEEP.'),
 6:()=>cite(6)+para('Trend liver function','Review perfusion, drug exposure and other causes. Trend AST/ALT with INR, glucose, lactate, renal function and mental state. Avoid hepatotoxic drugs.')+
+para('MELD 15 or more','In dengue with severe hepatitis (enzymes over 10 times normal), this means a high risk of acute liver failure.')+
 para('N-acetylcysteine','May be considered in acute liver failure. Evidence specific to dengue is uncertain. Include diluent in the fluid balance.')+
 para('Transplant centre discussion','Acute injury with INR ≥1.5 and any hepatic encephalopathy within 26 weeks, usually without prior cirrhosis, suggests acute liver failure. Discuss early with hepatology and a transplant centre. Check glucose and alternative causes of confusion immediately.')+cite('alf',true)+btn(0),
 7:()=>badge(84)+para('When shock persists','Consider cardiac involvement with arrhythmia, unexplained low output or disproportionate congestion. Reassess leakage and bleeding in parallel.')+

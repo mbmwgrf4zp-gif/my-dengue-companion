@@ -195,7 +195,7 @@ box.style.setProperty('--ring','url("data:image/svg+xml,'+encodeURIComponent('<s
   ['Fluid','ch',[['Urine output','','tool(3)'],['In and out','Fluid accumulation','roundsGuide.show(8)'],['Stop IV?','Reduce or stop IV?','roundsGuide.show(1)'],['Lines','Lines and tubes','bedPages.open(\'lines\')']],1],
   ['ABG and ventilator','ch',[['P/F ratio','',at(6,0)],['Lactate','',at(6,1)],['Vent','Driving pressure',at(6,2)],['ROX','For HFNC','roundsGuide.show(9)'],['HACOR','For NIV','roundsGuide.show(10)']],2],
   ['Organs','ch',[['AKI','Stage, KDIGO','roundsGuide.show(11)'],['DIC','Score, ISTH','roundsGuide.show(13)'],['HLH','Screen, HScore','tool(4)'],['Belly','Abdominal pressure','roundsGuide.show(12)'],['Heart, brain','Signs to act on','bedPages.open(\'signs\')']],2],
-  ['Patient','ch',[['Rapid test','NS1, IgM, IgG','bedPages.open(\'rdt\')'],['High-risk','Pregnancy, CKD and others','roundsGuide.show(3)'],['Warning signs','',at(0,3)],['Illness day','',at(0,1)],['Go home?','Discharge checks','tool(5)']],4]]
+  ['Patient','ch',[['Call doctor?','Numbers on the monitoring chart','ward.open()'],['Tests','Rapid test and first bloods','bedPages.open(\'rdt\')'],['High-risk','Pregnancy, CKD and others','roundsGuide.show(3)'],['Warning signs','',at(0,3)],['Go home?','Discharge checks','tool(5)']],4]]
  // Everything that is read rather than calculated. Shown on "Bleeding or other problems".
  const ref=(...ks)=>ks.map(k=>[refs[k][0],"openReference('@"+k+"')"])
  const rounds=(...xs)=>xs.map(([t,i])=>[t,'roundsGuide.show('+i+')'])

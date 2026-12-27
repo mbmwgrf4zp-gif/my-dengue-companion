@@ -8,7 +8,7 @@ const bedPages=(()=>{
   vCbd:['§9.3.2, p. 44','Consider early catheterisation if urine output monitoring is difficult and is essential for high-risk categories. Optimal output 0.5–1 mL/kg/hour. The CPG says nothing about platelets or bleeding risk for a urinary catheter.'],
   vHeart:['§9.4.3(b), p. 62','Slow sinus rhythm is the commonest ECG change and is often transient. ECG changes may be the only sign of heart involvement, with normal markers and echo.'],
   vBrain:['§9.4.3(d), pp. 63–64','Encephalopathy may follow prolonged shock, hypoxia, brain swelling, liver or kidney failure, low sodium or brain bleeding. Transverse myelitis can come in the first week or 1–2 weeks later.']})
- const box=()=>$('bpPanel'),pages={rdt:'Rapid test',lines:'Lines and tubes',signs:'Heart and brain signs'}
+ const box=()=>$('bpPanel'),pages={rdt:'Rapid test',lines:'Lines and tubes',signs:'Heart and brain signs',tests:'First blood tests',call:'Call the doctor?'}
  let at='rdt',open_=false,t={},sign=''
  const links={warn:['Warning signs','steadyBar.leave();openTab(0,true,3)'],shock:['Treat shock',"steadyBar.leave();journey.open('shock')"],bleed:['Suspected bleeding','steadyBar.leave();shell33.start(4)'],refractory:['Persistent shock','steadyBar.leave();shell33.start(3)'],cardiac:['Heart review',"steadyBar.leave();openReference('@cardiac')"],neuro:['Altered consciousness',"steadyBar.leave();openReference('@neuro')"],muscle:['Muscle injury review',"steadyBar.leave();openReference('@muscle')"],urine:['Urine output','steadyBar.leave();tool(3)'],scan:['Ultrasound','bedPages.scan()'],proc:['Platelets before a procedure','steadyBar.leave();tool(7);bloodPick(\'btPage\',0);bloodPick(\'btReason\',2)']}
  const go=ks=>'<div class="usGo">'+ks.map(k=>'<button type="button" onclick="'+links[k][1].replace(/"/g,'&quot;')+'">'+links[k][0]+'</button>').join('')+'</div>'
@@ -36,19 +36,23 @@ const bedPages=(()=>{
   dull:['b','Confused or drowsy','bad','Emergency: airway, glucose, perfusion','Check breathing and pupils too. With low platelets, think of brain bleeding.',['Also look for: long shock, low oxygen, brain swelling, liver failure, kidney failure, low sodium.','Drowsiness that stays: image the brain urgently.'],['neuro','shock']],
   fit:['b','Seizure','bad','Protect the airway. Check glucose','Treat the seizure now under your local protocol.',['Check sodium, calcium and a blood gas.','Low platelets or a focal sign: image the brain urgently for bleeding.','Encephalitis usually comes 5–7 days after the fever starts.'],['neuro']],
   focal:['b','New focal sign','bad','Think of brain bleeding','Image the brain urgently once stable.',['Check airway, glucose, pupils and GCS first.','Send platelets, PT, aPTT and fibrinogen. Call neurosurgery early.'],['neuro','bleed']],
-  weak:['b','Weak arms or legs','bad','Check breathing and swallowing first','Weakness can spread to the breathing muscles.',['Check potassium and CK.','Think of Guillain–Barré, transverse myelitis and myositis. They can come 1–2 weeks later.','Call neurology.'],['neuro','muscle']],
+  weak:['b','Weak arms or legs','bad','Check breathing and swallowing first','Weakness can spread to the breathing muscles.',['Check potassium and CK.','Think of Guillain–Barré, transverse myelitis and myositis. They can come 1–2 weeks later.','Guillain–Barré: IVIG or plasma exchange, the usual treatment. Call neurology.'],['neuro','muscle']],
   muscle:['b','Severe muscle pain','watch','Check CK, potassium and creatinine','Watch the urine. Dark urine suggests muscle breakdown.',['Check strength, swallowing and breathing.','High potassium or weak breathing: call ICU now.'],['muscle']]}
  function answer(){
   if(at==='rdt'){const r=read();return r&&[r.c,r.t,r.line,r.more,['warn'],r.src]}
   if(at==='signs'&&sign){const s=S[sign];return [s[2],s[3],s[4],s[5],s[6],s[0]==='h'?'vHeart':'vBrain']}
   return null}
  function top(){
+  if(at==='call')return ward.top()
   const a=answer();if(!a)return ''
   const [c,h,line,more,ways]=a
   return '<div class="usAnswer" data-vd="'+c+'"><b>'+h+'</b><span>'+line+'</span><details'+(open_?' open':'')+' ontoggle="bedPages.keep(this.open)"><summary>What to do</summary><ul>'+more.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+go(ways)+'</details></div>'}
  const pick=(k,val,label)=>'<button type="button" data-bp="'+k+val+'" aria-pressed="'+(t[k]===val)+'" onclick="bedPages.set(\''+k+'\','+(typeof val==='string'?"'"+val+"'":val)+')">'+label+'</button>'
+ // Two pages on dengue tests, side by side.
+ const both=()=>'<div class="bpRow bpBoth" role="group" aria-label="Dengue tests">'+[['rdt','Rapid test'],['tests','First bloods']].map(([k,s])=>'<button type="button" data-bp="tab'+k+'" aria-pressed="'+(at===k)+'" onclick="bedPages.turn(\''+k+'\')">'+s+'</button>').join('')+'</div>'
  const body={
-  rdt:()=>'<h2>Days of fever</h2><div class="bpRow three" role="group" aria-label="Days of fever">'+pick('day','early','Under 5')+pick('day','5','Day 5')+pick('day','late','Over 5')+'</div><h2>Result</h2>'+[['ns1','NS1'],['igm','IgM'],['igg','IgG']].map(([k,s])=>'<div class="bpTest" role="group" aria-label="'+s+'"><b>'+s+'</b>'+pick(k,1,'Positive')+pick(k,0,'Negative')+'</div>').join('')+
+  call:()=>ward.call(),tests:()=>both()+ward.tests(),
+  rdt:()=>both()+'<h2>Days of fever</h2><div class="bpRow three" role="group" aria-label="Days of fever">'+pick('day','early','Under 5')+pick('day','5','Day 5')+pick('day','late','Over 5')+'</div><h2>Result</h2>'+[['ns1','NS1'],['igm','IgM'],['igg','IgG']].map(([k,s])=>'<div class="bpTest" role="group" aria-label="'+s+'"><b>'+s+'</b>'+pick(k,1,'Positive')+pick(k,0,'Negative')+'</div>').join('')+
    '<button type="button" class="bpVac" data-bp="vac" aria-pressed="'+!!t.vac+'" onclick="bedPages.set(\'vac\','+!t.vac+')">Qdenga vaccine in the last 30 days</button>'+(Object.keys(t).length?'<button type="button" class="usClear" onclick="bedPages.clear()">Clear all</button>':'')+badge('vRdt')+badge('vRdtVac'),
   lines:()=>'<div class="bpCards">'+[
    ['Fast fluid','Large peripheral line, 14G or 16G. It runs faster than a standard central line.'],
@@ -64,10 +68,11 @@ const bedPages=(()=>{
   d.innerHTML='<div class="medNav">'+backButton('bedPages.back()')+'<strong tabindex="-1">'+pages[at]+'</strong><i></i></div><div class="usTop" aria-live="polite">'+top()+'</div><div class="usBody bpBody">'+body[at]()+'</div>'
   srcLine.run() // the source line is part of the height, so it is there before the scroll is put back
   if(focus!==undefined){const h1=d.querySelector('.usAnswer')?.offsetHeight||0;d.scrollTop=y+(y>40?h1-h0:0);d.querySelector('[data-bp="'+focus+'"]')?.focus({preventScroll:true})}}
- function open(p=at){at=p;open_=false;const d=box();draw();if(!d.open)d.showModal();d.scrollTop=0}
+ function open(p=at,s=''){at=p;if(s)sign=s;open_=false;const d=box();draw();if(!d.open)d.showModal();d.scrollTop=0}
  return {open,read,answer,
   set(k,x){t[k]=k!=='vac'&&t[k]===x?undefined:x;if(t[k]===undefined||x===false)delete t[k];draw(k==='vac'?'vac':k+x)},
   see(k){sign=sign===k?'':k;draw(k)},
+  turn(k){at=k;draw('tab'+k)},redraw(k){draw(k)},
   scan(){box().close();pocus.open()},
   clear(){t={};draw();box().scrollTop=0},back(){box().close()},keep(x){open_=x}}
 })()

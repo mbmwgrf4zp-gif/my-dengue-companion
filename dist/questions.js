@@ -476,7 +476,7 @@ function cpgPage(p,id=''){
  label='Figure 13 · Dynamic tests'
  body=({plr:'With passive leg raising, look for a rise of at least 10% in cardiac output or stroke volume.',eeot:'End-expiratory occlusion uses a rise in cardiac output of at least 5%. Passive leg raising uses a rise in cardiac output or stroke volume of at least 10%.',variation:'When conditions are valid, the thresholds are PPV ≥12%, SVV ≥12% or LVOT VTI variation ≥16%.',challenge:'With a tidal volume challenge, the figure lists an absolute PPV increase of 1–3 points. Interpret this only under valid test conditions.',dynamicResult:'Use the threshold for the test performed. Review congestion and perfusion separately.'})[id]
  }else if(['balance','overload'].includes(id)){[label,body]=cpgNotes[75]}
- else if(['metabolic','metabolicCheck'].includes(id)){label='ICU assessment';body='Review glucose, blood gas, electrolytes, renal function and perfusion together.'}
+ else if(['metabolic','metabolicCheck'].includes(id)){label='ICU assessment';body='Review glucose, blood gas, electrolytes, renal function and perfusion together.';more=typeof ward==='object'?ward.acid():''}
  return '<section class="cpgNote"><strong>'+label+'</strong>'+badge(noteKey(p,id),[81,83,87,88,89].includes(p)||/Hct|neuro|metabolic/.test(id))+'<p>'+body+'</p>'+more+'</section>'
 }
 function trendKeys(id){

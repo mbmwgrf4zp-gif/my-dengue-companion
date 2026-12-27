@@ -272,7 +272,7 @@ const cikIntent=(()=>{
  const fits=(q,t)=>order.filter(([,need])=>need.every(x=>typeof x==='function'?x(q,t):x.test(q)))
  const say_=(r,q)=>{const [id,,to,said]=r,[head,text,src,type='CPG']=typeof said==='function'?said(q):said,[now,check]=A.steps[id];return {id,head,text:typeof text==='function'?text(q):text,src,type,to,now,check}}
  // A medicine named on its own opens its card, unless one of these answers the question better.
- const keep='belowusual steroidplt fluidwet highproc diarrhoea press1 press2 reqnext metlac sglt aceiarb furosemide hlhsteroid dka dm nac adjunct ddac painq antihpt oha pregx stepdown crystalloid esrd2 krtwhen lung pud blooddis immuno surg coinf lowk hlhsus colloid prbc prbcvol pregpos hf iminj'.split(' ')
+ const keep='gbsrx belowusual steroidplt fluidwet highproc diarrhoea press1 press2 reqnext metlac sglt aceiarb furosemide hlhsteroid dka dm nac adjunct ddac painq antihpt oha pregx stepdown crystalloid esrd2 krtwhen lung pud blooddis immuno surg coinf lowk hlhsus colloid prbc prbcvol pregpos hf iminj'.split(' ')
  function find(raw){
   const q=norm(raw),t=clear(tidy(raw)),hits=fits(q,t),d=A.drug(t)
   // For these the lesson says more than the card, unless a dose is asked for.

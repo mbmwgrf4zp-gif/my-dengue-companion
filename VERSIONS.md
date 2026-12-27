@@ -66,4 +66,5 @@
 - 2.8.1: the Learn button looks like the CPG cover, with the CPG icon. A tool's title is the name of its open tab.
 - 2.8.2: Urinary catheter (CBD) added to Lines and tubes and to Cik Aedes (CPG p. 44; approved 27 Dec 2026).
 - 2.8.3: on a computer screen, the Learn button and references on guide and pathway pages were squeezed into a strip. Fixed.
-- Next small fixes are 2.8.4 and so on. A larger change is 2.9.
+- 2.9 (waiting for review): Call the doctor?, First bloods, Home medicines, Acidosis not clearing, and three one-line additions, all from the CPG.
+- Next small fixes are 2.9.1 and so on. A larger change is 3.0.

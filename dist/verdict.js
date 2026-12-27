@@ -13,7 +13,7 @@ const verdict=(()=>{
   vScore:['CPG p. 63. Percentages: Fardet, Arthritis Rheumatol 2014. Dengue: Infection 2023;51:433','The CPG says the HScore estimates the probability of HLH, and that a low score at one point does not exclude it. The percentages come from adults who mostly did not have dengue. In 80 patients with severe dengue, the average score was 166 without HLH and 219 with HLH.','ICU'],
   v2004:['CPG p. 63','Not meeting enough criteria at one point does not exclude HLH.']})
  const go=(label,js)=>'<button type="button" onclick="'+js+'">'+label+'</button>'
- const links={shock:go('Treat shock',"journey.open('shock')"),bleed:go('Suspected bleeding','shell33.start(4)'),fluid:go('Further fluid?','shell33.start(6)'),breath:go('Respiratory support','roundsGuide.show(5)'),wet:go('Fluid accumulation','roundsGuide.show(8)'),heart:go('Myocarditis','roundsGuide.show(7)'),flow:go('Enter the flow result','openTab(6,true,4)'),how:go('How to do a leg raise','guides.show(5)'),scan:go('Ultrasound','pocus.open()')}
+ const links={shock:go('Treat shock',"journey.open('shock')"),acid:go('Acidosis not clearing?',"openReference('@metabolic')"),bleed:go('Suspected bleeding','shell33.start(4)'),fluid:go('Further fluid?','shell33.start(6)'),breath:go('Respiratory support','roundsGuide.show(5)'),wet:go('Fluid accumulation','roundsGuide.show(8)'),heart:go('Myocarditis','roundsGuide.show(7)'),flow:go('Enter the flow result','openTab(6,true,4)'),how:go('How to do a leg raise','guides.show(5)'),scan:go('Ultrasound','pocus.open()')}
  const out=(level,say,next,ways=[],src='',num='')=>({level,say,next,ways,src,num}),li=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>'
  let seen=''
  const pf=()=>{
@@ -28,7 +28,7 @@ const verdict=(()=>{
   if(x>30)return out('watch','Check the unit first','This looks like mg/dL. Enter mmol/L.')
   if(x<2)return out('good',p>0&&x>p?'Normal, but rising':'Normal','Suggests adequate perfusion. Poor refill or low urine still means shock, whatever the lactate.',[],'vLactate')
   const trend=!(p>0)?'High':x>p?'High and rising':x<p?'High, but falling':'High, not falling'
-  return out('bad',trend,'<b>Check perfusion now:</b> refill, pulse pressure, mental state, urine.'+li(['<b>Poor:</b> treat shock.','<b>Fluid given, still high:</b> look for bleeding. A high HCT can hide it.','<b>Good:</b> no fluid for the lactate alone. Think liver or kidney injury, sepsis, heart, ketoacidosis, salbutamol, metformin or SGLT2 inhibitor.']),['shock','bleed'],'vLactate')
+  return out('bad',trend,'<b>Check perfusion now:</b> refill, pulse pressure, mental state, urine.'+li(['<b>Poor:</b> treat shock.','<b>Fluid given, still high:</b> look for bleeding. A high HCT can hide it.','<b>Good:</b> no fluid for the lactate alone. Think liver or kidney injury, sepsis, heart, ketoacidosis, salbutamol, metformin or SGLT2 inhibitor.']),['shock','bleed','acid'],'vLactate')
  }
  const drive=()=>{
   const {dp}=icuCalc(),pl=n('plat'),bad=n('peak')<pl||pl<=n('peep')
