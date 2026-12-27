@@ -33,7 +33,8 @@ const lowUrine=(()=>{
   const low=u<.5;if(!low)open=null
   // What is open on the page now is the truth, even if its event has not arrived yet.
   else if(box?.classList.contains('low')&&open!==null)open=[...box.querySelectorAll('.uoWay')].find(e=>e.open)?.dataset.k||''
-  const want=low?html(u,n('hours')):'<p class="uoSmall">Diabetic or high sugar? Urine can look falsely good. Check glucose and perfusion.</p>'+badge('sugarUrine')
+  const want=low?html(u,n('hours')):patientHas.has(4)?'':'<p class="uoSmall">Diabetic or high sugar? Urine can look falsely good. Check glucose and perfusion.</p>'+badge('sugarUrine')
+  if(!want){box?.remove();last='';return}
   if(!box){box=document.createElement('section');box.id='uoCard';at.after(box);last=''}
   box.className=low?'low':''
   if(want!==last){last=want;box.innerHTML=want}

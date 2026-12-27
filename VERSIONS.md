@@ -60,4 +60,5 @@
 - 2.3: Medications in three sizes. Shock drugs one tap away, what to avoid near the top, no By class, no entry count.
 - 2.4: Tools by body system, every calculator in one place and one tap away. ICU measures became ABG and ventilator and Fluid responsive?. Back returns to where the tool was opened. P/F carries into HACOR.
 - 2.5: PPV / SVV checks the patient first. Eight problems to tap, then the number, or the test to do instead.
-- Next small fixes are 2.5.1 and so on. A larger change is 2.6.
+- 2.6: High-risk conditions now warn on the pages they mislead. New pages: Rapid test, Lines, Heart and brain signs. Two Cik Aedes answers corrected.
+- Next small fixes are 2.6.1 and so on. A larger change is 2.7.

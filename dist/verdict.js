@@ -67,14 +67,15 @@ const verdict=(()=>{
  }
  const hct=()=>{
   const {d,b}=facts(),x=100*d/b;if(!Number.isFinite(x))return null
+  const thal=patientHas.has(8),lean='<b>This does not rule out a leak.</b> Use perfusion, pulse pressure and ultrasound.'
   if(x>=20)return out('watch','Big rise. Think plasma leakage','<b>Check perfusion now.</b> A rise alone does not decide fluid.',['shock'],'vHct')
-  if(x<=-20)return out('bad','Big fall. Look for bleeding now','<b>Shock or unwell:</b> treat as bleeding until proven otherwise. <b>Well, after fluid or in recovery:</b> it may be dilution.',['bleed','shock'],'vHct')
-  return x<0?out('info','Small fall, under 20%','If the patient is unstable, a small fall does not exclude bleeding.',['bleed'],'vHct'):out('info',x?'Small rise, under 20%':'No change','Read it with perfusion and the fluid already given.',[],'vHct')
+  if(x<=-20)return out('bad','Big fall. Look for bleeding now','<b>Shock or unwell:</b> treat as bleeding until proven otherwise. <b>Well, after fluid or in recovery:</b> it may be dilution.'+(thal?' <b>Thalassaemia:</b> haemolysis can also do this.':''),['bleed','shock'],'vHct')
+  return x<0?out('info','Small fall, under 20%',(thal?lean+' ':'')+'If the patient is unstable, a small fall does not exclude bleeding.',['bleed'],'vHct'):out('info',x?'Small rise, under 20%':'No change',thal?lean:'Read it with perfusion and the fluid already given.',[],'vHct')
  }
  const urine=()=>{
   const u=facts().u;if(!Number.isFinite(u))return null
   if(tab===6&&yn('block'))return out('watch','Cannot be trusted. Fix the collection','Check the catheter and the collection, then measure again.')
-  return u<.5?out('bad','Low','',[],''):yn('diur')?out('info','Above the minimum, after a diuretic','A diuretic can hide poor perfusion.',[],'vUrine'):out('good','Above the minimum','',[],'vUrine')
+  return u<.5?out('bad','Low','',[],''):yn('diur')?out('info','Above the minimum, after a diuretic','A diuretic can hide poor perfusion.',[],'vUrine'):patientHas.has(4)?out('info','Above the minimum, but sugar can drive it','',[],'vUrine'):out('good','Above the minimum','',[],'vUrine')
  }
  const icu=[pf,lactate,drive,ppv,flow,echo,perf,urine]
  // The number the answer is about, for pages that had it only inside a line of small print.

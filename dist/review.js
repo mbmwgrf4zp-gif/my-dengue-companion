@@ -1,14 +1,14 @@
 // Bedside references are transient. No answers are written to the patient record.
 const roundsGuide=(()=>{
 const titles=['Monitoring schedule','Reduce or stop IV?','Pregnancy & anaesthesia','High-risk patients','Medication review','Respiratory support','Acute liver failure','Myocarditis','Fluid accumulation','ROX · HFNC','HACOR · NIV','KDIGO · AKI','Abdominal pressure','Overt DIC · ISTH']
-const tags=['FBC HCT frequency shock timing vitals','fluids de-escalation recovery reabsorption','HELLP labour spinal delivery platelets postpartum','heart failure kidney CKD dialysis ESKD cirrhosis diabetes DKA hypertension elderly obesity patient considerations comorbidity','anticoagulant antiplatelet aspirin insulin metformin antihypertensive SGLT2','intubation hypoxia ARDS ventilation oxygen','NAC hepatitis INR transplant','cardiac ECG echo troponin','balance overload percent','oxygen failure','GCS failure','renal urine creatinine','IAP APP compartment bladder','coagulation fibrinogen platelet D-dimer']
+const tags=['FBC HCT frequency shock timing vitals','fluids de-escalation recovery reabsorption','HELLP labour spinal delivery platelets postpartum','heart failure kidney CKD dialysis ESKD cirrhosis diabetes DKA hypertension elderly obesity thalassaemia haemoglobinopathy beta-blocker patient considerations comorbidity','anticoagulant antiplatelet aspirin insulin metformin antihypertensive SGLT2','intubation hypoxia ARDS ventilation oxygen','NAC hepatitis INR transplant','cardiac ECG echo troponin','balance overload percent','oxygen failure','GCS failure','renal urine creatinine','IAP APP compartment bladder','coagulation fibrinogen platelet D-dimer']
 const source=(id,ref,note,type)=>{evidence['rg'+id]=[ref,note,type]}
 source(0,'Tables 9–10 · pp. 38–39 · Recommendation 5','Use illness phase and severity to set the frequency. Reassess earlier if the patient changes.')
 source(1,'Table 9 · p. 38 · Algorithms 1–4 · pp. xiv–xvii','Reassess IV requirements as leakage resolves. The questions below combine the algorithms with fluid tolerance assessment.')
 source(2,'§10.1 · pp. 70–73 · Recommendation 11','Admit confirmed cases in pregnancy and coordinate multidisciplinary care.')
 source('ob','SOAP consensus on obstetric thrombocytopenia · 2021','Assess cause, bleeding history and other risks. The consensus does not establish a dengue-specific safe count.','ICU')
 source('hellp','WHO · Handbook for Clinical Management of Dengue · Table 9','Compare haemolysis, liver enzymes and platelets with maternal findings.','ICU')
-source(3,'§§10.2–10.8 · pp. 73–79 · Recommendations 12–16','Individualise fluid plans and monitoring according to comorbidity.')
+source(3,'§§10.2–10.9 · pp. 73–80 · Recommendations 12–16','Individualise fluid plans and monitoring according to comorbidity.')
 source(4,'pp. 32–34, 74, 76–77 · Recommendations 13–14','Distinguish inpatient acute illness from outpatient sick-day advice.')
 source(5,'§9.5.1 · pp. 64–65 · Recommendation 10','Non-invasive support is for selected patients. Reassess the airway, effort and circulation frequently.')
 source(6,'Liver involvement · pp. 60–61','Dengue liver injury may have several mechanisms. Evidence for NAC in acute liver failure remains uncertain.')
@@ -49,7 +49,9 @@ const modifiers=[
 ['Diabetes','Check glucose, ketones, pH and osmolality as indicated. Distinguish DKA or HHS from leakage and consider coexistence. Use the relevant DKA or HHS regimen with close reassessment.'],
 ['Hypertension','Compare BP with usual values. A seemingly normal reading can represent relative hypotension. Trend pulse pressure, peripheral perfusion and urine output.'],
 ['Older adult','Classical symptoms may be absent. Consider dengue with acute illness and leucopenia. Reassess renal function, bleeding and fluid tolerance frequently.'],
-['Obesity','BMI above 27.5 · review adjusted fluid weight in the weight selector. Reassess after each intervention. No additional extreme BMI multiplier.']]
+['Obesity','BMI above 27.5 · review adjusted fluid weight in the weight selector. Reassess after each intervention. No additional extreme BMI multiplier.'],
+['Thalassaemia','Do not rely on HCT to find plasma leakage. Falling Hb is usually haemolysis. Consider early packed red cells for symptomatic anaemia, a rapid Hb fall, tissue hypoxia or shock.'],
+['Beta-blocker','A normal pulse does not rule out shock. Discuss holding it with your senior, especially in the critical phase. Restart gradually in recovery when stable.']]
 source('hacor','HACOR · original score','Sum heart rate (0–1), pH (0–4), GCS (0–10), P/F (0–6) and respiratory rate (0–4). Appendix 13, p. 117.','CALC')
 source('dic','ISTH · points in input order','Platelets below 50 score 2, 50 to below 100 score 1. PT prolonged by 6 s or more scores 2, 3 to below 6 s scores 1. Fibrinogen below 100 mg/dL scores 1. D-dimer above 7× scores 3, above 3× to 7× scores 2. Other values score zero.','CALC')
 // High-risk patients: the conditions tapped, newest first. Kept while the app is open, never stored, gone with New patient.
@@ -188,5 +190,5 @@ function links(k){
  const special=({resp:5,cardiac:7,liver:6,urine:11,metabolic:4,blood:13,major:13,occult:13})[k]
  return '<div class="rgLinks">'+btn(0)+btn(1)+(special!=null?btn(special):'')+btn(3)+'</div>'
 }
-return {show,risk,back,update,phase,links,evaluate,schedule,add:add=>titles.forEach((t,i)=>add(t,tags[i],'roundsGuide.show('+i+')'))}
+return {has:k=>chosen.includes(k),names:()=>chosen.map(k=>modifiers[k][0]),clear:()=>{chosen=[]},show,risk,back,update,phase,links,evaluate,schedule,add:add=>titles.forEach((t,i)=>add(t,tags[i],'roundsGuide.show('+i+')'))}
 })()

@@ -77,7 +77,7 @@ const handCard=(()=>{
   const treat=st.tx==='none'?'None yet':given?name+(st.under?' (underway)':'')+(st.amt&&fluid(st.tx)?', '+st.amt:'')+(st.at?', '+when(st.at):''):''
   return [
    ['Dengue handover, '+date(Date.now())+', '+clock(Date.now()),'Bed: ____'],
-   ['Problem: '+[care.now()||plans[route()]?.title||'Dengue review',f.day>0?'illness day '+fmt(f.day,0):''].filter(Boolean).join(', '),care.line(),weight&&'Fluid weight: '+weight],
+   ['Problem: '+[care.now()||plans[route()]?.title||'Dengue review',f.day>0?'illness day '+fmt(f.day,0):''].filter(Boolean).join(', '),care.line(),patientHas.names().length&&'Also has: '+patientHas.names().map(x=>x==='Beta-blocker'?'on a beta-blocker':x==='Older adult'?'age 60 or over':x).join(', ')+(patientHas.has(8)?'. HCT unreliable for leakage':''),weight&&'Fluid weight: '+weight],
    [treat&&'Last treatment: '+treat,given&&st.re&&'Response: '+responses[st.re],st.note.trim()&&'Note: '+st.note.trim()],
    [r.length&&'Readings: '+r.join('; '),flags.length&&'Concern: '+flags.join(', '),flowLine45(),events.length&&'Recorded intake '+fmt(led.a,0)+' mL, output '+fmt(led.o,0)+' mL (recorded only)'],
    planned(),

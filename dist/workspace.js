@@ -1,7 +1,7 @@
 // Presentation layer only. Reads the existing session state; never writes clinical values.
 const workspace=(()=>{
  const wide=matchMedia('(min-width:1024px)')
- const panes=['hub','library','medPanel','usPanel','cxPanel','clPanel','learnV3','roundPanel','walk','lesson','sourcesApp','ask']
+ const panes=['hub','library','medPanel','usPanel','cxPanel','clPanel','bpPanel','learnV3','roundPanel','walk','lesson','sourcesApp','ask']
  const behind=()=>[document.querySelector('header'),document.querySelector('.focusBar'),$('companion'),document.querySelector('main'),$('casePane'),$('appFoot')]
  let depth=20,ready=false,skipped=''
  const item=(key,label,fn)=>'<button type="button" data-key="'+key+'" onclick="workspace.go(()=>'+fn+')">'+label+'</button>'
@@ -11,7 +11,7 @@ const workspace=(()=>{
  const hubs={
   assess:['Assess',[['Guided assessment','Bedside findings, one question at a time','walkOpen(0)'],['What am I missing?','When the patient is not following the plan','roundUI.open(1)'],['Observation record','Enter and save a set of observations','(leaveFocus(),openTab(0,false))'],['Discharge review','Ready to go home?','tool(5)'],['Disease trajectory','Where the patient is in the illness','roundUI.open(3)'],['CPG and sources','The full guideline',"showInfo('sourcesApp')"]]],
   icu:['ICU',[['Need ICU?','Call, discuss or stay in ward',"journey.open('icu')"],['ICU assessment','Perfusion, gases, ventilation, echo','walkOpen(6)'],['Bedside ultrasound','Tap what you see, with moving pictures','pocus.open()'],['Chest X-ray','Tap what you see, with real films','cxr.open()'],['ABG and ventilator','P/F, lactate, driving pressure','tool(6)'],['Fluid responsive?','PPV, SVV and flow change','(tool(6),openTab(6,true,3))'],['Consultant round','Questions for the round','roundUI.open(0)'],['ICU scores and all tools','ROX, HACOR, AKI, DIC, HLH','libraryOpen()']]]}
- const under={usPanel:'icu',cxPanel:'icu',clPanel:'library',t0:'assess',walk0:'assess',round1:'assess',t5:'assess',round3:'assess',sourcesApp:'assess',walk6:'icu',t6:'icu',round0:'icu',t1:'library',t2:'library',t3:'library',t4:'library',t7:'library'}
+ const under={usPanel:'icu',cxPanel:'icu',clPanel:'library',bpPanel:'library',t0:'assess',walk0:'assess',round1:'assess',t5:'assess',round3:'assess',sourcesApp:'assess',walk6:'icu',t6:'icu',round0:'icu',t1:'library',t2:'library',t3:'library',t4:'library',t7:'library'}
  const openPanes=()=>panes.map($).filter(d=>d.open)
  const docked=()=>openPanes().filter(d=>!d.matches(':modal'))
 
@@ -192,10 +192,10 @@ box.style.setProperty('--ring','url("data:image/svg+xml,'+encodeURIComponent('<s
   ['','pic',[['Ultrasound','Tap what you see','pocus.open()'],['Chest X-ray','Tap what you see','cxr.open()']]],
   ['','md',[['Blood products','Cells, plasma','tool(7)'],['HCT change','Leak or bleed','tool(2)']]],
   ['Circulation','ch',[['Pulse pressure','',at(0,0)],['Perfusion','',at(0,2)],['PPV / SVV','',at(6,3)],['Flow change','',at(6,4)]],3],
-  ['Fluid','ch',[['Urine output','','tool(3)'],['In and out','Fluid accumulation','roundsGuide.show(8)'],['Stop IV?','Reduce or stop IV?','roundsGuide.show(1)']],1],
+  ['Fluid','ch',[['Urine output','','tool(3)'],['In and out','Fluid accumulation','roundsGuide.show(8)'],['Stop IV?','Reduce or stop IV?','roundsGuide.show(1)'],['Lines','Lines and tubes','bedPages.open(\'lines\')']],1],
   ['ABG and ventilator','ch',[['P/F ratio','',at(6,0)],['Lactate','',at(6,1)],['Vent','Driving pressure',at(6,2)],['ROX','For HFNC','roundsGuide.show(9)'],['HACOR','For NIV','roundsGuide.show(10)']],2],
-  ['Organs','ch',[['AKI','Stage, KDIGO','roundsGuide.show(11)'],['DIC','Score, ISTH','roundsGuide.show(13)'],['HLH','Screen, HScore','tool(4)'],['Belly','Abdominal pressure','roundsGuide.show(12)']],2],
-  ['Patient','ch',[['High-risk','Pregnancy, CKD and others','roundsGuide.show(3)'],['Warning signs','',at(0,3)],['Illness day','',at(0,1)],['Discharge','','tool(5)']],4]]
+  ['Organs','ch',[['AKI','Stage, KDIGO','roundsGuide.show(11)'],['DIC','Score, ISTH','roundsGuide.show(13)'],['HLH','Screen, HScore','tool(4)'],['Belly','Abdominal pressure','roundsGuide.show(12)'],['Heart, brain','Signs to act on','bedPages.open(\'signs\')']],2],
+  ['Patient','ch',[['Rapid test','NS1, IgM, IgG','bedPages.open(\'rdt\')'],['High-risk','Pregnancy, CKD and others','roundsGuide.show(3)'],['Warning signs','',at(0,3)],['Illness day','',at(0,1)],['Go home?','Discharge checks','tool(5)']],4]]
  // Everything that is read rather than calculated. Shown on "Bleeding or other problems".
  const ref=(...ks)=>ks.map(k=>[refs[k][0],"openReference('@"+k+"')"])
  const rounds=(...xs)=>xs.map(([t,i])=>[t,'roundsGuide.show('+i+')'])
