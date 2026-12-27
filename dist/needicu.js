@@ -36,7 +36,7 @@ const needIcu=(()=>{
  // A shock or bleeding pathway opened for this patient means "None of these" is never answered with "Stay in ward" (owner's decision, 26 Dec 2026).
  const used=()=>{const s=care.seen();return s.shock&&s.bleed?'dengue shock and bleeding':s.shock?'dengue shock':s.bleed?'suspected significant bleeding':''}
  const verdict=()=>refer.some(x=>ticks.has(x[0]))?'refer':call.some(x=>ticks.has(x[0]))?'call':none?(used()?'call':'stay'):''
- const heads={refer:'Refer to ICU now',call:'Call ICU to discuss',stay:'Stay in ward for now'}
+ const heads={refer:'Keep calm. Refer to ICU now',call:'Call ICU to discuss',stay:'Stay in ward for now'}
  const row=([id,name,small])=>'<label class="icuTick"><input type="checkbox" '+(ticks.has(id)?'checked':'')+' onchange="needIcu.tick(\''+id+'\',this.checked)"><span>'+name+(small?'<small>'+small+'</small>':'')+'</span></label>'
  const go=ids=>'<div class="jTools">'+[...new Set(ids)].map(k=>'<button type="button" onclick="'+steps[k][1]+'">'+steps[k][0]+'</button>').join('')+'</div>'
  const part=(h,b)=>'<h3>'+h+'</h3>'+b
@@ -51,7 +51,7 @@ const needIcu=(()=>{
     part('Tick again at once if','<ul><li>Poor perfusion or low BP</li><li>Bleeding</li><li>Breathless or needs more oxygen</li><li>Drowsy, confused or seizure</li><li>Less urine despite fluids, or HCT rising</li></ul>')+
     part('Recheck','<table><tr><td></td><th scope="col">Critical, or not sure</th><th scope="col">Febrile or recovery</th></tr><tr><th scope="row">Vital signs</th><td>2–4 h</td><td>4–6 h</td></tr><tr><th scope="row">Urine output</th><td>2–4 h</td><td>6–8 h</td></tr><tr><th scope="row">FBC and HCT</th><td>4–12 h</td><td>Daily</td></tr></table>')+
     '<p><b>Still worried?</b> Call ICU. This page does not overrule you.</p>'+badge('jIcuWatch')}[k]()
-  return '<div class="icuHead"><h2 tabindex="-1">'+heads[k]+'</h2>'+art({refer:'run',call:'call',stay:'rest'}[k])+'</div>'+body+'<p class="icuAt">Ticked at '+at+'. If the patient changes, tick again.</p><button type="button" class="icuClear" onclick="needIcu.clear()">Clear all ticks</button>'
+  return '<div class="icuHead"><h2 tabindex="-1">'+heads[k].replace('calm. ','calm. <br>')+'</h2>'+art({refer:'run',call:'call',stay:'rest'}[k])+'</div>'+body+'<p class="icuAt">Ticked at '+at+'. If the patient changes, tick again.</p><button type="button" class="icuClear" onclick="needIcu.clear()">Clear all ticks</button>'
  }
  function draw(){
   const k=verdict(),box=$('icuAnswer'),bar=$('icuBar')
@@ -62,7 +62,9 @@ const needIcu=(()=>{
   // The bar is a pointer to the answer, so it goes once the answer is on screen.
   eye?.disconnect();if(k&&typeof IntersectionObserver!=='undefined'){eye=new IntersectionObserver(e=>{bar.hidden=e.at(-1).isIntersecting},{rootMargin:'0px 0px -150px 0px'});eye.observe(box)}
  }
- const home=()=>'<button type="button" class="icuHome" aria-label="Need ICU?" onclick="journey.open(\'icu\')">'+'<span>Need ICU?</span><svg viewBox="0 0 120 12" aria-hidden="true" focusable="false"><path d="M1 8h48l3-2 3 2h4l3-6 4 9 3-3h50"/></svg></button>'
+ // After the 1939 "Keep Calm" poster, which is out of copyright (owner's choice, 27 Dec 2026). The crown is our own drawing.
+ const crown='<svg viewBox="0 0 48 40" aria-hidden="true" focusable="false"><path d="M9 35Q24 30.500 39 35L38.500 38.500Q24 34.500 9.500 38.500Z"/><path d="M9.300 32.500 4.500 16.500 13 23 17.500 13.500 24 22.500 30.500 13.500 35 23 43.500 16.500 38.700 32.500Q24 28 9.300 32.500Z"/><path d="M22.800 1h2.400v2.600h2.600V6h-2.600v2.700h-2.400V6h-2.600V3.600h2.600Z"/><circle cx="4.500" cy="14" r="2.200"/><circle cx="43.500" cy="14" r="2.200"/><circle cx="17.500" cy="11" r="2"/><circle cx="30.500" cy="11" r="2"/><circle cx="24" cy="12.500" r="2.600"/><circle cx="9.500" cy="9.500" r="1.300"/><circle cx="13.500" cy="7" r="1.300"/><circle cx="34.500" cy="7" r="1.300"/><circle cx="38.500" cy="9.500" r="1.300"/></svg>'
+ const home=()=>'<button type="button" class="icuHome" aria-label="Need ICU? Keep calm and refer ICU" onclick="journey.open(\'icu\')">'+crown+'<span>Keep calm<small>and</small>refer ICU</span></button>'
  const body=()=>'<div class="icuTop"><p>Tick what the patient has now.</p>'+art()+'</div><fieldset class="icuSet refer"><legend>Refer now if any</legend>'+refer.map(row).join('')+'</fieldset><fieldset class="icuSet"><legend>Call to discuss if any</legend>'+call.map(row).join('')+'</fieldset>'+
   '<button type="button" id="icuNone" class="icuNone" aria-pressed="false" onclick="needIcu.no()">I checked. None of these</button><p id="icuSay" class="icuSay" role="status"></p><section id="icuAnswer" class="jCard" hidden></section>'+
   '<div class="jTools"><button type="button" onclick="journey.open(\'other\')">Bleeding or other problems</button><button type="button" onclick="journey.open(\'shock\')">Treat shock</button></div><button type="button" id="icuBar" class="icuBar" onclick="needIcu.see()" hidden></button>'
