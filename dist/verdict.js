@@ -5,7 +5,6 @@ const verdict=(()=>{
   vLactate:['p. 54','A lactate below 2 mmol/L generally suggests adequate perfusion. A high lactate is not always shock, and chasing a normal lactate in a patient without shock can lead to too much fluid. The page also lists other causes when acidosis persists. Red from 2 mmol/L is the app owner’s choice.'],
   vPF:['Berlin definition, JAMA 2012. Not in the dengue CPG','P/F 201–300 mild, 101–200 moderate, 100 or less severe, with PEEP or CPAP of at least 5 cmH₂O. ARDS also needs bilateral changes on imaging. The CPG uses P/F only inside the HACOR score (p. 117).','ICU'],
   vDrive:['Plateau: CPG p. 65. Driving pressure: Amato, NEJM 2015, not in the CPG','The CPG asks for a plateau below 30 cmH₂O and a tidal volume of about 4–8 mL/kg predicted weight. A driving pressure above 15 cmH₂O was linked to higher mortality in ARDS.','ICU'],
-  vPPV:['Figure 13 and thresholds, p. 52','PPV or SVV of 12% or more suggests fluid responsiveness, only with passive ventilation, sinus rhythm and a tidal volume above 8 mL/kg.'],
   vFlow:['Thresholds, p. 52','Passive leg raise: a rise in flow of 10% or more. End-expiratory occlusion: 5% or more. The CPG gives no cut-off for a fluid challenge.'],
   vEcho:['Fluid tolerance, pp. 52–53','Signs of congestion suggest that more fluid may harm, even in a patient who would respond to it.'],
   vPerf:['Table 14, p. 49 · Algorithms 2–3, pp. xv–xvi','Capillary refill of 3 seconds or less is one sign of effective resuscitation. Read all signs together.'],
@@ -14,9 +13,9 @@ const verdict=(()=>{
   vScore:['CPG p. 63. Percentages: Fardet, Arthritis Rheumatol 2014. Dengue: Infection 2023;51:433','The CPG says the HScore estimates the probability of HLH, and that a low score at one point does not exclude it. The percentages come from adults who mostly did not have dengue. In 80 patients with severe dengue, the average score was 166 without HLH and 219 with HLH.','ICU'],
   v2004:['CPG p. 63','Not meeting enough criteria at one point does not exclude HLH.']})
  const go=(label,js)=>'<button type="button" onclick="'+js+'">'+label+'</button>'
- const links={shock:go('Treat shock',"journey.open('shock')"),bleed:go('Suspected bleeding','shell33.start(4)'),fluid:go('Further fluid?','shell33.start(6)'),breath:go('Respiratory support','roundsGuide.show(5)'),wet:go('Fluid accumulation','roundsGuide.show(8)'),heart:go('Myocarditis','roundsGuide.show(7)'),flow:go('Test with a leg raise','openTab(6,true,4)')}
+ const links={shock:go('Treat shock',"journey.open('shock')"),bleed:go('Suspected bleeding','shell33.start(4)'),fluid:go('Further fluid?','shell33.start(6)'),breath:go('Respiratory support','roundsGuide.show(5)'),wet:go('Fluid accumulation','roundsGuide.show(8)'),heart:go('Myocarditis','roundsGuide.show(7)'),flow:go('Enter the flow result','openTab(6,true,4)'),how:go('How to do a leg raise','guides.show(5)'),scan:go('Ultrasound','pocus.open()')}
  const out=(level,say,next,ways=[],src='',num='')=>({level,say,next,ways,src,num}),li=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>'
- let fits='',seen=''
+ let seen=''
  const pf=()=>{
   const x=icuCalc().pf;if(!(x>0))return null
   if(n('o2')<25)return out('watch','Check the PaO₂ first','This is very low for an arterial sample in mmHg. Is it in kPa, or a venous sample?')
@@ -39,15 +38,13 @@ const verdict=(()=>{
   if(!Number.isFinite(dp))return n('peep')>=0?out('info','Plateau is below 30','For driving pressure, choose Passive controlled and a valid plateau hold.',[],'vDrive'):null
   return dp>15?out('watch','Driving pressure high. Aim for 15 or less',care+amato,['breath'],'vDrive'):out('good','Within limits','Plateau below 30 and driving pressure 15 or less. Keep checking as leakage changes.'+amato,[],'vDrive')
  }
+ // The patient is checked first, in ppvcheck.js. With a problem, or before the check, no number is read.
  const ppv=()=>{
+  const k=ppvCheck.state();if(!k)return null
+  if(k==='no'){const x=ppvCheck.instead();return out('watch','PPV and SVV cannot be trusted here',x.next,x.ways,'vPPV',x.why)}
   const c=icuCalc(),m=n('ppv')>=0?n('ppv'):c.ppv,s=n('svv'),a=[m,s].filter(x=>x>=0&&x<=100);if(!a.length)return null
-  // Findings already entered that break the CPG conditions answer the question for the user.
-  const no=n('vent')>1||n('rhythm')===2||yn('small')||c.vt<=8,k=no?'no':fits
-  const ask='<div class="vdAsk" role="group" aria-label="Test conditions"><p><b>Are all three true?</b> Passive ventilation, sinus rhythm, tidal volume above 8 mL/kg.</p>'+(no?'<p>Entered values say no.</p>':['yes','no'].map(x=>'<button type="button" aria-pressed="'+(k===x)+'" onclick="verdict.fit(\''+x+'\')">'+(x==='yes'?'Yes':'No or not sure')+'</button>').join(''))+'</div>'
-  if(!k)return out('info','One check before an answer',ask,[],'vPPV')
-  if(k==='no')return out('watch','Cannot be trusted here',ask+'Use a passive leg raise with a direct flow measure.',['flow'],'vPPV')
   const hi=a.filter(x=>x>=12).length
-  return hi&&hi<a.length?out('watch','PPV and SVV disagree',ask+'Check the arterial trace, then test with a passive leg raise.',['flow'],'vPPV'):hi?out('info','Likely to respond to fluid',ask+'<b>That is not a reason to give fluid.</b> Give it only if perfusion is poor and the lungs can take it.',['fluid'],'vPPV'):out('watch','Fluid is unlikely to help',ask+'If perfusion is poor, check the heart, vessel tone, bleeding and obstruction.',['fluid','heart'],'vPPV')
+  return hi&&hi<a.length?out('watch','PPV and SVV disagree','Check the arterial trace, then test with a passive leg raise.',['flow','how'],'vPPV'):hi?out('info','Likely to respond to fluid','<b>That is not a reason to give fluid.</b> Give it only if perfusion is poor and the lungs can take it.',['fluid'],'vPPV'):out('watch','Fluid is unlikely to help','If perfusion is poor, check the heart, vessel tone, bleeding and obstruction.',['fluid','heart'],'vPPV')
  }
  const flow=()=>{
   const x=icuCalc().change,t=n('test');if(!Number.isFinite(x))return null
@@ -90,11 +87,12 @@ const verdict=(()=>{
  const now=()=>!shortMode?null:tab===6?icu[shortIndex]?.():tab===2?hctIssue()?null:hct():tab===3?urine():null
  function paint(){
   const at=$('shortResult'),card=$('shortCard');if(!at||!card)return
-  const r=at.innerHTML?now():null;let box=$('vdNext')
+  const pv=tab===6&&shortMode&&shortIndex===3,r=at.innerHTML?now():null;let box=$('vdNext')
   if(r)card.dataset.vd=r.level;else delete card.dataset.vd
-  if(!r){box?.remove();seen='';return}
+  if(!r){if(pv)at.innerHTML='';box?.remove();seen='';return}
   const m=at.querySelector('.metrics'),p='<p class="vdSay">'+r.say+'</p>'
   if(m)m.insertAdjacentHTML('beforeend',p)
+  else if(pv&&ppvCheck.state()==='no')at.innerHTML='<div class="vdBand">'+p+'<small>'+r.num+'</small></div>'
   else{
    // Pages without a number card: the answer first, then the approved line of values as it was.
    if(tab===6&&[2,3,5].includes(shortIndex)){const old=at.innerHTML,x=number();at.innerHTML='<div class="vdBand">'+(x?'<small>'+x+'</small>':'')+p+'</div><details class="vdAll"><summary>All values and limits</summary>'+old+'</details>'}
@@ -110,7 +108,6 @@ const verdict=(()=>{
   if(html!==seen){seen=html;box.innerHTML=html}else was?.remove()
   if(all){all.open=!!was?.open;box.append(all)}
  }
- const fit=x=>{fits=fits===x?'':x;shortDraw();document.querySelector('.vdAsk [aria-pressed=true]')?.focus({preventScroll:true})}
  const draw=shortDraw;shortDraw=function(...a){draw(...a);paint()}
 
  // HScore: the probability table of the original paper, in steps of ten. Between two steps both are shown; nothing is interpolated.
@@ -136,5 +133,5 @@ const verdict=(()=>{
   target.querySelector('.hlScore').insertAdjacentHTML('afterend','<p class="vdHl" data-vd="'+r.level+'">'+r.say+'</p>')
   return '<div class="vdNext">'+r.next+badge(r.src,evidence[r.src][2]==='ICU'?true:undefined)+'</div>'+rest
  }
- return {now,fit,hlh}
+ return {now,hlh}
 })()

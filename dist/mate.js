@@ -63,7 +63,7 @@ const mate=(()=>{
   box.classList.toggle('right',!!side);box.classList.toggle('plain',!!say&&s.plain)
   box.firstChild.innerHTML=cik.bug(mood);free(box.firstChild.firstChild)
   const p=box.lastChild;p.textContent='';if(say){const b=document.createElement('b');b.textContent=say.replace(/\.$/,'')+'.';p.append(b,' ')}
-  p.append(say?s.key==='drug'||s.key==='blood'?'Read it back to someone.':s.key==='icu'&&!s.vd&&!flagged?'I read it. You decide.':(s.plain?grave:quips)[turn++%(s.plain?grave:quips).length]:flagged?document.querySelector('#shortInfo.held')?'Stop. Read the warning first.':'Waiting for the numbers. Read the warning on this page.':idle[s.key])
+  p.append(say?s.key==='drug'||s.key==='blood'?'Read it back to someone.':s.key==='icu'&&!s.vd&&!flagged?'I read it. You decide.':(s.plain?grave:quips)[turn++%(s.plain?grave:quips).length]:flagged?document.querySelector('#shortInfo.held')?'Stop. Read the warning first.':'Waiting for the numbers. Read the warning on this page.':($('shortCard')?.dataset.pv==='yes'&&shortMode&&tab===6&&shortIndex===3?'Now the number.':idle[s.key]))
  }
  // Everywhere she is under the glass, she knocks on it from inside. Only the picture moves; buttons and words stay still.
  // The Pause button beside the vessel stops her too, and she is still with reduced motion.

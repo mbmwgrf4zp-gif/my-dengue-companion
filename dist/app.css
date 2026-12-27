@@ -1016,3 +1016,10 @@ button{-webkit-tap-highlight-color:transparent}
 @media(max-width:359px){#matches#matches .choice.ch{font-size:13px;letter-spacing:-.03em}#matches#matches .chips{gap:5px}}
 @media(min-width:1024px){#matches#matches .choice.ch{min-height:48px;font-size:16px}#matches#matches .chips{gap:10px}#matches#matches h3{margin-top:8px}}
 @media(min-width:1024px){#matches#matches{gap:7px 10px}#matches#matches h3{margin:2px 0 -3px}#matches#matches .choice.pic{min-height:104px}#matches#matches .choice.xl{min-height:66px}#matches#matches .choice.md{min-height:54px}#matches#matches .choice.ch{min-height:44px}}
+/* PPV / SVV: patient first, then the number */
+#shortCard.pv:not([data-pv=yes]) :is(#shortFields>label,#pvHand,#shortInfo){display:none}#pvStep h2{font-size:18px;margin:4px 0 2px}#pvStep p{margin:0 0 10px;font-size:15px;color:var(--soft)}#pvStep .pvLater{margin-top:18px;color:var(--soft)}
+.pvGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}#pvStep :is(.pvGrid button,.pvNone){min-height:54px;margin:0;padding:6px 10px;border-radius:14px;font-size:15.5px;font-weight:600;line-height:1.2;text-align:center;width:100%}#pvStep button.pvNone{margin-top:8px!important}.pvGrid small{display:block;font-size:13px;font-weight:500}
+#pvStep [aria-pressed=true]{background:var(--ruby);color:var(--on);border-color:var(--ruby)}
+#pvStep .pvDone{margin-bottom:14px}.pvDone{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:14px;padding:6px 8px 6px 14px;margin-bottom:16px;background:#17633f;color:#fff}.pvDone button{white-space:nowrap;flex:none;min-height:44px;margin:0;border-radius:12px;padding:6px 14px}
+#pvHand{grid-column:1/-1}#pvHand summary{min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:600;cursor:pointer}#pvHand label+label{margin-top:10px}.pv[data-pv=no] .vdBand small{display:block;margin-top:2px}#vdNext p{margin:0 0 8px}#vdNext ul+p{margin-top:10px}
+

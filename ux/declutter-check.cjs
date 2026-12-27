@@ -14,7 +14,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
   await p.evaluate("restart();shell33.start(2);answer(0)");assert.equal(await p.locator('.docked45').count(),0,'never in shock')
   await p.evaluate("journey.set('critical')");const k=await p.locator('.jKey').allInnerTexts();assert.equal(k.length,4);assert.match(k[0],/^Compensated/);assert.match(k[3],/^Warning signs/);assert(!k.some(t=>/\d/.test(t)));assert(!await p.isVisible('text=Under 6 h ago'));if(w<1000)for(const n of [0,1,2,3])assert(await see('.jKey >> nth='+n),'choice in view '+n)
   await p.click('.onset summary');await p.click('text=Under 6 h ago');assert.match(await T('#jTime'),/0–6 h/);assert.equal(await p.evaluate('hoursIn45()>=0'),true,'still drives the 48-hour check')
-  for(let i=0;i<8;i++){await p.evaluate(i=>openTab(6,true,i),i);const t=await p.evaluate("[...document.querySelectorAll('#shortInfo,#flags')].map(e=>e.innerText).join(' ')");assert.equal(/PPV \/ SVV interpretation/.test(t),i===3,'warning on tab '+i);assert.equal(/Lactate can also rise/.test(t),i===1,'lactate note on tab '+i);assert.equal(/contemporaneous/.test(t),i===0)}
+  for(let i=0;i<8;i++){await p.evaluate(i=>openTab(6,true,i),i);const t=await p.evaluate("[...document.querySelectorAll('#shortInfo,#flags')].map(e=>e.innerText).join(' ')");assert.equal(/PPV \/ SVV interpretation/.test(t),false,'the checklist replaces the small print, tab '+i);assert.equal(/Lactate can also rise/.test(t),i===1,'lactate note on tab '+i);assert.equal(/contemporaneous/.test(t),i===0)}
   await p.context().close()}
  // v1.5.1
  for(const [w,h] of [[320,640],[390,844],[1366,768]]){const p=await open(w,h);await p.waitForTimeout(900);const vis=s=>p.locator(s).first().isVisible()
