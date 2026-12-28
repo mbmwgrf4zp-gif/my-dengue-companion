@@ -1078,3 +1078,4 @@ body.stillAir :is(.bug,.bug *,.mateBug,.mateBug *,.hubWing,.breath,.wing,.drop,.
 @media(min-width:760px){.wdMeds{grid-template-columns:1fr 1fr}.wdRows{max-width:560px}}
 /* The acidosis list is the main thing on its page, so on a wide screen it is not kept in the narrow side column. */
 @media(min-width:1024px){#companion .side:has(.wdAcid){float:none;clear:both;width:auto;max-width:760px;margin:0}}
+.icuAir .jTools{margin-top:10px;grid-template-columns:auto auto;justify-content:start}.icuAir .jTools button{white-space:nowrap}@media(max-width:374px){.icuAir .jTools{grid-template-columns:auto}}

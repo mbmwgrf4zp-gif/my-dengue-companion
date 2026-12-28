@@ -3,6 +3,7 @@
 const needIcu=(()=>{
  Object.assign(evidence,{
   jIcu:['§9.5, p. 64 · §9.3.2, p. 47 · Table 6, p. 28 · §4.3.2, p. 12 · §9.4.3(a), p. 61','The CPG lists these presentations for ICU referral. Dengue shock must be managed in HDU or ICU, and fluid must not wait for the bed. Referral must not rest on one clinical parameter, but on the total assessment. The list does not define its words. The meanings shown come from the CPG’s severe bleeding (needs medical intervention, p. 12) and severe hepatic involvement (AST or ALT 1000 IU/L or more, p. 61).'],
+  jIcuAir:['§9.5.1, pp. 64–65 · Recommendation 10, p. 68','HFNC and NIV may be used in selected dengue patients with respiratory failure, so needing either is read here as respiratory failure, which is on the ICU referral list. Failure of HFNC or NIV is an indication for ventilation. ROX and HACOR may help predict it.'],
   jIcuCall:['ICU practice','When to call for a discussion is the ICU team’s own advice. The CPG gives no such list.','ICU'],
   jIcuWatch:['Table 10, pp. 38–39 · Table 6, p. 28','Monitoring frequency by phase of illness.']})
  const steps={shock:['Treat shock',"journey.open('shock')"],bleed:['Suspected bleeding','shell33.start(4)'],organ:['Organ dysfunction','shell33.start(5)'],breath:['Respiratory support','roundsGuide.show(5)'],heart:['Myocarditis','roundsGuide.show(7)'],ill:['High-risk patients','roundsGuide.show(3)'],warn:['Warning signs without shock','shell33.start(0)'],rapid:['Start rapid assessment','shell33.start(8)']}
@@ -10,7 +11,7 @@ const needIcu=(()=>{
  const refer=[
   ['shock','Shock, or shock again','Poor perfusion or low BP. Systolic BP can still be normal.','dengue shock',['shock']],
   ['bleed','Significant bleeding','Needs treatment, such as gut, brain or hidden bleeding.','significant bleeding',['bleed']],
-  ['breath','Breathing is failing','Acute respiratory failure.','acute respiratory failure',['breath']],
+  ['breath','Breathing is failing','Acute respiratory failure, or needs HFNC or NIV.','acute respiratory failure',['breath']],
   ['brain','Drowsy, seizure or new weakness','Any altered mental status or new focal deficit.','altered mental status, seizure or new focal deficit',['organ']],
   ['heart','Heart problem','Arrhythmia, myocarditis or acute heart failure.','arrhythmia, myocarditis or acute heart failure',['heart','organ']],
   ['liver','Severe transaminitis','AST or ALT 1000 or more, with or without encephalopathy.','severe transaminitis',['organ']],
@@ -39,13 +40,14 @@ const needIcu=(()=>{
  const heads={refer:'Keep calm. Refer to ICU now',call:'Call ICU to discuss',stay:'Stay in ward for now'}
  const row=([id,name,small])=>'<label class="icuTick"><input type="checkbox" '+(ticks.has(id)?'checked':'')+' onchange="needIcu.tick(\''+id+'\',this.checked)"><span>'+name+(small?'<small>'+small+'</small>':'')+'</span></label>'
  const go=ids=>'<div class="jTools">'+[...new Set(ids)].map(k=>'<button type="button" onclick="'+steps[k][1]+'">'+steps[k][0]+'</button>').join('')+'</div>'
+ const air='<div class="icuAir"><p><b>On HFNC or NIV?</b> Do not wait for it to fail. Getting worse on it means <b>review for intubation now.</b></p><div class="jTools"><button type="button" onclick="roundsGuide.show(9)">ROX, for HFNC</button><button type="button" onclick="roundsGuide.show(10)">HACOR, for NIV</button></div></div>'
  const part=(h,b)=>'<h3>'+h+'</h3>'+b
  function answer(){
   const k=verdict();if(!k)return ''
   const on=[...refer,...call].filter(x=>ticks.has(x[0])),past=!on.length&&used(),why=past?past+' treated earlier, nothing on the list now':on.map(x=>x[3]).join('; ')
   const say=part('Say when you call','<ol><li><b>Why:</b> '+why+'.</li><li><b>Illness day.</b></li><li><b>Fluid given so far.</b></li><li><b>What has not improved.</b></li></ol>')
   const body={
-   refer:()=>'<p><b>Start treatment now.</b> Do not wait for the bed.</p>'+say+go(on.flatMap(x=>x[4]))+badge('jIcu'),
+   refer:()=>'<p><b>Start treatment now.</b> Do not wait for the bed.</p>'+(ticks.has('breath')?air:'')+say+go(on.flatMap(x=>x[4]))+badge('jIcu')+(ticks.has('breath')?badge('jIcuAir'):''),
    call:()=>(past?'<p class="icuCare"><b>You ticked none, but a '+(care.seen().shock?'shock':'bleeding')+' pathway was opened for this patient.</b> Call ICU even if it has settled.'+(care.seen().shock?' The CPG says dengue shock is managed in HDU or ICU.':'')+'</p>':ticks.has('settled')?'<p class="icuCare"><b>Call now.</b> The CPG says dengue shock is managed in HDU or ICU. Leakage can last 24 to 48 hours, so shock can come back.</p>':'<p><b>Call early.</b> Recheck perfusion while you wait.</p>')+say+'<p><b>Any item under “Refer now” appears?</b> Refer. Do not wait for the discussion.</p>'+go(on.flatMap(x=>x[4]))+badge('jIcuCall')+(ticks.has('settled')||past&&care.seen().shock?badge('jIcu'):''),
    stay:()=>'<p>Nothing on this list now. Look at the whole patient, not one number. A low platelet count without bleeding is not a reason on its own.</p>'+
     part('Tick again at once if','<ul><li>Poor perfusion or low BP</li><li>Bleeding</li><li>Breathless or needs more oxygen</li><li>Drowsy, confused or seizure</li><li>Less urine despite fluids, or HCT rising</li></ul>')+
