@@ -72,4 +72,5 @@
 - 2.9.3: Need ICU? says what significant bleeding (p. 12) and severe transaminitis (p. 61) mean. Approved 28 Dec 2026.
 - 2.9.4: Need ICU? covers HFNC and NIV (pp. 64–65, 68). Approved 28 Dec 2026.
 - 2.9.5: age shock index (from 65, look again at 55 or more) in Call doctor? and under the shock tick in Need ICU?. Not from the CPG and labelled so. Approved 28 Dec 2026.
-- Next small fixes are 2.9.6 and so on. A larger change is 3.0.
+- 2.9.6: First bloods adds BFMP for every dengue suspect (hospital practice) and "Could it be something else?". Cik Aedes no longer says the CPG has no list of mimics. Approved 28 Dec 2026.
+- Next small fixes are 2.9.7 and so on. A larger change is 3.0.
