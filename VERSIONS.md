@@ -84,4 +84,5 @@
 - 2.11.3: every diagnosis line uses the CPG’s printed words: the suspected dengue checklist (p. 101) and the test answers in Cik Aedes. Owner’s rule, 28 Dec 2026: diagnosis wording follows the CPG word for word.
 - 2.11.4: diarrhoea added to the suspected dengue checklist, marked as not yet in the printed CPG (p. 101). MaHTAS told the app owner it will be added. Match the exact words and remove the note when the edited CPG is out. Approved 28 Dec 2026.
 - 2.11.5: even spacing on Is it dengue?, First bloods and Call the doctor?. No words changed.
-- Next small fixes are 2.11.6 and so on. A larger change is 3.0.
+- 2.11.6: a dot on More when an update is waiting. The Learn card is no longer cut off under the shock bar. Spacing checked on every page. No words changed.
+- Next small fixes are 2.11.7 and so on. A larger change is 3.0.

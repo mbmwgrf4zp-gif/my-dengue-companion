@@ -33,6 +33,16 @@ const appUpdate=(()=>{
    set(w&&w.state==='redundant'?'failed':waiting(r)?'ready':'none')
   }catch{set(navigator.onLine?'failed':'offline')}finally{busy=false}
  }
+ // A dot on More, on every page, once a new version is saved and waiting. It never opens anything or changes the version.
+ const dot=r=>document.documentElement.classList.toggle('upReady',!!(r&&waiting(r)))
+ let looked=Date.now()
+ if(sw&&document.querySelector('script[src^="offline.js"]'))sw.ready.then(r=>{
+  dot(r)
+  r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state!=='installing')dot(r)})})
+  sw.addEventListener('controllerchange',()=>dot(r))
+  // An app left open for days looks again when it is brought back, at most once an hour.
+  document.addEventListener('visibilitychange',()=>{if(document.hidden||!navigator.onLine||state==='going'||Date.now()-looked<36e5)return;looked=Date.now();r.update().catch(()=>{})})
+ }).catch(()=>{})
  // Later sits where Update now was, and a second tap within a second does nothing, so a double tap cannot clear a patient.
  function ask(){asked=Date.now();draw();document.querySelector('#upCard .wait')?.focus({preventScroll:true})}
  function later(){if(Date.now()-asked<1000)return;asked=false;draw()}

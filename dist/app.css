@@ -1105,3 +1105,11 @@ body.stillAir :is(.bug,.bug *,.mateBug,.mateBug *,.hubWing,.breath,.wing,.drop,.
 .usTop:has(>.usAnswer)+.bpBody{padding-top:16px}.usTop:has(>.usAnswer)+.bpBody>:first-child{margin-top:0!important}
 #bpPanel .iiPage>*{margin:12px 0 0}#bpPanel .iiPage>:first-child{margin-top:0}#bpPanel .iiPage>h2{margin-top:24px}#bpPanel .iiPage>h2+*{margin-top:8px}#bpPanel .iiPage>.iiCrit{margin-top:6px}#bpPanel .iiPage>.usNote+.usNote{margin-top:6px}#bpPanel .iiPage>.usNote+p:not(.usNote){margin-top:24px}#bpPanel .iiPage>.usGo{padding:0}#bpPanel .iiPage>.usClear{margin-top:24px}
 #bpPanel .bpRow button,#bpPanel .icuTick span{text-wrap:balance}#bpPanel .wdOther .usGo{padding-bottom:4px}
+/* An update is waiting: a dot on More. */
+.upReady :is(#appFoot,.footBar,#rail) button[onclick$="shell33.more()"]{position:relative}.upReady :is(#appFoot,.footBar,#rail) button[onclick$="shell33.more()"]::after{content:"";content:"" / ", update ready";position:absolute;top:5px;left:calc(50% + 11px);width:11px;height:11px;border-radius:50%;background:#8fcaff;border:2px solid var(--deep);box-sizing:content-box}.upReady #rail button[onclick$="shell33.more()"]::after{top:calc(50% - 7px);left:auto;right:14px}
+/* The strip that hides text under the floating shock bar must not cover what follows it. */
+.jPage>.shockNow~*,body:has(.jPage>.shockNow) .srcPage{position:relative;z-index:5}
+/* Nothing touches: labels and fields, buttons and dividers, words and tables. */
+.rgField>label{display:block;margin-bottom:4px}.rg>:is(form,button,.rgLinks)+.rgLine{margin-top:16px}#clPanel .usLead{margin-bottom:12px}#hlDetails+.learn{margin-top:12px}.visSay>p+dl{margin-top:12px}.weightStep>.weightNote44{margin-top:8px}
+.jTools:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}#clPanel .clRow b{max-width:160px}
+#clPanel .nw{white-space:nowrap}
