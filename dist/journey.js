@@ -83,6 +83,7 @@ const journey=(()=>{
  function sure(){state.sure=doubts().join();state.at='recovery';page='recovery';show()}
  const bodies={
   febrile:()=>'<p class="danger"><b>Danger ahead: missing the turn.</b> Leakage can start before the fever has fully gone.</p>'+
+   '<button type="button" class="iiOpen" onclick="bedPages.open(\'isit\')"><small>Fever, vomiting or loose stool?</small><b>Is it dengue? Test today</b></button>'+
    (marked('start',0).length?'<p class="jNote"><b>Marked present:</b> '+marked('start',0).join(', ')+'. Check whether leakage is starting.</p>':'')+
    btn('jNext','Is leakage starting?',"journey.open('start')")+
    '<div class="jCard">'+line('Fluids','Encourage oral fluids. Give IV fluid only if oral fluids are not tolerated or the patient is dehydrated. Reduce or stop it once intake improves and dehydration is corrected.')+line('Vital signs','Every 4–6 h, depending on clinical status.')+line('Urine output','Every 6–8 h.')+line('FBC','At least daily, more often as indicated.')+line('Warning signs','Daily, more often towards the late febrile phase.')+badge('jFebrile')+'</div>'+

@@ -8,7 +8,7 @@ const bedPages=(()=>{
   vCbd:['§9.3.2, p. 44','Consider early catheterisation if urine output monitoring is difficult and is essential for high-risk categories. Optimal output 0.5–1 mL/kg/hour. The CPG says nothing about platelets or bleeding risk for a urinary catheter.'],
   vHeart:['§9.4.3(b), p. 62','Slow sinus rhythm is the commonest ECG change and is often transient. ECG changes may be the only sign of heart involvement, with normal markers and echo.'],
   vBrain:['§9.4.3(d), pp. 63–64','Encephalopathy may follow prolonged shock, hypoxia, brain swelling, liver or kidney failure, low sodium or brain bleeding. Transverse myelitis can come in the first week or 1–2 weeks later.']})
- const box=()=>$('bpPanel'),pages={rdt:'Rapid test',lines:'Lines and tubes',signs:'Heart and brain signs',tests:'First blood tests',call:'Call the doctor?'}
+ const box=()=>$('bpPanel'),pages={rdt:'Rapid test',lines:'Lines and tubes',signs:'Heart and brain signs',tests:'First blood tests',call:'Call the doctor?',isit:'Is it dengue?'}
  let at='rdt',open_=false,t={},sign=''
  const links={warn:['Warning signs','steadyBar.leave();openTab(0,true,3)'],shock:['Treat shock',"steadyBar.leave();journey.open('shock')"],bleed:['Suspected bleeding','steadyBar.leave();shell33.start(4)'],refractory:['Persistent shock','steadyBar.leave();shell33.start(3)'],cardiac:['Heart review',"steadyBar.leave();openReference('@cardiac')"],neuro:['Altered consciousness',"steadyBar.leave();openReference('@neuro')"],muscle:['Muscle injury review',"steadyBar.leave();openReference('@muscle')"],urine:['Urine output','steadyBar.leave();tool(3)'],scan:['Ultrasound','bedPages.scan()'],proc:['Platelets before a procedure','steadyBar.leave();tool(7);bloodPick(\'btPage\',0);bloodPick(\'btReason\',2)']}
  const go=ks=>'<div class="usGo">'+ks.map(k=>'<button type="button" onclick="'+links[k][1].replace(/"/g,'&quot;')+'">'+links[k][0]+'</button>').join('')+'</div>'
@@ -44,6 +44,7 @@ const bedPages=(()=>{
   return null}
  function top(){
   if(at==='call')return ward.top()
+  if(at==='isit')return isIt.top()
   const a=answer();if(!a)return ''
   const [c,h,line,more,ways]=a
   return '<div class="usAnswer" data-vd="'+c+'"><b>'+h+'</b><span>'+line+'</span><details'+(open_?' open':'')+' ontoggle="bedPages.keep(this.open)"><summary>What to do</summary><ul>'+more.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+go(ways)+'</details></div>'}
@@ -51,7 +52,7 @@ const bedPages=(()=>{
  // Two pages on dengue tests, side by side.
  const both=()=>'<div class="bpRow bpBoth" role="group" aria-label="Dengue tests">'+[['rdt','Rapid test'],['tests','First bloods']].map(([k,s])=>'<button type="button" data-bp="tab'+k+'" aria-pressed="'+(at===k)+'" onclick="bedPages.turn(\''+k+'\')">'+s+'</button>').join('')+'</div>'
  const body={
-  call:()=>ward.call(),tests:()=>both()+ward.tests(),
+  isit:()=>isIt.page(),call:()=>ward.call(),tests:()=>both()+ward.tests(),
   rdt:()=>both()+'<h2>Days of fever</h2><div class="bpRow three" role="group" aria-label="Days of fever">'+pick('day','early','Under 5')+pick('day','5','Day 5')+pick('day','late','Over 5')+'</div><h2>Result</h2>'+[['ns1','NS1'],['igm','IgM'],['igg','IgG']].map(([k,s])=>'<div class="bpTest" role="group" aria-label="'+s+'"><b>'+s+'</b>'+pick(k,1,'Positive')+pick(k,0,'Negative')+'</div>').join('')+
    '<button type="button" class="bpVac" data-bp="vac" aria-pressed="'+!!t.vac+'" onclick="bedPages.set(\'vac\','+!t.vac+')">Qdenga vaccine in the last 30 days</button>'+(Object.keys(t).length?'<button type="button" class="usClear" onclick="bedPages.clear()">Clear all</button>':'')+badge('vRdt')+badge('vRdtVac'),
   lines:()=>'<div class="bpCards">'+[
