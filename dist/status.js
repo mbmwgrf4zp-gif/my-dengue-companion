@@ -16,7 +16,7 @@ const care=(()=>{
   if(all.some(x=>/shock$/.test(x)))ever.shock=true
   if(all.some(x=>/^(Major|Possible)/.test(x))||path.includes('bleeding')&&current!=='@bloodReview')ever.bleed=true
  }
- const seen=()=>{note();return {...ever}}
+ const seen=()=>{note();return {...ever,bleed:ever.bleed||typeof bloodNow==='object'&&bloodNow.any()}}
  const line=()=>{const n=now(),s=seen(),first=answers.start?shown('start'):''
   return n&&(!/^(Comp|Decomp|Persist|Major|Possible|Suspected|Bleeding)/.test(n)&&(s.shock||s.bleed)?(s.shock&&s.bleed?'Shock and bleeding pathways were':s.shock?'A shock pathway was':'A bleeding pathway was')+' also used for this patient.':n!==first&&first&&!n.startsWith(first)?'Started as: '+first+'.':'')}
  // What argues against recovery. Unmarked signs do not count: only a clear "No", shock or bleeding treated here, or low urine.

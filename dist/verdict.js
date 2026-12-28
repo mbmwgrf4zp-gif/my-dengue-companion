@@ -28,7 +28,7 @@ const verdict=(()=>{
   if(x>30)return out('watch','Check the unit first','This looks like mg/dL. Enter mmol/L.')
   if(x<2)return out('good',p>0&&x>p?'Normal, but rising':'Normal','Suggests adequate perfusion. Poor refill or low urine still means shock, whatever the lactate.',[],'vLactate')
   const trend=!(p>0)?'High':x>p?'High and rising':x<p?'High, but falling':'High, not falling'
-  return out('bad',trend,'<b>Check perfusion now:</b> refill, pulse pressure, mental state, urine.'+li(['<b>Poor:</b> treat shock.','<b>Fluid given, still high:</b> look for bleeding. A high HCT can hide it.','<b>Good:</b> no fluid for the lactate alone. Think liver or kidney injury, sepsis, heart, ketoacidosis, salbutamol, metformin or SGLT2 inhibitor.']),['shock','bleed','acid'],'vLactate')
+  return out('bad',trend,'<b>Check perfusion now:</b> refill, pulse pressure, mental state, urine.'+li(['<b>Poor:</b> treat shock.','<b>Fluid given, still high:</b> look for bleeding and consider blood transfusion. A high HCT can hide it.','<b>Good:</b> no fluid for the lactate alone. Think liver or kidney injury, sepsis, heart, ketoacidosis, salbutamol, metformin or SGLT2 inhibitor.']),['shock','bleed','acid'],'vLactate')
  }
  const drive=()=>{
   const {dp}=icuCalc(),pl=n('plat'),bad=n('peak')<pl||pl<=n('peep')
@@ -69,8 +69,8 @@ const verdict=(()=>{
   const {d,b}=facts(),x=100*d/b;if(!Number.isFinite(x))return null
   const thal=patientHas.has(8),lean='<b>This does not rule out a leak.</b> Use perfusion, pulse pressure and ultrasound.'
   if(x>=20)return out('watch','Big rise. Think plasma leakage','<b>Check perfusion now.</b> A rise alone does not decide fluid.',['shock'],'vHct')
-  if(x<=-20)return out('bad','Big fall. Look for bleeding now','<b>Shock or unwell:</b> treat as bleeding until proven otherwise. <b>Well, after fluid or in recovery:</b> it may be dilution.'+(thal?' <b>Thalassaemia:</b> haemolysis can also do this.':''),['bleed','shock'],'vHct')
-  return x<0?out('info','Small fall, under 20%',(thal?lean+' ':'')+'If the patient is unstable, a small fall does not exclude bleeding.',['bleed'],'vHct'):out('info',x?'Small rise, under 20%':'No change',thal?lean:'Read it with perfusion and the fluid already given.',[],'vHct')
+  if(x<=-20)return out('bad','Big fall. Look for bleeding now','<b>Shock or unwell:</b> suspect significant bleeding. Crossmatch and start packed cells promptly. Do not wait for HCT to fall further. <b>Well, after fluid or in recovery:</b> it may be dilution.'+(thal?' <b>Thalassaemia:</b> haemolysis can also do this.':''),['bleed','shock'],'vHct')
+  return x<0?out('info','Small fall, under 20%',(thal?lean+' ':'')+'<b>Still in shock after fluid?</b> Consider blood transfusion now. A small fall does not exclude bleeding.',['bleed'],'vHct'):out('info',x?'Small rise, under 20%':'No change',thal?lean:'Read it with perfusion and the fluid already given.',[],'vHct')
  }
  const urine=()=>{
   const u=facts().u;if(!Number.isFinite(u))return null

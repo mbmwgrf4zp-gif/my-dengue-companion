@@ -78,7 +78,7 @@ const handCard=(()=>{
   return [
    ['Dengue handover, '+date(Date.now())+', '+clock(Date.now()),'Bed: ____'],
    ['Problem: '+[care.now()||plans[route()]?.title||'Dengue review',f.day>0?'illness day '+fmt(f.day,0):''].filter(Boolean).join(', '),care.line(),patientHas.names().length&&'Also has: '+patientHas.names().map(x=>x==='Beta-blocker'?'on a beta-blocker':x==='Older adult'?'age 60 or over':x).join(', ')+(patientHas.has(8)?'. HCT unreliable for leakage':''),patientHas.denied().length&&'Does not have: '+patientHas.denied().map(x=>x.toLowerCase()).join(', '),weight&&'Fluid weight: '+weight],
-   [treat&&'Last treatment: '+treat,given&&st.re&&'Response: '+responses[st.re],st.note.trim()&&'Note: '+st.note.trim()],
+   [treat&&'Last treatment: '+treat,given&&st.re&&'Response: '+responses[st.re],bloodNow.line(),st.note.trim()&&'Note: '+st.note.trim()],
    [r.length&&'Readings: '+r.join('; '),flags.length&&'Concern: '+flags.join(', '),flowLine45(),events.length&&'Recorded intake '+fmt(led.a,0)+' mL, output '+fmt(led.o,0)+' mL (recorded only)'],
    planned(),
    [st.next&&'RECHECK AT '+when(st.next)+': '+{shock:'capillary refill, pulse pressure, mental state, BP, hourly urine, HCT',recovery:'vital signs, urine, FBC',critical:'perfusion, vital signs, urine, FBC with HCT'}[l]],

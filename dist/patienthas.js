@@ -11,7 +11,7 @@ const patientHas=(()=>{
   hct:[[8,'Thalassaemia: do not rely on HCT','It may not rise when plasma leaks. Use perfusion, pulse pressure and ultrasound.'],[2,'Kidney disease: use this patient’s own baseline','Long-term anaemia or extra fluid can lower HCT. Follow the trend.'],[0,'Pregnancy: HCT runs low','This can hide a rise from leakage. Follow the trend.']],
   urine:[[4,'Diabetes: urine can look good falsely','High sugar drives urine. Check glucose and perfusion.']],
   bp:[[5,'Hypertension: a normal BP may be low','Compare it with the usual BP. It may be early shock.'],[0,'Pregnancy: BP runs low, pulse pressure wide','Shock may be recognised late. Follow the trend.']],
-  pulse:[[9,'Beta-blocker: the pulse may not rise','It can hide a fast pulse, or make a slow one worse.'],[0,'Pregnancy: the pulse runs faster','Follow the trend, with refill and pulse pressure.']]}
+  pulse:[[9,'Beta-blocker: the pulse may not rise','A normal pulse does not rule out shock. Trust pulse pressure, refill and skin. It can also make a slow pulse worse.'],[0,'Pregnancy: the pulse runs faster','Follow the trend, with refill and pulse pressure.']]}
  const src={hct:'vHasHct',urine:'vHasUrine',bp:'vHasBp',pulse:'vHasBp'},name={0:'Pregnancy',1:'Heart failure',2:'Kidney disease',3:'Cirrhosis',4:'Diabetes',5:'Hypertension',6:'Older adult',7:'Obesity',8:'Thalassaemia',9:'Beta-blocker'},no=new Set()
  let asking=-1
  const has=k=>roundsGuide.has(k)||k===0&&yn('preg')===true
@@ -40,14 +40,14 @@ const patientHas=(()=>{
   put(card,e=>$('shortFields').before(e),k?row([k]):'','hasAsk')}
  const draw=shortDraw;shortDraw=function(...a){draw(...a);paint()}
  // Pathway questions that depend on BP, pulse, HCT or urine.
- const about={bp:['bp','pulse'],need:['bp','pulse'],perfusionTrend:['bp','pulse'],cHct:['hct'],dHct:['hct'],hct:['hct'],cRepeat:['hct'],hidden:['hct'],counts:['hct'],bleeding:['hct'],diuresis:['urine']}
+ const about={cStage:['pulse'],dStage:['pulse'],bp:['bp','pulse'],need:['bp','pulse'],perfusionTrend:['bp','pulse'],cHct:['hct'],dHct:['hct'],hct:['hct'],cRepeat:['hct'],hidden:['hct'],counts:['hct'],bleeding:['hct'],diuresis:['urine']}
  function pathway(){
   const root=$('companion'),h=root?.querySelector('h1');root?.querySelectorAll('.hasPath').forEach(e=>e.remove())
   if(shell33.view()!=='question'||!h||!about[current])return
   const ks=about[current],html=ks.map(tell).join('')+row(ks);if(!html)return
   const e=document.createElement('div');e.className='hasPath';e.innerHTML=html;h.after(e)}
  new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>!n.classList?.contains('hasPath'))))pathway()}).observe($('companion'),{childList:true})
- const again=()=>{fold();if($('shortCard'))paint();if(shell33.view()==='tool')update();pathway();strips()}
+ const again=()=>{fold();if($('shortCard'))paint();if(shell33.view()==='tool')update();pathway();strips();if($('bpPanel')?.open)bedPages.redraw()}
  const tap=roundsGuide.risk;roundsGuide.risk=k=>{no.delete(k);tap(k);again()}
  function ask(k){asking=k;again();document.querySelector('.uiAsk button')?.focus({preventScroll:true})}
  function set(k,x){asking=-1;no.delete(k);roundsGuide.put(k,x===1);if(x===0)no.add(k);again()}
@@ -77,5 +77,5 @@ const patientHas=(()=>{
  const show=roundsGuide.show;roundsGuide.show=(...a)=>{const r=show(...a);fold();marks();return r}
  const newOne=gate.fresh;gate.fresh=(...a)=>{clear();return newOne(...a)}
  const clear=()=>{roundsGuide.clear();no.clear();asking=-1;again()}
- return {has,hits,tell,state,ask,set,clear,names:()=>Object.keys(name).map(Number).filter(has).map(i=>name[i]),denied:()=>[...no].map(i=>name[i])}
+ return {pills:row,has,hits,tell,state,ask,set,clear,names:()=>Object.keys(name).map(Number).filter(has).map(i=>name[i]),denied:()=>[...no].map(i=>name[i])}
 })()

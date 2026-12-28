@@ -169,7 +169,7 @@ const cikDanger=(()=>{
  // What each finding means, what to do first, where to go. No doses.
  const cards={
   breath:{name:'Breathing',title:'Breathing is in danger',act:'Call for help. Give oxygen and check airway, breathing effort and circulation.',to:['rapid','resp','shock']},
-  shock:{name:'Circulation',title:'This could be shock',act:'Assess perfusion and treat shock now. Do not wait to work out the phase.',to:['shock']},
+  shock:{name:'Circulation',title:'This could be shock',act:'Assess perfusion and treat shock now. Do not wait to work out the phase. No better after fluid? Consider blood transfusion.',to:['shock']},
   bleed:{name:'Bleeding',title:'This could be major bleeding',act:'Assess now, crossmatch and find the source. Do not wait for HCT to fall.',to:['bleed','rapid','shock']},
   brain:{name:'Consciousness',title:'Altered consciousness is an emergency',act:'Check airway, breathing, glucose, pupils and perfusion now. With low platelets, think of brain bleeding.',to:['rapid','neuro','bleed','shock']},
   sugar:{name:'Low glucose',title:'Low glucose needs treatment now',act:'Do not give insulin. Treat it now and repeat the reading. Check airway, GCS and liver function.',to:['=Dextrose','rapid','neuro'],src:'Limits: ADA, below 70 mg/dL (3.9 mmol/L)'},
