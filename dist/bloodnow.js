@@ -14,7 +14,8 @@ const bloodNow=(()=>{
   ['seen','Visible significant bleeding']]
  // Pages reached only after fluid has failed or shock has come back.
  const asks=new Set(['cHct','dHct','cRepeat','mechanism','@cPending','@dPending','@cContinue','@dContinue','@cColloid','@noBase','@mixed']),first=new Set(['@cInitial','@dInitial']),bleed=new Set(['@occult','@major'])
- const on=new Set();let none='',at=0,start=0
+ const on=new Set();let none='',at=0,start=0,high='' // high: is HCT high or rising? Asked when severe acidosis is the only sign.
+ const acidOnly=()=>on.size===1&&on.has('acid'),leaking=()=>acidOnly()&&high==='yes'
  const root=()=>$('companion'),stage=()=>JSON.stringify([path,current])
  const time=ms=>{const [h,m]=new Date(ms+288e5).toISOString().slice(11,16).split(':').map(Number);return (h%12||12)+'.'+String(m).padStart(2,'0')+(h<12?' am':' pm')}
  const span=ms=>{const m=Math.max(0,Math.floor(ms/6e4));return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')}
@@ -33,12 +34,15 @@ const bloodNow=(()=>{
   if(!(f>=0)||f>15)return v.fibTyped?p('Check the number.','Use mg/dL.'):p('Not back yet?','Send it now with PT and aPTT. Do not hold packed cells for it.')
   return f<1?p('Give cryoprecipitate.','Below 100.','CPG p. 56.'):f<1.5?p('Still bleeding? Give cryoprecipitate.','100–149.',own):f<2?p('Still bleeding? Consider cryoprecipitate.','150–199. Sooner if pregnant or just delivered.',own):p('Fibrinogen is not the problem.','200 or more. Check PT, aPTT and platelets.')}
  const fib=()=>'<div class="bnFib"><label>Fibrinogen (mg/dL)<input type="text" inputmode="decimal" autocomplete="off" value="'+textSafe(sharedInput44('fib'))+'" oninput="bloodNow.fib(this.value)"></label><p role="status">'+fibSay()+'</p>'+ui.act("tool(7);bloodPick('btPage',1);bloodPick('btProduct',2)",'Cryoprecipitate dose')+'</div>'
+ const askHct=()=>'<div class="bnFib" role="group" aria-label="Is HCT high or rising?"><p><b>Is HCT high or rising?</b></p><div class="bnTwo">'+[['yes','Yes'],['no','No, or not known']].map(([k,t])=>'<button type="button" data-hct="'+k+'" aria-pressed="'+(high===k)+'" onclick="bloodNow.hct(\''+k+'\')">'+t+'</button>').join('')+'</div></div>'
+ const leak=()=>'<div class="bnLeak" role="status"><b>Leakage is likely</b><p>Check enough fluid was given. Bleeding can still hide behind a high HCT.</p><div class="usGo">'+ui.act("journey.open('shock')",'Treat shock')+ui.act('tool(2)','HCT change')+'</div></div>'
+ const reply=()=>acidOnly()?askHct()+(high==='yes'?leak():high==='no'?answer():''):answer()
  const answer=()=>{const w=volume();return '<div class="bnYes" role="status"><b>Suspect significant bleeding</b><p>'+words+'</p><p>'+(w?'<strong>'+w+'</strong> packed cells (5–10 mL/kg, '+fmt(v.dose,2)+' kg'+(estimated44()?', estimated':'')+'). ':'Packed cells 5–10 mL/kg. ')+'Then recheck perfusion and HCT.</p>'+clock()+go()+'</div>'+fib()}
  const page=()=>shell33.view()==='journey'&&journey.page()==='blood'
  function panel(){
   const no=none===stage()&&!on.size
   return '<section class="bnBox'+(on.size?' yes':'')+'" '+(page()?'aria-label="Signs of bleeding">':'aria-labelledby="bnTitle"><h2 id="bnTitle">Consider blood transfusion</h2>')+(no?'<p class="bnNo">No sign of bleeding now. Check again after each fluid step and each HCT. '+ui.act('bloodNow.again()','Change')+'</p><p><b>Low fibrinogen, not bleeding:</b> do not give cryoprecipitate for the number alone. Look again for hidden bleeding, repeat it with PT, aPTT and platelets, and think of DIC, liver failure or HLH. Below 100 with a procedure planned: discuss with haematology.</p>'
-   :'<p>Still in shock after fluid? It could be hidden bleeding. Tick any:</p>'+signs.map(([k,t])=>'<label class="icuTick"><input type="checkbox" data-bn="'+k+'" '+(on.has(k)?'checked':'')+' onchange="bloodNow.tick(\''+k+'\',this.checked)"><span>'+t+'</span></label>').join('')+(on.size?answer():ui.act('bloodNow.no()','None of these','bnNone')))+(at&&!on.size?clock():'')+badge('vBlood')+(no||on.size?badge('vFib'):'')+(at||on.size?badge('vClock'):'')+'</section>'}
+   :'<p>Still in shock after fluid? It could be hidden bleeding. Tick any:</p>'+signs.map(([k,t])=>'<label class="icuTick"><input type="checkbox" data-bn="'+k+'" '+(on.has(k)?'checked':'')+' onchange="bloodNow.tick(\''+k+'\',this.checked)"><span>'+t+'</span></label>').join('')+(on.size?reply():ui.act('bloodNow.no()','None of these','bnNone')))+(at&&(!on.size||acidOnly()&&high!=='no')?clock():'')+badge('vBlood')+(no||on.size?badge('vFib'):'')+(at||on.size?badge('vClock'):'')+'</section>'}
  const gxm='<div class="bnGxm" role="note"><b>Crossmatch (GXM) before the first bolus</b><p>Take it with FBC, blood gas and lactate. Do not delay fluid for it.</p>'+badge('vGxm')+'</div>'
  function html(){
   if(root().querySelector('.weightStep'))return '' // The weight comes first. No fluid dose shows until it is answered.
@@ -72,13 +76,14 @@ const bloodNow=(()=>{
  // Redraw without losing the place or the focus.
  function redraw(sel){paint();if(journey.page()==='icu'&&shell33.view()==='journey')needIcu.draw();if(sel)root().querySelector(sel)?.focus({preventScroll:true})}
  setInterval(()=>{if(at&&!start&&!document.hidden){buttons();const b=root().querySelectorAll('.bnClock.run b');b.forEach(e=>{e.textContent='Blood asked for '+span(Date.now()-at)+' ago'})}},15000)
- function clear(){on.clear();none='';at=start=0;paint()}
+ function clear(){on.clear();none=high='';at=start=0;paint()}
  const fresh=gate.fresh;gate.fresh=(...a)=>{clear();return fresh(...a)}
  queueMicrotask(paint) // Home was drawn before this file loaded.
- return {page:()=>'<p class="bnPlt"><b>Low platelets without bleeding</b> is not a reason to transfuse.</p>',signs,words,line,clock,slot:()=>at&&!start?'':clock(),volume,any:()=>on.size>0,clear,
-  tick(k,x){x?on.add(k):on.delete(k);none='';redraw('[data-bn="'+k+'"]')},
+ return {page:()=>'<p class="bnPlt"><b>Low platelets without bleeding</b> is not a reason to transfuse.</p>',signs,words,line,clock,slot:()=>at&&!start?'':clock(),volume,any:()=>on.size>0&&!leaking(),clear,
+  tick(k,x){x?on.add(k):on.delete(k);none='';if(!on.has('acid'))high='';redraw('[data-bn="'+k+'"]')},
+  hct(k){high=k;redraw('[data-hct="'+k+'"]')},
   fib(x){clinicalInput43('fib',x);root().querySelector('.bnFib p').innerHTML=fibSay();root().querySelector('.bnHost').dataset.was=html()}, // Only the answer is redrawn, so typing keeps the box.
-  no(){on.clear();none=stage();redraw('.bnNo button')},again(){none='';redraw('.bnNone')},
+  no(){on.clear();high='';none=stage();redraw('.bnNo button')},again(){none='';redraw('.bnNone')},
   asked(){at=Date.now();start=0;redraw('.bnClock.run button')},started(){start=Date.now();redraw('.bnClock button')},
   earlier(){at-=9e5;redraw('.bnClock .main')},undo(){if(start)start=0;else at=0;redraw('.bnClock button')}}
 })()

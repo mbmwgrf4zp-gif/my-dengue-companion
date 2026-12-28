@@ -77,4 +77,5 @@
 - 2.10.1: a "Consider blood transfusion" button, joined to Treat shock on Home and on the shock page. It opens the four signs, and shows the blood clock once blood is asked for. Approved 28 Dec 2026.
 - 2.10.2: the small print left Home so the blood vessel is larger. The version and "Check results against the Malaysian CPG before use" are under More and About.
 - 2.10.3: fibrinogen in the blood check. Below 100 mg/dL give cryoprecipitate (CPG p. 56); still bleeding at 100–149 give, at 150–199 consider (not in the dengue CPG, labelled so); never for the number alone. Same words in Blood products, Bleeding: what is missing?, Meds, Learn and Cik Aedes. Approved 28 Dec 2026.
-- Next small fixes are 2.10.4 and so on. A larger change is 3.0.
+- 2.10.4: in the blood check, severe acidosis as the only sign asks "Is HCT high or rising?" first. Yes: leakage is likely. No or not known: suspect bleeding, as before. Approved 28 Dec 2026.
+- Next small fixes are 2.10.5 and so on. A larger change is 3.0.
