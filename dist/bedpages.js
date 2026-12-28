@@ -12,19 +12,22 @@ const bedPages=(()=>{
  let at='rdt',open_=false,t={},sign=''
  const links={warn:['Warning signs','steadyBar.leave();openTab(0,true,3)'],shock:['Treat shock',"steadyBar.leave();journey.open('shock')"],bleed:['Suspected bleeding','steadyBar.leave();shell33.start(4)'],refractory:['Persistent shock','steadyBar.leave();shell33.start(3)'],cardiac:['Heart review',"steadyBar.leave();openReference('@cardiac')"],neuro:['Altered consciousness',"steadyBar.leave();openReference('@neuro')"],muscle:['Muscle injury review',"steadyBar.leave();openReference('@muscle')"],urine:['Urine output','steadyBar.leave();tool(3)'],scan:['Ultrasound','bedPages.scan()'],proc:['Platelets before a procedure','steadyBar.leave();tool(7);bloodPick(\'btPage\',0);bloodPick(\'btReason\',2)']}
  const go=ks=>'<div class="usGo">'+ks.map(k=>'<button type="button" onclick="'+links[k][1].replace(/"/g,'&quot;')+'">'+links[k][0]+'</button>').join('')+'</div>'
- // Table 5: [NS1, IgM, IgG] as 1 or 0.
- const early={'100':['Acute dengue',''],'110':['Acute dengue',''],'101':['Acute dengue, or secondary infection',''],'000':['Negative. Dengue is still possible','If the story fits dengue, repeat the rapid test.']}
- const late={'110':['Acute dengue','High risk of severe dengue.'],'010':['Acute or recent dengue',''],'011':['Acute, recent or secondary dengue',''],'001':['Dengue is not ruled out','It could be secondary dengue. Send a high-titre dengue IgG.'],'000':['Not dengue, by the CPG table','Look for another cause of the fever.']}
+ // Table 5: [NS1, IgM, IgG] as 1 or 0. The CPG's printed words, letter for letter (owner's decision, 28 Dec 2026).
+ const early={'100':['Acute dengue infection',''],'110':['Acute dengue infection',''],'101':['Acute dengue infection or secondary infection',''],'000':['Not dengue','But if history suggestive of dengue, repeat RDT.']}
+ const late={'110':['Acute dengue infection','High risk for severe dengue.'],'010':['Acute or recent dengue infection',''],'011':['Acute, recent or secondary dengue',''],'001':['Unable to rule out secondary dengue','Proceed with dengue IgG high-titre.'],'000':['Not dengue infection','']}
+ const differ='Negative test results require differential diagnosis to confirm cause of infection.'
  const none=['Not in the CPG table','Read it with the story and the day of fever. Ask the laboratory.']
  const care='The test does not show how sick the patient is. Decide from warning signs and perfusion.'
  function read(day=t.day,ns=t.ns1,m=t.igm,g=t.igg,vac=t.vac){
   if(!day||[ns,m,g].some(x=>x===undefined))return null
-  const k=''+ns+m+g,pos=/1/.test(k),notify=pos?['Dengue diagnosed: notify within 24 hours.']:[]
+  const k=''+ns+m+g,pos=/1/.test(k),notify=pos&&k!=='001'?['Dengue diagnosed: notify within 24 hours.']:[]
   if(vac)return {c:'watch',t:'Recent vaccine: this test may mislead',line:'IgM and IgG cannot confirm dengue. Send PCR within 5 days of the first symptom.',more:['No PCR: NS1 may be used. A positive may come from the vaccine, and a negative does not fully rule out dengue.','Sick patient: treat on clinical findings. Do not wait for the result.'],src:'vRdtVac'}
   const e=early[k]||none,l=late[k]||none
-  if(day==='5')return {c:'info',t:'Table 5 has no row for day 5',line:'Under 5 days: '+e[0].toLowerCase().replace('cpg','CPG')+'. Over 5 days: '+l[0].toLowerCase().replace('cpg','CPG')+'.',more:[...new Set([e[1],l[1]])].filter(Boolean).concat(care,notify),src:'vRdt'}
+  const neg=k==='000'?[differ]:[]
+  // Table 5 has no row for day 5, so show what its two rows print.
+  if(day==='5'){const a=early[k],b=late[k],say=([h,x])=>h+(x?(h==='Not dengue'?', '+x[0].toLowerCase()+x.slice(1):'. '+x):'.');return {c:'info',t:k==='000'?'Not dengue':(a||b||none)[0],line:(a?'CPG, less than 5 days: '+say(a)+' ':'')+(b?'CPG, more than 5 days: '+say(b):'')||none[1],more:['Table 5 has no row for day 5 itself.',...neg,care,...notify],src:'vRdt'}}
   const r=day==='early'?e:l
-  return {c:day==='late'&&k==='110'?'watch':'info',t:r[0],line:r[1]||care,more:[...(r[1]?[care]:[]),...(k[0]==='1'&&r===none?['NS1 is highly specific, so a positive points to dengue.']:[]),...notify],src:'vRdt'}
+  return {c:day==='late'&&k==='110'?'watch':'info',t:r[0],line:r[1]||care,more:[...neg,...(r[1]?[care]:[]),...(k[0]==='1'&&r===none?['NS1 is highly specific, so a positive points to dengue.']:[]),...notify],src:'vRdt'}
  }
  // [group, tile, colour, title, first line, what to do, links]
  const S={

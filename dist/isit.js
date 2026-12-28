@@ -16,8 +16,8 @@ const isIt=(()=>{
   if(fit==='no')return ['info','Look for another cause','Ask again at every visit: could it be dengue now?',['A new rash, bleeding, tummy pain or lethargy changes the answer.',sick],[bloods]]
   if(fit!=='yes'||!test)return null
   if(test==='none')return ['watch','Test today','FBC and dengue rapid test (NS1, IgM, IgG).',['Cannot do it? Send the patient to the nearest place that can.',daily,sick],[bloods,reader]]
-  if(test==='early')return ['watch','Repeat the rapid test and FBC today','A negative test before day 5 does not rule out dengue.',['Do not just carry on with “gastroenteritis”.',daily,sick],[reader,bloods]]
-  return ['info','Read all three results together','NS1, IgM and IgG, with the day of fever.',['Look for another cause as well.',daily,sick],[reader,bloods]]}
+  if(test==='early')return ['watch','Repeat the rapid test and FBC today','CPG: “Not dengue, but if history suggestive of dengue, repeat RDT.”',['Do not just carry on with “gastroenteritis”.',daily,sick],[reader,bloods]]
+  return ['info','Read all three results together','All negative after more than 5 days: “Not dengue infection” (CPG).',['Negative test results require differential diagnosis to confirm cause of infection.',daily,sick],[reader,bloods]]}
  function top(){const a=read();if(!a)return '';const [c,t,l,more,ways]=a;return '<div class="usAnswer" data-vd="'+c+'"><b>'+t+'</b><span>'+l+'</span><details'+(open_?' open':'')+' ontoggle="isIt.keep(this.open)"><summary>What to do</summary><ul>'+more.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+go(ways)+'</details></div>'}
  const pick=(k,x,t)=>'<button type="button" data-bp="ii'+k+x+'" aria-pressed="'+(s[k]===x)+'" onclick="isIt.set(\''+k+'\',\''+x+'\')">'+t+'</button>'
  const page=()=>'<p class="usLead">Fever with vomiting or loose stool can be dengue, not only gastroenteritis.</p>'+

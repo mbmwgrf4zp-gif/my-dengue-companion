@@ -8,7 +8,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
   await p.evaluate(([g,f,t])=>{isIt.clear();if(g)isIt.set('gone',true);if(f)isIt.set('fit',f);if(t)isIt.set('test',t)},[gone,fit,test])
   const want=gone?'Think critical phase':test==='pos'?'Test positive: find the phase':fit==='no'?'Look for another cause':fit&&test?{none:'Test today',early:'Repeat the rapid test and FBC today',late:'Read all three results together'}[test]:'',t=(await say())[0]||''
   assert.equal(t,want,[gone,fit,test]+'');if(want)assert.match(await p.locator('#bpPanel .usAnswer').textContent(),/treat shock now/)
-  if(test==='early'&&!gone)assert.doesNotMatch(await p.locator('#bpPanel .usAnswer').allInnerTexts()+'',/not dengue\b/i)}
+  if(test==='early'&&fit==='yes'&&!gone)assert.match(await p.locator('#bpPanel .usAnswer').textContent(),/“Not dengue, but if history suggestive of dengue, repeat RDT\.”/)}
  // A new patient starts clean, and nothing here touches the patient record.
  await p.evaluate("isIt.set('fit','yes');gate.fresh()");assert.equal(await p.evaluate('isIt.read()'),null);const q=await open();await q.evaluate("bedPages.open('isit')");await q.click('[data-bp=iifityes]');await q.click('[data-bp=iitestnone]');assert.equal(await q.evaluate("document.activeElement.dataset.bp"),'iitestnone');assert.equal(await q.evaluate('JSON.stringify([v,answers,path])'),was)
  assert.equal(await q.evaluate(()=>/iifit|gastro/i.test(JSON.stringify({...sessionStorage,...localStorage}))),false)

@@ -80,4 +80,5 @@
 - 2.10.4: in the blood check, severe acidosis as the only sign asks "Is HCT high or rising?" first. Yes: leakage is likely. No or not known: suspect bleeding, as before. Approved 28 Dec 2026.
 - 2.11: "Is it dengue? Test today" on the Febrile page, for a fever nobody has called dengue yet: test, repeat a negative before day 5, rethink at every visit, and fever gone but worse means check for leakage and shock. Cik Aedes answers the same.
 - 2.11.1: Febrile on Home says "Risk: missed dengue". The Febrile page asks "is it dengue?" first, then warns about the turn. Approved 28 Dec 2026.
-- Next small fixes are 2.11.2 and so on. A larger change is 3.0.
+- 2.11.2: rapid test results use the printed words of CPG Table 5 (p. 20), letter for letter, in the reader, Is it dengue? and Cik Aedes. Owner’s decision, 28 Dec 2026.
+- Next small fixes are 2.11.3 and so on. A larger change is 3.0.
