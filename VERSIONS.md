@@ -76,4 +76,5 @@
 - 2.10: "Consider blood transfusion" is asked whenever shock has not settled after fluid, before the next fluid step (CPG pp. 53, 55–57). Order-blood wording in HCT, lactate, Need ICU? and Cik Aedes; crossmatch before the first bolus; beta-blocker pulse warning on the shock steps; a blood clock that only counts. Approved 28 Dec 2026.
 - 2.10.1: a "Consider blood transfusion" button, joined to Treat shock on Home and on the shock page. It opens the four signs, and shows the blood clock once blood is asked for. Approved 28 Dec 2026.
 - 2.10.2: the small print left Home so the blood vessel is larger. The version and "Check results against the Malaysian CPG before use" are under More and About.
-- Next small fixes are 2.10.3 and so on. A larger change is 3.0.
+- 2.10.3: fibrinogen in the blood check. Below 100 mg/dL give cryoprecipitate (CPG p. 56); still bleeding at 100–149 give, at 150–199 consider (not in the dengue CPG, labelled so); never for the number alone. Same words in Blood products, Bleeding: what is missing?, Meds, Learn and Cik Aedes. Approved 28 Dec 2026.
+- Next small fixes are 2.10.4 and so on. A larger change is 3.0.

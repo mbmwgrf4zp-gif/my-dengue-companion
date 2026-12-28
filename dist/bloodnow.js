@@ -5,6 +5,7 @@ const bloodNow=(()=>{
  Object.assign(evidence,{
   vBlood:['§9.3.2, p. 53 · §9.4.2(c), p. 55 · §9.4.2(e), p. 56 · Recommendation 9, p. 57','Shock not stabilised and HCT drops after fluid: suspect significant, often occult, bleeding. Prompt blood, with or without blood products, is necessary. Suspect it too with severe acidosis and organ dysfunction despite adequate fluid, or HCT not as high as expected for the shock. Do not delay transfusion waiting for a marked fall in HCT. Packed red cells 5–10 mL/kg, then observe the response. No routine platelets or plasma without active bleeding.'],
   vGxm:['Algorithms 2–3, pp. xv–xvi','Bloods before fluid resuscitation include GXM, the emergency crossmatch.'],
+  vFib:['Fibrinogen 100–199: NICE NG24 (2015), European trauma guideline (2023), ESA (2013)','Not in the dengue CPG, which gives cryoprecipitate below 100 mg/dL with significant bleeding (p. 56) and does not correct a number alone. NICE: consider below 150 with significant bleeding, and not in patients who are not bleeding. European trauma guideline: replace at 150 or below in major bleeding. ESA: consider below 150–200 in perioperative bleeding, higher in obstetrics. None was tested in dengue. Owner’s decision, 28 Dec 2026.','ICU'],
   vClock:['App suggestion','The blood clock only counts the minutes. The CPG gives no time limit for starting blood.','ICU']})
  const signs=[
   ['fall','HCT falling, and no better after fluid'],
@@ -25,12 +26,19 @@ const bloodNow=(()=>{
   :at?'<p><b>Blood asked for '+span(Date.now()-at)+' ago</b><span>At '+time(at)+'. Not started yet.</span></p>'+ui.act('bloodNow.started()','Blood started','main')+ui.act('bloodNow.earlier()','15 min earlier')+ui.act('bloodNow.undo()','Undo')
   :ui.act('bloodNow.asked()','Blood asked for: start the clock'))+'</div>'
  const go=()=>'<div class="usGo">'+(volume()?'':ui.act('editWeight()','Enter weight'))+ui.act('tool(7)','Packed cells calculator')+ui.act("journey.open('icu')",'Need ICU?')+'</div>'
- const answer=()=>{const w=volume();return '<div class="bnYes" role="status"><b>Suspect significant bleeding</b><p>'+words+'</p><p>'+(w?'<strong>'+w+'</strong> packed cells (5–10 mL/kg, '+fmt(v.dose,2)+' kg'+(estimated44()?', estimated':'')+'). ':'Packed cells 5–10 mL/kg. ')+'Then recheck perfusion and HCT.</p>'+clock()+go()+'</div>'}
+ // Fibrinogen, once bleeding is suspected. The same boxes as Blood products (typed in mg/dL, kept in g/L). The words only.
+ const fibSay=()=>{
+  const t=num43(v.fibTyped),f=num43(v.fib),p=(h,s,c='')=>'<b>'+h+'</b> '+s+(c?' <i>'+c+'</i>':''),own='Not in the dengue CPG.'
+  if(!Number.isFinite(f)&&fibUnit(t))return p(fibAsk(t),'')
+  if(!(f>=0)||f>15)return v.fibTyped?p('Check the number.','Use mg/dL.'):p('Not back yet?','Send it now with PT and aPTT. Do not hold packed cells for it.')
+  return f<1?p('Give cryoprecipitate.','Below 100.','CPG p. 56.'):f<1.5?p('Still bleeding? Give cryoprecipitate.','100–149.',own):f<2?p('Still bleeding? Consider cryoprecipitate.','150–199. Sooner if pregnant or just delivered.',own):p('Fibrinogen is not the problem.','200 or more. Check PT, aPTT and platelets.')}
+ const fib=()=>'<div class="bnFib"><label>Fibrinogen (mg/dL)<input type="text" inputmode="decimal" autocomplete="off" value="'+textSafe(sharedInput44('fib'))+'" oninput="bloodNow.fib(this.value)"></label><p role="status">'+fibSay()+'</p>'+ui.act("tool(7);bloodPick('btPage',1);bloodPick('btProduct',2)",'Cryoprecipitate dose')+'</div>'
+ const answer=()=>{const w=volume();return '<div class="bnYes" role="status"><b>Suspect significant bleeding</b><p>'+words+'</p><p>'+(w?'<strong>'+w+'</strong> packed cells (5–10 mL/kg, '+fmt(v.dose,2)+' kg'+(estimated44()?', estimated':'')+'). ':'Packed cells 5–10 mL/kg. ')+'Then recheck perfusion and HCT.</p>'+clock()+go()+'</div>'+fib()}
  const page=()=>shell33.view()==='journey'&&journey.page()==='blood'
  function panel(){
   const no=none===stage()&&!on.size
-  return '<section class="bnBox'+(on.size?' yes':'')+'" '+(page()?'aria-label="Signs of bleeding">':'aria-labelledby="bnTitle"><h2 id="bnTitle">Consider blood transfusion</h2>')+(no?'<p class="bnNo">No sign of bleeding now. Check again after each fluid step and each HCT. '+ui.act('bloodNow.again()','Change')+'</p>'
-   :'<p>Still in shock after fluid? It could be hidden bleeding. Tick any:</p>'+signs.map(([k,t])=>'<label class="icuTick"><input type="checkbox" data-bn="'+k+'" '+(on.has(k)?'checked':'')+' onchange="bloodNow.tick(\''+k+'\',this.checked)"><span>'+t+'</span></label>').join('')+(on.size?answer():ui.act('bloodNow.no()','None of these','bnNone')))+(at&&!on.size?clock():'')+badge('vBlood')+(at||on.size?badge('vClock'):'')+'</section>'}
+  return '<section class="bnBox'+(on.size?' yes':'')+'" '+(page()?'aria-label="Signs of bleeding">':'aria-labelledby="bnTitle"><h2 id="bnTitle">Consider blood transfusion</h2>')+(no?'<p class="bnNo">No sign of bleeding now. Check again after each fluid step and each HCT. '+ui.act('bloodNow.again()','Change')+'</p><p><b>Low fibrinogen, not bleeding:</b> do not give cryoprecipitate for the number alone. Look again for hidden bleeding, repeat it with PT, aPTT and platelets, and think of DIC, liver failure or HLH. Below 100 with a procedure planned: discuss with haematology.</p>'
+   :'<p>Still in shock after fluid? It could be hidden bleeding. Tick any:</p>'+signs.map(([k,t])=>'<label class="icuTick"><input type="checkbox" data-bn="'+k+'" '+(on.has(k)?'checked':'')+' onchange="bloodNow.tick(\''+k+'\',this.checked)"><span>'+t+'</span></label>').join('')+(on.size?answer():ui.act('bloodNow.no()','None of these','bnNone')))+(at&&!on.size?clock():'')+badge('vBlood')+(no||on.size?badge('vFib'):'')+(at||on.size?badge('vClock'):'')+'</section>'}
  const gxm='<div class="bnGxm" role="note"><b>Crossmatch (GXM) before the first bolus</b><p>Take it with FBC, blood gas and lactate. Do not delay fluid for it.</p>'+badge('vGxm')+'</div>'
  function html(){
   if(root().querySelector('.weightStep'))return '' // The weight comes first. No fluid dose shows until it is answered.
@@ -69,6 +77,7 @@ const bloodNow=(()=>{
  queueMicrotask(paint) // Home was drawn before this file loaded.
  return {page:()=>'<p class="bnPlt"><b>Low platelets without bleeding</b> is not a reason to transfuse.</p>',signs,words,line,clock,slot:()=>at&&!start?'':clock(),volume,any:()=>on.size>0,clear,
   tick(k,x){x?on.add(k):on.delete(k);none='';redraw('[data-bn="'+k+'"]')},
+  fib(x){clinicalInput43('fib',x);root().querySelector('.bnFib p').innerHTML=fibSay();root().querySelector('.bnHost').dataset.was=html()}, // Only the answer is redrawn, so typing keeps the box.
   no(){on.clear();none=stage();redraw('.bnNo button')},again(){none='';redraw('.bnNone')},
   asked(){at=Date.now();start=0;redraw('.bnClock.run button')},started(){start=Date.now();redraw('.bnClock button')},
   earlier(){at-=9e5;redraw('.bnClock .main')},undo(){if(start)start=0;else at=0;redraw('.bnClock button')}}

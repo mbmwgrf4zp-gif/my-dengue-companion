@@ -728,14 +728,16 @@ function dynamicPanel43(k='plr'){
  const val=k==='variation'?'<div class="pair41">'+input43('ppv44','PPV (%)')+input43('svv44','SVV (%)')+input43('vti44','LVOT VTI variation (%)')+'</div>':k==='challenge'?'<div class="pair41">'+input43('challengeBefore','Baseline PPV (%)')+input43('challengeAfter','PPV during challenge (%)')+'</div>':'<div class="pair41">'+input43('flowBefore','Baseline '+(k==='eeot'?'CO':'CO or SV'))+input43('flowAfter','Peak '+(k==='eeot'?'CO during EEOT':'CO or SV after PLR'))+'</div>'
  return section43(title,'<p>'+note+'</p>'+val+output43('dynamic43',dynamicResult43(k))+'<p>Record indeterminate if the reading is unreliable. Check fluid tolerance and hypoperfusion separately.</p>'+badge(74,true))
 }
+// Above the CPG's 100 mg/dL and still bleeding (owner's decision, 28 Dec 2026). Not in the dengue CPG, and it says so. f in g/L.
+function fibMore43(f){return f>=1&&f<1.5?' Still bleeding at 100–149 mg/dL: give cryoprecipitate (not in the dengue CPG).':f>=1.5&&f<2?' Still bleeding at 150–199 mg/dL: consider cryoprecipitate, sooner if pregnant or just delivered (not in the dengue CPG).':''}
 function componentResult43(){
  const f=num43(v.fib),pt=num43(v.pt),aptt=num43(v.aptt)
  if(!Number.isFinite(f)&&fibUnit(num43(v.fibTyped)))return fibAsk(num43(v.fibTyped))+' If it really is '+num43(v.fibTyped)+' mg/dL, it is far below 100: give cryoprecipitate for clinically significant bleeding.'
  if(!Number.isFinite(f))return 'Enter fibrinogen in mg/dL. PT and aPTT ratios are optional.'
  if(f<1)return 'If clinically significant bleeding: give cryoprecipitate (fibrinogen <100 mg/dL). Adult reference: 10 individual units; confirm local pool size. Recheck fibrinogen and bleeding.'
- if(pt>1.5||aptt>1.5)return 'If clinically significant bleeding: consider FFP (fibrinogen ≥100 mg/dL and PT or aPTT >1.5× normal). General adult reference: 10–20 mL/kg of a confirmed transfusion weight. Recheck coagulation and congestion.'
- if(!(pt>0&&aptt>0))return 'Fibrinogen ≥100 mg/dL; enter PT and aPTT ratios to assess the FFP criterion.'
- return 'No cryoprecipitate or FFP criterion on these values alone. Treat clinically significant bleeding; recheck after intervention.'
+ if(pt>1.5||aptt>1.5)return 'If clinically significant bleeding: consider FFP (fibrinogen ≥100 mg/dL and PT or aPTT >1.5× normal). General adult reference: 10–20 mL/kg of a confirmed transfusion weight. Recheck coagulation and congestion.'+fibMore43(f)
+ if(!(pt>0&&aptt>0))return 'Fibrinogen ≥100 mg/dL; enter PT and aPTT ratios to assess the FFP criterion.'+fibMore43(f)
+ return 'No cryoprecipitate or FFP criterion on these values alone'+(fibMore43(f)?' in the dengue CPG':'')+'. Treat clinically significant bleeding; recheck after intervention.'+fibMore43(f)
 }
 function ffpVolume44(){const w=prbcWeight42();return w?fmt(w[1]*10,0)+'–'+fmt(w[1]*20,0)+' mL · '+w[0]+' '+fmt(w[1],2)+' kg (general adult reference)':'Confirm transfusion weight in PRBC panel above; use local component guidance.'}
 function component43(){

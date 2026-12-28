@@ -225,7 +225,7 @@ q:'In shock for 6 hours. Baseline HCT 40%, now 43%. Lactate rising after enough 
 add({group:S,title:'Which blood product?',tags:'packed red cells platelets FFP cryoprecipitate fibrinogen transfusion ROTEM TEG tranexamic',draw:'product',pp:'56–58',pdf:78,cards:'ble',figs:[],
 intro:'Switch the findings and see what the CPG supports.',
 sections:[['Red cells first','5 to 10 ml/kg of packed red cells for significant bleeding, then judge the response.'],
-['Then by the clotting tests','Fibrinogen below 100 mg/dL: cryoprecipitate. Fibrinogen 100 or more with PT or aPTT over 1.5 times normal: consider plasma.'],
+['Then by the clotting tests','Fibrinogen below 100 mg/dL: cryoprecipitate. Fibrinogen 100 or more with PT or aPTT over 1.5 times normal: consider plasma. Not in the dengue CPG: if he is still bleeding, give cryoprecipitate below 150 and consider it below 200.'],
 ['Platelets','For significant bleeding, or to be considered before a high-risk procedure. For brain or eye surgery they may be needed at 100 or below. Not for gum bleeding or a nosebleed that stops by itself.'],
 ['ROTEM and TEG','They can help to choose products in selected patients with serious bleeding. There is no trial showing better outcome in dengue.'],
 ['What has not worked','Platelet-raising drugs, immunoglobulin and factor VII are not for routine use. Tranexamic acid has not clearly helped, although some guidelines still use it for heavy periods.']],
