@@ -1,0 +1,266 @@
+## Shock, in sentences
+= Shock now | E | shock,comp,decomp,rapid
+hi boss this patient bp 88 over 50 after toilet how
+pt day 5 bp 100/82 hr 118 she says she is ok
+kaki dia sejuk sampai lutut bp masih 110
+nurse said bp cannot get, patient talking
+bp trending down 120 105 92 past 3 hours
+pulse pressure dah 18 je tapi sbp 108
+elderly man bp 102/60 usually 160, hr 90 on bisoprolol, cold hands
+staff nurse call bp 85/60 what do i do first
+patient looks grey and sweaty in the toilet
+crt 4s hr 130 bp 112/88
+bp masuk air sikit baru 90/70
+she fainted on standing bp 80/50
+= Already given fluid | E | persist
+dah bagi 2 pint masih bp 85/60 nak buat apa
+gave 20ml/kg already but pp still 15
+bp picked up after bolus then dropped again to 86/70
+3rd bolus running bp 90/75
+already on norad 0.3 still map 55
+hct 38 bp 80/60 after two boluses
+= One bolus in | E | shock,persist,comp,decomp
+gave one bolus bp 95/80 now
+after 1st bolus still tachy and cold
+= Deciding about fluid | U | need,congest,persist,shock
+can i give another bolus lungs already creps
+bp ok now after bolus how fast to run the drip
+patient passing urine well now hct coming down do i still need fluid
+= Volume and rate | R | fluid,=Crystalloid
+how many ml for first bolus 70kg
+10ml/kg for 58kg berapa
+how to calculate drip for 62 kg man
+normal saline or hartmann for dengue
+drip rate after bolus finish
+= Albumin or colloid | R | fluid,shock,persist,=Albumin,=Colloid
+when should i switch to albumin
+gelafundin boleh ke
+= Shock index | R | callpage
+what is sipa score
+shock index age 70
+## Bleeding and blood
+= Bleeding now | E | bleed
+pt vomit fresh blood 2 cups
+stool hitam likat 3 kali since morning
+hb 14 last night now 10.5
+period very heavy changing pad every half hour
+hct drop 48 to 34 bp 90/60 no bleeding seen
+bleeding from cannula site and gums non stop, looks pale
+= Consider blood | U | blood,bleed,prbccalc,bloodind,persist
+when should i think of blood transfusion in shock
+hct not high but still in shock is it bleeding
+indication for packed cells dengue
+= How much blood | R | prbccalc,blood
+how many pint prbc for 60 kg
+prbc 5ml/kg calculation
+= Products | R | cryocalc,blood,bleed
+fibrinogen 120 no bleeding do i need cryo
+fibrinogen 90 patient gum bleeding
+cryo how many units
+fib 180 with malaena
+= FFP | R | ffpcalc,blood,dic
+inr 1.8 not bleeding give ffp?
+aptt prolonged 70 should i correct
+= Platelets alone | R | bloodlow,pltcalc,blood,starting,monitor,bleed
+plt 8 no bleed nak transfuse tak
+plt 15 family asking for platelet transfusion
+platelet drop from 90 to 32 overnight stable patient
+when will platelet go up
+= Procedure | R | bloodproc,linespage,pltcalc
+plt 20 need cvl
+can put ng tube with plt 12
+plt 40 for lumbar puncture
+safe platelet level for arterial line
+= ROTEM | R | clotpage
+fibtem a5 low what to give
+rotem extem ct prolonged
+= GXM | R | bloodind,blood,bleed,prbccalc
+when to send gxm
+## Diagnosis
+= Is it dengue | R | isitpage,febrile,rdtpage,+2
+fever 3 days with body ache is this dengue
+how to know if dengue or just viral fever
+fever diarrhoea vomiting third clinic visit
+suspected dengue criteria
+probable dengue definition
+could this be covid or dengue
+= Reading the kit | R | rdtpage,+2
+ns1 neg igm pos igg pos day 6
+only igg positive apa maksud
+combo test all negative day 2
+ns1 positive only day 4
+ns1 -ve day 3 but plt dropping
+= Tests | R | +2,testspage,rdtpage,isitpage,callpage
+what bloods to send for new dengue admission
+how often to repeat fbc
+do i need bfmp
+lepto or dengue which test
+when can i send igm
+= Vaccine | R | +2,rdtpage
+took qdenga last month now ns1 positive
+## Warning signs and phase
+= Warning signs | U | warn,callpage,starting
+abdominal pain since last night bp normal
+vomited 5 times today cannot tolerate orally
+liver palpable 3cm
+giddy when stand up but bp ok
+she is just very tired and lethargic, vitals ok
+persistent loose stool 6 times
+= Leak starting | U | starting,critical,warn,hct
+fever turun today day 5 plt 45
+afebrile 12 hours hct 42 to 49
+no fever since yesterday is she in critical phase
+bila critical phase start
+how long does critical phase last
+hct naik 20 percent
+small pleural effusion on scan stable
+= Leak ending | R | ending,recover,stop,+1
+how do i know leakage has stopped
+hct dropping and passing lots of urine
+appetite back rash itchy day 8
+= Stop drip | R | stop,ending,recover
+can off drip already? day 7 eating well
+drip dah 48 jam boleh stop?
+taper fluid how
+= Discharge | R | discharge,dischcheck,recover
+boleh balik tak plt 60 afebrile 2 days
+criteria to discharge dengue
+what to tell patient before going home
+= Admit | R | monitor,+4,callpage,isitpage,warn
+does this patient need admission plt 98 stable
+who can be treated as outpatient
+= Fever back | U | hlh,infect,recover
+fever came back day 8 crp 90
+demam lagi hari ke 9 ferritin 12000
+still fever day 10
+## Organs
+= Breathing | E | resp,rapid,congest,shock
+spo2 88 on nasal prong 3l
+rr 34 after 3 litre fluid
+patient cannot lie flat, creps up to midzone
+suddenly sob day 7
+= Oxygen device | R | resp,rox,hacor
+hfnc settings to start
+rox index 3.5 on hfnc
+can i use niv for dengue pulmonary oedema
+when to intubate dengue
+= Overload | U | congest,stop,resp
+balance positive 5 litre legs swollen
+overloaded can give lasix?
+cxr bilateral effusion moderate breathing ok
+= Liver | U | liver,organ,starting
+ast 3500 alt 2100 patient alert
+lft going up what to do
+inr 2.5 ast 5000 alert
+= Liver, awake no more | E | liver,neuro,rapid
+ast 9000 and drowsy
+= NAC | R | =N-acetylcysteine,liver
+nac infusion how to prepare
+when to start NAC in dengue hepatitis
+= Heart | U | heart,signspage,cardiac,organ
+trop raised ecg t inversion
+ef 35 in dengue what to do
+chest pain day 6 stable
+= Brain | E | neuro,rapid
+patient talking nonsense since morning
+fitted once now post ictal
+gcs drop from 15 to 12
+= Kidney | U | kdigo,urine,organ,congest
+creat 250 from 90
+urine 0.3 ml/kg/h for 6 hours
+when to start crrt
+= Muscle | R | muscle,organ,+14
+ck 25000 dark urine
+= HLH | R | hlh,+15
+ferritin 20000 what next
+hscore calculate
+dexa dose for hlh dengue
+= Sugar low | E | rapid,neuro,shock,=Dextrose
+dxt 2.8 patient sweating
+= Acid | E | shock,rapid,metabolic,bleed,persist
+ph 7.1 hco3 10 lactate 8
+lactate 6 bp normal
+= Lactate mild | U | shock,miss,lactate,metabolic,callpage,rapid,comp
+lactate 2.6 is it ok
+lactate going down 5 to 3
+= Electrolytes | U | organ,urine,metabolic,liver,=Potassium,=Magnesium,=Sodium,=Calcium
+na 124 asymptomatic
+k 2.9 how to replace
+## Drugs
+= Paracetamol | R | =Paracetamol
+pcm berapa boleh bagi sehari
+paracetamol dose if ast 1200
+= NSAID | R | =NSAIDs,+7
+took ponstan at home yesterday
+can give im voltaren for fever
+= Aspirin | R | =Aspirin
+patient on cardiprin plt 45 stop?
+stent 2 months ago on dapt plt 30
+= Anticoagulant | R | =Warfarin,=DOAC,=Anticoagulants,medreview,others,=Heparin
+patient on warfarin for af how
+on rivaroxaban plt 40
+dvt prophylaxis in dengue icu
+= Steroid | R | =Dexamethasone,hlh,+7
+boleh bagi steroid tak kalau platelet rendah
+= Noradrenaline | R | =Noradrenaline
+norad 0.1 mcg/kg/min 70kg how many ml/h
+norad single strength dilution
+noradrenaline peripheral line can or not
+= Other infusions | R | =Adrenaline,=Vasopressin,=Dobutamine
+adrenaline infusion dilution
+when to add vasopressin
+dobutamine dose
+= Sedation | R | =Propofol,=Fentanyl,=Ketamine,=Midazolam,=Rocuronium,=Etomidate
+ketamine for intubation dose
+fentanyl infusion rate
+= Stomach | R | =Pantoprazole,=PPI,bleed,=Omeprazole,=Esomeprazole
+ppi needed for dengue?
+= Home medicine | R | medreview,others,=Metformin,=ACE inhibitors,=SGLT2 inhibitors,=Antihypertensives
+withhold which medication on admission
+continue perindopril or not
+patient on metformin and empagliflozin
+= Tranexamic | R | =Tranexamic acid,bleed,blood
+tranexamic acid for menses bleeding can
+= Antibiotic | R | infect,=Antibiotics
+need to start antibiotic? crp 60 day 4
+## People
+= Pregnant | U | preg
+32 weeks pregnant dengue day 4 plt 80
+pregnant lady for lscs plt 50
+breastfeeding mother with dengue
+= High risk | R | others,fluid,weight
+esrf on hd got dengue how much fluid
+bmi 38 which weight to use
+dengue with heart failure ef 30 fluid how
+thalassaemia patient hct baseline low
+75 year old with dengue what to look for
+g6pd deficiency dengue
+= Child | E | child
+my son 9 years old dengue
+## Echo, ventilator, ultrasound
+= Volume status | R | need,plrguide,ppvguide,echoguide,echocalc,flow,ppvcalc,icu
+ivc collapsible does it mean give fluid
+ppv 15 can i give fluid
+how to measure vti
+plr positive means what
+= Lungs scan | R | lungguide,echocalc,congest
+b lines everywhere what does it mean
+= Ventilator | R | vent,driving,icu,pf,resp
+vent setting for dengue ards
+driving pressure 18 what to do
+pf ratio 110
+= Belly pressure | R | iapcalc
+bladder pressure 22
+= Xray | R | cxrpage
+cxr dengue what to look for
+## Everyday
+= Observations | R | monitor,callpage
+how often check vital signs in critical phase
+hourly or 4 hourly bp charting
+= Call | R | callpage,needicu,shock
+when to call specialist
+when to refer icu
+how to present this case to icu
+= Input output | R | intakelog,urine,quotapage,fluid
+how to count 48 hour intake
+target urine output
