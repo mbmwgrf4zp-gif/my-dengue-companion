@@ -1100,3 +1100,4 @@ body.stillAir :is(.bug,.bug *,.mateBug,.mateBug *,.hubWing,.breath,.wing,.drop,.
 /* Is it dengue? (2.11) */
 .iiOpen.iiOpen{display:block;width:100%;min-height:64px;margin:0 0 17px;padding:11px 18px;border:0;border-radius:18px;background:#fff;color:#8d0d24;text-align:left;box-shadow:0 5px 0 #b9c6d6}.iiOpen small{display:block;font-size:15px;font-weight:500;color:#3b4660}.iiOpen b{font-size:20px;line-height:1.2}
 #bpPanel .icuTick{margin:0 0 4px}
+.iiCrit{margin:0 0 6px;padding-left:20px;font-size:16px}.iiCrit li{margin:3px 0}
