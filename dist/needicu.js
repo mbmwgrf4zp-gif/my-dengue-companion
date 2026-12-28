@@ -1,5 +1,5 @@
 // "Need ICU?" Tick what the patient has: refer now, call to discuss, or stay in ward (owner's decision, 25 Dec 2026).
-// "Refer" is the CPG's own list (section 9.5, p. 64). "Call" is the owner's ICU practice. It has no score, reads no number and stores nothing.
+// "Refer" is the CPG's own list (section 9.5, p. 64). "Call" is the owner's ICU practice. The verdict has no score, reads no number and stores nothing. The age shock index under the shock tick only prompts a look.
 const needIcu=(()=>{
  Object.assign(evidence,{
   jIcu:['§9.5, p. 64 · §9.3.2, p. 47 · Table 6, p. 28 · §4.3.2, p. 12 · §9.4.3(a), p. 61','The CPG lists these presentations for ICU referral. Dengue shock must be managed in HDU or ICU, and fluid must not wait for the bed. Referral must not rest on one clinical parameter, but on the total assessment. The list does not define its words. The meanings shown come from the CPG’s severe bleeding (needs medical intervention, p. 12) and severe hepatic involvement (AST or ALT 1000 IU/L or more, p. 61).'],
@@ -66,7 +66,7 @@ const needIcu=(()=>{
  }
  // After the 1939 "Keep Calm" poster, which is out of copyright (owner's choice, 27 Dec 2026).
  const home=()=>'<button type="button" class="icuHome" aria-label="Need ICU? Keep calm and refer ICU" onclick="journey.open(\'icu\')"><span>Keep calm<small>and</small>refer ICU</span></button>'
- const body=()=>'<div class="icuTop"><p>Tick what the patient has now.</p>'+art()+'</div><fieldset class="icuSet refer"><legend>Refer now if any</legend>'+refer.map(row).join('')+'</fieldset><fieldset class="icuSet"><legend>Call to discuss if any</legend>'+call.map(row).join('')+'</fieldset>'+
+ const body=()=>'<div class="icuTop"><p>Tick what the patient has now.</p>'+art()+'</div><fieldset class="icuSet refer"><legend>Refer now if any</legend>'+refer.map(r=>row(r)+(r[0]==='shock'&&typeof ward==='object'?ward.icu():'')).join('')+'</fieldset><fieldset class="icuSet"><legend>Call to discuss if any</legend>'+call.map(row).join('')+'</fieldset>'+
   '<button type="button" id="icuNone" class="icuNone" aria-pressed="false" onclick="needIcu.no()">I checked. None of these</button><p id="icuSay" class="icuSay" role="status"></p><section id="icuAnswer" class="jCard" hidden></section>'+
   '<div class="jTools"><button type="button" onclick="journey.open(\'other\')">Bleeding or other problems</button><button type="button" onclick="journey.open(\'shock\')">Treat shock</button></div><button type="button" id="icuBar" class="icuBar" onclick="needIcu.see()" hidden></button>'
  function tick(id,on){on?ticks.add(id):ticks.delete(id);none=false;at=clock();draw()}

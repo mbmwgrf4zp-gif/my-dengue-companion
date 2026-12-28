@@ -294,6 +294,7 @@ const cik=(()=>{
  const clearApp=over('New patient: clear the app',()=>shell33.action(5))
  function reply(typed_){
   // Asked by name only. With any other word it goes the usual way, so an alarm is still an alarm.
+  if(/^\W*(?:what(?:'s| is)? |apa (?:itu |maksud )?)?(?:the |an? )?(?:age|elderly)[ -]*(?:adjusted )?shock ?-?index\W*$/i.test(typed_||''))return reply('asi')
   if(/^\W*(?:what(?:'s| is)? |apa (?:itu |maksud )?)?(?:the |a )?shock ?-?index\W*$/i.test(typed_||''))return reply('when to call doctor')
   const bed=log.findLast(r=>r.bed)?.bed,P=cikDanger.patient(typed_,bed),empty=!/[a-z0-9]/i.test(P.rest.replace(/\b(please|pls|pula|now|ok|okay|then|here|today|yes|hi|hello)\b/gi,''))
   if(P.fresh&&empty)return {line:'',newpt:true,bed:P.bed,head:'New patient',text:'I have forgotten the earlier questions. '+held(),to:[clearApp,to.rapid]}
