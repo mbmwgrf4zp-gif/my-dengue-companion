@@ -166,11 +166,12 @@ const cikDanger=(()=>{
  // “Then and now” for Hb, whichever way round it is said: “14 last night now 10.5”, “was 13, today 9.8”, “10 today, 13.5 semalam”.
  const before='(?:last night|yesterday|semalam|earlier|before|previously|prev|was|tadi|baseline|on admission|masa masuk|initially|this morning|pagi tadi)',after_='(?:now|today|currently|latest|repeat|hari ini|sekarang|skrg|skang|this morning|pagi ini|just now)'
  function hbThenNow(q){
-  const m=new RegExp('\\b(?:hb|hgb|ha?emoglobin)\\b([^\\d,;]{0,24})(\\d{1,2}(?:\\.\\d+)?)(?! ?(?:kg|ml|hours?|h\\b|jam|days?|hari|units?|pints?|/))([^\\d;]{1,34})(\\d{1,2}(?:\\.\\d+)?)(?! ?(?:kg|ml|hours?|h\\b|jam|days?|hari(?! ini)|units?|pints?|/|%|years?|months?))([^\\d;]{0,18})').exec(q)
-  if(!m||/\b(?:year|month|tahun|bulan|target|aim|plt|platelets?|hct|pcv|bp|hr|crt|spo2|day|hari ke|lactate|wbc|twc)\b/.test(m[3])||/\b(?:years?|months?|tahun|bulan) (?:ago|lepas|lalu)\b/.test(m[5]))return null
+  const m=new RegExp('\\b(?:hb|hgb|ha?emoglobin)\\b([^\\d,;]{0,24})(\\d{1,2}(?:\\.\\d+)?)(?!\\.?\\d)(?! ?(?:kg|ml|hours?|h\\b|jam|days?|hari|units?|pints?|/))([^\\d;]{1,34})(\\d{1,2}(?:\\.\\d+)?)(?!\\.?\\d)(?! ?(?:kg|ml|hours?|h\\b|jam|days?|hari(?! ini)|units?|pints?|/|%|years?|months?))([^\\d;]{0,18})').exec(q)
+  if(!m||/\b(?:year|month|tahun|bulan|target|aim|plt|platelets?|hct|pcv|bp|sbp|map|pp|hr|rr|pulse|crt|spo2|temp|day|hari ke|lactate|wbc|twc|inr|gcs|k|na|ph|kg|bed|give|need|transfuse)\b/.test(m[3])||/\b(?:years?|months?|tahun|bulan) (?:ago|lepas|lalu)\b/.test(m[5]))return null
   const a=+m[2],b=+m[4],old=x=>new RegExp('\\b'+before+'\\b').test(x),now=x=>new RegExp('\\b'+after_+'\\b').test(x)
   if(old(m[5])&&(now(m[1])||now(m[3]))||old(m[5])&&!old(m[1])&&!now(m[3]))return {was:b,now:a}
-  return old(m[1])||old(m[3])||now(m[3])||now(m[5])?{was:a,now:b}:null
+  // Said in order, first to last. A range or a target goes up, so it is never read as a fall.
+  return a>b||old(m[1])||old(m[3])||now(m[3])||now(m[5])?{was:a,now:b}:null
  }
  function meaning(q,f,add,mum){
   const kin='(?:family|relatives?|wife|husband|mother|father|son|daughter|parents?|keluarga|waris|nurses?|i am|we are|houseman|student)'
@@ -183,9 +184,19 @@ const cikDanger=(()=>{
    re(q,'\\b(?:pull\\w*|cabut|tarik|rip\\w*)\\b(?:\\s+[a-z]+){0,3}\\s+(?:lines?|iv|tubes?|cannulas?|branula|drip|catheter|mask|ett)\\b')&&re(q,'\\b(?:shout\\w*|scream\\w*|aggressive\\w*|combative|jerit\\w*|agitat\\w*|mengamuk|climb\\w*|restless\\w*|fighting)\\b')||
    re(q,'\\b(?:only|just|hanya)\\s+(?:grunt\\w*|moan\\w*|groan\\w*|mengerang)\\b|\\b(?:sleep\\w*|tidur)\\s+(?:all day|whole day|all the time|the whole day|sepanjang (?:hari|masa)|je|saja|sahaja)\\b|\\basyik tidur\\b|\\bstar(?:es|ing) (?:blankly|into space|at (?:the )?(?:wall|ceiling))\\b')||
    re(q,'\\b(?:left|right|one|1|kiri|kanan|sebelah)\\s+(?:side|arm|leg|hand|half|upper limb|lower limb|badan|tangan|kaki|face)(?:\\s+[a-z]+){0,2}\\s+(?:weak\\w*|lemah|numb\\w*|paralys\\w*|not mov\\w*|droop\\w*|tak (?:boleh )?gerak)\\b|\\b(?:weak\\w*|lemah|numb\\w*|paralys\\w*)(?:\\s+(?:of|on|in|over|the|badan|his|her))*\\s+(?:left|right|one|kiri|kanan|sebelah)\\b|\\b(?:mouth|face|mulut|muka) (?:is )?(?:droop\\w*|crooked|senget|herot)\\b')||
+   re(q,'\\b(?:talk\\w*|speak\\w*|shout\\w*|bercakap) (?:to|with|dengan) (?:people|someone|somebody|persons?|orang|the wall|dinding|himself|herself|nobody|sorang)\\b.{0,16}(?:not there|not here|not real|tiada|isn not there|himself|herself|nobody|wall|dinding|sorang)|\\b(?:see|sees|seeing|hear|hears|hearing|nampak|dengar)\\b(?:\\s+[a-z]+){0,2}\\s+(?:things?|voices?|insects|ghosts?|hantu|people)\\b(?:.{0,14}not there)?')||
+   re(q,'\\b(?:thinks?|says?|insists?|believes?)\\b(?:\\s+(?:it|that|this|he|she|is|its|we|are|in|the|year|at))*\\s+(?:19\\d\\d|20[01]\\d|at home|in school|at work)\\b')||
+   re(q,'\\b(?:aggressive|combative|violent|mengamuk|thrashing)\\b(?! (?:fluid\\w*|resus\\w*|treatment|hydration|management|bolus\\w*|therapy|diuresis|transfusion|monitoring))')&&!teachy(q)||
+   re(q,'\\bclimb\\w*\\b(?:\\s+[a-z]+){0,2}\\s+(?:bed|katil|rails?)\\b|\\beyes?\\b(?:\\s+[a-z]+){0,2}\\s+(?:roll\\w*|deviat\\w*|upward)\\b|\\bmata (?:naik|juling|terbeliak)\\b')||
+   re(q,'\\b(?:whole body|body|badan|limbs?|arms?|legs?)\\b(?:\\s+(?:is|are|both|started|keeps?|suddenly))*\\s+(?:shak\\w*|jerk\\w*|stiff\\w*|kejang)\\b')&&!/\b(?:chills?|rigors?|menggigil|cold|sejuk|fever)\b/.test(q)||
+   re(q,'\\b(?:left|right|one|kiri|kanan|sebelah)\\s+(?:side|arm|leg|hand|half|limb|tangan|kaki)\\b(?:\\s+(?:suddenly|now|is|can|also))*\\s+(?:cannot|not|tak|tak boleh|unable to)\\s*(?:able to |boleh )?(?:move|lift|raise|gerak|angkat|moving)\\b')||
+   re(q,'\\b(?:answer\\w*|repl\\w*|respond\\w*|jawab)\\b(?:\\s+[a-z]+){0,2}\\s+(?:wrong\\w*|inappropriate\\w*|irrelevant\\w*|salah|merapu|slow\\w*|off point)\\b(?! ?(?:test|kit))')||
    re(q,'\\b(?:severe|worst|thunderclap|sudden|teruk)\\s+(?:headache|sakit kepala)\\b|\\b(?:headache|sakit kepala) (?:is |very )?(?:severe|teruk|worst)\\b')&&re(q,'\\b(?:vomit\\w*|muntah\\w*)\\b')&&values(q,'plt').some(x=>x.now>0&&x.now<100)))add('brain','')
   // Bleeding.
   const h=hbThenNow(q);if(h&&!f.bleed&&h.was<=20&&h.now>=2&&h.was-h.now>=2)add('bleed','Hb fell from '+h.was+' to '+h.now+'.')
+  if(!f.bleed&&(re(q,'\\b(?:bleed\\w*|epistaxis|berdarah)\\b.{0,24}\\b(?:cannot stop|not stop\\w*|will not stop|does not stop|tak berhenti|tak stop|non ?-?stop|continuous\\w*|persist\\w*|for (?:an|one|1|2|two|\\d+) hours?|(?:one|1|2|two|\\d+) hours? already|despite (?:pack\\w*|pressure))\\b')&&!/\bnot bleed/.test(q)||
+   re(q,'\\b(?:blood|darah)\\b(?:\\s+[a-z]+){0,3}\\s+(?:from|dari|in|dalam|out of|via)(?:\\s+(?:the|his|her))?\\s+(?:ngt?|ryles?|tube|ett|drain|mouth|mulut|ear|telinga|rectum|anus|vagina|suction)\\b')&&!/\b(?:no|tiada|without) (?:[a-z]+ ){0,2}(?:blood|darah)\b/.test(q)||
+   re(q,'\\b(?:black|dark|hitam|tarry)\\b(?:\\s+[a-z]+){0,2}\\s+(?:stools?|motions?|bo|najis|berak|tahi)\\b')&&!/\b(?:iron|ferrous|hematinic\w*|no|not|tiada)\b/.test(q)))add('bleed','')
   const source='(?:ngt?|ryles?(?: tube)?|gastric|tube|aspirates?|aspirated|vomit\\w*|muntah\\w*)'
   if(!f.bleed&&(re(q,'\\bmaroon\\b(?:\\s+[a-z]+){0,2}\\s*(?:stools?|motions?|pr\\b)|\\b(?:stools?|motions?|najis)\\b(?:\\s+[a-z]+){0,2}\\s+maroon\\b')||
    re(q,'\\b'+source+'\\b(?:\\s+[a-z]+){0,3}\\s+(?:coffee|kopi|maroon|blood\\w*|darah|altered blood)\\b(?! (?:test|gas|sugar|pressure|result))')&&!/\b(?:no|not|without|tiada|tak) (?:[a-z]+ ){0,2}(?:blood\w*|coffee|darah)/.test(q)||
@@ -197,6 +208,7 @@ const cikDanger=(()=>{
   if(!f.shock&&(re(q,'\\b(?:cold|cool|sejuk|icy|clammy)\\b(?:\\s+[a-z]+){0,1}\\s+(?:legs?|arms?|toes?|fingers?|knees?|feet|hands?|limbs?|kaki|tangan|jari)\\b|\\b(?:legs?|arms?|toes?|fingers?|knees?|kaki|tangan|jari)(?:\\s+(?:is|are|feels?|very|dah|getting|so|both|still))*\\s+(?:cold|cool|sejuk|icy|clammy)\\b')&&!/\b(?:not|no longer|no|tak|tidak) (?:cold|cool|sejuk|icy|clammy)\b/.test(q)||
    re(q,'\\b(?:nadi|pulse|radial)\\b(?:\\s+(?:is|laju|rapid|fast|and|dan|tapi|but|very|dah|\\d{2,3}))*\\s+(?:lemah|weak|halus|thready|feeble|faint)\\b')))add('shock','')
   // Breathing.
+  for(const m of q.matchAll(/\b(?:breath\w*|respirations?|nafas)\b[^\d,;]{0,12}(\d{2}) ?(?:\/|per|a|x|times)? ?(?:min\w*|minit)\b/g))if(!f.breath&&+m[1]>=30&&+m[1]<=90)add('breath','Breathing rate '+m[1]+'.')
   if(!f.breath&&(re(q,'\\b(?:say|says|speak\\w*|talk\\w*|manage|cakap)\\b(?:\\s+(?:only|just|in|a|few))*\\s+(?:one|two|three|single|couple of|1|2|3|few)\\s+(?:words?|perkataan)\\b')||
    re(q,'\\b(?:neck|accessory|shoulder|stomach|tummy) muscles?\\b')&&re(q,'\\b(?:breath\\w*|nafas|using|use)\\b')||
    re(q,'\\b(?:10|12|15) ?(?:l|litres?|liters?|lpm|l\\/min)\\b(?:\\s+(?:of|via|on|per|min\\w*))*\\s*(?:o2|oxygen|mask|nrbm|hfm|reservoir)\\b')))add('breath','')
@@ -205,6 +217,7 @@ const cikDanger=(()=>{
   // A baby of 20 weeks or more that is not moving is an obstetric emergency, not a child.
   if(late(q))add('mother','')
  }
+ const teachy=q=>general(q)
  const late=q=>/\b(?:baby|bayi|fetus|fetal|foetal)\b(?:\s+[a-z]+){0,2}\s+(?:not mov\w*|not kick\w*|stopped mov\w*|tak (?:ber)?gerak|kurang gerak|mov\w* less|less mov\w*)\b|\bnot feel\w* (?:the )?baby\b/.test(q)&&/\b(?:2\d|3\d|4[0-2]) ?(?:\/40|weeks?|wks?|minggu|w)\b/.test(q)
  // Readings that cannot be right. Only plain impossibilities, so a rare but real value is never waved away.
  function odd(q){
