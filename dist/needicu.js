@@ -2,18 +2,18 @@
 // "Refer" is the CPG's own list (section 9.5, p. 64). "Call" is the owner's ICU practice. It has no score, reads no number and stores nothing.
 const needIcu=(()=>{
  Object.assign(evidence,{
-  jIcu:['§9.5, p. 64 · §9.3.2, p. 47 · Table 6, p. 28','The CPG lists these presentations for ICU referral. Dengue shock must be managed in HDU or ICU, and fluid must not wait for the bed. Referral must not rest on one clinical parameter, but on the total assessment.'],
+  jIcu:['§9.5, p. 64 · §9.3.2, p. 47 · Table 6, p. 28 · §4.3.2, p. 12 · §9.4.3(a), p. 61','The CPG lists these presentations for ICU referral. Dengue shock must be managed in HDU or ICU, and fluid must not wait for the bed. Referral must not rest on one clinical parameter, but on the total assessment. The list does not define its words. The meanings shown come from the CPG’s severe bleeding (needs medical intervention, p. 12) and severe hepatic involvement (AST or ALT 1000 IU/L or more, p. 61).'],
   jIcuCall:['ICU practice','When to call for a discussion is the ICU team’s own advice. The CPG gives no such list.','ICU'],
   jIcuWatch:['Table 10, pp. 38–39 · Table 6, p. 28','Monitoring frequency by phase of illness.']})
  const steps={shock:['Treat shock',"journey.open('shock')"],bleed:['Suspected bleeding','shell33.start(4)'],organ:['Organ dysfunction','shell33.start(5)'],breath:['Respiratory support','roundsGuide.show(5)'],heart:['Myocarditis','roundsGuide.show(7)'],ill:['High-risk patients','roundsGuide.show(3)'],warn:['Warning signs without shock','shell33.start(0)'],rapid:['Start rapid assessment','shell33.start(8)']}
  // [id, what to tick, detail, how it reads in the reason line, steps to open]
  const refer=[
   ['shock','Shock, or shock again','Poor perfusion or low BP. Systolic BP can still be normal.','dengue shock',['shock']],
-  ['bleed','Significant bleeding','','significant bleeding',['bleed']],
+  ['bleed','Significant bleeding','Needs treatment, such as gut, brain or hidden bleeding.','significant bleeding',['bleed']],
   ['breath','Breathing is failing','Acute respiratory failure.','acute respiratory failure',['breath']],
   ['brain','Drowsy, seizure or new weakness','Any altered mental status or new focal deficit.','altered mental status, seizure or new focal deficit',['organ']],
   ['heart','Heart problem','Arrhythmia, myocarditis or acute heart failure.','arrhythmia, myocarditis or acute heart failure',['heart','organ']],
-  ['liver','Severe transaminitis','With or without encephalopathy.','severe transaminitis',['organ']],
+  ['liver','Severe transaminitis','AST or ALT 1000 or more, with or without encephalopathy.','severe transaminitis',['organ']],
   ['kidney','Complicated kidney injury','Metabolic acidosis, high potassium or fluid overload.','kidney injury with acidosis, high potassium or fluid overload',['organ']],
   ['ill','Major illness needing close monitoring','Such as end-stage kidney disease or severe heart failure.','major illness that needs close monitoring',['ill']]]
  const call=[

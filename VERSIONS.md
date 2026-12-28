@@ -69,4 +69,5 @@
 - 2.9: Call the doctor?, First bloods, Home medicines, Acidosis not clearing, and three one-line additions, all from the CPG.
 - 2.9.1: the Need ICU? button on Home is drawn like the 1939 Keep Calm poster. The answer says "Keep calm. Refer to ICU now".
 - 2.9.2: the crown was taken off the Home ICU button.
-- Next small fixes are 2.9.3 and so on. A larger change is 3.0.
+- 2.9.3: Need ICU? says what significant bleeding (p. 12) and severe transaminitis (p. 61) mean. Approved 28 Dec 2026.
+- Next small fixes are 2.9.4 and so on. A larger change is 3.0.
