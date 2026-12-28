@@ -1101,3 +1101,7 @@ body.stillAir :is(.bug,.bug *,.mateBug,.mateBug *,.hubWing,.breath,.wing,.drop,.
 .iiOpen.iiOpen{display:block;width:100%;min-height:64px;margin:0 0 17px;padding:11px 18px;border:0;border-radius:18px;background:#fff;color:#8d0d24;text-align:left;box-shadow:0 5px 0 #b9c6d6}.iiOpen small{display:block;font-size:15px;font-weight:500;color:#3b4660}.iiOpen b{font-size:20px;line-height:1.2}
 #bpPanel .icuTick{margin:0 0 4px}
 .iiCrit{margin:0 0 6px;padding-left:20px;font-size:16px}.iiCrit li{margin:3px 0}
+/* Is it dengue?: one rhythm. Heading to content 8, text to its buttons 12, sections 24. */
+.usTop:has(>.usAnswer)+.bpBody{padding-top:16px}.usTop:has(>.usAnswer)+.bpBody>:first-child{margin-top:0!important}
+#bpPanel .iiPage>*{margin:12px 0 0}#bpPanel .iiPage>:first-child{margin-top:0}#bpPanel .iiPage>h2{margin-top:24px}#bpPanel .iiPage>h2+*{margin-top:8px}#bpPanel .iiPage>.iiCrit{margin-top:6px}#bpPanel .iiPage>.usNote+.usNote{margin-top:6px}#bpPanel .iiPage>.usNote+p:not(.usNote){margin-top:24px}#bpPanel .iiPage>.usGo{padding:0}#bpPanel .iiPage>.usClear{margin-top:24px}
+#bpPanel .bpRow button,#bpPanel .icuTick span{text-wrap:balance}#bpPanel .wdOther .usGo{padding-bottom:4px}
