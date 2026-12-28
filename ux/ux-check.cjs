@@ -163,7 +163,7 @@ const screens={
    assert.equal(r.n,28);assert.deepEqual(r.cut,[]);assert(!r.over);if(w>=360)assert(r.scroll<=1,w+' scrolls '+r.scroll);assert.equal(r.bar,w<1000?'flex':'none');await p.context().close()
   }
   const p=await open({viewport:{width:390,height:844},hasTouch:true})
-  for(let i=0;i<28;i++){await p.reload();await p.click('#appFoot >> text=Tools');const b=p.locator('#matches .choice').nth(i),t=await b.innerText();await b.click();assert(await p.evaluate(landed),t);if(await p.locator('.rgNav').isVisible()){await p.click('.rgNav >> text=Back');assert.equal(await p.locator('#matches .choice').count(),28,'back to Tools from '+t)}await p.waitForTimeout(120)}
+  for(let i=0;i<28;i++){await p.reload();await p.click('#appFoot >> text=Tools');const b=p.locator('#matches .choice').nth(i),t=await b.innerText();await b.click();assert(await p.evaluate(landed),t);if(await p.locator('.rgNav').isVisible()){await p.click('.rgNav [data-back]');assert.equal(await p.locator('#matches .choice').count(),28,'back to Tools from '+t)}await p.waitForTimeout(120)}
   for(const [t,ok] of [['Meds',"$('medPanel').open"],['Learn',"$('learnV3').open"],['More',"!!document.querySelector('dialog[open]:not(#library)')"]]){await p.reload();await p.evaluate('libraryOpen()');await p.click('.footBar >> text='+t);assert(await p.evaluate(ok+"&&!$('library').open"),t)}
   await p.reload();await p.evaluate('tool(2);libraryOpen()');await p.click('.footBar .hub');assert.equal(await p.evaluate("shell33.view()+$('library').open"),'homefalse');await p.context().close()
  })
@@ -177,7 +177,7 @@ const screens={
   for(let i=0;i<total;i++){
    await p.waitForTimeout(40);await p.reload();await p.evaluate("journey.open('other')");const b=p.locator('.shelf button').nth(i),t=await b.textContent();await p.locator('.shelf details',{has:p.locator('button',{hasText:t})}).first().locator('summary').click();await b.click();assert(await p.evaluate(landed),t)
    const back=await p.evaluate("document.querySelector('dialog[open]')?.id||''")
-   if(!back||back==='library')await p.click(back?'.rgNav >> text=Back':'#top33 >> text=Back');else await p.evaluate("document.querySelector('dialog[open]').id==='walk'?walkClose():document.querySelector('dialog[open]').close()")
+   if(!back||back==='library')await p.click(back?'.rgNav [data-back]':'#top33 [data-back]');else await p.evaluate("document.querySelector('dialog[open]').id==='walk'?walkClose():document.querySelector('dialog[open]').close()")
    assert.equal(await p.evaluate('shell33.view()+journey.page()'),'journeyother','back from '+t);assert(await b.isVisible(),'fold stays open after '+t)
   }
   await p.context().close()
@@ -208,8 +208,8 @@ const screens={
   const p=await open({viewport:{width:390,height:844},hasTouch:true}),q='[data-input44=qused]',calc=()=>p.innerText('#shortCard')
   const toCalc=async()=>{await p.click('#appFoot >> text=Tools');await p.click('#matches >> text=Fluid volume');if(await p.locator('#askBar button').count())await p.click('#askBar button >> nth=0');await p.click('#shortCard .qtSelect button:has-text("Warning signs, no shock")');await p.fill('#rate','5');await p.click('#shortCard button:text-is("1 h")')}
   await p.evaluate("Object.assign(v,{kg:'60',height:'165'});weightRefresh44();shell33.start(0);answer(0);answer(0);answer(1)");await p.fill(q,'5600');assert.match(await p.innerText('#companion'),/Rate hidden: 48-hour quota/)
-  await toCalc();assert.match(await calc(),/5600 of 5400 mL/);assert.doesNotMatch(await calc(),/300\s*mL/);await p.click('#top33 >> text=Back');await p.click('#library [data-back]');await p.click('.stage40 >> text=Yes');assert.match(await p.innerText('#companion'),/Rate hidden: 48-hour quota/)
-  await toCalc();assert.match(await calc(),/5600 of 5400 mL/);assert.doesNotMatch(await calc(),/300\s*mL/);await p.click('#top33 >> text=Back');await p.click('#library [data-back]')
+  await toCalc();assert.match(await calc(),/5600 of 5400 mL/);assert.doesNotMatch(await calc(),/300\s*mL/);await p.click('#top33 [data-back]');await p.click('#library [data-back]');await p.click('.stage40 >> text=Yes');assert.match(await p.innerText('#companion'),/Rate hidden: 48-hour quota/)
+  await toCalc();assert.match(await calc(),/5600 of 5400 mL/);assert.doesNotMatch(await calc(),/300\s*mL/);await p.click('#top33 [data-back]');await p.click('#library [data-back]')
   await p.fill(q,'100');await p.locator(q).blur();assert.match(await p.innerText('#companion'),/Total intake has gone down/);await p.click('text=5600 mL is right');assert.match(await p.innerText('#companion'),/Rate hidden: 48-hour quota/);await p.fill(q,'100');await p.locator(q).blur();await p.click('text=100 mL is right');assert.match(await p.innerText('#companion'),/5300 mL left/)
   await p.evaluate("restart();shell33.home();Object.assign(v,{sbp:'75',dbp:'60',bleed:'1'});shell33.start(2);answer(0)");assert.match(await p.innerText('#companion'),/give blood first[\s\S]*300–600 mL[\s\S]*1200 mL/);await p.click('text=Blood has started');assert.match(await p.innerText('#companion'),/blood has started/);await p.context().close()
   const n=await open({viewport:{width:390,height:844},hasTouch:true});await n.evaluate("v.bleed='1';shell33.start(2);answer(0)");const t=await n.innerText('#companion');assert(t.indexOf('give blood first')>=0&&t.indexOf('give blood first')<t.indexOf('Weight for fluid volume'));assert.match(t,/Packed red cells 5–10 mL\/kg/);await n.click('.stepSkip');assert.match(await n.innerText('.dose'),/20 mL\/kg/);await n.context().close()
@@ -242,7 +242,7 @@ const screens={
   assert.match(await p.innerText('.readout'),/Present:.*temperature.*HCT.*platelets.*ultrasound/i);assert.equal(await p.evaluate('journey.state.at'),'','four signs must not choose a phase')
   await p.click('.decide >> text=In between');assert.equal(await p.evaluate('journey.state.at'),'start');assert.match(await p.innerText('.between'),/monitor as if critical[\s\S]*2–4 h[\s\S]*2–4 h[\s\S]*4–12 h/i)
   await p.click('.decide >> text=Critical');await p.click('.jNext');assert.equal(await p.evaluate('journey.state.at'),'critical','looking at the next border must not move the patient')
-  await p.click('#top33 >> text=Back');assert.match(await p.innerText('h1'),/Critical phase/);await p.click('#top33 >> text=Back');assert.match(await p.innerText('.stops [aria-current]'),/Critical[\s\S]*Patient is here/)
+  await p.click('#top33 [data-back]');assert.match(await p.innerText('h1'),/Critical phase/);await p.click('#top33 [data-back]');assert.match(await p.innerText('h1'),/leakage starting/);assert.equal(await p.evaluate('journey.state.at'),'critical','going back must not move the patient');await p.click('#appFoot .hub');assert.match(await p.innerText('.stops [aria-current]'),/Critical[\s\S]*Patient is here/)
   assert.equal(await snap(),before);await p.waitForTimeout(150);await p.reload();assert.equal(await p.evaluate('journey.state.at'),'');await p.context().close()
  })
  await step('journey: a patient who never leaks can go from Febrile straight to Recovery',async()=>{
@@ -258,8 +258,8 @@ const screens={
  await step('journey: weight edits, tools and guides return to the same stop; shared readings are shown, not ticked',async()=>{
   const p=await open({viewport:{width:390,height:844}});await p.evaluate("Object.assign(v,{base:'40',cur:'50',unit:'0',plt:'80'});journey.open('start')")
   assert.match(await p.innerText('.signs'),/Entered: 25% relative[\s\S]*Entered: 80/);assert.equal(await p.locator('.signs input:checked').evaluateAll(a=>a.filter(x=>x.parentNode.textContent==='Not checked').length),4)
-  await p.evaluate("journey.set('critical')");await p.click('text=Critical phase review');await p.click('#top33 >> text=Back');assert.match(await p.innerText('h1'),/Critical phase/)
-  await p.click('.jTools >> text=HCT change');await p.click('#top33 >> text=Back');assert.match(await p.innerText('h1'),/Critical phase/)
+  await p.evaluate("journey.set('critical')");await p.click('text=Critical phase review');await p.click('#top33 [data-back]');assert.match(await p.innerText('h1'),/Critical phase/)
+  await p.click('.jTools >> text=HCT change');await p.click('#top33 [data-back]');assert.match(await p.innerText('h1'),/Critical phase/)
   await p.click('#weight33 button');await p.fill('#gate [data-weight44=kg]','60');await p.fill('#gate [data-weight44=height]','165');await p.click('#gate .go');assert.match(await p.innerText('h1'),/Critical phase/);assert.match(await p.innerText('#weight33'),/60 kg/);await p.context().close()
  })
  await step('vessel: flows, pauses, rests off screen and behind panels, still with reduced motion',async()=>{

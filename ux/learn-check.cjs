@@ -67,7 +67,7 @@ const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
  }
  // She never sits beside shock, bleeding or pregnancy cards; each card works on its own.
  {const p=await open();await p.evaluate('learnV3.open()')
-  for(const s of secs){await p.evaluate(k=>{learnV3.show('map');play.part(k)},s[0]);await p.click('.partPage .primary');const len=ids.filter(i=>i.startsWith(s[0])).length
+  for(const s of secs){await p.evaluate("learnV3.show('map')");await p.evaluate(k=>play.part(k),s[0]);await p.click('.partPage .primary');const len=ids.filter(i=>i.startsWith(s[0])).length
    for(let j=0;j<len;j++){const good=j%2===0;await answer(p,good);if(['dss','ble','sev','aci','icu','org','prg'].includes(s[0]))ok(!await p.locator('#qSay .bug').count(),'no mascot in '+s[0]);if(good)ok(await p.locator('#qHead .gap.in').count()===((await p.evaluate('play.test.ask.b.q')).includes('____')?1:0),'blank filled');await p.click('.goOn')}
    await p.click('.learnBack');ok(await p.isVisible('.partPage'),'back to the section');await p.click('.learnBack');ok(await p.isVisible('.mapPage'),'back to the map')}
   const st=await p.evaluate('Object.keys(play.test.state.cards).length');ok(st===ids.length,'every card reachable');await p.context().close()}

@@ -11,7 +11,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  // No calculator appears under two pages.
  const tabs=async i=>{await p.evaluate(i=>{steadyBar.leave();tool(6);openTab(6,true,i)},i);return (await p.innerText('.qtTabs')).split('\n').filter(Boolean)};assert.deepEqual([await tabs(0),await tabs(3)],[['P/F ratio','Lactate','Driving pressure'],['PPV / SVV','Flow change']]);assert.equal(await p.innerText('#shortCard h1'),'PPV / SVV');assert.equal(await p.innerText('#top33 strong'),'PPV / SVV');assert.doesNotMatch(await p.evaluate("document.body.innerText"),/ICU measures/)
  // Changing tab keeps the way back. From Cik Aedes, back to her. From Home, back to Home. From a pathway, back to the pathway.
- const back=async()=>{await p.locator('#top33 [data-back]').click();await p.waitForTimeout(200)}
+ const back=async()=>{await p.evaluate('exits.step()');await p.waitForTimeout(200)}
  await p.evaluate('shell33.home();libraryOpen()');await p.click('#matches >> text=P/F ratio');await p.click('.qtTabs >> text=Lactate');await back();assert(await p.isVisible('#matches'),'after changing tab')
  await p.evaluate("closeLibrary();shell33.home();cik.open();cik.put('ppv')");await p.locator('.found >> text=PPV / SVV calculator').first().click();await p.waitForTimeout(100);await back();assert(await p.isVisible('#ask'),'back to Cik Aedes');await p.evaluate("$('ask').close()")
  await p.evaluate("shell33.home();tool(1)");await back();assert(await p.isVisible('.icuHome'),'from Home')

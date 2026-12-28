@@ -94,7 +94,7 @@ const srcLine=(()=>{
  function run(){if(busy)return;busy=true;try{for(const [r,at] of roots())page(r,at);if($('ask').open)answers();drug()}finally{eye.takeRecords();busy=false}}
  const eye=new MutationObserver(run)
  // The list. One row for each source, in the words the label had.
- let origin=null,reading=''
+ let origin=null
  function open(id){
   const all=store.get(id),d=$('srcSheet');if(!all)return
   origin=document.activeElement
@@ -103,14 +103,11 @@ const srcLine=(()=>{
   d.innerHTML='<div class="srcTop">'+backButton('srcLine.close()')+'<h2 tabindex="-1">Clinical references</h2></div>'+kinds.map(([k,t,sub,is])=>{const a=all.filter(is);return a.length?'<section class="srcKind" data-kind="'+k+'"><h3>'+t+'</h3><small>'+sub+'</small><ul>'+a.map(item).join('')+'</ul></section>':''}).join('')+(all.some(x=>x.type==='REF')?'<p class="srcNote">The use and the dose can come from different references. Check your local product and protocol.</p>':'')
   if(!d.open)d.showModal();d.scrollTop=0;d.querySelector('h2').focus({preventScroll:true})}
  const close=()=>$('srcSheet').close()
- function learn(i){if($('srcSheet').open)close();learnV3.topic(i);reading=$('lessonTitle')?.textContent||''}
- // Back from that lesson returns to the page it was opened from, not to the list of lessons.
+ function learn(i){if($('srcSheet').open)close();learnV3.topic(i)}
  document.addEventListener('click',e=>{
   const l=e.target.closest?.('[data-learn]');if(l){learn(+l.dataset.learn);return}
-  const b=e.target.closest?.('[data-src]');if(b){open(b.dataset.src);return}
-  if(reading&&e.target.closest?.('#learnV3 [data-back]')){const same=$('lessonTitle')?.textContent===reading;reading='';if(same){e.stopPropagation();e.preventDefault();learnV3.close()}}},true)
+  const b=e.target.closest?.('[data-src]');if(b){open(b.dataset.src);return}},true)
  function init(){
-  $('learnV3').addEventListener('close',()=>{reading=''})
   $('srcSheet').addEventListener('click',e=>{if(e.target===$('srcSheet'))close()})
   $('srcSheet').addEventListener('close',()=>{if(origin?.isConnected&&!$('learnV3').open)origin.focus({preventScroll:true});origin=null})
   document.body.classList.add('srcOn');eye.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open','hidden','class']});run()}

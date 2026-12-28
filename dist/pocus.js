@@ -92,6 +92,6 @@ const pocus=(()=>{
  function play(){if(!raf)raf=requestAnimationFrame(step)}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)play()})
  function run(b){moving=!moving;b.textContent=moving?'Stop':'Play';play()}
- box().addEventListener('close',()=>{at='';moving=false})
- return {open,tap,look,see,back,clear,go,run,answer,has,keep:x=>{open_=x}}
+ box().addEventListener('close',()=>{if(!box().open){at='';moving=false}})
+ return {at:()=>at,open,tap,look,see,back,clear,go,run,answer,has,keep:x=>{open_=x}}
 })()

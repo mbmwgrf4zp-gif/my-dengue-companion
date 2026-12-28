@@ -73,7 +73,7 @@ const bedPages=(()=>{
   srcLine.run() // the source line is part of the height, so it is there before the scroll is put back
   if(focus!==undefined){const h1=d.querySelector('.usAnswer')?.offsetHeight||0;d.scrollTop=y+(y>40?h1-h0:0);d.querySelector('[data-bp="'+focus+'"]')?.focus({preventScroll:true})}}
  function open(p=at,s=''){at=p;if(s)sign=s;open_=false;const d=box();draw();if(!d.open)d.showModal();d.scrollTop=0}
- return {open,read,answer,
+ return {at:()=>at,open,read,answer,
   set(k,x){t[k]=k!=='vac'&&t[k]===x?undefined:x;if(t[k]===undefined||x===false)delete t[k];draw(k==='vac'?'vac':k+x)},
   see(k){sign=sign===k?'':k;draw(k)},
   turn(k){at=k;draw('tab'+k)},redraw(k){draw(k)},

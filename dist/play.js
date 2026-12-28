@@ -235,6 +235,7 @@ const play=(()=>{
   learnV3.wiped();learnV3.redraw(true);document.querySelector('.wipe').focus({preventScroll:true})
  }
  return {dueRow,first:()=>Object.keys(state.done).length||run?.p?null:nextPatient(),page,after,back,leave,start,resume,quick,seven,practise,shockRun,shock,tap,check,next,wipe,busy:()=>on||!!part,
+  at:()=>on?'run':part?'part'+part:'',place(){const a=on,p=part;return ()=>{if(a&&run)on=true;else if(on)leave(true);part=p}},
   reset:()=>{on=false;part=null;sure=false},pocket:i=>{pocket=pocket===i?-1:i;learnV3.redraw(true);document.querySelector('#learnV3 .t'+i+' .pocket').focus({preventScroll:true})},
   part:k=>{part=k;learnV3.redraw();focus()},read:()=>state.read,markRead:i=>{if(!state.read.includes(i)){state.read.push(i);save()}},
   test:{get ask(){return ask},get run(){return run},get state(){return state},level,due,day,grade,load:()=>{state=load()}}}

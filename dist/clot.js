@@ -56,10 +56,10 @@ const clot=(()=>{
   d.innerHTML=bar(f[0])+'<div class="usBody usLook"><div class="cxFilms'+(k==='ok'?' one':'')+'">'+fig(k,f[2]+'.')+(k==='ok'?'':fig('ok','Normal, to compare.'))+'</div><dl><div><dt>Look for</dt><dd>'+f[3]+'</dd></div><div><dt>Means</dt><dd>'+f[4]+'</dd></div><div><dt>No machine?</dt><dd>'+f[5]+'</dd></div><div class="trap"><dt>Careful</dt><dd>'+f[6]+'</dd></div></dl>'+ranges(k)+'<button type="button" class="primary usSee" onclick="clot.see(\''+k+'\')">'+(has(k)?'Remove this trace':'It looks like this')+'</button></div>'
   d.scrollTop=0;d.querySelector('strong').focus({preventScroll:true})}
  function back(){if(at){const k=at;draw();box().scrollTop=top;box().querySelector('[data-cl="'+k+'"]')?.focus({preventScroll:true})}else box().close()}
- function open(t=0){const d=box();tab=t;open_=false;draw();if(!d.open)d.showModal();d.scrollTop=0}
+ function open(t=0){const d=box();tab=t;at='';open_=false;draw();if(!d.open)d.showModal();d.scrollTop=0}
  const blood=()=>{steadyBar.leave();tool(7)}
- box().addEventListener('close',()=>{at=''})
- return {open,tap,look,back,answer,has,
+ box().addEventListener('close',()=>{if(!box().open)at=''})
+ return {at:()=>at,tab:()=>tab,open,tap,look,back,answer,has,
   show(i){tab=i;draw();box().scrollTop=0},
   see(k){tap(k);box().scrollTop=0},
   clear(){own.clear();draw();box().scrollTop=0},

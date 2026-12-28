@@ -580,12 +580,12 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 /* One Back button, top left of every page (exit.js) */
 .bk,#top33 .bk,.focusBar .bk,.askHead .bk,.learnHead>.bk,:is(#library>.row,.rgNav,.medNav,.walkBar,.lessonBar:first-child)>.bk{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;flex:none;justify-self:start;align-self:center;width:auto;min-width:88px;min-height:44px;height:44px;margin:0;padding:0 15px 0 13px;border:0;border-radius:22px;background:var(--sheet)!important;color:var(--ink);font-size:16px;font-weight:650;line-height:1;white-space:nowrap;box-shadow:none;transform:none}
 .bkArrow{flex:none;width:11px;height:17px;fill:none;stroke:var(--ice,#91c9ff);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;position:relative;transition:transform .12s}.bk span{position:relative}
-.bk:active .bkArrow{transform:translateX(-3px)}
-.bkCells{position:absolute;inset:0;width:100%;height:100%;opacity:0}.bkCells ellipse:first-child{fill:#c8213b}.bkCells ellipse:last-child{fill:#7d1024}
-.bkGhost{position:fixed!important;inset:auto;z-index:99;pointer-events:none;margin:0!important}
-.bkGhost .bkArrow{animation:bkArrow .24s ease-out}.bkGhost .bkCells{opacity:1}.bkGhost .bkCells g{animation:bkCell .4s ease-in both}.bkGhost .bkCells g:nth-child(2){animation-delay:.05s}.bkGhost .bkCells g:nth-child(3){animation-delay:.1s}
-@keyframes bkArrow{50%{transform:translateX(-7px)}}@keyframes bkCell{from{transform:translateX(100px)}to{transform:translateX(-50px)}}
-@media(prefers-reduced-motion:reduce){.bkArrow{transition:none}.bkGhost{display:none}}
+.bk:active .bkArrow{transform:translateX(-3px)}.bk[hidden]{display:none!important}
+/* No Back: the page name starts at the left edge. */
+#top33:has(>.bk[hidden])>strong,:is(#library>.row,.medNav,.learnHead):has(>.bk[hidden])>:is(h2,strong){flex:1;text-align:left!important;justify-self:start;margin-left:0;padding-left:0}#top33:has(>.bk[hidden])>strong{padding-left:8px}
+.bk.tight{width:44px!important;padding:0!important;justify-content:center}.bk.tight span{display:none}:is(#top33,.medNav,.focusBar) :is(strong,#step33){overflow-wrap:normal}
+.askHead{grid-template-columns:auto 1fr auto;gap:0 8px}.askHead h2{text-align:center}.bk span{max-width:112px;overflow:hidden;text-overflow:ellipsis}.bk.bk.bk{min-width:0!important}
+@media(prefers-reduced-motion:reduce){.bkArrow{transition:none}}
 :is(.row,.medNav,.walkBar,.lessonBar,.sheetTitle,.focusBar)>i:empty{flex:0 0 88px}
 :is(#library>.row,.lessonBar:first-child,.sheetTitle)>:is(h2,b){flex:1;text-align:center;margin:0}.sheetTitle h2{font-size:19px}
 #sourcesApp>.bk,#aboutApp>.bk{display:flex;margin:0 0 12px}

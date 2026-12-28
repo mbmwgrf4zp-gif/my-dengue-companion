@@ -85,4 +85,5 @@
 - 2.11.4: diarrhoea added to the suspected dengue checklist, marked as not yet in the printed CPG (p. 101). MaHTAS told the app owner it will be added. Match the exact words and remove the note when the edited CPG is out. Approved 28 Dec 2026.
 - 2.11.5: even spacing on Is it dengue?, First bloods and Call the doctor?. No words changed.
 - 2.11.6: a dot on More when an update is waiting. The Learn card is no longer cut off under the shock bar. Spacing checked on every page. No words changed.
-- Next small fixes are 2.11.7 and so on. A larger change is 3.0.
+- 2.12: Back goes to the page you just left, says its name, and is hidden when that page is Home. A result goes back to the last question. Pages come back at the same height, worked out again from the present numbers. The moving copy of the button is gone. Protected files changed: round.js, sources.js (navigation only).
+- Next small fixes are 2.12.1 and so on. A larger change is 3.0.

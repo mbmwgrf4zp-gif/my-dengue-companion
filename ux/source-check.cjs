@@ -24,7 +24,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
   // Straight from the page, too.
   await shut();await p.evaluate('roundsGuide.show(11)');await p.click('#library .srcPage .uiLearn');await p.waitForTimeout(60);assert.match(await p.innerText('#lessonTitle'),/Kidney/);if(w<1024){await p.click('#learnV3 [data-back]');await p.waitForTimeout(60);assert.match(await p.innerText('.rg h2'),/KDIGO/)}
   // Opened from Learn itself, Back still goes to the list of lessons.
-  await shut();await p.evaluate('learnV3.open();learnV3.topic(13)');if(w<1024){await p.click('#learnV3 [data-back]');await p.waitForTimeout(60);assert.equal(await p.evaluate("$('learnV3').open"),true)}
+  await shut();await p.evaluate('learnV3.open()');await p.evaluate('learnV3.topic(13)');if(w<1024){await p.click('#learnV3 [data-back]');await p.waitForTimeout(60);assert.equal(await p.evaluate("$('learnV3').open"),true)}
   // Phone back closes the sheet first.
   if(w===390){await shut();await p.evaluate('shell33.home();tool(2)');await p.waitForTimeout(100);await p.click('#shortCard .srcPage .uiRefs');await p.waitForTimeout(100);await p.click('#srcSheet [data-back]');assert.equal(await p.evaluate("$('srcSheet').open"),false);assert(await p.isVisible('#base'))}
   // Cik Aedes: one line for each answer. Typing does not flicker or move the line.

@@ -63,8 +63,7 @@ function resume(){landing=false;if(steps[current]&&current!=='start'&&!reference
 function reassess(){if(done()){landing=false;reference='';reviewAnswers(false)}}
 function back(){
  if(mode==='journey')return journey.back()
- if(mode==='tool'){const again=backTo.take();landing?sync():resume();return again?.()}
- if(mode==='result'&&!reference)return home()
+ if(mode==='tool')return landing?sync():resume()
  reverse=true;backQ()
 }
 function basis(){
@@ -109,7 +108,7 @@ function render(next){
  if(typeof care!=='undefined')care.note()
  const root=next==='home',trip=next==='journey',q=next==='question',res=next==='result'
  const title=trip?journeyTitle:res&&$('companion').querySelector('h1')?$('companion').querySelector('h1').textContent.replace(/^(Warning signs, no shock):.*/,'$1'):next==='tool'?(shortMode?toolName():namesQuick[tab]):reviewing?'Reassessment':reference?'Clinical guide':current==='@mixed'||path.includes('mechanism')?'Persistent shock':path.includes('dStage')?'Decompensated shock':path.includes('cStage')?'Compensated shock':path.includes('cRepeat')&&answers.cRepeat?.[0]===3?'Decompensated shock':answers.start?shown('start'):'Clinical result'
- $('top33').innerHTML=(root?'<strong><span>MY</span> Dengue Companion</strong>':backButton('shell33.back()',{cells:trip})+'<strong>'+textSafe(title)+'</strong>')+'<div id="weight33"></div>'
+ $('top33').innerHTML=(root?'<strong><span>MY</span> Dengue Companion</strong>':backButton('shell33.back()')+'<strong>'+textSafe(title)+'</strong>')+'<div id="weight33"></div>'
  const head=next==='tool'&&shortMode&&document.querySelector('#shortCard>.qtHead h1');if(head)head.textContent=title
  $('step33').innerHTML=(q&&answers.start?textSafe(typeof care!=='undefined'&&care.now()||shown('start')):'')+'<small>Question '+Math.max(1,path.length)+'</small>'
  const foot=$('appFoot')

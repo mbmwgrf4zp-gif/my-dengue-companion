@@ -114,5 +114,10 @@ function draw(){
  d.scrollTop=0
  d.querySelector('h2').focus({preventScroll:true})
 }
-return {trend,open,back,pick:select,jump:route,reset,summary,add:add=>titles.forEach((s,i)=>add(s,['review bedside','troubleshoot shock bleeding fever oliguria lactate oxygen HCT','responsive tolerance congestion','phases trends platelets graph'][i],'roundUI.open('+i+')'))}
+// Where this page stands, so Back can return to it.
+function mark(){
+ const p=page,s=[...state],k=stack.map(([a,b])=>[a,[...b]])
+ return {key:'round'+p,label:p===3?'Trajectory':'Round',deep:s.length>0&&p!==3||k.length>0,deepLabel:'Back',open(){open(p);state=[...s];stack=k.map(([a,b])=>[a,[...b]]);draw()}}
+}
+return {mark,trend,open,back,pick:select,jump:route,reset,summary,add:add=>titles.forEach((s,i)=>add(s,['review bedside','troubleshoot shock bleeding fever oliguria lactate oxygen HCT','responsive tolerance congestion','phases trends platelets graph'][i],'roundUI.open('+i+')'))}
 })()

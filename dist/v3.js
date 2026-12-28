@@ -170,5 +170,12 @@ const learnV3=(()=>{
  function guide(i){leaveTo('lesson',()=>guides.show(i))}
  function trajectory(){leaveTo('roundPanel',()=>roundUI.open(3))}
  document.addEventListener('close',e=>{if(e.target.id===returnFrom){returnFrom=null;open(true)}else if(e.target.id==='learnV3')vis.stop()},true)
- return {up,must:openMust,rest:openRest,mustKnow:must,pic:showPic,leavePic,zoom,cards,tool:k=>cik.test(k),order,redraw,at,wiped:()=>completed.clear(),open,close,index,show,topic,turn,caseGo,answer,guide,trajectory,pocket:openPocket,resetSearch,forget:()=>{returnFrom=null}}
+ // Where Learn stands, so Back can return to it.
+ function mark(){
+  if(dialog().open)remember()
+  const s=[view,active,caseAt,query,pocket,listY,readY,pic,picFrom,picQ,zoomed,picDoor,mustOpen,restOpen,onPath],busy=doing.includes(view)&&play.busy(),place=play.place(),seen=view==='atlas'&&pic!==null,read=view==='lessons'&&active!==null
+  return {key:busy?play.at():read?'lesson'+active:seen?'pic'+pic:under[view]?'learn:'+view:'learn',label:busy?'Practice':read?'Lesson':seen?'Picture':view==='atlas'?'Atlas':view==='guides'?'Guides':'Learn',
+   open(){[view,active,caseAt,query,pocket,listY,readY,pic,picFrom,picQ,zoomed,picDoor,mustOpen,restOpen,onPath]=s;if(doing.includes(view))place();open(true)}}
+ }
+ return {mark,up,must:openMust,rest:openRest,mustKnow:must,pic:showPic,leavePic,zoom,cards,tool:k=>cik.test(k),order,redraw,at,wiped:()=>completed.clear(),open,close,index,show,topic,turn,caseGo,answer,guide,trajectory,pocket:openPocket,resetSearch,forget:()=>{returnFrom=null}}
 })()

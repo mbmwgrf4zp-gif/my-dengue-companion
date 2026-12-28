@@ -54,10 +54,10 @@ const cxr=(()=>{
  function clear(){own.clear();draw();box().scrollTop=0;box().querySelector('strong').focus({preventScroll:true})}
  function open(){const d=box();open_=false;draw();if(!d.open)d.showModal();d.scrollTop=0}
  function go(k){const [,fn,leave]=links[k];if(leave)steadyBar.leave();new Function(fn)()}
- box().addEventListener('close',()=>{at=''})
+ box().addEventListener('close',()=>{if(!box().open)at=''})
  // Brain MRI, for the brain guide. The drawing shows the rings in the two thalami; it is not a patient.
  const rings=x=>'<ellipse cx="'+x+'" cy="74" rx="17" ry="20" fill="#dfe6ef"/><ellipse cx="'+x+'" cy="74" rx="12" ry="15" fill="#4b5668"/><ellipse cx="'+x+'" cy="74" rx="7" ry="9.500" fill="#c3ccd8"/><ellipse cx="'+x+'" cy="74" rx="3.200" ry="4.600" fill="#232c3a"/>'
  const brain='<svg viewBox="0 0 150 150" role="img" aria-label="Drawing of a brain slice with a ring inside a ring on both sides, near the middle"><rect width="150" height="150" fill="#05070b"/><path d="M75 8C38 8 20 40 20 76s22 66 55 66 55-30 55-66S112 8 75 8z" fill="#c9d1dc"/><path d="M75 14C43 14 26 43 26 76s20 60 49 60 49-27 49-60S107 14 75 14z" fill="#626e81"/><path d="M75 14v36M75 102v34M38 40q10 6 8 18M112 40q-10 6-8 18M32 78q10 0 14 9M118 78q-10 0-14 9M46 118q8-6 7-14M104 118q-8-6-7-14" stroke="#2b3444" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M70 36q-9 8-11 18 8-1 13-9zM80 36q9 8 11 18-8-1-13-9z" fill="#121925"/>'+rings(55)+rings(95)+'</svg>'
  const mri=()=>'<div class="mriCard"><h3>Brain MRI in dengue</h3><div>'+brain+'<ul><li><b>Can be normal.</b> That does not rule out encephalitis.</li><li><b>Brain swelling,</b> not specific.</li><li><b>Double doughnut:</b> a ring inside a ring, on both sides.</li></ul></div><p>Bleeding comes first: image the brain urgently for a new focal sign or drowsiness that stays.</p><small>Drawing, not a patient. </small>'+badge('vMri')+'</div>'
- return {open,tap,look,see,back,clear,go,answer,has,mri,keep:x=>{open_=x}}
+ return {at:()=>at,open,tap,look,see,back,clear,go,answer,has,mri,keep:x=>{open_=x}}
 })()
