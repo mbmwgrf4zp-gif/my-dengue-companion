@@ -1,0 +1,108 @@
+## Emergencies in odd words
+= Brain | E | neuro,rapid,shock
+he keeps calling his wife the wrong name
+patient mumbling, not making sense
+bercakap merapu sejak pagi
+she doesnt know where she is
+patient pulling out iv lines and shouting
+suddenly very quiet and staring
+cannot recognise family member
+patient jerking both arms for 2 minutes
+left side weak since 1 hour ago
+slurring of speech plt 12
+severe headache then vomiting plt 9
+tak kenal anak dia
+hard to wake up this morning
+patient sleeping all day, only grunts
+one pupil bigger than the other
+= Bleeding | E | bleed,persist,shock,rapid
+hb was 13 yesterday today 9.8
+hb 15.2 -> 11.9 overnight
+hemoglobin from 12 to 8.9
+hb dropped 4 points
+hb 13.5 semalam, 10 hari ini
+hb 6.2
+passing maroon stool
+ng aspirate coffee colour
+blood soaking through dressing at femoral line
+soaked 4 pads in 2 hours
+blood clots coming from vagina
+vomit warna kopi
+belly getting bigger and hb falling
+large bruise on flank hb down
+post partum day 1 blood loss 1.2 litre
+muntah darah sikit dua kali
+= Shock | E | shock,comp,decomp,persist,rapid,bleed
+bp was 130 now 95 and legs cool
+cannot feel pulse at wrist
+nadi laju 140 lemah
+cap refill slow, bp 105/85
+patient so cold but sweating
+bp 90 palp
+machine cannot read bp three times
+bp 78
+tangan sejuk kaki sejuk badan panas
+passed out in toilet, now bp 95/70
+collapsed at triage
+map 58
+narrow pp 15
+heart rate 135 bp 98/80
+pale and clammy
+systolic from 140 to 95 in one hour
+= Breathing | E | resp,rapid,congest,shock
+breathing fast and shallow
+can only say two words at a time
+sesak nafas teruk
+oxygen drop to 86 when talking
+using neck muscles to breathe
+pink frothy sputum
+rr 36
+needs 15 litre mask to keep 95
+patient gasping
+lips turning blue
+tak boleh baring, nafas laju
+= Other | E | rapid,shock,=Dextrose,cardiac,=Calcium gluconate,kdigo,metabolic,neuro,bleed,urine,heart,liver,preg
+sugar 2.1
+gula 3.0 berpeluh
+k 7.1
+ph 6.98
+no urine for 8 hours
+kencing tak keluar sejak malam tadi 10 jam
+chest pain with st elevation
+hr 38 dizzy
+vt on monitor
+lactate 9
+pregnant 34 weeks bp 170/115
+baby not moving 36 weeks dengue
+## Sound alarming but are not
+= Learning or history | R | none
+what does decompensated shock mean
+causes of altered consciousness in dengue
+hb 13 yesterday 12.6 today
+hb 13.2 stable
+hb target after transfusion
+how to measure pulse pressure
+how to assess capillary refill
+no more bleeding since yesterday
+bp 118/76 hr 84 comfortable
+bp 122/80 crt 2 sec warm
+spo2 98 room air
+patient alert and chatting eating well
+not confused gcs 15
+patient confused by the medication chart
+sleeping well overnight, eating
+lactate 1.4
+glucose 6.2
+k 4.1
+map 78
+urine 1 ml/kg/h
+pain scale 2
+family is confused about discharge plan
+he makes sense now, no longer delirious
+bruise at old venepuncture site small
+hr 92
+rr 18
+chest pain last year stent done
+menses started normal flow
+how to transfuse in shock
+drip site blue bruise only
