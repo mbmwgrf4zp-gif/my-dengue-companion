@@ -1113,3 +1113,5 @@ body.stillAir :is(.bug,.bug *,.mateBug,.mateBug *,.hubWing,.breath,.wing,.drop,.
 .rgField>label{display:block;margin-bottom:4px}.rg>:is(form,button,.rgLinks)+.rgLine{margin-top:16px}#clPanel .usLead{margin-bottom:12px}#hlDetails+.learn{margin-top:12px}.visSay>p+dl{margin-top:12px}.weightStep>.weightNote44{margin-top:8px}
 .jTools:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}#clPanel .clRow b{max-width:160px}
 #clPanel .nw{white-space:nowrap}
+/* Cik Aedes did not understand: five dangers to tap. */
+#ask .anyOf{margin:0 0 16px;padding:12px;border-radius:14px;background:#fde8ea;color:#5c0f1b}#ask .anyOf p{margin:0 0 8px}#ask .anyOf .picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}#ask .anyOf .picks button{width:100%;min-width:0;padding:8px 10px;font-size:15px;line-height:1.2;text-align:left}#ask .anyOf .picks button:last-child:nth-child(odd){grid-column:1/-1}#ask .anyOf>button{width:100%}#ask .anyOf .picks button{background:#fff;color:#7d1022;border:1px solid #d98a95;font-weight:600}#ask .anyOf .siren{margin:0}

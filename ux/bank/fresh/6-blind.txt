@@ -1,0 +1,132 @@
+## Emergencies
+= Shock | E | shock,comp,decomp,persist,rapid,bleed
+boss bp 92 over 74 pulse 126 how ah
+skin mottled over both knees
+bp not picking up at all with dinamap
+sys 86 after going to toilet
+fingers cold blue, refill 5 sec
+pp 12 only
+norad going up bp still 80
+two pints in, still tachy 130 and cold
+bp 100/84, nadi 118, sejuk
+day 6 suddenly weak and cold sweat
+= Bleeding | E | bleed,shock,rapid,persist
+hb morning 12.4, evening 9.1
+hb 11 now, was 14 yesterday
+black sticky stool twice tonight
+nose bleeding one hour already cannot stop
+blood coming out from ryles tube
+vagina bleeding soaking pads
+vomited dark brown like kopi o
+= Brain | E | neuro,rapid,shock,bleed
+patient is talking to people who are not there
+he thinks it is 1995
+very aggressive, trying to climb out of bed
+eyes rolling and whole body shaking
+right arm suddenly cannot move
+tak boleh kejut
+answers questions wrongly, was fine this morning
+= Breathing | E | resp,rapid,congest,shock
+breathing 34 per min
+cannot finish a sentence
+spo2 84 percent
+on hfnc 60 litre fio2 0.8 sat 95
+lips blue
+= Other | E | rapid,shock,=Dextrose,cardiac,=Calcium gluconate,kdigo,metabolic,neuro,bleed,urine,heart,liver,=Potassium chloride
+dxt low 2.4
+potassium 6.9
+no pee since last night
+hr 160 irregular
+## Routine, sentence style
+= Fluid | R | fluid,shock,=Crystalloid
+what volume of bolus for 65 kg lady
+rate of drip for 80kg patient
+= Next after improving | U | shock,ending,stop,need
+bp good after bolus what next
+= Blood products | R | blood,bleed,prbccalc,bloodind,bloodlow,cryocalc,ffpcalc,pltcalc,monitor
+patient plt 6 but well, transfuse?
+do we give platelets to prevent bleeding
+fibrinogen 1.2 still oozing
+how fast to run packed cells
+= Procedure | R | bloodproc,pltcalc,linespage
+plt 25 for arterial line can?
+insert ryles tube plt 18
+= Is it dengue | R | isitpage,rdtpage,febrile,testspage,+2
+is he having dengue or just flu
+day 2 fever, clinic test negative, still think dengue
+fever 4 days second visit
+what counts as suspected dengue
+= Tests | R | rdtpage,testspage,+2
+igm positive igg negative ns1 negative day 7
+which blood test on admission
+test all negative day 6 is it not dengue
+= Warning signs | U | warn,callpage,starting,rapid
+perut sakit sangat tapi bp elok
+muntah 6 kali hari ini
+liver 4 cm below costal margin
+= Leakage | U | starting,critical,hct,warn
+fever gone today what should i watch
+hct 40 this morning 47 now
+when does leakage start
+= Recovery | R | ending,stop,recover,discharge,dischcheck,+1
+rash itchy eating well hct down
+is leaking over already? how to know
+when can i stop the iv
+can patient go home, plt 55 no fever 2 days
+fit for discharge what criteria
+= Fever again | U | hlh,infect,recover
+fever spike again day 9
+= Overload | U | congest,stop,resp,ending
+both legs swollen day 7 after lots of fluid
+= Liver | U | liver,organ,=Acetylcysteine
+alt 1800 patient ok
+when do we use nac
+= Heart | U | heart,cardiac,signspage,echocalc
+ef 40 percent how to give fluid
+= Kidney | U | kdigo,urine,organ,congest
+cr 300 and climbing
+= HLH | R | hlh,+15
+how to score hlh
+ferritin 15000 persistent fever
+= Drugs | R | =Paracetamol,=NSAIDs,=Aspirin,=Anticoagulants,=Noradrenaline,=Vasopressin,=Dexamethasone,=Potassium chloride,=Furosemide,=Rocuronium,=Clopidogrel,medreview,others,infect,bloodlow,hlh,+7
+panadol max dose per day
+can i give brufen for body ache
+patient on clopidogrel plt 60
+norad 4mg in 50ml how much to run 65kg
+start second vasopressor when
+prednisolone for low platelet
+kcl how fast can i run
+rocuronium dose rsi
+which home meds to stop
+need augmentin?
+= Special people | U | preg,others,fluid,weight
+28 weeks pregnant ns1 positive
+dialysis patient with dengue how to give fluid
+weight 120kg height 165 how to calculate fluid
+dengue in 80 year old
+= Ultrasound and flow | R | need,plrguide,ppvguide,echoguide,echocalc,flow,ppvcalc,lungguide,starting,congest
+how to do passive leg raise
+ppv 10 give fluid or not
+gb wall thick what does it mean
+ivc flat
+= Ventilator | R | vent,driving,icu,pf,resp
+tidal volume setting for this patient
+plateau pressure 32
+= Watching and calling | R | monitor,callpage,needicu,intakelog,quotapage,urine,warn,fluid
+how often to check bp in dengue
+when should nurse inform doctor
+need icu bed or not criteria
+how to chart input output
+what is the 48 hour limit
+## Harmless
+= Harmless | R | none
+hb 12.8 yesterday and 12.5 today
+patient now alert, talking normally
+bp 124/78 crt less than 2
+spo2 99 on air
+husband is confused about the plan
+no more vomiting blood since admission
+history of stroke 2019
+k 3.9 na 138
+sleeping well, no complaints
+what does persistent shock mean
