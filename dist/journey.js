@@ -141,7 +141,7 @@ const journey=(()=>{
    const w=c.clientWidth,h=c.clientHeight,dpr=Math.min(2,devicePixelRatio||1)
    if(!w||!h)return
    if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
-   const g=c.getContext('2d'),tall=c.classList.contains('tall'),L=tall?h:w,W=tall?w:h,tube=tall?11:9,halo=W/2-1
+   const g=c.getContext('2d'),tall=c.classList.contains('tall'),L=tall?h:w,W=tall?w:h,tube=tall?14:9,halo=W/2-1
    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h)
    if(tall)g.transform(0,1,1,0,0,0) // draw along x, across y
    const mid=W/2,edge=s=>tube+3+(halo-tube-3)*leak(s)
