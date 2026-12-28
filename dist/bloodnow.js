@@ -3,7 +3,7 @@
 // The blood clock only counts. The CPG gives no time limit. Nothing is stored; New patient clears it.
 const bloodNow=(()=>{
  Object.assign(evidence,{
-  vBlood:['§9.3.2, p. 53 · §9.4.2(c), p. 55 · §9.4.2(e), p. 56 · Recommendation 9, p. 57','Shock not stabilised and HCT drops after fluid: suspect significant, often occult, bleeding. Prompt blood, with or without blood products, is necessary. Suspect it too with severe acidosis and organ dysfunction despite adequate fluid, or HCT not as high as expected for the shock. Do not delay transfusion waiting for a marked fall in HCT. Packed red cells 5–10 mL/kg, then observe the response.'],
+  vBlood:['§9.3.2, p. 53 · §9.4.2(c), p. 55 · §9.4.2(e), p. 56 · Recommendation 9, p. 57','Shock not stabilised and HCT drops after fluid: suspect significant, often occult, bleeding. Prompt blood, with or without blood products, is necessary. Suspect it too with severe acidosis and organ dysfunction despite adequate fluid, or HCT not as high as expected for the shock. Do not delay transfusion waiting for a marked fall in HCT. Packed red cells 5–10 mL/kg, then observe the response. No routine platelets or plasma without active bleeding.'],
   vGxm:['Algorithms 2–3, pp. xv–xvi','Bloods before fluid resuscitation include GXM, the emergency crossmatch.'],
   vClock:['App suggestion','The blood clock only counts the minutes. The CPG gives no time limit for starting blood.','ICU']})
  const signs=[
@@ -24,11 +24,12 @@ const bloodNow=(()=>{
  const clock=()=>'<div class="bnClock'+(at&&!start?' run':'')+'">'+(start?'<p><b>Blood started '+time(start)+'</b><span>'+span(start-at)+' after it was asked for. Now recheck perfusion and HCT.</span></p>'+ui.act('bloodNow.undo()','Undo')
   :at?'<p><b>Blood asked for '+span(Date.now()-at)+' ago</b><span>At '+time(at)+'. Not started yet.</span></p>'+ui.act('bloodNow.started()','Blood started','main')+ui.act('bloodNow.earlier()','15 min earlier')+ui.act('bloodNow.undo()','Undo')
   :ui.act('bloodNow.asked()','Blood asked for: start the clock'))+'</div>'
- const go=()=>'<div class="usGo">'+ui.act('tool(7)','Packed cells calculator')+ui.act("journey.open('icu')",'Need ICU?')+'</div>'
+ const go=()=>'<div class="usGo">'+(volume()?'':ui.act('editWeight()','Enter weight'))+ui.act('tool(7)','Packed cells calculator')+ui.act("journey.open('icu')",'Need ICU?')+'</div>'
  const answer=()=>{const w=volume();return '<div class="bnYes" role="status"><b>Suspect significant bleeding</b><p>'+words+'</p><p>'+(w?'<strong>'+w+'</strong> packed cells (5–10 mL/kg, '+fmt(v.dose,2)+' kg'+(estimated44()?', estimated':'')+'). ':'Packed cells 5–10 mL/kg. ')+'Then recheck perfusion and HCT.</p>'+clock()+go()+'</div>'}
+ const page=()=>shell33.view()==='journey'&&journey.page()==='blood'
  function panel(){
   const no=none===stage()&&!on.size
-  return '<section class="bnBox'+(on.size?' yes':'')+'" aria-labelledby="bnTitle"><h2 id="bnTitle">Consider blood transfusion</h2>'+(no?'<p class="bnNo">No sign of bleeding now. Check again after each fluid step and each HCT. '+ui.act('bloodNow.again()','Change')+'</p>'
+  return '<section class="bnBox'+(on.size?' yes':'')+'" '+(page()?'aria-label="Signs of bleeding">':'aria-labelledby="bnTitle"><h2 id="bnTitle">Consider blood transfusion</h2>')+(no?'<p class="bnNo">No sign of bleeding now. Check again after each fluid step and each HCT. '+ui.act('bloodNow.again()','Change')+'</p>'
    :'<p>Still in shock after fluid? It could be hidden bleeding. Tick any:</p>'+signs.map(([k,t])=>'<label class="icuTick"><input type="checkbox" data-bn="'+k+'" '+(on.has(k)?'checked':'')+' onchange="bloodNow.tick(\''+k+'\',this.checked)"><span>'+t+'</span></label>').join('')+(on.size?answer():ui.act('bloodNow.no()','None of these','bnNone')))+(at&&!on.size?clock():'')+badge('vBlood')+(at||on.size?badge('vClock'):'')+'</section>'}
  const gxm='<div class="bnGxm" role="note"><b>Crossmatch (GXM) before the first bolus</b><p>Take it with FBC, blood gas and lactate. Do not delay fluid for it.</p>'+badge('vGxm')+'</div>'
  function html(){
@@ -40,11 +41,21 @@ const bloodNow=(()=>{
    if(first.has(current))return gxm+(at?'<section class="bnBox">'+clock()+'</section>':'')
    if(bleed.has(current))return '<section class="bnBox">'+clock()+badge('vClock')+'</section>'
   }
-  if(w==='journey'&&journey.page()==='shock')return gxm+(at?'<section class="bnBox">'+clock()+'</section>':'')
-  return at&&!start&&['question','result','journey','home'].includes(w)?'<section class="bnBox">'+clock()+'</section>':''}
+  if(page())return panel()
+  if(w==='journey'&&journey.page()==='shock')return gxm
+  return at&&!start&&['question','result','journey'].includes(w)?'<section class="bnBox">'+clock()+'</section>':''}
+ // One button on Home, joined to Treat shock, and one on the shock page. Once blood is asked for, the button is the clock.
+ const bag='<svg class="bnBag" viewBox="0 0 48 60" aria-hidden="true" focusable="false"><path d="M20 2h8v6h-8z" fill="#8fa3bd"/><rect x="5" y="7" width="38" height="42" rx="9" fill="#dfe8f3"/><path d="M9 21q8-5 15 0t15 0v17a7 7 0 0 1-7 7H16a7 7 0 0 1-7-7z" fill="#c4122f"/><path d="M24 49v9" stroke="#c4122f" stroke-width="4" stroke-linecap="round"/></svg>'
+ const say=()=>start?['Started '+time(start),'Blood started. Recheck now']:at?['Not started yet','Blood asked for '+span(Date.now()-at)+' ago']:['Still in shock after fluid?','Consider blood transfusion']
+ const button=()=>{const [a,b]=say();return bag+'<span><small>'+a+'</small><b>'+b+'</b></span>'}
+ function buttons(){
+  const r=root(),pair=r.querySelector('.shockPair')||(shell33.view()==='journey'&&journey.page()==='shock'?r.querySelector('.jKeys'):null);if(!pair)return
+  let b=r.querySelector('.bnOpen');if(!b){b=document.createElement('button');b.type='button';b.className='bnOpen';b.onclick=()=>journey.open('blood');pair.classList.contains('shockPair')?pair.append(b):pair.after(b)}
+  const t=button();if(b.dataset.was!==t){b.dataset.was=t;b.innerHTML=t}}
  let busy=false
  function paint(){
   if(busy)return;const r=root(),h=r?.querySelector('h1');if(!h)return
+  busy=true;try{buttons()}finally{busy=false}
   if(none&&none!==stage())none='' // Leaving the step ends the answer, even if the same step comes back.
   const old=r.querySelector('.bnHost'),now=html(),place=first.has(current)&&!at&&r.querySelector('.nextTwo')||r.querySelector('.hasPath')||r.querySelector('.uiStrip')||h
   if(old&&old.dataset.was===now)return
@@ -52,10 +63,11 @@ const bloodNow=(()=>{
  new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>!n.classList?.contains('bnHost'))))paint()}).observe($('companion'),{childList:true,subtree:true})
  // Redraw without losing the place or the focus.
  function redraw(sel){paint();if(journey.page()==='icu'&&shell33.view()==='journey')needIcu.draw();if(sel)root().querySelector(sel)?.focus({preventScroll:true})}
- setInterval(()=>{if(at&&!start&&!document.hidden){const b=root().querySelectorAll('.bnClock.run b');b.forEach(e=>{e.textContent='Blood asked for '+span(Date.now()-at)+' ago'})}},15000)
+ setInterval(()=>{if(at&&!start&&!document.hidden){buttons();const b=root().querySelectorAll('.bnClock.run b');b.forEach(e=>{e.textContent='Blood asked for '+span(Date.now()-at)+' ago'})}},15000)
  function clear(){on.clear();none='';at=start=0;paint()}
  const fresh=gate.fresh;gate.fresh=(...a)=>{clear();return fresh(...a)}
- return {signs,words,line,clock,slot:()=>at&&!start?'':clock(),volume,any:()=>on.size>0,clear,
+ queueMicrotask(paint) // Home was drawn before this file loaded.
+ return {page:()=>'<p class="bnPlt"><b>Low platelets without bleeding</b> is not a reason to transfuse.</p>',signs,words,line,clock,slot:()=>at&&!start?'':clock(),volume,any:()=>on.size>0,clear,
   tick(k,x){x?on.add(k):on.delete(k);none='';redraw('[data-bn="'+k+'"]')},
   no(){on.clear();none=stage();redraw('.bnNo button')},again(){none='';redraw('.bnNone')},
   asked(){at=Date.now();start=0;redraw('.bnClock.run button')},started(){start=Date.now();redraw('.bnClock button')},

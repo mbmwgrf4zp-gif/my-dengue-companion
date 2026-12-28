@@ -10,7 +10,7 @@ const journey=(()=>{
   jBetween:['App suggestion','The CPG does not define a period between phases. Using the closer schedule early is a cautious reading of Table 10.','ICU']
  })
  const names={febrile:'Febrile',start:'Between febrile and critical',critical:'Critical',end:'Between critical and recovery',recovery:'Recovery'}
- const heads={febrile:'Febrile phase',start:'Is leakage starting?',critical:'Critical phase',end:'Is leakage ending?',recovery:'Recovery phase',shock:'Which shock?',other:'Bleeding or other problems',icu:'Need ICU?'}
+ const heads={febrile:'Febrile phase',start:'Is leakage starting?',critical:'Critical phase',end:'Is leakage ending?',recovery:'Recovery phase',shock:'Which shock?',other:'Bleeding or other problems',icu:'Need ICU?',blood:'Consider blood transfusion'}
  const spans={febrile:[-.1,.26],start:[.13,.45],critical:[.29,.71],end:[.55,.87],recovery:[.74,1.1]}
  const signs={
   start:[['temp','Rapid drop in temperature','Low-grade fever can persist early in leakage.'],['hct','HCT up 20% or more','Compared with baseline.'],['plt','Platelets below 100 × 10⁹/L','Earliest and most useful indicator.'],['us','Fluid on ultrasound','Around the gallbladder, ascites or pleural effusion. A thickened gallbladder wall also counts.']],
@@ -53,7 +53,7 @@ const journey=(()=>{
   const turn=k=>btn('turn','<b>'+heads[k]+(state.at===k?'<i>Patient is here</i>':'')+'</b>',"journey.open('"+k+"')",state.at===k?'aria-current="step"':'')
   return '<section class="path" aria-label="Dengue journey"><div class="stream">'+canvas('tall','Illustration of a blood vessel along the illness. Leakage is small when febrile, greatest in the critical phase and small again in recovery.')+
    btn('flow'+(paused?' off':''),'','journey.toggle(this)','aria-label="'+(paused?'Play':'Pause')+' animation"')+'</div><div class="stops">'+
-   phase('febrile','Don’t miss the turn')+turn('start')+phase('critical','Risk: leakage and shock')+turn('end')+phase('recovery','Risk: too much fluid')+'</div></section>'+shockBar()
+   phase('febrile','Don’t miss the turn')+turn('start')+phase('critical','Risk: leakage and shock')+turn('end')+phase('recovery','Risk: too much fluid')+'</div></section><div class="shockPair">'+shockBar()+'</div>'
  }
 
  const strip=()=>'<div class="strip">'+canvas('wide','Illustration of the illness, showing this part of the journey')+'<div aria-hidden="true"><span>Febrile</span><span>Critical</span><span>Recovery</span></div></div>'
@@ -108,16 +108,17 @@ const journey=(()=>{
    btn('back_','Not sure leakage has ended?',"journey.open('end')"),
   other:()=>'<p>These can happen at any stage.</p><div class="jKeys">'+key(4,'Suspected bleeding')+key(5,'Organ dysfunction')+key(6,'Further fluid?')+'</div>'+workspace.guides(),
   shock:()=>'<div class="jKeys">'+key(1,'Compensated shock',2,'Reduced perfusion with maintained systolic pressure')+key(2,'Decompensated shock',3,'Hypotension with reduced perfusion')+key(3,'Persistent or recurrent shock',4,'More than one mechanism may be present')+'</div>'+btn('jNext','Not sure, guide me','shell33.start(8)')+tools([['Need ICU?',"journey.open('icu')"],['Bleeding or other problems',"journey.open('other')"]]),
-  icu:()=>needIcu.body()
+  icu:()=>needIcu.body(),
+  blood:()=>bloodNow.page()
  }
  function show(keep){
   const y=scrollY
-  $('companion').innerHTML='<section class="jPage j-'+page+'"><h1 tabindex="-1">'+heads[page]+'</h1>'+(['shock','other','icu'].includes(page)?'':strip())+(page==='recovery'&&signs45().stop?stopCard45('recovery'):(page==='recovery'?recheckNote45('recovery'):'')+(page==='recovery'&&asking()?ask_(asking()):bodies[page]()))+(['critical','shock','icu'].includes(page)?'':shockBar())+'</section>'
+  $('companion').innerHTML='<section class="jPage j-'+page+'"><h1 tabindex="-1">'+heads[page]+'</h1>'+(['shock','other','icu','blood'].includes(page)?'':strip())+(page==='recovery'&&signs45().stop?stopCard45('recovery'):(page==='recovery'?recheckNote45('recovery'):'')+(page==='recovery'&&asking()?ask_(asking()):bodies[page]()))+(['critical','shock','icu'].includes(page)?'':shockBar())+'</section>'
   if(page==='icu')needIcu.draw()
-  shell33.journey(heads[page]);vessel.run()
+  shell33.journey(page==='blood'?'Consider blood':heads[page]);vessel.run()
   if(keep)scrollTo(0,y);else{scrollTo(0,0);$('companion').querySelector('h1').focus({preventScroll:true})}
  }
- function open(k){from=page==='critical'&&k==='end'||page==='febrile'&&k==='start'||page==='recovery'&&k==='end'||k==='shock'||page==='icu'&&k==='other'||page==='shock'&&/^(icu|other)$/.test(k)?page:'';page=k;show()}
+ function open(k){from=page==='critical'&&k==='end'||page==='febrile'&&k==='start'||page==='recovery'&&k==='end'||k==='shock'||page==='icu'&&k==='other'||page==='shock'&&/^(icu|other|blood)$/.test(k)?page:'';page=k;show()}
  function set(k){if(k!=='recovery'||!asking())state.at=k;else settle();open(k)}
  function decide(k){
   if(k==='recovery'&&asking()){settle();return open(k)}

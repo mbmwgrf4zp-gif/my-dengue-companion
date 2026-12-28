@@ -28,7 +28,7 @@ const care=(()=>{
 })()
 // Decoration stops while shock or bleeding is being managed: its page, or a pathway in progress. Moving pictures that teach, such as the ultrasound loops, still play.
 const stillAir=(()=>{
- const shock=()=>{const v=document.body.dataset.view;return v==='journey'&&journey.page()==='shock'||/shock|bleeding/i.test(care.now())}
+ const shock=()=>{const v=document.body.dataset.view;return v==='journey'&&/^(shock|blood)$/.test(journey.page())||/shock|bleeding/i.test(care.now())}
  // The vessel is stopped once per shock episode, on whichever page. Play on Home still works, and it runs again after shock.
  const flip=()=>{const b=document.querySelector('#companion .flow')||document.createElement('i');journey.toggle(b);return b.classList.contains('off')}
  let mine=false

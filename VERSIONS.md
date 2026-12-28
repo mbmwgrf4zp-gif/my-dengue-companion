@@ -74,4 +74,5 @@
 - 2.9.5: age shock index (from 65, look again at 55 or more) in Call doctor? and under the shock tick in Need ICU?. Not from the CPG and labelled so. Approved 28 Dec 2026.
 - 2.9.6: First bloods adds BFMP for every dengue suspect (hospital practice) and "Could it be something else?". Cik Aedes no longer says the CPG has no list of mimics. Approved 28 Dec 2026.
 - 2.10: "Consider blood transfusion" is asked whenever shock has not settled after fluid, before the next fluid step (CPG pp. 53, 55–57). Order-blood wording in HCT, lactate, Need ICU? and Cik Aedes; crossmatch before the first bolus; beta-blocker pulse warning on the shock steps; a blood clock that only counts. Approved 28 Dec 2026.
-- Next small fixes are 2.10.1 and so on. A larger change is 3.0.
+- 2.10.1: a "Consider blood transfusion" button, joined to Treat shock on Home and on the shock page. It opens the four signs, and shows the blood clock once blood is asked for. Approved 28 Dec 2026.
+- Next small fixes are 2.10.2 and so on. A larger change is 3.0.
