@@ -53,7 +53,7 @@ const journey=(()=>{
   const turn=k=>btn('turn','<b>'+heads[k]+(state.at===k?'<i>Patient is here</i>':'')+'</b>',"journey.open('"+k+"')",state.at===k?'aria-current="step"':'')
   return '<section class="path" aria-label="Dengue journey"><div class="stream">'+canvas('tall','Illustration of a blood vessel along the illness. Leakage is small when febrile, greatest in the critical phase and small again in recovery.')+
    btn('flow'+(paused?' off':''),'','journey.toggle(this)','aria-label="'+(paused?'Play':'Pause')+' animation"')+'</div><div class="stops">'+
-   phase('febrile','Don’t miss the turn')+turn('start')+phase('critical','Risk: leakage and shock')+turn('end')+phase('recovery','Risk: too much fluid')+'</div></section><div class="shockPair">'+shockBar()+'</div>'
+   phase('febrile','Risk: missed dengue')+turn('start')+phase('critical','Risk: leakage and shock')+turn('end')+phase('recovery','Risk: too much fluid')+'</div></section><div class="shockPair">'+shockBar()+'</div>'
  }
 
  const strip=()=>'<div class="strip">'+canvas('wide','Illustration of the illness, showing this part of the journey')+'<div aria-hidden="true"><span>Febrile</span><span>Critical</span><span>Recovery</span></div></div>'
@@ -82,8 +82,9 @@ const journey=(()=>{
   btn('jNext','Check the recovery signs again',"journey.open('end')")+'<div class="jTools">'+btn('','Still critical',"journey.set('critical')")+btn('','I have checked. This is recovery','journey.sure()')+'</div>'
  function sure(){state.sure=doubts().join();state.at='recovery';page='recovery';show()}
  const bodies={
-  febrile:()=>'<p class="danger"><b>Danger ahead: missing the turn.</b> Leakage can start before the fever has fully gone.</p>'+
+  febrile:()=>'<p class="danger"><b>First, is it dengue?</b> Test, and repeat an early negative if it still fits.</p>'+
    '<button type="button" class="iiOpen" onclick="bedPages.open(\'isit\')"><small>Fever, vomiting or loose stool?</small><b>Is it dengue? Test today</b></button>'+
+   '<p class="danger"><b>Then, don’t miss the turn.</b> Leakage can start before the fever has fully gone.</p>'+
    (marked('start',0).length?'<p class="jNote"><b>Marked present:</b> '+marked('start',0).join(', ')+'. Check whether leakage is starting.</p>':'')+
    btn('jNext','Is leakage starting?',"journey.open('start')")+
    '<div class="jCard">'+line('Fluids','Encourage oral fluids. Give IV fluid only if oral fluids are not tolerated or the patient is dehydrated. Reduce or stop it once intake improves and dehydration is corrected.')+line('Vital signs','Every 4–6 h, depending on clinical status.')+line('Urine output','Every 6–8 h.')+line('FBC','At least daily, more often as indicated.')+line('Warning signs','Daily, more often towards the late febrile phase.')+badge('jFebrile')+'</div>'+

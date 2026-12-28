@@ -79,4 +79,5 @@
 - 2.10.3: fibrinogen in the blood check. Below 100 mg/dL give cryoprecipitate (CPG p. 56); still bleeding at 100–149 give, at 150–199 consider (not in the dengue CPG, labelled so); never for the number alone. Same words in Blood products, Bleeding: what is missing?, Meds, Learn and Cik Aedes. Approved 28 Dec 2026.
 - 2.10.4: in the blood check, severe acidosis as the only sign asks "Is HCT high or rising?" first. Yes: leakage is likely. No or not known: suspect bleeding, as before. Approved 28 Dec 2026.
 - 2.11: "Is it dengue? Test today" on the Febrile page, for a fever nobody has called dengue yet: test, repeat a negative before day 5, rethink at every visit, and fever gone but worse means check for leakage and shock. Cik Aedes answers the same.
-- Next small fixes are 2.11.1 and so on. A larger change is 3.0.
+- 2.11.1: Febrile on Home says "Risk: missed dengue". The Febrile page asks "is it dengue?" first, then warns about the turn. Approved 28 Dec 2026.
+- Next small fixes are 2.11.2 and so on. A larger change is 3.0.
