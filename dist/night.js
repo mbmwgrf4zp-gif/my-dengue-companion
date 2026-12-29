@@ -28,7 +28,8 @@ const nightWard=(()=>{
   {id:'hidayah',lvl:2,bed:3,tag:'30 weeks pregnant',name:'Puan Hidayah',age:29,he:'she',day:5,usual:33,line:'30 weeks pregnant. The fever is settling.',
    temp:[38.0,37.4,37.1,36.9,36.8],rr:[20,20,20,22,24],bp:['104/62','102/64','102/68','100/72','98/74'],pr:[94,96,100,112,118],sp:[98,98,98,97,97],crt:[2,2,2,3,4],hand:['Warm','Warm','Warm','Cold','Cold'],hct:[33,'',37,'',40],ur:[340,'',200,'',100],
    first:[2,'HCT 37%, up from her usual 33%. Pulse pressure narrower, and urine output down'],keys:['was','bp','pr','hand','hct'],was:'She is 30 weeks pregnant',less:['Platelets 78','NS1 was positive on day 2','She has an itchy rash'],
-   sus:'plasma leakage and compensated shock',ask:'Please come and review her now. Shall I call the obstetric team as well?',what:'Leakage hidden by pregnancy',why:'An HCT of 37% or 40% looks normal, but hers is usually 33%, and 40% is a rise of 21%. In pregnancy the HCT and BP are lower, the pulse is faster and pulse pressure is wider, so leakage is easy to miss.',p:71,next:'Compare her with her own booking results, and follow the trend.'}]
+   sus:'plasma leakage and compensated shock',ask:'Please come and review her now. Shall I call the obstetric team as well?',what:'Leakage hidden by pregnancy',why:'An HCT of 37% or 40% looks normal, but hers is usually 33%, and 40% is a rise of 21%. In pregnancy the HCT and BP are lower, the pulse is faster and pulse pressure is wider, so leakage is easy to miss.',p:71,next:'Compare her with her own booking results, and follow the trend.',
+   real:[['A healthy 29-year-old, late in her first pregnancy. Her baby died on day 4 in hospital and she died on day 7. The autopsy showed bleeding in many organs.','Case report, Sri Lanka','https://doi.org/10.4038/sljid.v9i1.8215']]}]
  const pair=b=>b.split('/').map(Number),pp=(x,i)=>{const [s,d]=pair(x.bp[i]);return s-d},map=(x,i)=>{const [s,d]=pair(x.bp[i]);return d+(s-d)/3}
  // The limits printed on the chart, p. 113.
  const limits=[['Respiratory rate above 24','rr',(x,i)=>x.rr[i]>24],['Pulse pressure below 30','pp',(x,i)=>pp(x,i)<30],['MAP below 65','map',(x,i)=>map(x,i)<65],['Pulse below 50','pr',(x,i)=>x.pr[i]<50],['Pulse above 120','pr',(x,i)=>x.pr[i]>120],['Pulse higher than the systolic BP','pr',(x,i)=>x.pr[i]>pair(x.bp[i])[0]],['SpO₂ 95% or less','sp',(x,i)=>x.sp[i]<=95]]
@@ -38,13 +39,15 @@ const nightWard=(()=>{
  const stories=[[0,4],[3],[1],[2]],lvl=x=>x.lvl||1,every=[...beds,...nightActs].sort((a,b)=>lvl(a)-lvl(b)),tried=new Set(),passed=id=>play.nights().includes(id)
  let run=null,on=false
  const $n=id=>document.getElementById(id),cap=t=>t[0].toUpperCase()+t.slice(1),him=x=>x.he==='he'?'him':'her',his=x=>x.he==='he'?'his':'her'
+ // The lesson from the CPG first, then a published death with the same turning point, named as not from the CPG.
+ const lesson=(x,head,say)=>'<section class="nwCard'+(x.real?' nwReal':'')+'">'+(x.real?'<b class="nwTag">Mortality learning point</b>':'')+'<h4>'+head+'</h4><p>'+say+'</p>'+(x.real?'<h5>This has happened</h5>'+x.real.map(([t,n,u])=>'<p>'+t+' <a target="_blank" rel="noopener noreferrer" href="'+u+'">'+n+' ↗</a></p>').join('')+'<small>Published deaths, not from the CPG or a hospital review. They shaped this story, not the treatment.</small>':'')+'</section>'
  const btn=(js,label,cls='')=>'<button type="button"'+(cls?' class="'+cls+'"':'')+' onclick="nightWard.'+js+'">'+label+'</button>'
  const cite=p=>'<a class="cite" target="_blank" rel="noopener" href="./cpg-2026.pdf#page='+(p+22)+'">CPG p. '+p+' ↗</a>'
  const limitList=()=>'<details class="nwLimits"><summary>When the chart says to call</summary><ul>'+limits.map(l=>'<li>'+l[0]+'</li>').join('')+'</ul><p>Printed in red as well: pale or mottled skin, CRT over 3 seconds, cold hands, weak pulse. '+cite(113)+'</p></details>'
 
  // ---- the chart ----
  const H=152
- const scale=x=>{const all=[...x.bp.flatMap(pair),...x.pr],lo=x.act?50:Math.min(...all)-9,hi=x.act?152:Math.max(...all)+9;return {y:v=>+(H-(v-lo)/(hi-lo)*H).toFixed(1),ticks:[40,60,80,100,120,140,160].filter(v=>v>lo+4&&v<hi-4)}}
+ const scale=x=>{const all=[...x.bp.flatMap(pair),...x.pr],lo=x.act?50:Math.min(...all)-9,hi=x.act?x.hi||152:Math.max(...all)+9;return {y:v=>+(H-(v-lo)/(hi-lo)*H).toFixed(1),ticks:[40,60,80,100,120,140,160].filter(v=>v>lo+4&&v<hi-4)}}
  // One small drawing per column, so it always lines up with the numbers: ∨ upper, ∧ lower, × pulse, and the gap once it is worked out.
  function column(x,i,full,fresh){
   const {y,ticks}=scale(x),[s,d]=pair(x.bp[i]),a=y(s),b=y(d),p=y(x.pr[i]),g=s-d,low=g<30
@@ -60,7 +63,7 @@ const nightWard=(()=>{
    (x.act?'':row('Temp','',i=>x.temp[i].toFixed(1)))+row('RR, /min','rr',i=>x.rr[i],'rr')+
    '<tr class="nwGraph" aria-hidden="true"><th>'+axis(x)+'</th>'+cols.map(i=>'<td class="'+(i>at?'nwNext':'')+'">'+(i>at?'':column(x,i,known(i),i===at&&told&&!all))+'</td>').join('')+'</tr>'+
    row('BP <span class="nwKey" aria-hidden="true">∨ ∧</span>','',i=>x.bp[i].replace('/','/<wbr>'))+row('Pulse <span class="nwKey p" aria-hidden="true">×</span>','',i=>x.pr[i],'pr')+row('Pulse pressure','pp',i=>known(i)?pp(x,i):'?','pp')+(x.map?row('MAP','',i=>Math.round(map(x,i)),'map'):'')+row('SpO₂','',i=>x.sp[i]+'%','sp')+
-   row('CRT','cc',i=>x.crt[i]+' s','',i=>x.crt[i]>3)+row('Hands','cc',i=>x.hand[i],'',i=>x.hand[i]==='Cold')+row('HCT','',i=>x.hct[i]===''?'':x.hct[i]+'%')+row(x.act?'Urine, mL/h':'Urine, mL','',i=>x.ur[i])+'</tbody></table></div>'
+   row('CRT','cc',i=>x.crt[i]+' s','',i=>x.crt[i]>3)+row('Hands','cc',i=>x.hand[i],'',i=>x.hand[i]==='Cold')+(x.extra?row(x.row,'',i=>x.extra[i]):'')+row('HCT','',i=>x.hct[i]===''?'':x.hct[i]+'%')+row(x.act?'Urine, mL/h':'Urine, mL','',i=>x.ur[i])+'</tbody></table></div>'
  }
 
  // ---- what to say ----
@@ -88,7 +91,7 @@ const nightWard=(()=>{
    levels.map(([t,s],i)=>{const list=every.filter(x=>lvl(x)===i+1),n=list.filter(x=>passed(x.id)).length,old=patients.filter(p=>stories[i].includes(p.g)),read=old.filter(p=>play.told(p.id)).length
     return '<section class="nwLevel"><header><h4>'+(i+1)+'. '+t+'</h4><b>'+n+' of '+list.length+'</b></header><p>'+s+'</p><div class="nwBeds">'+list.map(x=>'<button type="button" class="'+(passed(x.id)?'pass':x===next?'up':'')+'" onclick="nightWard.start(\''+x.id+'\')"><b>Bed '+x.bed+(passed(x.id)?' <span aria-hidden="true">✓</span><span class="vh">passed</span>':'')+'</b><small>'+(x.tag||x.age+' years, day '+x.day)+'</small></button>').join('')+'</div>'+
      '<details class="nwOld"><summary>Patient stories<span>'+read+' of '+old.length+'</span></summary>'+old.map(p=>'<button type="button" onclick="play.start(\''+p.id+'\')"><span>'+p.title+'<small>'+p.name+'</small></span><b>'+(play.told(p.id)?'Done':'')+'</b></button>').join('')+'</details></section>'}).join('')+
-   '<section class="nwCard"><h4>To pass a bed</h4><p>Catch it early, treat by the CPG, and hand over well. There is no timer. More nights are being written.</p></section>'+limitList()+'<p class="learnNote">All patients are fictional and every response is simulated. Passing a bed is practice, not proof of competence. Only the beds you pass are saved, on this device.</p></div>'
+   '<section class="nwCard"><h4>To pass a bed</h4><p>Catch it early, treat by the CPG, and hand over well. There is no timer.</p></section>'+limitList()+'<p class="learnNote">All patients are fictional and every response is simulated. Passing a bed is practice, not proof of competence. Only the beds you pass are saved, on this device.</p></div>'
  }
  function sums(){
   const {x,at}=run,[s,d]=pair(x.bp[at])
@@ -158,7 +161,7 @@ const nightWard=(()=>{
   const {x}=run,[head,say]=verdict(),next=nextBed(x)
   return '<div class="learnPage nwPage nwResult"><header class="nwWho"><p>'+x.name+', '+x.age+'</p><h3 id="qHead" tabindex="-1">'+head+'</h3><p>'+say+'</p></header>'+
    '<section class="nwCard"><h4>'+x.what+'</h4><p>'+x.why+' '+cite(x.p)+'</p></section>'+ticks()+trend()+story()+said5()+
-   '<section class="nwCard"><h4>Next time</h4><p>'+x.next+'</p></section>'+
+   lesson(x,'Next time',x.next)+
    '<details class="nwLimits"><summary>See the full chart</summary>'+chart(x,LAST,true,true)+'<p>Red boxes are the chart’s limits. '+cite(113)+'</p></details>'+
    ways(next)+'</div>'
  }
@@ -166,12 +169,12 @@ const nightWard=(()=>{
  const ways=next=>{const again=!run.marks.every(m=>m[0]);return '<div class="learnNext">'+(again?btn("start('"+run.x.id+"')",'Play again','primary'):next?btn("start('"+next.id+"')",'Next: bed '+next.bed,'primary'):'')+(again&&next?btn("start('"+next.id+"')",'Next: bed '+next.bed):'')+btn('leave()','All levels',again||next?'':'primary')+'</div><p class="learnNote">Fictional patient, simulated response. Only the beds you pass are saved, on this device.</p>'}
 
  // ---- giving the orders, levels 3 and 4 ----
- const clock=h=>{h%=24;return h===0?'12 mn':h<12?h+' am':h===12?'12 pm':h-12+' pm'},spoken=h=>{h%=24;return h===0?'midnight':h<12?h+' a.m.':h-12+' p.m.'}
- const hour=()=>run.x.from+run.cols.length-1
+ const clock=h=>{h%=24;return h===0?'12 mn':h<12?h+' am':h===12?'12 noon':h-12+' pm'},spoken=h=>{h%=24;return h===0?'midnight':h<12?h+' a.m.':h===12?'noon':h-12+' p.m.'}
+ const gap=x=>x.step||1,hour=()=>run.x.from+(run.cols.length-1)*gap(run.x)
  // The last five readings, in the shape the chart wants.
  function view_(cols,x){
-  const n=Math.max(0,cols.length-5),c=cols.slice(n),g=k=>c.map(v=>v[k]),tt=[0,1,2,3,4].map(i=>i<c.length?clock(x.from+n+i):'')
-  return {name:x.name,act:1,map:x.map,tt,bp:g(0),pr:g(1),rr:g(2),sp:g(3),crt:g(4),hand:g(5),hct:g(6),ur:g(7),last:c.length-1}
+  const n=Math.max(0,cols.length-5),c=cols.slice(n),g=k=>c.map(v=>v[k]),tt=[0,1,2,3,4].map(i=>i<c.length?clock(x.from+(n+i)*gap(x)):''),tube=cols.findIndex(v=>v[8]==='Tube')
+  return {name:x.name,act:1,map:x.map,tt,bp:g(0),pr:g(1),rr:g(2),sp:g(3),crt:g(4),hand:g(5),hct:g(6),ur:g(7),row:x.row,hi:x.hi,extra:x.row?c.map((v,i)=>tube>=0&&n+i>=tube?'Tube':v[8]):null,last:c.length-1}
  }
  const nodeNow=()=>{const n=run.x.nodes[run.node];return run.sos?n.sos:n}
  function ready(){if(!run.sos)run.saved[run.node]??=run.cols.slice();const n=nodeNow();run.opts=shuffle([n.ok,...n.no]);run.said=null}
@@ -200,13 +203,13 @@ const nightWard=(()=>{
  }
  // The second chance was missed. Said plainly, then what turned it, and a way back to that moment.
  function dead(o){run.step='dead';run.turn=run.node;run.last=o;tried.add(run.x.id);show()}
- function rewind(){const r=run,to=r.turn;r.log.push([hour()+1,cap(r.x.he)+' died. You went back',null]);r.cols=r.saved[to].slice();r.node=to;r.sos=false;r.step='act';ready();show(false,'nwQ');reveal()}
+ function rewind(){const r=run,to=r.turn;r.log.push([hour()+gap(r.x),cap(r.x.he)+' died. You went back',null]);r.cols=r.saved[to].slice();r.node=to;r.sos=false;r.step='act';ready();show(false,'nwQ');reveal()}
  const orders=()=>'<section class="nwCard"><h4>Your orders</h4><ol class="nwTime">'+run.log.map(([h,t,ok])=>'<li><b>'+clock(h)+'</b><span class="'+(ok===null?'gone':ok?'good':'lim')+'">'+t+(ok===null?'':'<span class="vh">'+(ok?'. Right':'. Wrong')+'</span>')+'</span></li>').join('')+'</ol></section>'
  function deadPage(){
   const {x,last}=run,n=x.nodes[run.turn]
-  return '<div class="learnPage nwPage nwResult nwDead"><header class="nwWho"><p>Simulated patient</p><h3 id="qHead" tabindex="-1">'+x.name+' died before '+spoken(hour()+1).replace(' ','&nbsp;')+'</h3><p>'+last[1]+' '+cite(last[2])+'</p></header>'+
+  return '<div class="learnPage nwPage nwResult nwDead"><header class="nwWho"><p>Simulated patient</p><h3 id="qHead" tabindex="-1">'+x.name+' died before '+spoken(hour()+gap(x)).replace(' ','&nbsp;')+'</h3><p>'+last[1]+' '+cite(last[2])+'</p></header>'+
    '<section class="nwCard"><h4>The turning point</h4><p>'+n.t+'</p><p><b>What could have saved '+him(x)+':</b> '+n.ok[0]+'. '+n.ok[2]+' '+cite(n.ok[3])+'</p></section>'+orders()+
-   '<section class="nwCard"><h4>Remember</h4><p>'+x.rule+' '+cite(x.p)+'</p></section>'+
+   lesson(x,x.what,x.rule+' '+cite(x.p))+
    '<div class="learnNext">'+btn('rewind()','Go back to that moment','primary')+btn('leave()','All levels')+'</div><p class="learnNote">This was a simulation. Real patients do not always follow the right order, or the wrong one.</p></div>'
  }
  function over_(){const x=run.x;run.step='call';run.picked=[];run.list=shuffle([...Object.keys(x.facts),...x.less]);show()}
@@ -217,7 +220,7 @@ const nightWard=(()=>{
  function actResult(){
   const {x,list,picked}=run,missed=Object.keys(x.facts).filter(k=>!picked.some(i=>list[i]===k)),v=view_(run.cols,x),say=i=>x.facts[list[i]]||list[i],back=i=>x.back.includes(list[i])||/^NS1/.test(list[i])
   return '<div class="learnPage nwPage nwResult"><header class="nwWho"><p>'+x.name+', '+x.age+'</p><h3 id="qHead" tabindex="-1">'+(run.wrong?'Alive, after a hard night':'A good night')+'</h3><p>'+x.end+'</p></header>'+
-   ticks()+'<section class="nwCard"><h4>'+x.what+'</h4><p>'+x.rule+' '+cite(x.p)+'</p></section>'+orders()+
+   ticks()+lesson(x,x.what,x.rule+' '+cite(x.p))+orders()+
    '<section class="nwCard"><h4>Your SBAR: '+run.right+' of 5 that matter</h4><dl class="nwSbar">'+[['Situation','I am calling about '+x.name+', '+x.age+', bed '+x.bed+'. I am worried about '+him(x)+'.'],['Background',['Day '+x.day+' of dengue',...picked.filter(back).map(say)].join('. ')+'.'],['Assessment',picked.filter(i=>!back(i)).map(say).join('. ')+'. I suspect '+x.sus+'.'],['Recommendation',x.ask]].map(([k,t])=>'<div><dt>'+k+'</dt><dd>'+t+'</dd></div>').join('')+'</dl>'+
    (missed.length?'<p><b>Add next time:</b></p><ul>'+missed.map(k=>'<li>'+x.facts[k]+'</li>').join('')+'</ul>':'')+'</section>'+
    '<details class="nwLimits"><summary>See the last readings</summary>'+chart(v,v.last,true,true)+'<p>Red boxes are the chart’s limits. '+cite(113)+'</p></details>'+ways(nextBed(x))+'</div>'
