@@ -16,7 +16,7 @@ options:['Group A: he is well.','Group B1: possible referral for observation, be
 
 add({group:C,title:'Safe at home',tags:'home care advice oral fluid 200 ml urine outpatient follow up plain water ORS',draw:'cups',pp:'29–34',pdf:53,cards:'opd',figs:['app-4','app-5'],
 intro:'What to drink, what to count, and when to come back.',
-sections:[['Drink by the clock','About 200 ml every hour while awake, with salts and some sugar. Water alone is not enough. Patients with a fluid restriction need their own plan.'],
+sections:[['Drink by the clock','About 200 ml every hour while awake, with salts and some sugar. Water is fine too, but not water only. Patients with a fluid restriction need their own plan.'],
 ['Count the urine','Four to six times a day, and at least once every 6 hours. It is the cheapest monitor there is.'],
 ['See them every day','In the febrile and critical phases, review daily. Each time, re-examine the diagnosis and the group, and update the clerking sheet and the monitoring record.'],
 ['Say it and write it','The CPG asks for clear home advice, both spoken and written. Appendix 5 has the record and the advice.']],

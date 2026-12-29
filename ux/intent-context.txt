@@ -98,3 +98,9 @@ patient still not out of shock | !shock
 no improvement, shock persists | !shock Persistent shock
 bukan shock, plt 40 | calm
 no melaena, plt 14 | Blood products: isolated low platelets
+can dengue patient drink plain water | Febrile phase
+boleh minum air kosong? | Febrile phase
+sodium 128 | Metabolic review
+drinking only plain water sodium 126 | Metabolic review
+sodium 120 | !rapid Start rapid assessment
+drinking plain water and cold hands | !shock Treat shock
