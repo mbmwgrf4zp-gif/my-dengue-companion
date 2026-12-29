@@ -60,7 +60,7 @@ const handCard=(()=>{
   const {pp,u,b,c,d}=facts(),out=[]
   if(Number.isFinite(pp))out.push('BP '+fmt(n('sbp'))+'/'+fmt(n('dbp'))+', pulse pressure '+fmt(pp))
   if(n('hr')>0)out.push('HR '+fmt(n('hr')))
-  if(n('crt')>=0&&v.crt!=='')out.push('refill '+fmt(n('crt'))+' s')
+  if(n('crt')>=0&&v.crt!=='')out.push('CRT '+fmt(n('crt'))+' s')
   if(Number.isFinite(d))out.push('HCT '+fmt(b)+' to '+fmt(c)+'% ('+(d>0?'+':'')+fmt(d/b*100)+'% change)');else if(c>0&&c<=100&&!hctIssue())out.push('HCT '+fmt(c)+'%')
   if(n('plt')>0)out.push('platelets '+fmt(n('plt')))
   if(Number.isFinite(u))out.push('urine '+fmt(u,2)+' mL/kg/h')

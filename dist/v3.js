@@ -87,7 +87,9 @@ const learnV3=(()=>{
  }
  function renderIndex(){
   const q=query.trim().toLowerCase()
-  const matched=order.map(i=>({t:topics[i],i})).filter(({t})=>!q||[t.title,t.tags||'',t.intro,t.group,t.sections.flat().join(' '),t.take,t.q].join(' ').toLowerCase().includes(q))
+  // Ward words still find the lesson, now that the lesson uses the medical word.
+  const medical=t=>t.replace(/weak heart/g,'cardiac dysfunction').replace(/hidden/g,'occult').replace(/\bdrips?\b/g,'iv fluid').replace(/\b(?:tummy|belly)\b/g,'abdom').replace(/^(?:slow )?refill$/g,'crt')
+  const matched=order.map(i=>({t:topics[i],i})).filter(({t})=>!q||[t.title,t.tags||'',t.intro,t.group,t.sections.flat().join(' '),t.take,t.q].join(' ').toLowerCase().split('\n').some(t=>t.includes(q)||t.includes(medical(q))))
   $('learnResults').innerHTML=(q?'<p class="learnMatch">'+matched.length+' matching '+(matched.length===1?'lesson':'lessons')+'</p>':'')+
    (q?'':'<section class="must rest'+(restOpen?' open':'')+'"><h4><button type="button" class="mustHead" aria-expanded="'+restOpen+'" onclick="learnV3.rest()"><span>Other lessons<small>'+(topics.length-must.length)+' more, by chapter</small></span><b>'+[...completed].filter(i=>!must.includes(i)).length+' of '+(topics.length-must.length)+'</b></button></h4></section>')+
    (matched.length?'<div class="wallet'+(q||restOpen?'':' folded')+'">'+groups.map((g,n)=>{

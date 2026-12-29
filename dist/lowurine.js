@@ -7,7 +7,7 @@ const lowUrine=(()=>{
  // Findings the user has already entered that point to poor perfusion.
  function seen(){
   const f=facts(),out=[]
-  if(n('crt')>3)out.push('refill '+fmt(n('crt'))+' s')
+  if(n('crt')>3)out.push('CRT '+fmt(n('crt'))+' s')
   if(f.pp<20)out.push('pulse pressure '+fmt(f.pp)+' mmHg')
   if(lowBp45())out.push('systolic BP '+fmt(n('sbp'))+' mmHg')
   if(yn('shock'))out.push('suspected shock')
@@ -20,7 +20,7 @@ const lowUrine=(()=>{
   if(open===null||s.length&&s.join()!==known)open=s.length?'poor':''
   known=s.join()
   return '<h2>Urine is low. How is the patient?</h2>'+(long?'<p class="uoWarn"><b>Low over '+fmt(h)+' hours: a warning sign.</b> Hospital care, even if the BP is normal.</p>':'')+
-   branch('poor','red','Poor perfusion','Refill over 3 s, cool skin, weak pulse or narrow pulse pressure',(s.length?'<p><b>You entered:</b> '+s.join(', ')+'.</p>':'')+'<p><b>Treat as shock now.</b> Do not wait for the catheter check. Look for bleeding.</p>'+go('Treat shock',"journey.open('shock')",1)+go('Suspected bleeding','shell33.start(4)'))+
+   branch('poor','red','Poor perfusion','CRT over 3 s, cool skin, weak pulse or narrow pulse pressure',(s.length?'<p><b>You entered:</b> '+s.join(', ')+'.</p>':'')+'<p><b>Treat as shock now.</b> Do not wait for the catheter check. Look for bleeding.</p>'+go('Treat shock',"journey.open('shock')",1)+go('Suspected bleeding','shell33.start(4)'))+
    branch('wet','yel','Perfusion good, lungs wet','Rising oxygen need, B-lines or pulmonary oedema','<p><b>No bolus. Reduce or stop IV fluid. Call your senior.</b></p><p>With your senior, consider a loop diuretic only while perfusion and BP are good. Never for low urine alone.</p><p>Overload not settling, high potassium or severe acidosis: ask about kidney support early.</p>'+go('Reduce or stop IV?','roundsGuide.show(1)',1)+go('Kidney review and dialysis triggers',"openReference('@urine')"))+
    branch('dry','blu','Perfusion good, lungs clear','Neither of the above','<p><b>No bolus for low urine alone.</b></p>'+list(['Check the catheter, the collection and the time. No catheter and hard to measure: consider one.','Send creatinine, potassium and a blood gas.','Stop drugs that harm the kidney. Adjust doses cleared by the kidney.','Critical phase without shock: compare total intake with the 48-hour quota.','<b>Recheck perfusion and urine in 1 hour.</b> Still low: call your senior.'])+go('48-hour quota','quota.open()')+go('Kidney review',"openReference('@urine')"))+
    '<p class="uoSmall">Kidney failure or dialysis: involve the nephrologist early.</p><p class="uoSmall">ICU bedside suggestion. The CPG gives no step-by-step for low urine.</p>'+badge('lowUrine',true)

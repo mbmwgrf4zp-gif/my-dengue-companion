@@ -1145,3 +1145,5 @@ body.stillAir :is(.bug,.bug *,.mateBug,.mateBug *,.hubWing,.breath,.wing,.drop,.
 .nwLimits .nwChart{margin-inline:-14px}.nwLimits{background:#fff;border-radius:18px;margin-top:14px;padding:0 18px}.nwLimits summary{min-height:52px;display:flex;align-items:center;font-weight:700;font-size:16px;cursor:pointer}.nwLimits summary::after{content:"";margin-left:auto;margin-right:6px;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.nwLimits[open]{padding-bottom:14px}.nwLimits ul{margin:0;padding-left:20px;line-height:1.6}.nwLimits p{margin:10px 0 0;font-size:15px}
 @media (max-width:359px){.nwChart th,.nwChart td{font-size:13px}.nwChart th:first-child{font-size:13px;padding-left:6px}}
 @media (min-width:1024px){.nwPlay{display:grid;grid-template-columns:minmax(0,640px) minmax(280px,360px);gap:0 28px;align-content:start}.nwPlay .nwChart{grid-row:1/9}.nwPlay .nwDo{grid-column:2}.nwPlay .nwWho{grid-column:2;margin:0}}
+
+.nwSbar{margin:0 0 10px;border-radius:12px;background:#eef2f8;padding:4px 14px 12px;font-size:16px;line-height:1.5}.nwSbar dt{font-weight:700;color:#17468f;margin-top:8px}.nwSbar dd{margin:0}

@@ -50,21 +50,21 @@ why:'Plasma leaves and red cells stay, so the haematocrit rises. The plasma that
 tool:['Work out an HCT change','hct']})
 
 add({group:D,title:'Where the fluid goes',tags:'Starling revised lymphatic crystalloid colloid albumin overload reabsorption fluid creep',draw:'star',pp:'6–7',pdf:28,cards:'pat',figs:['fig-6'],
-intro:'The old Starling model, the revised one, and what it means for the drip.',
+intro:'The old Starling model, the revised one, and what it means for the IV fluid.',
 sections:[
 ['The old idea','For many years we taught that fluid leaves at the start of the capillary and that most of it is pulled back at the far end by protein. If that were true, you could keep pouring fluid in and expect it to stay or return.'],
 ['The revised idea','The glycocalyx is the real gatekeeper. Very little fluid is taken back by the veins. What leaves the vessel comes back through the lymphatics, and that takes time.'],
 ['In dengue','With the lining injured, the gate is open. Both crystalloids and colloids leak out. Neither is a plug.'],
 ['The bill arrives later','When the lining heals, the fluid in the tissues comes back through the lymphatics. If large volumes were given during the leak, this return plus the fluid still running can overload the circulation in recovery.']],
 at:'Match fluid to the phase and to the patient in front of you. Reassess often, count everything already given, and cut down early when the patient improves.',
-slips:['Choosing a colloid because it “stays in”. In dengue it leaks too.','Keeping the same drip rate into recovery. The lymphatics are already refilling the vessels.','Giving more just because the last amount leaked out. Ask what the patient needs now, and whether they can tolerate it.'],
+slips:['Choosing a colloid because it “stays in”. In dengue it leaks too.','Keeping the same IV fluid rate into recovery. The lymphatics are already refilling the vessels.','Giving more just because the last amount leaked out. Ask what the patient needs now, and whether they can tolerate it.'],
 take:'What you pour in during the leak comes back in recovery.',
-q:'Day 7, appetite back, passing plenty of urine, and the drip still runs at yesterday’s rate. He is now short of breath. What is most likely?',
-options:['A new leak that needs a bolus.','Fluid returning from the tissues on top of the drip.','A second dengue infection.'],correct:1,
-why:'In recovery the lymphatics return fluid to the circulation. Added to a running drip, it can cause overload. Stop unnecessary fluid and review his breathing now.',
+q:'Day 7, appetite back, passing plenty of urine, and the IV fluid still runs at yesterday’s rate. He is now short of breath. What is most likely?',
+options:['A new leak that needs a bolus.','Fluid returning from the tissues on top of the IV fluid.','A second dengue infection.'],correct:1,
+why:'In recovery the lymphatics return fluid to the circulation. Added to running IV fluid, it can cause overload. Stop unnecessary fluid and review his breathing now.',
 tool:['Is leakage ending?','ending']})
 
-grow(0,{tool:['Treat shock','shock'],group:D,draw:'spiral',cards:'sev',figs:['tab-1'],at:'Break the loop early. Check hands, capillary refill, pulse pressure, conscious level and urine output, and measure lactate if you are worried. A normal systolic pressure does not rule out shock.',slips:['Waiting for the blood pressure to fall before calling it shock.','Giving more and more fluid when shock persists without looking for bleeding or a weak heart.']})
+grow(0,{tool:['Treat shock','shock'],group:D,draw:'spiral',cards:'sev',figs:['tab-1'],at:'Break the loop early. Check hands, capillary refill, pulse pressure, conscious level and urine output, and measure lactate if you are worried. A normal systolic pressure does not rule out shock.',slips:['Waiting for the blood pressure to fall before calling it shock.','Giving more and more fluid when shock persists without looking for bleeding or cardiac dysfunction.']})
 
 add({group:D,title:'Why dengue bleeds',tags:'bleeding haemostasis platelet coagulopathy fibrinolysis DIC pathophysiology thrombocytopenia',draw:'bleed',pp:'7',pdf:29,cards:'ble',figs:[],
 intro:'Six faults can act together. A low platelet count is only one of them.',
@@ -73,7 +73,7 @@ sections:[
 ['Why the count misleads','Because so much else is involved, the platelet count does not predict who will bleed. The CPG states there is no correlation. A patient with a count of 20 may not bleed, and one with 60 may.'],
 ['Bleeding without shock','Bleeding can come from the gums, the gut or inside the skull, and it can happen without shock.'],
 ['Shock makes bleeding worse','Long periods of poor perfusion and acidosis can set off disseminated intravascular coagulation (DIC) and massive bleeding. Treating shock early is also how you prevent bleeding.']],
-at:'Look for bleeding, do not wait for a number. Ask about black stool, heavy periods and headache. Suspect hidden bleeding when haematocrit falls but the patient gets worse.',
+at:'Look for bleeding, do not wait for a number. Ask about black stool, heavy periods and headache. Suspect occult bleeding when haematocrit falls but the patient gets worse.',
 slips:['Transfusing platelets to “correct” a number in a patient who is not bleeding.','Feeling safe because platelets are rising while the patient looks worse.'],
 take:'Treat the patient who bleeds, not the platelet count.',
 q:'Platelets 18, no bleeding, warm hands, eating. The family asks for platelets. What does the science support?',
@@ -95,7 +95,7 @@ at:'Ask about travel, floods and fresh water, jungle, animals, sick contacts and
 slips:['Stopping the search once NS1 is positive in a patient who does not fit.','Blaming dengue for a high white cell count without looking for bacterial infection.'],
 take:'Keep a second diagnosis in mind until the illness behaves like dengue.',
 q:'Fever for 4 days after clearing a flooded house. NS1, IgM and IgG are negative. He is jaundiced with a high white cell count. What next?',
-options:['Send him home. Dengue is excluded, so he is safe.','Look for another cause such as leptospirosis now, and repeat the dengue test if the story still fits.','Give platelets.'],correct:1,
+options:['Send him home. Dengue is excluded, so he is safe.','Look for another cause such as leptospirosis now, and repeat the dengue test if dengue is still suspected.','Give platelets.'],correct:1,
 why:'Leptospirosis is on the CPG list of mimics, and jaundice with a high white cell count is not a typical dengue picture. Negative tests call for a search, not reassurance.'})
 
 grow(2,{group:T,draw:'bio',cards:'dia',figs:['fig-9'],at:'Write the illness day on the request form and beside the result. The same result means different things on day 2 and day 8.',slips:['Sending IgM alone on day 2 and believing the negative.','Using a test result to judge how ill the patient is. It names the disease, not the severity.']})

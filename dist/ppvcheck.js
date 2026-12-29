@@ -3,7 +3,7 @@
 const ppvCheck=(()=>{
  Object.assign(evidence,{vPPV:['pp. 50–52, Figure 13','PPV and SVV are unreliable with spontaneous breathing, arrhythmia, low tidal volume, stiff lungs, a high breathing rate against the heart rate, right heart dysfunction, high abdominal pressure or an open chest. Otherwise 12% or more suggests fluid responsiveness. Leg raise: flow up 10% or more. End-expiratory hold: cardiac output up 5% or more. Tidal volume challenge: PPV up 1 to 3.5 points. The leg raise may be less reliable with high abdominal pressure. Figure 13 gives no separate path for stiff lungs, right heart, breathing rate, abdomen or open chest: the advice for those is the app’s own.']})
  // [key, button, value for the problem, value for no problem]
- const P=[['vent','Breathing or triggering','2','1'],['rhythm','Irregular rhythm','2','1'],['small','Tidal volume 8 mL/kg or less','1','2'],['stiff','Stiff lungs (ARDS)','1','2'],['rv','Right heart failing','1','2'],['abd','Tight belly','1','2'],['ratio','Fast breaths, slow pulse','1','2'],['open','Open chest','1','2']]
+ const P=[['vent','Breathing or triggering','2','1'],['rhythm','Irregular rhythm','2','1'],['small','Tidal volume 8 mL/kg or less','1','2'],['stiff','Stiff lungs (ARDS)','1','2'],['rv','Right heart failing','1','2'],['abd','Tense abdomen','1','2'],['ratio','Fast breaths, slow pulse','1','2'],['open','Open chest','1','2']]
  const here=()=>shortMode&&tab===6&&shortIndex===3&&!!$('shortCard'),low=()=>icuCalc().vt<=8
  const on=k=>k==='vent'?n('vent')>1:k==='rhythm'?n('rhythm')===2:k==='small'?yn('small')===true||low():yn(k)===true
  const found=()=>P.filter(p=>on(p[0])).map(p=>p[0]),clear=()=>!found().length&&P.every(([k,,,no])=>v[k]===no)
@@ -19,8 +19,8 @@ const ppvCheck=(()=>{
   const f=found(),h=k=>f.includes(k),belly=h('abd'),breathing=h('vent')
   const leg='<li><b>Leg raise with a flow measure.</b> Flow up 10% or more: responds.</li>',hold='<li><b>End-expiratory hold</b> with a flow measure. Cardiac output up 5% or more: responds.</li>'
   const tests=belly?(breathing?'':hold)+'<li><b>Echo with a senior.</b></li>':leg+((h('rhythm')||h('small'))&&!breathing?hold:'')+(f.length===1&&h('small')?'<li><b>Tidal volume challenge.</b> PPV up 1 to 3.5 points: responds.</li>':'')
-  return {why:f.length===1?{vent:'It needs a fully ventilated patient.',rhythm:'It needs sinus rhythm.',small:'Small breaths make it read low.',stiff:'Stiff lungs spoil the reading.',rv:'A failing right heart spoils the reading.',abd:'A tight belly spoils the reading.',ratio:'It needs enough heartbeats in each breath.',open:'An open chest spoils the reading.'}[f[0]]:f.length+' problems found.',
-   next:'<p><b>Do instead:</b></p><ul>'+tests+'</ul>'+(belly?'<p>With a tight belly, the leg raise is less reliable too.</p>':''),
+  return {why:f.length===1?{vent:'It needs a fully ventilated patient.',rhythm:'It needs sinus rhythm.',small:'Small breaths make it read low.',stiff:'Stiff lungs spoil the reading.',rv:'A failing right heart spoils the reading.',abd:'A tense abdomen spoils the reading.',ratio:'It needs enough heartbeats in each breath.',open:'An open chest spoils the reading.'}[f[0]]:f.length+' problems found.',
+   next:'<p><b>Do instead:</b></p><ul>'+tests+'</ul>'+(belly?'<p>With a tense abdomen, the leg raise is less reliable too.</p>':''),
    ways:belly?(breathing?['scan']:['flow','scan']):['flow','how']}
  }
  function paint(){

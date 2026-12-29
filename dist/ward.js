@@ -1,7 +1,7 @@
 // Four things from the CPG that were only in Learn: when to call the doctor, first blood tests, home medicines, acidosis that will not clear
 // (owner's choice, 27 Dec 2026). Shown inside pages the app already has. Nothing is stored.
 Object.assign(evidence,{
- vCall:['Appendix 10, p. 113','The dengue monitoring chart. Inform the doctor: pulse pressure below 30, MAP below 65, pulse below 50 or above 120, pulse above systolic, respiratory rate above 24 (the doctor does a blood gas), SpO₂ 95% or less. Refill above 3 s, cold hands or feet, pale or mottled skin and a weak or absent pulse are printed in red.'],
+ vCall:['Appendix 10, p. 113','The dengue monitoring chart. Inform the doctor: pulse pressure below 30, MAP below 65, pulse below 50 or above 120, pulse above systolic, respiratory rate above 24 (the doctor does a blood gas), SpO₂ 95% or less. CRT above 3 s, cold hands or feet, pale or mottled skin and a weak or absent pulse are printed in red.'],
  vCallTri:['Appendix 7, p. 108','Systematic triage. Unstable vital signs include BP below 90/60, pulse above 100 and respiratory rate above 20. The call page uses systolic below 90 from here, because the chart has no systolic figure.'],
  vFirst:['§9.2.2, p. 36 · Appendix 7, p. 108','Immediately in suspected dengue: FBC, dengue rapid test and glucose. In suspected severe dengue: blood gas and lactate, LFT and AST, renal profile, PT and aPTT, GXM and ECG, with troponin and CK if myocarditis or rhabdomyolysis is suspected. At triage, AST if available, ketone and ECG.'],
  vOther:['§4.4 and Table 2, p. 13 · §7.2, p. 21 · Appendix 4, p. 101','Table 2 lists the mimics of dengue, including malaria, leptospirosis, typhoid, rickettsial infection, influenza, Covid-19 and sepsis. A negative dengue test needs another explanation. The clerking sheet has a space for other tests such as BFMP.'],
@@ -14,7 +14,7 @@ Object.assign(evidence,{
  vSteroid:['Specialist judgement, not in the dengue CPG','Stopping long-term steroids suddenly can cause adrenal crisis.','ICU']})
 const ward=(()=>{
  // ---- When to call the doctor ----
- const rows=[['sbp','Systolic',40,260],['dbp','Diastolic',15,250],['hr','Pulse',15,260],['rr','Breathing rate',3,80],['o2','SpO₂',40,100],['crt','Refill (seconds)',0,20]]
+ const rows=[['sbp','Systolic',40,260],['dbp','Diastolic',15,250],['hr','Pulse',15,260],['rr','Breathing rate',3,80],['o2','SpO₂',40,100],['crt','CRT (seconds)',0,20]]
  const looks=[['cold','Cold hands or feet'],['pale','Pale or mottled'],['weak','Weak or absent pulse']]
  let x={},on=new Set()
  const val=k=>x[k]===undefined||x[k]===''?null:+x[k]
@@ -32,7 +32,7 @@ const ward=(()=>{
   if(h!=null&&s!=null&&h>s)hit('Pulse '+h+' is higher than systolic '+s+'.','hr','sbp')
   if(h!=null&&(h<50||h>120))hit('Pulse '+h+'.','hr')
   const air=[];if(r!=null&&r>24){hit('Breathing rate '+r+'.','rr');air.push('rr')}if(o!=null&&o<=95){hit('SpO₂ '+o+'%.','o2');air.push('o2')}
-  if(c!=null&&c>3)hit('Refill '+c+' s.','crt')
+  if(c!=null&&c>3)hit('CRT '+c+' s.','crt')
   for(const [k,t] of looks)if(seen.includes(k))bad.push(t+'.')
   const circ=hot.has('sbp')||hot.has('dbp')||h!=null&&h>120||hot.has('crt')||seen.length>0,slow=h!=null&&h<50
   const near=[];if(!bad.length){if(h!=null&&h>100)near.push('Pulse '+h+'.');if(r!=null&&r>20)near.push('Breathing rate '+r+'.')}
@@ -42,12 +42,12 @@ const ward=(()=>{
   const r=read();if(!r.any)return ''
   const check=r.wrong.length?' Check: '+r.wrong.map(k=>(rows.find(q=>q[0]===k)?.[1]||'Age').toLowerCase().replace('spo₂','SpO₂')).join(', ')+'.':''
   const go=(...k)=>'<div class="usGo">'+k.filter(Boolean).map(([t,fn])=>ui.act(fn,t)).join('')+'</div>',shut="steadyBar.leave();"
-  const ageLine=r.asi==null?'':'<span class="asiLine">Age shock index '+asiText(r.asi)+'. '+(r.asiHot?'Check refill, hands, pulse pressure and lactate.':'Does not rule out shock.')+'</span>'
+  const ageLine=r.asi==null?'':'<span class="asiLine">Age shock index '+asiText(r.asi)+'. '+(r.asiHot?'Check CRT, hands, pulse pressure and lactate.':'Does not rule out shock.')+'</span>'
   if(r.bad.length)return '<div class="usAnswer" data-vd="bad"><b>Call the doctor now</b><span>'+r.bad.join(' ')+check+'</span>'+(r.air?'<span>Doctor: do a blood gas.</span>':'')+(r.asiHot?ageLine:'')+go(r.circ&&['Treat shock',shut+"journey.open('shock')"],r.air&&['Respiratory support',shut+'roundsGuide.show(5)'],r.slow&&['Slow pulse','bedPages.open(&quot;signs&quot;,&quot;slow&quot;)'])+'</div>'
-  if(r.near.length||r.asiHot)return '<div class="usAnswer" data-vd="watch"><b>Look again now</b>'+(r.near.length?'<span>'+r.near.join(' ')+' Not a call number on the chart, but unstable at triage. Check refill, hands and pulse pressure.</span>':'')+ageLine+(check?'<span>'+check.trim()+'</span>':'')+go(['Warning signs',shut+'openTab(0,true,3)'])+'</div>'
+  if(r.near.length||r.asiHot)return '<div class="usAnswer" data-vd="watch"><b>Look again now</b>'+(r.near.length?'<span>'+r.near.join(' ')+' Not a call number on the chart, but unstable at triage. Check CRT, hands and pulse pressure.</span>':'')+ageLine+(check?'<span>'+check.trim()+'</span>':'')+go(['Warning signs',shut+'openTab(0,true,3)'])+'</div>'
   if(r.wrong.length)return '<div class="usAnswer" data-vd="watch"><b>Check the number</b><span>'+check.trim()+'</span></div>'
   const part=r.missing.length
-  return '<div class="usAnswer" data-vd="info"><b>No call number crossed'+(part?' so far':'')+'</b><span>'+(part?'Still to enter: '+r.missing.join(', ').replace('Refill (seconds)','refill').replace(/^./,c=>c)+'. ':'')+'Still call if the patient is cold, drowsy or bleeding, or if you are worried.</span>'+ageLine+'</div>'}
+  return '<div class="usAnswer" data-vd="info"><b>No call number crossed'+(part?' so far':'')+'</b><span>'+(part?'Still to enter: '+r.missing.join(', ').replace('CRT (seconds)','refill').replace(/^./,c=>c)+'. ':'')+'Still call if the patient is cold, drowsy or bleeding, or if you are worried.</span>'+ageLine+'</div>'}
  const hint={sbp:()=>'Call: under 90',dbp:r=>r.pp==null?'Call: pulse pressure under 30, MAP under 65':'Pulse pressure '+fmt(r.pp,0)+' · MAP '+r.mapText,hr:()=>'Call: under 50, over 120, or above systolic',rr:()=>'Call: over 24',o2:()=>'Call: 95% or less',crt:()=>'Red on the chart: over 3',age:r=>r.asi!=null?'Age shock index '+asiText(r.asi)+'. Look again at 55 or more':val('age')&&val('age')<65?'Used from age 65':'Optional. From 65, gives the age shock index'}
  const warns=()=>{if(typeof patientHas==='undefined')return '';const m=new Map(['bp','pulse'].flatMap(k=>patientHas.hits(k)).map(h=>[h[0],[h[1],h[2]]]));return m.size?ui.caution([...m.values()])+badge('vHasBp'):''}
  const call=()=>{const r=read();return warns()+(typeof patientHas==='undefined'?'':patientHas.pills(['pulse']))+'<div class="wdRows">'+[...rows,['age','Age (years)',1,120]].map(([k,t,lo,hi])=>'<label class="wdRow'+(r.hot.includes(k)||r.wrong.includes(k)?' hot':'')+'" data-wd="'+k+'"><span><b>'+t+'</b><small>'+hint[k](r)+'</small></span><input id="wd_'+k+'" type="number" inputmode="'+(k==='crt'?'decimal':'numeric')+'" min="'+lo+'" max="'+hi+'" value="'+(x[k]??'')+'" oninput="ward.type(\''+k+'\',this.value)"><i aria-hidden="true">!</i></label>').join('')+'</div>'+
@@ -59,7 +59,7 @@ const ward=(()=>{
  function open(){if(typeof v!=='undefined')for(const k of ['sbp','dbp','hr','crt'])if(x[k]===undefined&&v[k])x[k]=v[k];bedPages.open('call')}
  // ---- The same index on the Need ICU? page, under the shock tick. It ticks nothing by itself. ----
  const three=[['age','Age',1,120],['hr','Pulse',15,260],['sbp','Systolic',40,260]]
- const siSay=()=>{const r=read();if(three.some(([k])=>val(k)==null))return '';if(three.some(([k])=>r.wrong.includes(k)))return '<b>Check the numbers.</b>';if(r.asi==null)return 'Used from age 65.';return r.asiHot?'<b>'+asiText(r.asi)+'. Look for shock now.</b> Check refill, hands, pulse pressure and lactate. Poor perfusion? Tick shock.':'<b>'+asiText(r.asi)+'.</b> Under 55. Does not rule out shock.'}
+ const siSay=()=>{const r=read();if(three.some(([k])=>val(k)==null))return '';if(three.some(([k])=>r.wrong.includes(k)))return '<b>Check the numbers.</b>';if(r.asi==null)return 'Used from age 65.';return r.asiHot?'<b>'+asiText(r.asi)+'. Look for shock now.</b> Check CRT, hands, pulse pressure and lactate. Poor perfusion? Tick shock.':'<b>'+asiText(r.asi)+'.</b> Under 55. Does not rule out shock.'}
  const siTone=()=>read().asiHot?'watch':'info'
  const icu=()=>'<details class="asiBox"'+(val('age')?' open':'')+'><summary>65 or older? Age shock index</summary><div class="asiIn">'+three.map(([k,t,lo,hi])=>'<label for="si_'+k+'">'+t+'<input id="si_'+k+'" type="number" inputmode="numeric" min="'+lo+'" max="'+hi+'" value="'+(x[k]??'')+'" oninput="ward.si(\''+k+'\',this.value)"></label>').join('')+'</div><p id="siSay" role="status" data-vd="'+siTone()+'">'+siSay()+'</p><p class="asiNote">Not in the dengue CPG. Age × pulse ÷ systolic. Beta-blockers can make it falsely low.</p></details>'
  function si(k,s){x[k]=s;const e=$('siSay');e.innerHTML=siSay();e.dataset.vd=siTone()}
@@ -72,7 +72,7 @@ const ward=(()=>{
  const homes=[
   ['Painkillers (NSAIDs)','Avoid','bad','Do not use for dengue. On them long term: decide for each patient.'],
   ['Paracetamol','Lowest dose','watch','Shortest time, never above 4 g a day. Avoid or stop if liver enzymes are deranged.'],
-  ['Aspirin and other antiplatelets','Decide','watch','Weigh clotting against bleeding. <b>Recent stent:</b> call cardiology, neurology or vascular surgery first. <b>Heart failure:</b> stop for now if platelets are under 100 × 10⁹/L or there is bleeding. A stop for a few days in the critical phase is also an option.'],
+  ['Aspirin and other antiplatelets','Decide','watch','Weigh clotting against bleeding. <b>Recent stent:</b> call cardiology, neurology or vascular surgery first. <b>Heart failure:</b> stop for now if platelets are under 100 × 10⁹/L or there is bleeding. Withholding it for a few days in the critical phase is also an option.'],
   ['Blood thinners (anticoagulants)','Decide','watch','Watch closely. In clinic, may need hospital referral. Heart failure: same rule as antiplatelets.'],
   ['Antihypertensives (BP medicines)','Consider holding','watch','Most of all in the critical phase. Restart slowly in recovery, once stable. Beta-blockers hide a fast pulse. ACE inhibitors, ARBs and diuretics raise the risk of kidney injury and low volume.'],
   ['Metformin','Stop in hospital','bad','Can raise lactate with dehydration or a bad liver. At home, may carry on if kidneys are normal and the patient is stable and not dehydrated.'],
@@ -84,8 +84,8 @@ const ward=(()=>{
  // ---- Acidosis that will not clear ----
  const cause=(t,s,fn)=>'<li><b>'+t+'</b>'+(s?' '+s:'')+(fn?ui.act(fn,'Open','wdOpen',' aria-label="Open '+t+'"'):'')+'</li>'
  const acid=()=>'<div class="wdAcid"><h3>Not clearing after enough fluid? Look for</h3><ul>'+
-  cause('Hidden bleeding','HCT can hide it. Consider blood transfusion.',"reference='';shell33.start(4)")+cause('Liver injury','getting worse.',"openReference(&quot;@liver&quot;)")+cause('Kidney failure','getting worse.','roundsGuide.show(11)')+cause('Sepsis','',"openReference(&quot;@infection&quot;)")+cause('Weak heart','',"openReference(&quot;@cardiac&quot;)")+
+  cause('Occult bleeding','HCT can hide it. Consider blood transfusion.',"reference='';shell33.start(4)")+cause('Liver injury','getting worse.',"openReference(&quot;@liver&quot;)")+cause('Kidney failure','getting worse.','roundsGuide.show(11)')+cause('Sepsis','',"openReference(&quot;@infection&quot;)")+cause('Cardiac dysfunction','',"openReference(&quot;@cardiac&quot;)")+
   cause('Medicines:','beta-2 agonists, metformin, SGLT2 inhibitors.','roundsGuide.show(4)')+cause('Too much saline','(high chloride).')+cause('Ketoacidosis,','also with a normal glucose. Check ketones.')+'</ul>'+
-  '<h3>High lactate, no shock</h3><p>Do not give fluid just to bring lactate down. Read it with refill and urine.</p><h3>Bicarbonate</h3><p><b>Not routine.</b> May be considered if arterial pH is 7.20 or below <b>and</b> AKI is moderate to severe. First check volume, sodium, calcium and overload risk.</p><h3>pH below 7.20 despite resuscitation</h3><p>An urgent reason for kidney replacement. Call ICU and nephrology.</p><h3>Ionised calcium below 0.8 mmol/L</h3><p>Linked to more deaths, and vasopressors work less well. Correct it by your ICU protocol.</p>'+badge('vAcid')+badge('vAcidCa')+'</div>'
+  '<h3>High lactate, no shock</h3><p>Do not give fluid just to bring lactate down. Read it with CRT and urine.</p><h3>Bicarbonate</h3><p><b>Not routine.</b> May be considered if arterial pH is 7.20 or below <b>and</b> AKI is moderate to severe. First check volume, sodium, calcium and overload risk.</p><h3>pH below 7.20 despite resuscitation</h3><p>An urgent reason for kidney replacement. Call ICU and nephrology.</p><h3>Ionised calcium below 0.8 mmol/L</h3><p>Linked to more deaths, and vasopressors work less well. Correct it by your ICU protocol.</p>'+badge('vAcid')+badge('vAcidCa')+'</div>'
  return {asi,icu,si,read,top,call,type,open,tests,home,acid,homes,look(k){on.has(k)?on.delete(k):on.add(k);bedPages.redraw('look'+k)},clear(){x={};on.clear();bedPages.redraw()}}
 })()

@@ -188,14 +188,14 @@ box.style.setProperty('--ring','url("data:image/svg+xml,'+encodeURIComponent('<s
  // by body system, and each in one place only (owner's decision, 27 Dec 2026). [heading, size, rows, colour]; a row can carry a fuller spoken name.
  const at=(i,j)=>'tool('+i+');openTab('+i+',true,'+j+')'
  const toolbox=[
-  ['','xl',[['Fluid volume','Bolus and drip rate in mL','tool(1)']]],
+  ['','xl',[['Fluid volume','Bolus and infusion rate in mL','tool(1)']]],
   ['','pic',[['Ultrasound','Tap what you see','pocus.open()'],['Chest X-ray','Tap what you see','cxr.open()']]],
   ['','md',[['Blood products','Cells, plasma','tool(7)'],['HCT change','Leak or bleed','tool(2)']]],
   ['Circulation','ch',[['Pulse pressure','',at(0,0)],['Perfusion','',at(0,2)],['PPV / SVV','',at(6,3)],['Flow change','',at(6,4)]],3],
   ['Fluid','ch',[['Urine output','','tool(3)'],['In and out','Fluid accumulation','roundsGuide.show(8)'],['Stop IV?','Reduce or stop IV?','roundsGuide.show(1)'],['Lines','Lines and tubes','bedPages.open(\'lines\')']],1],
   ['ABG and ventilator','ch',[['P/F ratio','',at(6,0)],['Lactate','',at(6,1)],['Vent','Driving pressure',at(6,2)],['ROX','For HFNC','roundsGuide.show(9)'],['HACOR','For NIV','roundsGuide.show(10)']],2],
-  ['Organs','ch',[['AKI','Stage, KDIGO','roundsGuide.show(11)'],['DIC','Score, ISTH','roundsGuide.show(13)'],['HLH','Screen, HScore','tool(4)'],['Belly','Abdominal pressure','roundsGuide.show(12)'],['Heart, brain','Signs to act on','bedPages.open(\'signs\')']],2],
-  ['Patient','ch',[['Call doctor?','Numbers on the monitoring chart','ward.open()'],['Tests','Rapid test and first bloods','bedPages.open(\'rdt\')'],['High-risk','Pregnancy, CKD and others','roundsGuide.show(3)'],['Warning signs','',at(0,3)],['Go home?','Discharge checks','tool(5)']],4]]
+  ['Organs','ch',[['AKI','Stage, KDIGO','roundsGuide.show(11)'],['DIC','Score, ISTH','roundsGuide.show(13)'],['HLH','Screen, HScore','tool(4)'],['IAP','Intra-abdominal pressure','roundsGuide.show(12)'],['Heart, brain','Signs to act on','bedPages.open(\'signs\')']],2],
+  ['Patient','ch',[['Call doctor?','Numbers on the monitoring chart','ward.open()'],['Tests','Rapid test and initial investigations','bedPages.open(\'rdt\')'],['High-risk','Pregnancy, CKD and others','roundsGuide.show(3)'],['Warning signs','',at(0,3)],['Go home?','Discharge checks','tool(5)']],4]]
  // Everything that is read rather than calculated. Shown on "Bleeding or other problems".
  const ref=(...ks)=>ks.map(k=>[refs[k][0],"openReference('@"+k+"')"])
  const rounds=(...xs)=>xs.map(([t,i])=>[t,'roundsGuide.show('+i+')'])

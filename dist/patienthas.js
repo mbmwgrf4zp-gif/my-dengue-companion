@@ -11,7 +11,7 @@ const patientHas=(()=>{
   hct:[[8,'Thalassaemia: do not rely on HCT','It may not rise when plasma leaks. Use perfusion, pulse pressure and ultrasound.'],[2,'Kidney disease: use this patient’s own baseline','Long-term anaemia or extra fluid can lower HCT. Follow the trend.'],[0,'Pregnancy: HCT runs low','This can hide a rise from leakage. Follow the trend.']],
   urine:[[4,'Diabetes: urine can look good falsely','High sugar drives urine. Check glucose and perfusion.']],
   bp:[[5,'Hypertension: a normal BP may be low','Compare it with the usual BP. It may be early shock.'],[0,'Pregnancy: BP runs low, pulse pressure wide','Shock may be recognised late. Follow the trend.']],
-  pulse:[[9,'Beta-blocker: the pulse may not rise','A normal pulse does not rule out shock. Trust pulse pressure, refill and skin. It can also make a slow pulse worse.'],[0,'Pregnancy: the pulse runs faster','Follow the trend, with refill and pulse pressure.']]}
+  pulse:[[9,'Beta-blocker: the pulse may not rise','A normal pulse does not rule out shock. Trust pulse pressure, CRT and skin. It can also make a slow pulse worse.'],[0,'Pregnancy: the pulse runs faster','Follow the trend, with CRT and pulse pressure.']]}
  const src={hct:'vHasHct',urine:'vHasUrine',bp:'vHasBp',pulse:'vHasBp'},name={0:'Pregnancy',1:'Heart failure',2:'Kidney disease',3:'Cirrhosis',4:'Diabetes',5:'Hypertension',6:'Older adult',7:'Obesity',8:'Thalassaemia',9:'Beta-blocker'},no=new Set()
  let asking=-1
  const has=k=>roundsGuide.has(k)||k===0&&yn('preg')===true

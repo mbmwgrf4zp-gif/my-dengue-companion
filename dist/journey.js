@@ -77,21 +77,21 @@ const journey=(()=>{
  // Recovery with findings against it: asked once, and again only if a new finding appears.
  const doubts=()=>care.against(signs.end.filter(([id])=>state.seen[id]===1).map(x=>x[1])),asking=()=>{const d=doubts();return d.length&&d.join()!==state.sure?d:null}
  const settle=()=>{if(state.at==='recovery'&&asking())state.at='end'}
- const ask_=d=>'<div class="alert safe45"><strong>Not recovery yet: check these first</strong><ul>'+d.map(x=>'<li><span>'+x+'</span></li>').join('')+'</ul><p>Until you confirm, keep the '+(care.seen().shock?'shock':'critical phase')+' monitoring.</p></div>'+
+ const ask_=d=>'<div class="alert safe45"><strong>Recovery not confirmed: check these first</strong><ul>'+d.map(x=>'<li><span>'+x+'</span></li>').join('')+'</ul><p>Until you confirm, keep the '+(care.seen().shock?'shock':'critical phase')+' monitoring.</p></div>'+
   '<div class="jCard">'+(care.seen().shock?line('Vital signs','Every 15–30 min until stable, then every 1–2 h.')+line('Urine output','Hourly.')+line('FBC and HCT','Before and after each fluid resuscitation. Once improving: every 4–6 h after compensated shock, every 2–4 h after decompensated shock.')+badge('jShockWatch'):line('Vital signs','Every 2–4 h.')+line('Urine output','Every 2–4 h.')+line('FBC and HCT','Every 4–12 h.')+badge('jBetween'))+'</div>'+
   btn('jNext','Check the recovery signs again',"journey.open('end')")+'<div class="jTools">'+btn('','Still critical',"journey.set('critical')")+btn('','I have checked. This is recovery','journey.sure()')+'</div>'
  function sure(){state.sure=doubts().join();state.at='recovery';page='recovery';show()}
  const bodies={
-  febrile:()=>'<p class="danger"><b>First, is it dengue?</b> Test, and repeat an early negative if it still fits.</p>'+
+  febrile:()=>'<p class="danger"><b>First, is it dengue?</b> Test, and repeat an early negative if dengue is still suspected.</p>'+
    '<button type="button" class="iiOpen" onclick="bedPages.open(\'isit\')"><small>Fever, vomiting or loose stool?</small><b>Is it dengue? Test today</b></button>'+
    '<p class="danger"><b>Then, don’t miss the turn.</b> Leakage can start before the fever has fully gone.</p>'+
    (marked('start',0).length?'<p class="jNote"><b>Marked present:</b> '+marked('start',0).join(', ')+'. Check whether leakage is starting.</p>':'')+
    btn('jNext','Is leakage starting?',"journey.open('start')")+
-   '<div class="jCard">'+line('Fluids','Drink about 200 ml every hour while awake. Include ORS, soup, juice or coconut water, not water only (CPG p. 31). Keep to any fluid restriction.</p><p>Give IV fluid only if the patient cannot tolerate oral fluids or is dehydrated. Reduce or stop it once intake improves and dehydration is corrected.')+line('Vital signs','Every 4–6 h, depending on clinical status.')+line('Urine output','Every 6–8 h.')+line('FBC','At least daily, more often as indicated.')+line('Warning signs','Daily, more often towards the late febrile phase.')+badge('jFebrile')+'</div>'+
+   '<div class="jCard">'+line('Fluids','Drink about 200 mL every hour while awake. Include ORS, soup, juice or coconut water, not water only (CPG p. 31). Keep to any fluid restriction.</p><p>Give IV fluid only if the patient cannot tolerate oral fluids or is dehydrated. Reduce or stop it once intake improves and dehydration is corrected.')+line('Vital signs','Every 4–6 h, depending on clinical status.')+line('Urine output','Every 6–8 h.')+line('FBC','At least daily, more often as indicated.')+line('Warning signs','Daily, more often towards the late febrile phase.')+badge('jFebrile')+'</div>'+
    tools([['Fluid volume','tool(1)'],['HCT change','tool(2)'],['Urine output','tool(3)']])+
    '<div class="jCard">'+line('Fever settled without leakage?','Not every patient enters the critical phase.')+btn('','Go to Recovery',"journey.set('recovery')")+'</div>',
-  start:()=>checks('start')+verdict('start',[['febrile','Still febrile'],['start','In between'],['critical','Critical']])+
-   (state.at==='start'?'<div class="jCard between"><h2>In between: monitor as if critical</h2>'+line('Vital signs','Every 2–4 h.')+line('Urine output','Every 2–4 h.')+line('FBC and HCT','Every 4–12 h.')+line('Next','Complete the signs not yet checked. Ultrasound can find early leakage that HCT alone may miss.')+badge('jBetween')+'</div>':'')+badge('jStart'),
+  start:()=>checks('start')+verdict('start',[['febrile','Still febrile'],['start','Between febrile and critical'],['critical','Critical']])+
+   (state.at==='start'?'<div class="jCard between"><h2>Between febrile and critical: monitor as if critical</h2>'+line('Vital signs','Every 2–4 h.')+line('Urine output','Every 2–4 h.')+line('FBC and HCT','Every 4–12 h.')+line('Next','Complete the signs not yet checked. Ultrasound can find early leakage that HCT alone may miss.')+badge('jBetween')+'</div>':'')+badge('jStart'),
   critical:()=>{
    const t=timing()
    return '<p class="danger"><b>Danger: plasma leakage and shock.</b></p>'+
@@ -101,8 +101,8 @@ const journey=(()=>{
    btn('jNext','Is leakage ending?',"journey.open('end')")+
    tools([['Fluid volume','tool(1)'],['HCT change','tool(2)'],['Urine output','tool(3)']])+
    '<div class="jCard">'+line('Vital signs','Every 2–4 h. In shock, every 15–30 min until stable, then every 1–2 h.')+line('Urine output','Every 2–4 h. In shock, hourly.')+line('FBC and HCT','Every 4–12 h. In shock, before and after each fluid resuscitation.')+badge('jCritical')+btn('','Critical phase review',"openReference('@critical')")+'</div>'},
-  end:()=>'<p class="danger care"><b>The danger is changing.</b> Fluid already given can overload the circulation in recovery.</p>'+checks('end')+verdict('end',[['critical','Still critical'],['end','In between'],['recovery','Recovery']])+
-   (state.at==='end'?'<div class="jCard between"><h2>In between: recheck perfusion, review IV fluid</h2>'+line('Perfusion','Leakage may still be active. Keep the critical phase monitoring schedule.')+line('IV fluid','Review whether it is still needed.')+line('Falling HCT','With instability, assess for bleeding before calling it recovery.')+btn('','Reduce or stop IV?','roundsGuide.show(1)')+badge('jBetween')+'</div>':'')+badge('jEnd'),
+  end:()=>'<p class="danger care"><b>The danger is changing.</b> Fluid already given can overload the circulation in recovery.</p>'+checks('end')+verdict('end',[['critical','Still critical'],['end','Between critical and recovery'],['recovery','Recovery']])+
+   (state.at==='end'?'<div class="jCard between"><h2>Between critical and recovery: recheck perfusion, review IV fluid</h2>'+line('Perfusion','Leakage may still be active. Keep the critical phase monitoring schedule.')+line('IV fluid','Review whether it is still needed.')+line('Falling HCT','With instability, assess for bleeding before calling it recovery.')+btn('','Reduce or stop IV?','roundsGuide.show(1)')+badge('jBetween')+'</div>':'')+badge('jEnd'),
   recovery:()=>'<p class="danger care"><b>Danger: too much fluid.</b> Stop IV fluid that is no longer needed.</p>'+leftover('end')+
    btn('jNext','Start recovery assessment','shell33.start(7)')+
    '<div class="jCard">'+line('Vital signs','Every 4–6 h.')+line('Urine output','Every 6–8 h.')+line('FBC','Daily.')+badge('jRecovery')+'</div>'+

@@ -199,7 +199,7 @@ function discharge36(){
 function facts(){
 let pp=n('sbp')>n('dbp')&&n('dbp')>0&&Number.isFinite(n('sbp'))?n('sbp')-n('dbp'):NaN,u=v.uw>0&&n('hours')>0?n('ml')/n('hours')/v.uw:NaN,m=n('unit')===1?100:1,b=n('base')*m,c=n('cur')*m,d=!hctIssue()&&b>0&&b<=100&&c>0&&c<=100?c-b:NaN,day=1+(Date.parse(v.time?.slice(0,10))-Date.parse(v.onset))/86400000
 let red=['shock','dist','bleed','organ','mental','poor'].filter(yn),amber=['pain','worse','rest','leak','post','low','blood','trend','preg','renal','card','other','social','oral'].filter(yn)
-if(n('sbp')<=90)amber.push('SBP ≤90 mmHg · app prompt · confirm BP and review baseline, perfusion and vasoactive support');if(pp<20)red.push('Pulse pressure below 20 mmHg');if(n('crt')>3)red.push('Prolonged refill');if(n('ast')>=1000||n('alt')>=1000)red.push('Severe transaminase elevation')
+if(n('sbp')<=90)amber.push('SBP ≤90 mmHg · app prompt · confirm BP and review baseline, perfusion and vasoactive support');if(pp<20)red.push('Pulse pressure below 20 mmHg');if(n('crt')>3)red.push('Prolonged CRT');if(n('ast')>=1000||n('alt')>=1000)red.push('Severe transaminase elevation')
 if(u<0.5)amber.push('Low urine output');if(n('vom')>3)amber.push('Persistent vomiting');if(n('liver')>2)amber.push('Liver enlargement');if(n('age')>=60)amber.push('Older adult')
 return {pp,u,d,c,b,day,red,amber}}
 function ledger(){

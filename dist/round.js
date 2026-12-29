@@ -3,13 +3,13 @@ const roundUI=(()=>{
 const titles=['Consultant round','What am I missing?','Fluid paradox','Disease trajectory']
 const scenarios=[
 ['Persistent shock despite fluid','Compare perfusion before and after the last intervention. Look for continued leakage, occult loss, pump failure and vasoplegia. Mixed mechanisms are possible.',22,'shock','Persistent shock'],
-['Falling HCT, worsening shock','Check the sample and timing against fluid given. Dilution can lower HCT, but instability raises concern for concealed bleeding. Assess both in parallel.',77,'blood','Bleeding review'],
+['Falling HCT, worsening shock','Check the sample and timing against fluid given. Dilution can lower HCT, but instability raises concern for occult bleeding. Assess both in parallel.',77,'blood','Bleeding review'],
 ['Rising HCT, positive balance','Recorded intake can coexist with intravascular depletion. Review leakage, serial perfusion and congestion before deciding on more fluid.',75,'fluid','Further fluid'],
 ['Persistent oliguria','Check collection time, catheter patency and retention. Review perfusion, renal injury, venous congestion and possible raised abdominal pressure.',88,'urine','Urine assessment'],
 ['Lactate rising despite better BP','Recheck the sample, peripheral perfusion and cardiac output. Review adrenergic drugs and reduced hepatic clearance alongside ongoing hypoperfusion.', 'lactateReview','metabolic','Metabolic review'],
 ['Increasing oxygen requirement','Compare effort and oxygen support. Use lung and cardiac ultrasound to assess effusion, oedema and pump dysfunction. Consider ARDS. If ventilated, check tube and circuit.',87,'resp','Respiratory review'],
 ['Persistent or recurrent fever','Reconsider the diagnosis and look for secondary infection. Review cytopenias, ferritin and organ dysfunction for possible HLH in parallel.',85,'infection','Infection review']]
-evidence.roundSources=['Table 14, p. 49 · pp. 52–55','Assess perfusion, response and congestion together. Reconsider concealed blood loss when the response is unexpected. The six questions are an app adaptation.']
+evidence.roundSources=['Table 14, p. 49 · pp. 52–55','Assess perfusion, response and congestion together. Reconsider occult blood loss when the response is unexpected. The six questions are an app adaptation.']
 evidence.fluidSources=['Figure 13 and Recommendation 8 · pp. 52–53','Assess fluid responsiveness and tolerance together. The four quadrants are a bedside interpretation.']
 evidence.trendSources=['§4.2 · pp. 9–11 · Tables 9–10, pp. 38–39','The curves illustrate possible phase changes. They are schematic and cannot predict an individual course.']
 evidence.lactateReview=['Lactate kinetics in shock · supplementary ICU review','Trend lactate alongside bedside perfusion. Interpretation is extrapolated from critical care evidence, including septic shock.','ICU']
@@ -17,7 +17,7 @@ const qs=[
 ['Which phase?','Febrile','Critical','Reabsorption','Uncertain'],
 ['Is perfusion adequate?','Adequate','Impaired','Uncertain'],
 ['Is plasma leakage ongoing?','Likely','Unlikely','Uncertain'],
-['Concealed bleeding?','Suspected','Unlikely','Uncertain'],
+['Occult bleeding?','Suspected','Unlikely','Uncertain'],
 ['Is fluid accumulating?','Likely','Unlikely','Uncertain'],
 ['What needs reassessment next?','Perfusion','Bleeding','Leakage','Fluid tolerance','Monitoring interval']]
 const trend=[
@@ -70,7 +70,7 @@ function summary(x){
  const [p,f,l,b,c,n]=x
  let items=[]
  if(f!==0)items.push('Reassess perfusion now. Compare mental state, peripheral perfusion, pulse pressure and urine output. Review shock mechanisms.')
- if(b!==1)items.push('Clarify concealed loss now. Compare serial HCT with perfusion and the timing of fluid or transfusion.')
+ if(b!==1)items.push('Clarify concealed (occult) loss now. Compare serial HCT with perfusion and the timing of fluid or transfusion.')
  if(c!==1)items.push('Review oxygen requirement, lung findings and cumulative balance before more fluid.')
  if(l!==1)items.push('Review ongoing leakage against HCT, ultrasound and circulation.')
  if(p===2&&l===0)items.push('Ongoing leakage conflicts with presumed reabsorption. Recheck the phase.')

@@ -13,7 +13,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
    if(!on.length){if(a||t)bad.push([on,'empty']);continue}
    if(!a){bad.push([on,'no answer']);continue}
    if(/\b(give (a |more )?(fluid|bolus)|start (a )?bolus)\b/i.test(a.flat().join(' ').replace(/not a reason to give fluid/g,'')))bad.push([on,a])
-   const want=h('ta')?'Possible tamponade':h('bl')?(h('we')?'Weak heart, wet lungs':leak?'Leaking, and the lungs are wet':'Wet lungs'):h('we')?'Weak heart':leak&&h('fat')?'Leaking, but the IVC is full':leak&&(h('flat')||h('hy'))?'Leaking, and looks empty':leak?'Plasma is leaking':h('fat')?'IVC is full':h('flat')&&h('hy')?'Looks empty':h('flat')||h('hy')?'May be dry':'Low flow'
+   const want=h('ta')?'Possible tamponade':h('bl')?(h('we')?'Cardiac dysfunction, wet lungs':leak?'Leaking, and the lungs are wet':'Wet lungs'):h('we')?'Cardiac dysfunction':leak&&h('fat')?'Leaking, but the IVC is full':leak&&(h('flat')||h('hy'))?'Leaking, and looks empty':leak?'Plasma is leaking':h('fat')?'IVC is full':h('flat')&&h('hy')?'Looks empty':h('flat')||h('hy')?'May be dry':'Low flow'
    const colour=h('ta')||h('bl')||h('we')?'bad':(h('flat')||h('hy'))&&!leak&&!h('fat')?'info':'watch'
    if(a[1]!==want||a[0]!==colour||!t.startsWith(want))bad.push([on,a[0],a[1],want])}
   pocus.clear();return {n,bad:bad.slice(0,4)}},all);assert.deepEqual(r.bad,[]);assert.equal(r.n,576)

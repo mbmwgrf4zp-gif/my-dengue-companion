@@ -67,7 +67,7 @@ const panels={
 2:()=>cite(2)+card('Timing and mode',points('Where feasible, defer elective delivery through the critical phase until platelet recovery. Prefer vaginal delivery. Reserve Caesarean birth for obstetric indications.'))+
 card('Dengue or HELLP?',part('Look for overlap','Fever, leucopenia and leakage support dengue. Check BP, proteinuria and evidence of haemolysis including film and LDH. Low platelets and raised transaminases can occur in both. Assess for coexistence with obstetrics.')+cite('hellp',true))+
 card('Platelets and anaesthetic plan',part('CPG suggested counts · ×10⁹/L','Uncomplicated vaginal delivery >30. Instrumental delivery, Caesarean and spinal anaesthesia >50. Avoid routine prophylactic transfusion without bleeding. Individualise procedural support.')+cite(2)+part('No automatic neuraxial clearance','Review platelet trajectory, bleeding, coagulopathy, antithrombotics and urgency. Balance neuraxial haematoma risk against airway and haemodynamic risks of general anaesthesia. The spinal figure does not establish an epidural threshold.')+cite('ob',true))+
-card('Prepare for haemorrhage',points('Cross-match early, minimise trauma and actively manage the third stage. Monitor closely for 24–48 h postpartum or longer as needed. Trend HCT and platelets alongside leakage, occult loss and postpartum bleeding.'))+btn(0),
+card('Prepare for haemorrhage',points('Crossmatch early, minimise trauma and actively manage the third stage. Monitor closely for 24–48 h postpartum or longer as needed. Trend HCT and platelets alongside leakage, occult loss and postpartum bleeding.'))+btn(0),
 3:()=>'<p>Tap all that apply.</p><div class="rgPicks">'+modifiers.map(([a],k)=>'<button type="button" id="rgRisk'+k+'" aria-pressed="'+chosen.includes(k)+'" onclick="roundsGuide.risk('+k+')">'+a+'</button>').join('')+'</div><p id="rgSay" class="icuSay" role="status"></p><div id="rgCards">'+riskCards()+'</div>'+cite(3)+btn(4),
 4:()=>(typeof ward==='object'?ward.home():'')+btn(3),
 5:()=>cite(5)+para('Why is oxygen demand rising?','Assess effusion, pulmonary oedema, ARDS and cardiac dysfunction. Review respiratory effort and perfusion alongside ultrasound and blood gas.')+
@@ -104,7 +104,7 @@ function evaluate(i,x){
  const [a,b,c,d,e,f,g]=x
  if(i===1){
  const congestion=e===0||f===0
- if(a!==0)return 'Clarify perfusion and assess for shock, concealed bleeding and pump dysfunction before changing fluid.'+(congestion?' Congestion also limits further fluid.':'')
+ if(a!==0)return 'Clarify perfusion and assess for shock, occult bleeding and pump dysfunction before changing fluid.'+(congestion?' Congestion also limits further fluid.':'')
  if(congestion)return 'Review for overload and other causes of hypoxaemia now. Reassess the need for ongoing IV fluid alongside leakage and perfusion.'
  if([b,c,d,e,f,g].includes(2))return 'Uncertain trajectory. Repeat perfusion, HCT, urine and respiratory assessment before deciding.'
  if(b===0)return 'Leakage may persist. Reassess the minimum IV requirement against oral intake, HCT and perfusion. Avoid automatic continuation.'

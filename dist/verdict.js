@@ -26,9 +26,9 @@ const verdict=(()=>{
  const lactate=()=>{
   const x=n('lac'),p=n('prior');if(!(x>0))return null
   if(x>30)return out('watch','Check the unit first','This looks like mg/dL. Enter mmol/L.')
-  if(x<2)return out('good',p>0&&x>p?'Normal, but rising':'Normal','Suggests adequate perfusion. Poor refill or low urine still means shock, whatever the lactate.',[],'vLactate')
+  if(x<2)return out('good',p>0&&x>p?'Normal, but rising':'Normal','Suggests adequate perfusion. A prolonged CRT or low urine still means shock, whatever the lactate.',[],'vLactate')
   const trend=!(p>0)?'High':x>p?'High and rising':x<p?'High, but falling':'High, not falling'
-  return out('bad',trend,'<b>Check perfusion now:</b> refill, pulse pressure, mental state, urine.'+li(['<b>Poor:</b> treat shock.','<b>Fluid given, still high:</b> look for bleeding and consider blood transfusion. A high HCT can hide it.','<b>Good:</b> no fluid for the lactate alone. Think liver or kidney injury, sepsis, heart, ketoacidosis, salbutamol, metformin or SGLT2 inhibitor.']),['shock','bleed','acid'],'vLactate')
+  return out('bad',trend,'<b>Check perfusion now:</b> CRT, pulse pressure, mental state, urine.'+li(['<b>Poor:</b> treat shock.','<b>Fluid given, still high:</b> look for bleeding and consider blood transfusion. A high HCT can hide it.','<b>Good:</b> no fluid for the lactate alone. Think liver or kidney injury, sepsis, heart, ketoacidosis, salbutamol, metformin or SGLT2 inhibitor.']),['shock','bleed','acid'],'vLactate')
  }
  const drive=()=>{
   const {dp}=icuCalc(),pl=n('plat'),bad=n('peak')<pl||pl<=n('peep')
@@ -48,21 +48,21 @@ const verdict=(()=>{
  }
  const flow=()=>{
   const x=icuCalc().change,t=n('test');if(!Number.isFinite(x))return null
-  if(t===2)return out('info','No CPG cut-off for a fluid challenge','Did perfusion improve? Refill, pulse pressure, urine. If not, do not repeat it by reflex.',['fluid'],'vFlow')
+  if(t===2)return out('info','No CPG cut-off for a fluid challenge','Did perfusion improve? CRT, pulse pressure, urine. If not, reassess before repeating it.',['fluid'],'vFlow')
   return x>=(t===3?5:10)?out('info','Responds to fluid','<b>That is not a reason to give fluid.</b> Give it only if perfusion is poor and the lungs can take it.',['fluid'],'vFlow'):out('watch','Fluid is unlikely to help','If perfusion is poor, check the heart, vessel tone, bleeding and obstruction.',['fluid','heart'],'vFlow')
  }
  const echo=()=>{
   const wet=[yn('lines')&&'B-lines',yn('vein')&&'venous congestion',yn('rv')&&'RV dysfunction'].filter(Boolean),weak=n('lv')===3
   if(n('eff')===3)return out('bad','Possible tamponade. Get expert help now','Urgent expert assessment for pericardiocentesis. Do not wait for more tests if the patient is in shock.',['shock'],'vEcho')
-  if(wet.length)return out('watch',(weak?'Weak heart and poor':'Poor')+' fluid tolerance',wet.join(', ').replace(/^./,x=>x.toUpperCase())+'. <b>More fluid may harm.</b> Reduce it if perfusion is good. If perfusion is poor, call ICU before the next bolus.',weak?['wet','heart']:['wet'],'vEcho')
-  if(weak)return out('watch','Weak heart. No blind boluses','Small, checked steps only. Discuss inotropes with ICU.',['heart'],'vEcho')
-  return yn('lines')===false&&yn('vein')===false&&yn('rv')===false&&[1,2].includes(n('lv'))?out('good','No sign of poor fluid tolerance','Fluid still needs a reason: poor perfusion.',['fluid'],'vEcho'):null
+  if(wet.length)return out('watch',(weak?'Cardiac dysfunction and poor':'Poor')+' fluid tolerance',wet.join(', ').replace(/^./,x=>x.toUpperCase())+'. <b>More fluid may harm.</b> Reduce it if perfusion is good. If perfusion is poor, call ICU before the next bolus.',weak?['wet','heart']:['wet'],'vEcho')
+  if(weak)return out('watch','Cardiac dysfunction. No blind boluses','Small, checked steps only. Discuss inotropes with ICU.',['heart'],'vEcho')
+  return yn('lines')===false&&yn('vein')===false&&yn('rv')===false&&[1,2].includes(n('lv'))?out('good','No signs of poor fluid tolerance entered','Fluid still needs a reason: poor perfusion.',['fluid'],'vEcho'):null
  }
  const perf=()=>{
-  const pp=facts().pp,t=n('crt'),s=n('sbp'),low=lowBp45(),bad=[low&&'systolic BP '+fmt(s),pp<20&&'pulse pressure '+fmt(pp),t>3&&'refill '+fmt(t)+' s'].filter(Boolean)
+  const pp=facts().pp,t=n('crt'),s=n('sbp'),low=lowBp45(),bad=[low&&'systolic BP '+fmt(s),pp<20&&'pulse pressure '+fmt(pp),t>3&&'CRT '+fmt(t)+' s'].filter(Boolean)
   if(bad.length)return out('bad','Poor perfusion. Treat as shock',bad.join(', ').replace(/^./,x=>x.toUpperCase())+'. Look at the patient and repeat the BP. Do not wait for the lactate.',['shock','bleed'],'vPerf')
-  if(pp<=30)return out('watch','Borderline. Could be compensated shock','Pulse pressure '+fmt(pp)+' mmHg. BP can look normal in early shock. Check refill, skin, pulse and urine.',['shock'],'vPerf')
-  if(pp>30&&t>=0&&v.crt!=='')return out('good','Looks adequate','Repeat it. In the critical phase, check perfusion every 2–4 hours.',[],'vPerf')
+  if(pp<=30)return out('watch','Borderline. Could be compensated shock','Pulse pressure '+fmt(pp)+' mmHg. BP can look normal in early shock. Check CRT, skin, pulse and urine.',['shock'],'vPerf')
+  if(pp>30&&t>=0&&v.crt!=='')return out('good','Entered findings suggest adequate perfusion','Repeat it. In the critical phase, check perfusion every 2–4 hours.',[],'vPerf')
   return pp>30?out('info','BP looks fine. Add capillary refill','A normal BP alone does not exclude shock.',[],'vPerf'):null
  }
  const hct=()=>{

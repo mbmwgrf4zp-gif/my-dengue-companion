@@ -3,12 +3,12 @@
 const R='Recovery and prevention',F='Forms and charts'
 const add=x=>dengueLessons.push({guides:[],art:'v3-learn.webp',figs:[],...x})
 
-Object.assign(dengueLessons[18],{group:R,figs:[],draw:'going',cards:'hom',at:'Turn the drip off first, then watch. A patient who holds his haematocrit, eats and passes urine without a drip has shown you that he can go home.',slips:['“Platelets 100, go home.”','“Platelets 60, stay,” in a well patient whose count is rising. The CPG says the trend matters more than the number.','Sending him home on the day the drip stops, without a haematocrit after it.','Forgetting to say which tablets restart, and when.'],tool:['Discharge checks','dischcheck']})
+Object.assign(dengueLessons[18],{group:R,figs:[],draw:'going',cards:'hom',at:'Turn the IV fluid off first, then watch. A patient who holds his haematocrit, eats and passes urine without IV fluid has shown you that he can go home.',slips:['“Platelets 100, go home.”','“Platelets 60, stay,” in a well patient whose count is rising. The CPG says the trend matters more than the number.','Sending him home on the day the IV fluid stops, without a haematocrit after it.','Forgetting to say which tablets restart, and when.'],tool:['Discharge checks','dischcheck']})
 
 add({group:R,title:'The words the patient takes home',tags:'discharge advice counselling home care warning signs bahasa malaysia nasihat tanda amaran leaflet',draw:'words',pp:'84, 105–106',pdf:127,cards:'opd',figs:['app-5b','app-5c'],
 intro:'The CPG’s warning signs in English and Bahasa Malaysia, with one question to check that each was understood.',
 sections:[['When to give it','To every Group A patient at every visit, and to every patient on discharge. Spoken and written.'],
-['What to do','200 ml of fluid every hour while awake. Paracetamol if needed, no more than 4 g a day. Rest. Check temperature and warning signs. Come every day. Look for mosquito breeding at home, and use repellent.'],
+['What to do','200 mL of fluid every hour while awake. Paracetamol if needed, no more than 4 g a day. Rest. Check temperature and warning signs. Come every day. Look for mosquito breeding at home, and use repellent.'],
 ['What to avoid','Steroids, aspirin, ibuprofen, diclofenac and other NSAIDs, unless the doctor has decided about them. Traditional or herbal remedies. Injections into the muscle. Massage, cupping or gua sha.'],
 ['After a hospital stay','Drink enough, restart old medicines as told, no hard exercise until fully recovered, and go for the follow-up blood test if one is needed.']],
 at:'Say that the fever going away is the time to watch, not the time to relax. This is the sentence most families have never heard.',
@@ -70,19 +70,19 @@ options:['Nothing. Dengue does not pass from person to person.','Repellent for h
 add({group:F,title:'A clerking sheet that works',tags:'clerking sheet form primary care inpatient appendix 4 9 documentation handover referral record',draw:'gaps',pp:'101–103, 110–112',pdf:123,cards:'opd',figs:['app-4','app-4b','app-4c','app-9','app-9b','app-9c'],
 intro:'A filled sheet that looks complete. Find the entries that will fail the next doctor.',
 sections:[['Two sheets','Appendix 4 is for the clinic, with columns for five visits. Appendix 9 is for the ward.'],
-['When to test in the clinic','Appendix 4: fever with two of aches, rash, strong tummy pain, repeated vomiting, lethargy or confusion, or bleeding.'],
+['When to test in the clinic','Appendix 4: fever with two of aches, rash, strong abdominal pain, repeated vomiting, lethargy or confusion, or bleeding.'],
 ['Four entries that carry the case','Date fever began, date and time it settled, baseline blood count, and weight used. Everything else is read against these.'],
 ['Weight in pregnancy','Appendix 9 says to use the weight before pregnancy or at booking when calculating.'],
 ['It ends with a plan','Fluid type, rate and amount. Time of the next blood test and review. When to call the doctor, in numbers. Which old medicines go on. Then notification, signature and time.']],
 at:'Fill the sheet as if you will be off sick tomorrow. Someone who has never met the patient must be able to go on from it.',
-slips:['“Warning signs: nil,” copied from yesterday.','Ticking a box without the number: refill, urine, pulse pressure.','A drip written without the time to review it.','The first page complete, the plan page empty.'],
+slips:['“Warning signs: nil,” copied from yesterday.','Ticking a box without the number: CRT, urine, pulse pressure.','IV fluid written without the time to review it.','The first page complete, the plan page empty.'],
 take:'Dates, numbers, times. Not “OK”.',
 q:'You take over at 8 p.m. The sheet says: “Day 5, HCT 44%, stable.” Which missing entry do you need first?',
 options:['His occupation.','His baseline haematocrit, and when the fever settled.','His allergy to seafood.'],correct:1,why:'44% may be normal or a 20% rise. Without the baseline and the hour the fever settled you cannot tell whether he is leaking.',tool:['Rapid assessment','rapid']})
 
 add({group:F,title:'The monitoring chart: when to call',tags:'monitoring chart appendix 10 inform doctor escalation trigger pulse pressure MAP shock index respiratory rate nursing',draw:'call',pp:'113',pdf:135,cards:'mon',figs:['app-10','tab-9'],
 intro:'Seven sets of observations. Call the doctor, or go on charting?',
-sections:[['The limits printed on the chart','Tell the doctor when breathing is above 24, pulse pressure below 30, MAP below 65, pulse below 50 or above 120, pulse higher than systolic pressure, or SpO₂ 95% or less. The red words under CCTVR count too: pale or mottled, refill above 3 seconds, cold, weak or absent pulse.'],
+sections:[['The limits printed on the chart','Tell the doctor when breathing is above 24, pulse pressure below 30, MAP below 65, pulse below 50 or above 120, pulse higher than systolic pressure, or SpO₂ 95% or less. The red words under CCTVR count too: pale or mottled, CRT above 3 seconds, cold, weak or absent pulse.'],
 ['Limits differ a little','The ward clerking sheet says breathing above 25 and SpO₂ below 95%. When they differ, use the one that calls earlier.'],
 ['Set your own as well','Appendix 9 has blanks for blood pressure and heart rate. Fill them for this patient, above all if he is hypertensive or on a beta-blocker.'],
 ['The quota is on the chart','The 48-hour ceiling by weight is printed at the side. It is for the critical phase without shock.']],

@@ -86,7 +86,7 @@ function open(g=-1){
  query='';category=g;menu()
 }
 // The first page: size follows importance (owner's decision, 27 Dec 2026). Shock drugs are one tap away, then what to avoid, then the problems.
-const names={1:'Shock',2:'Weak heart',3:'HLH',4:'Liver failure',5:'Overload',6:'Infection',7:'Bleeding',8:'Electrolytes',11:'Glucose',12:'Own medicines',13:'Avoid in dengue'}
+const names={1:'Shock',2:'Cardiac',3:'HLH',4:'Liver failure',5:'Overload',6:'Infection',7:'Bleeding',8:'Electrolytes',11:'Glucose',12:'Own medicines',13:'Avoid in dengue'}
 const cardFor=(i,ic,cls,hint='')=>btn('<span><b>'+(names[i]||groups[i])+'</b>'+(hint?'<small>'+hint+'</small>':'')+'</span>','browse('+i+')','class="'+cls+'" data-ic="'+ic+'"')
 const front=()=>'<div class="mdGrid">'+
  '<div class="mdShock">'+cardFor(1,'gauge','mdHead','Tap a drug for the rate')+'<div>'+[3,5,4,6].map(i=>btn(rows[i].name+'<small>'+role[i]+'</small>','card('+i+')')).join('')+'</div></div>'+
@@ -99,7 +99,7 @@ function menu(){
  paint(top(category>=0?'browse(-1)':'')+(category<0?'':'<h2 tabindex="-1">'+(names[category]||groups[category])+'</h2>')+'<input id="mdSearch" type="search" placeholder="Search drug, problem or class" aria-label="Search medications" oninput="meds.filter()"><div id="mdList"></div>')
  $('mdSearch').value=query;filter()
 }
-function matches(q){return rows.filter(r=>[r.name,r.alias,r.why,classes[r.c],...r.g.map(i=>groups[i]+' '+(names[i]||''))].join(' ').toLowerCase().includes(q.toLowerCase()))}
+function matches(q){return rows.filter(r=>[r.name,r.alias,r.why,classes[r.c],...r.g.map(i=>groups[i]+' '+(names[i]||'')+(i===2?' weak heart dysfunction':''))].join(' ').toLowerCase().includes(q.toLowerCase()))}
 function entry(r){
  return btn('<span>'+r.name+'<small>'+(role[r.id]||r.why)+'</small></span><span>›</span>','card('+r.id+')','class="medRow"')
 }

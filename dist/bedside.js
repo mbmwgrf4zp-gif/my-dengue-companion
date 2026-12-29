@@ -9,7 +9,7 @@ const bedside=[
 ['Response','If suitable, compare flow before and during a passive leg raise. Interpret PPV and SVV cautiously with spontaneous effort, arrhythmia, low tidal volume, low compliance or RV dysfunction.'],
 ['Tolerance','Check oxygen requirement, work of breathing, venous congestion and lung ultrasound. If oxygen needs are rising despite a better flow measurement, reassess the risk of further fluid with a senior.']],5,1],
 ['HCT is changing','Interpret it alongside perfusion','Algorithms 2–4, pp. xv–xvii · p. 53 · §9.4.2','Mark the sample times against fluids and blood products on the ICU chart. Review the clinical response at those times.',[
-['Falling HCT, worse perfusion','Escalate for possible concealed bleeding now. Recheck haemodynamics, review bleeding sites, Hb and coagulation, and follow the local major bleeding pathway.'],
+['Falling HCT, worse perfusion','Escalate for possible occult bleeding now. Recheck haemodynamics, review bleeding sites, Hb and coagulation, and follow the local major bleeding pathway.'],
 ['Falling HCT, better perfusion','Review haemodilution and possible reabsorption. Check whether IV fluids are still required.'],
 ['Rising or stable HCT, worse perfusion','Reassess leakage, circulating volume and other causes of shock. Concurrent haemoconcentration can obscure blood loss.']],10,2],
 ['Urine output is falling','Collection, perfusion and renal risk','Table 14, p. 49 · §9.5.3','Check the amount, interval and weight used. A missed collection is different from measured zero output.',[

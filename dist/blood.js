@@ -50,7 +50,7 @@ function bloodGuidance(){
  let coag=f===0?'Fibrinogen below 100 mg/dL · give cryoprecipitate.':f!==1?'Check fibrinogen, PT and aPTT.':c===1?'PT or aPTT above 1.5× normal with fibrinogen ≥100 mg/dL · consider FFP.':c===0?'These results do not meet the CPG thresholds for FFP or cryoprecipitate.':'Check PT and aPTT against the laboratory reference.'
  return '<b>Significant bleeding</b><p>Start PRBC promptly, 5–10 mL/kg. Do not wait for a marked HCT fall. Control the source and activate the local major haemorrhage pathway when indicated.</p><p>'+coag+'</p><p>Consider platelets for significant bleeding. Review clinical response and fluid tolerance.</p>'
  }
- if(r===1)return '<b>Assess for concealed loss</b><p>Look for HCT lower than expected in shock, a fall without improvement after adequate fluid, or persistent severe acidosis with organ dysfunction. Review the bleeding source and crossmatch. If bleeding is clinically significant, start PRBC promptly.</p>'
+ if(r===1)return '<b>Assess for occult loss</b><p>Look for HCT lower than expected in shock, a fall without improvement after adequate fluid, or persistent severe acidosis with organ dysfunction. Review the bleeding source and crossmatch. If bleeding is clinically significant, start PRBC promptly.</p>'
  if(r===2){
  if(v.btProc===0)return v.btPlatelet===0?'For neurosurgery or ophthalmic surgery with platelets ≤100 × 10⁹/L, platelet transfusion may be indicated. Review with the procedural team.':'Review the platelet count and procedure. The specific CPG consideration applies at ≤100 × 10⁹/L.'
  if(v.btProc===1)return 'Individualise the plan with the obstetric and anaesthetic teams. Review bleeding, maternal status and the planned procedure under CPG §10.1. Avoid routine prophylactic platelets.'
@@ -133,7 +133,7 @@ function bloodUpdate(){
  const a=n('btPre'),b=n('btPost'),ok=a>0&&a<=100&&b>0&&b<=100
  $('btDelta').textContent=ok?fmt(a,2)+'% → '+fmt(b,2)+'% · '+fmt(b-a,2)+' points · '+fmt((b-a)*100/a,1)+'% relative':v.btPre||v.btPost?'Enter both HCT values in % (0–100, excluding zero).':''
  const lines=[]
- if(v.btPerf===3||v.btPerf===2)lines.push('Reassess shock mechanisms with POCUS and haemodynamics now. Check for concealed loss.')
+ if(v.btPerf===3||v.btPerf===2)lines.push('Reassess shock mechanisms with POCUS and haemodynamics now. Check for occult loss.')
  if(v.btOver===0)lines.push('Assess oxygenation, pulmonary congestion, fluid balance and possible transfusion reaction immediately. Follow the local reaction protocol if suspected.')
  if(v.btLoss===0)lines.push('Review source control, blood loss and haemodynamic support.')
  if(v.btRed===0&&(v.btLoss===0||ok&&b<=a))lines.push('Review PRBC response. Consider repeating PRBC for continued blood loss or an inadequate HCT response in clinical context.')

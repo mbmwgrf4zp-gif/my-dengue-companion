@@ -23,11 +23,11 @@ options:['Normal result. Repeat tomorrow.','A 20% rise from her baseline: leakag
 add({title:'Delivery and anaesthesia with dengue',tags:'delivery labour caesarean spinal epidural neuraxial anaesthesia platelet threshold regional general spinal haematoma postpartum breastfeeding induction',draw:'deliver',pp:'72–73',pdf:95,cards:'prg',figs:['tab-preg2'],
 intro:'When to wait, which platelet limits the CPG suggests, and why 50 is not a green light for a spinal.',
 sections:[['Wait if you can','Avoid labour and delivery during the critical phase. Postpone planned induction or caesarean until platelets are recovering, ideally above 50.'],
-['Vaginal birth first','It remains the preferred way. Caesarean is for obstetric reasons only. Cross-match early. Avoid tearing and difficult instrumental delivery, and manage the third stage actively.'],
+['Vaginal birth first','It remains the preferred way. Caesarean is for obstetric reasons only. Crossmatch early. Avoid tearing and difficult instrumental delivery, and manage the third stage actively.'],
 ['Suggested platelet limits','Above 30 for an uncomplicated vaginal delivery. Above 50 for an instrumental delivery, a caesarean or a spinal. The CPG calls these suggestions, and asks for a decision for each patient.'],
 ['Spinal: read the next sentence too','The same paragraph says that because of spinal haematoma, regional anaesthesia may be contraindicated when platelets are very low, and that the teams should discuss whether general anaesthesia is safe.'],
 ['Outside the CPG','A 2021 consensus led by the Society for Obstetric Anesthesia and Perinatology (SOAP) found the risk of spinal haematoma likely to be very low at 70 or above. That was for gestational and immune thrombocytopenia and hypertensive disease, without other risk factors. Dengue was not one of those groups, and in dengue platelet function and clotting may also be abnormal.'],
-['After the birth','Watch closely for at least 24 to 48 hours: leakage, hidden bleeding, postpartum haemorrhage. Go on with haematocrit and platelets. Breastfeeding can continue. If she is too ill, help her to express.']],
+['After the birth','Watch closely for at least 24 to 48 hours: leakage, occult bleeding, postpartum haemorrhage. Go on with haematocrit and platelets. Breastfeeding can continue. If she is too ill, help her to express.']],
 at:'Before any block ask four things: which phase, which way the platelets are moving, any bleeding, and what are PT, aPTT and fibrinogen? Use a count taken within hours, not yesterday’s. Then decide with the obstetrician, and write down why.',
 slips:['“Platelets 52, go ahead with the spinal.”','Yesterday’s platelet count in the critical phase.','Routine platelets for a woman who is not bleeding and not about to deliver.','Intramuscular oxytocic or vitamin injections by habit when platelets are low.'],
 take:'The limit opens the discussion. It does not close it.',
@@ -42,16 +42,16 @@ sections:[['Higher risk both ways','Dengue with heart failure carries more shock
 ['Antiplatelets and anticoagulants','The CPG advises stopping them for a time if platelets fall below 100 or bleeding occurs, or for a few days in the critical phase. A recent stent is different: page 32 asks for an individual decision with the specialist. A mechanical valve needs the same call.'],
 ['Diuretics','Consider a loop diuretic when he is overloaded and haemodynamically stable. Not in shock.']],
 at:'Weigh him, listen to his lungs and write down his oxygen need before the first drop of fluid. Repeat all three after each small volume.',
-slips:['The standard 48-hour quota copied onto the chart.','Stopping dual antiplatelets by reflex one month after a stent.','A diuretic for leg swelling while he is leaking and underfilled.'],
+slips:['The standard 48-hour quota copied onto the chart.','Stopping dual antiplatelets automatically one month after a stent.','A diuretic for leg swelling while he is leaking and underfilled.'],
 take:'Small volumes, short intervals, one senior in charge.',
 q:'Ejection fraction 25%, day 4, no warning signs, eating a little. What fits the CPG?',
-options:['Home with 200 ml an hour of oral fluid.','Early admission, a fluid plan made for him, and early cardiology advice.','Full maintenance by drip as for others.'],correct:1,why:'Heart failure is a reason for early admission even without warning signs. The usual oral and IV volumes may be too much for him.',tool:['High-risk patients','others']})
+options:['Home with 200 mL an hour of oral fluid.','Early admission, a fluid plan made for him, and early cardiology advice.','Full maintenance IV as for others.'],correct:1,why:'Heart failure is a reason for early admission even without warning signs. The usual oral and IV volumes may be too much for him.',tool:['High-risk patients','others']})
 
 add({title:'Kidney disease: use his own haematocrit',tags:'chronic kidney disease CKD ESKD dialysis haemodialysis renal failure baseline anaemia nephrologist',draw:'own',pp:'74–75',pdf:96,cards:'ckd',
 intro:'The same result read with the wrong baseline and with the right one.',
 sections:[['Who dies','In the study the CPG quotes, kidney disease on arrival predicted death by itself. The strongest danger signs were a change in mental state and pulmonary oedema. In dialysis patients, warning signs went with leakage and severe bleeding.'],
 ['Haematocrit','Anaemia and extra fluid lower it before dengue begins. Compare it with his own earlier results, never with the population median.'],
-['Urine tells you little','A patient who makes no urine cannot show you good perfusion that way. Use hands, refill, pulse pressure, mental state and lactate. This follows from the illness and is not spelled out in the CPG.'],
+['Urine tells you little','A patient who makes no urine cannot show you good perfusion that way. Use hands, CRT, pulse pressure, mental state and lactate. This follows from the illness and is not spelled out in the CPG.'],
 ['Plan for stage 3b and above','Early admission even without warning signs. Less fluid. Talk to the nephrologist early about dialysis if he passes little urine and may overload.']],
 at:'Call the dialysis centre. Ask for the last three haematocrits, the dry weight and the date of the last session. It takes five minutes and changes the whole reading.',
 slips:['Baseline 46% from the table in a dialysis patient.','Following urine output in a patient with no urine.','A missed dialysis session that nobody asked about.','Heparin during dialysis by routine. Ask the nephrologist about dialysis without it.'],
@@ -73,29 +73,29 @@ options:['Platelets 58.','HCT up 23% with a narrow pulse pressure: leakage with 
 
 add({title:'Diabetes: when good urine lies',tags:'diabetes diabetic DKA HHS ketoacidosis hyperglycaemia osmotic diuresis insulin metformin SGLT2 euglycaemic',draw:'sugar',pp:'75–76',pdf:97,cards:'dmx',
 intro:'Raise the glucose and watch the urine go up while the vessels go down.',
-sections:[['Two emergencies that look alike','Dengue can set off ketoacidosis or a hyperosmolar state. Both can look like dengue shock, and both can happen together with it. Fast breathing, vomiting, tummy pain and a fast pulse fit all three.'],
+sections:[['Two emergencies that look alike','Dengue can set off ketoacidosis or a hyperosmolar state. Both can look like dengue shock, and both can happen together with it. Fast breathing, vomiting, abdominal pain and a fast pulse fit all three.'],
 ['The urine trap','High glucose pulls water out through the kidneys. He passes plenty of urine and is getting emptier.'],
 ['Check early, check again','Capillary glucose, ketones or acid-base, kidney function and electrolytes. Early and repeatedly.'],
 ['Medicines in hospital','Stop oral glucose-lowering medicines during the acute illness and use insulin. Metformin may cause lactic acidosis if he is dry or the liver is hurt.'],
 ['Which fluid plan','With DKA or HHS, follow the DKA or HHS regimen. With leakage and no DKA or HHS, let the clinical assessment guide you.'],
 ['A point to notice','Page 34 says metformin can be continued if there is no reason against it. Page 76 says to stop oral agents in patients who are in hospital. Read together: a well outpatient may continue, an admitted patient changes to insulin.']],
 at:'Whenever urine output is better than the patient, check the glucose. And check ketones even when the glucose is normal if he takes an SGLT2 inhibitor.',
-slips:['“Urine 1.5 ml/kg/hour, well filled.”','Insulin before the potassium result.','Treating the glucose and missing the shock, or the opposite.'],
+slips:['“Urine 1.5 mL/kg/h, well filled.”','Insulin before the potassium result.','Treating the glucose and missing the shock, or the opposite.'],
 take:'With high glucose, urine output is not a sign of good filling.',
-q:'Diabetic, day 5. Urine 120 ml an hour, glucose 27, hands cool, BP 104/80. What is the urine telling you?',
-options:['He is well filled. Slow the drip.','Very little. The glucose is driving it, and he looks shocked. Check ketones and gas, and treat shock now.','He needs a diuretic.'],correct:1,why:'Osmotic diuresis gives a false impression of good urine output. A pulse pressure of 24 with cool hands is shock.',tool:['Metabolic review','metabolic']})
+q:'Diabetic, day 5. Urine 120 mL an hour, glucose 27, hands cool, BP 104/80. What is the urine telling you?',
+options:['He is well filled. Slow the IV fluid.','Very little. The glucose is driving it, and he looks shocked. Check ketones and gas, and treat shock now.','He needs a diuretic.'],correct:1,why:'Osmotic diuresis gives a false impression of good urine output. A pulse pressure of 24 with cool hands is shock.',tool:['Metabolic review','metabolic']})
 
 add({title:'Hypertension: a normal pressure may be low',tags:'hypertension high blood pressure antihypertensive beta blocker ACE inhibitor calcium channel blocker relative hypotension',draw:'usual',pp:'76–77',pdf:98,cards:'htn',
 intro:'Same reading today, two different patients.',
 sections:[['Relative hypotension','A patient who lives at 165/95 may be in early shock at 118/84. His organs are used to more pressure.'],
-['Ask, then follow','Ask for the usual blood pressure. Then follow the trend of blood pressure, pulse pressure, colour, refill, temperature, pulse volume, pulse rate and urine.'],
+['Ask, then follow','Ask for the usual blood pressure. Then follow the trend of blood pressure, pulse pressure, colour, CRT, temperature, pulse volume, pulse rate and urine.'],
 ['Tablets change the signs','Beta-blockers can hide a fast pulse or make a slow one slower. Calcium channel blockers can make the pulse fast. ACE inhibitors, ARBs and diuretics add to the risk of kidney injury and low volume.'],
 ['What to do with them','They may be withheld in the acute illness, above all in the critical phase or when the patient is unstable or leaking. Restart gradually in recovery, once he is stable.']],
 at:'Write his usual pressure at the top of the chart, in large figures. Then write today’s beside it, with the fall.',
 slips:['“BP 118/84, better controlled than usual.”','“Pulse 72, not in shock,” in a patient on a beta-blocker.','Continuing the diuretic because it was on the list.','Forgetting to restart the tablets at discharge.'],
 take:'Compare him with himself.',
-q:'Usual BP 160/90 on atenolol. Day 5: 116/88, pulse 74, refill 4 seconds. What is this?',
-options:['Good control. Continue.','Shock: a big fall for him, pulse pressure 28 and slow refill. The beta-blocker hides the pulse.','Bradycardia.'],correct:1,why:'Pulse pressure is 28, refill is above 3 seconds and the systolic has dropped by 44. The calm pulse is the tablet, not the patient.',tool:['Rapid assessment','rapid']})
+q:'Usual BP 160/90 on atenolol. Day 5: 116/88, pulse 74, CRT 4 seconds. What is this?',
+options:['Good control. Continue.','Shock: a big fall for him, pulse pressure 28 and prolonged CRT. The beta-blocker hides the pulse.','Bradycardia.'],correct:1,why:'Pulse pressure is 28, CRT is above 3 seconds and the systolic has dropped by 44. The calm pulse is the tablet, not the patient.',tool:['Rapid assessment','rapid']})
 
 add({title:'Older adults: dengue in a whisper',tags:'elderly older adult geriatric 60 65 atypical leucopenia delirium fall frailty bacterial coinfection',draw:'whisper',pp:'77–78',pdf:99,cards:'old',
 intro:'Compare the same illness at 25 and at 78.',
@@ -120,8 +120,8 @@ sections:[['Common, and not harmless','In 2023, more than half of Malaysian adul
 at:'Use the right cuff. A small cuff on a big arm reads too high and hides hypotension. That is general practice, not from the CPG.',
 slips:['Reading “safe” because the liver edge could not be felt.','A bolus by actual weight.','Sedation or strong painkillers with untreated sleep apnoea.'],
 take:'Adjusted weight, frequent checks, early help.',
-q:'A man of 170 cm and 120 kg is in compensated shock. The first bolus is 10 ml/kg. About how much?',
-options:['1200 ml','About 880 ml','About 660 ml'],correct:1,why:'Ideal weight is 66.4 kg. Adjusted weight is 66.4 + 0.4 × (120 − 66.4) = 87.8 kg, so 10 ml/kg is about 880 ml.',tool:['Patient weight','weight']})
+q:'A man of 170 cm and 120 kg is in compensated shock. The first bolus is 10 mL/kg. About how much?',
+options:['1200 mL','About 880 mL','About 660 mL'],correct:1,why:'Ideal weight is 66.4 kg. Adjusted weight is 66.4 + 0.4 × (120 − 66.4) = 87.8 kg, so 10 mL/kg is about 880 mL.',tool:['Patient weight','weight']})
 
 add({title:'Thalassaemia: leave the haematocrit out',tags:'thalassaemia thalassemia haemoglobinopathy haemolysis sickle anaemia packed cells transfusion',draw:'thal',pp:'79–80',pdf:101,cards:'tha',
 intro:'The same leak in two patients. Only one haematocrit shows it.',

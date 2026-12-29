@@ -30,7 +30,7 @@ const cpgAtlas=[
 ['tol','Signs that a patient may not tolerate fluid',52,'tolerance overload jugular oxygen','cpg-tol.webp',''],
 ['rec-8','Recommendation 8. Fluid in dengue shock',53,'crystalloid colloid albumin','cpg-rec-8.webp',''],
 ['aci','Acidosis that persists: what to consider',54,'metabolic acidosis lactate ketoacidosis saline','cpg-aci.webp',''],
-['occ','When to suspect hidden bleeding',55,'occult bleeding haematocrit','cpg-occ.webp',''],
+['occ','When to suspect occult bleeding',55,'occult bleeding haematocrit','cpg-occ.webp',''],
 ['rec-9','Recommendation 9. Bleeding and blood products',57,'transfusion platelets plasma red cells','cpg-rec-9.webp',''],
 ['icu','Who to refer to ICU',64,'intensive care referral admission','cpg-icu.webp',''],
 ['hlh','HLH: what the CPG says about the HScore',63,'hemophagocytic ferritin marrow','cpg-hlh.webp',''],
