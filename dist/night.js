@@ -35,7 +35,7 @@ const nightWard=(()=>{
  const limits=[['Respiratory rate above 24','rr',(x,i)=>x.rr[i]>24],['Pulse pressure below 30','pp',(x,i)=>pp(x,i)<30],['MAP below 65','map',(x,i)=>map(x,i)<65],['Pulse below 50','pr',(x,i)=>x.pr[i]<50],['Pulse above 120','pr',(x,i)=>x.pr[i]>120],['Pulse higher than the systolic BP','pr',(x,i)=>x.pr[i]>pair(x.bp[i])[0]],['SpO₂ 95% or less','sp',(x,i)=>x.sp[i]<=95]]
  const over=(x,i)=>limits.filter(l=>l[2](x,i)),limitAt=x=>T.findIndex((_,i)=>over(x,i).length)
  const small=t=>/^[PR][a-z]/.test(t)?t[0].toLowerCase()+t.slice(1):t
- const levels=[['Spot it','You are the HO. When do you call the MO?'],['Charts that mislead','What is normal for this patient?'],['You are the MO','Your order changes the next reading. A patient can die here.'],['ICU nights','More than one problem at once. A patient can die here.']]
+ const levels=['Spot it','Charts that mislead','You are the MO','ICU nights']
  const stories=[[0,4],[3],[1],[2]],lvl=x=>x.lvl||1,all=[...beds,...nightActs],every=taman.places.flatMap(p=>p.beds).map(id=>all.find(x=>x.id===id)),tried=new Set(),passed=id=>play.nights().includes(id)
  let run=null,on=false
  const $n=id=>document.getElementById(id),cap=t=>t[0].toUpperCase()+t.slice(1),him=x=>x.he==='he'?'him':'her',his=x=>x.he==='he'?'his':'her'
@@ -92,19 +92,31 @@ const nightWard=(()=>{
   const said={out:'Not caught yet. Meet the patient',loose:'Still loose. Open the case file to catch',caught:'Caught',rattle:'Rattling. 3 scenes to keep',kept:'Caught for good'}
   const spots=every.map(x=>{const st=state(x);return {id:x.id,bed:x.bed,lvl:lvl(x),state:st,say:'Difficulty '+lvl(x)+' of 4. '+said[st]+(st==='out'?'':'. '+kin.of(x.id).who),js:'nightWard.'+(st==='out'?'start':st==='loose'||st==='rattle'?'open':'meet')+"('"+x.id+"')"}})
   const tally=taman.places.map(p=>[p.beds.filter(id=>held(by(id))).length,p.beds.length])
+  const asLine=line(spots,next)
   return '<div class="learnPage practisePage nwPage pathPage"><section class="kinHead">'+cik.bug(n===every.length?'furious':n?'caught':'smug')+'<span><b>'+kin.says(n)+'</b><small>Caught: '+n+' of '+every.length+'</small></span></section>'+waiting()+
    (half?'<button type="button" class="practiseRow carry" onclick="play.resume()"><span>Carry on<small>'+half.title+'</small></span></button>':'')+
    (next?'<button type="button" class="hero nextBed" onclick="nightWard.start(\''+next.id+'\')"><small>'+(lost(next)?'She got away. Try again':n?'Next patient':'Start here')+'</small><b>Bed '+next.bed+'</b><span>'+(next.tag?next.tag+'. ':'')+next.age+' years, day '+next.day+' of dengue. About '+(next.nodes?4:3)+' minutes.</span></button>':
     '<section class="nwCard"><h4>Every patient passed</h4><p>Play any bed again, or open a case file from any place on the road.</p></section>')+
-   taman.draw(spots,tally,next?.id,n===every.length)+'<p class="tmKey">'+taman.drops(1)+' easier, '+taman.drops(4)+' harder. Tap a building to see its CPG pages and case files.</p>'+
+   '<div class="tmSwitch" role="group" aria-label="Show the road as">'+['Map','List'].map((t,i)=>'<button type="button" aria-pressed="'+(asList===!!i)+'" onclick="nightWard.view('+!!i+')">'+t+'</button>').join('')+'</div>'+
+   (asList?asLine:taman.draw(spots,tally,next?.id,n===every.length))+'<p class="tmKey">'+taman.drops(1)+' easier, '+taman.drops(4)+' harder. Tap '+(asList?'a place':'a building')+' to see its CPG pages and case files.</p>'+
    '<button type="button" class="quizMe" onclick="play.quick()"><b>Just quiz me</b><small>6 questions, 1 minute'+(play.dues()?'. '+play.dues()+' to review':'')+'</small></button>'+
-   '<details class="mapList"><summary>See as a list, with patient stories</summary>'+
-   levels.map(([t,s],i)=>{const list=every.filter(x=>lvl(x)===i+1),k=list.filter(x=>passed(x.id)).length,old=patients.filter(p=>stories[i].includes(p.g)),read=old.filter(p=>play.told(p.id)).length,[js,name,say]=stops[i]
-    return '<section class="nwLevel'+(k===list.length?' done':'')+'"><header><h4>'+(i+1)+'. '+t+'</h4><b>'+k+' of '+list.length+'</b></header><p>'+s+'</p><div class="nwBeds">'+list.map(x=>'<button type="button" class="'+(passed(x.id)?'pass':x===next?'up':'')+'" onclick="nightWard.start(\''+x.id+'\')"><b>Bed '+x.bed+(passed(x.id)?' <span aria-hidden="true">✓</span><span class="vh">passed</span>':'')+'</b><small>'+(lost(x)&&x!==next?'Got away':x.tag||x.age+' years, day '+x.day)+'</small></button>').join('')+'</div>'+
-     '<button type="button" class="pathStop" onclick="'+js+'"><span>'+name+'<small>'+say()+'</small></span></button>'+
-     '<details class="nwOld"><summary>Patient stories<span>'+read+' of '+old.length+'</span></summary>'+old.map(p=>'<button type="button" onclick="play.start(\''+p.id+'\')"><span>'+p.title+'<small>'+p.name+'</small></span><b>'+(play.told(p.id)?'Done':'')+'</b></button>').join('')+'</details></section>'}).join('')+'</details>'+
+   '<details class="mapList"><summary>Patient stories</summary>'+
+   levels.map((t,i)=>{const old=patients.filter(p=>stories[i].includes(p.g)),read=old.filter(p=>play.told(p.id)).length
+    return '<details class="nwOld"><summary>'+t+'<span>'+read+' of '+old.length+'</span></summary>'+old.map(p=>'<button type="button" onclick="play.start(\''+p.id+'\')"><span>'+p.title+'<small>'+p.name+'</small></span><b>'+(play.told(p.id)?'Done':'')+'</b></button>').join('')+'</details>'}).join('')+'</details>'+
    '<section class="nwCard"><h4>To catch one</h4><p>Pass the night shift: catch it early, treat by the CPG, and hand over well. Then close the case file. There is no timer.</p></section>'+limitList()+'<p class="learnNote">All patients are fictional and every response is simulated. Passing a bed is practice, not proof of competence.</p>'+play.saved()+'</div>'
  }
+ // The same road as a rail line: every case by name, with how much of the CPG each place has covered.
+ let asList=false
+ function view(list){asList=list;learnV3.redraw(true);document.querySelector('.tmSwitch [aria-pressed=true]')?.focus({preventScroll:true})}
+ function line(spots,next){
+  const seen=usedPages(),name={out:'',loose:'Still loose',caught:'Caught',rattle:'Rattling the glass',kept:'Kept for good'}
+  return '<div class="rail">'+taman.places.map((p,i)=>{const [a,b]=p.ch.reduce(([x,y],[,l])=>{const [c,d]=share(l,seen);return [x+c,y+d]},[0,0])
+   return '<section class="rl'+i+'"><button type="button" class="rlHead" onclick="nightWard.place('+i+')"><b>'+p.name+'</b><span>CPG pages '+a+' of '+b+' <i aria-hidden="true">›</i></span></button>'+
+    p.beds.map(id=>{const s=spots.find(x=>x.id===id),x=by(id),up=x===next,out=s.state==='out',note=up?(tried.has(id)?'Got away. Next stop':'Next stop'):out&&tried.has(id)?'Got away':name[s.state]
+     return '<button type="button" class="rlStop is-'+s.state+(up?' up':'')+'" onclick="'+s.js+'"><i aria-hidden="true">'+(up?train:out?'':kin.draw(id,''))+'</i><span><b>'+(out?caseFiles[id].title:kin.of(id).who)+'</b><small>Bed '+x.bed+(note?'. '+note:'')+' '+taman.drops(lvl(x))+'</small></span></button>'}).join('')+
+    (p.beds.length?'':'<button type="button" class="rlStop rlEnd" onclick="nightWard.place('+i+')"><i aria-hidden="true">'+cik.bug('smug')+'</i><span><b>Last stop</b><small>Cik Aedes waits here</small></span></button>')+'</section>'}).join('')+'</div>'
+ }
+ const train='<svg viewBox="0 0 38 48"><rect width="38" height="43" rx="10" fill="#17468f"/><rect x="5" y="7" width="28" height="15" rx="4" fill="#cfe9fa"/><path d="M19 7v15" stroke="#17468f" stroke-width="2.5"/><circle cx="9" cy="32" r="3.6" fill="#ffe08a"/><circle cx="29" cy="32" r="3.6" fill="#ffe08a"/><path d="M7 43l-3 5M31 43l3 5" stroke="#46536a" stroke-width="3" stroke-linecap="round"/></svg>'
  // ---- one place on the road: its beds, its case files and the CPG pages it holds ----
  const by=id=>all.find(x=>x.id===id),usedPages=()=>new Set(play.files().flatMap(id=>caseFile.pages(id)))
  // The pages of one chapter that any case file uses, and how many of them are in a file you finished.
@@ -307,5 +319,5 @@ const nightWard=(()=>{
  function make(){if(run?.picked.length!==five)return;run.made=true;end()}
  function end(){if(run.x.nodes)actEnd();else mark();run.step='result';tried.add(run.x.id);if(run.marks.every(m=>m[0])){run.fresh=!passed(run.x.id);play.night(run.x.id)}show()}
  function leave(silent){on=false;if(set){set=null;caseFile.drop()}if(!silent)learnV3.show('practise')}
- return {page,path,meet,strip:()=>{const n=every.find(x=>!passed(x.id));return every.some(x=>passed(x.id))?'<button type="button" class="practiseRow tmStrip" onclick="learnV3.show(\'practise\')"><span>'+caught()+' of '+every.length+' Aedes caught<small>'+(n?'Next: bed '+n.bed:'Every patient passed')+'</small></span></button>':''},seeCatch,open,closed,after,caughtNow,place,state:id=>state(by(id)),start,sum,wait,call,unsay,pick,make,leave,on:()=>on,back:v=>{on=v&&!!(run||set)},order,on_,rewind,count:caught,size:every.length,ids:every.map(x=>x.id),test:{share,book,beds,acts:nightActs,view_,T,limits,over,limitAt,pp,map,fact,get run(){return run},get set(){return set}}}
+ return {page,path,meet,strip:()=>{const n=every.find(x=>!passed(x.id));return every.some(x=>passed(x.id))?'<button type="button" class="practiseRow tmStrip" onclick="learnV3.show(\'practise\')"><span>'+caught()+' of '+every.length+' Aedes caught<small>'+(n?'Next: bed '+n.bed:'Every patient passed')+'</small></span></button>':''},seeCatch,open,closed,after,caughtNow,place,view,state:id=>state(by(id)),start,sum,wait,call,unsay,pick,make,leave,on:()=>on,back:v=>{on=v&&!!(run||set)},order,on_,rewind,count:caught,size:every.length,ids:every.map(x=>x.id),test:{share,book,beds,acts:nightActs,view_,T,limits,over,limitAt,pp,map,fact,get run(){return run},get set(){return set}}}
 })()
