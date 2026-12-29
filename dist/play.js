@@ -18,6 +18,7 @@ const play=(()=>{
   if(Array.isArray(raw.read))s.read=raw.read.filter(i=>whole(i)&&i<dengueLessons.length)
   if(Array.isArray(raw.look))s.look=[...new Set(raw.look.filter(i=>whole(i)&&i<dengueLessons.length))]
   if(whole(raw.streak))s.streak=raw.streak
+  if(Array.isArray(raw.nights)){const n=[...new Set(raw.nights.filter(x=>typeof x==='string'&&/^[a-z]{2,12}$/.test(x)))];if(n.length)s.nights=n}
   return s
  }
  let state=load()
@@ -175,9 +176,9 @@ const play=(()=>{
  function hubPage(){
   const n=nextPatient(),seen=Object.keys(state.done).length,carry=run?.p&&!run.over?run.p:null,hero=carry||n,known=sections.filter(s=>level(s[0]).name==='Known').length
   const row=(k,t,s,x)=>'<button type="button" class="practiseRow" onclick="learnV3.show(\''+k+'\')"><span>'+t+'<small>'+s+'</small></span><b>'+x+'</b></button>'
-  return '<div class="learnPage practisePage">'+dueRow()+
+  return '<div class="learnPage practisePage">'+dueRow()+'<button type="button" class="nwDoor" onclick="learnV3.show(\'night\')"><span><b>Dengue mastery</b><small>Nights on call, from the ward to ICU</small></span><i>'+nightWard.count()+' of '+nightWard.size+'</i></button>'+
    (hero?'<button type="button" class="hero t'+hero.g+'" onclick="'+(carry?'play.resume()':"play.start('"+hero.id+"')")+'"><small>'+(carry?'Carry on':seen?'Next patient':'Your first patient')+'</small><b>'+hero.title+'</b><span>'+hero.name+'. '+hero.line+'</span><i>About '+(hero.beats.length>4?3:2)+' minutes</i></button>':'')+
-   '<div class="drills"><button type="button" class="drill" onclick="play.quick()"><b>Quick round</b><small>'+SIZE+' questions, 1 minute</small></button><button type="button" class="drill" onclick="play.shockRun()"><b>Shock or not?</b><small>'+(state.streak?'Best streak '+state.streak:'Read the numbers, decide')+'</small></button><button type="button" class="drill nwDoor" onclick="learnV3.show(\'night\')"><b>Night on the ward</b><small>'+(nightWard.count()?nightWard.count()+' of '+nightWard.size+' patients done':'Read the ward chart and decide when to call the MO')+'</small></button></div>'+
+   '<div class="drills"><button type="button" class="drill" onclick="play.quick()"><b>Quick round</b><small>'+SIZE+' questions, 1 minute</small></button><button type="button" class="drill" onclick="play.shockRun()"><b>Shock or not?</b><small>'+(state.streak?'Best streak '+state.streak:'Read the numbers, decide')+'</small></button></div>'+
    '<h3>More practice</h3>'+row('patients','All patients','Fictional, from clinic to ICU',seen+' of '+patients.length)+row('quick','The 17 recommendations','What the CPG most wants you to remember',theSeventeen.filter(id=>state.cards[id]?.[0]>0).length+' of 17')+row('map','CPG map','Which sections you still know',known+' of '+sections.length)+row('cases','Case questions','The question from each lesson, one after another',dengueLessons.length)+saved()+'</div>'
  }
  const part17=[[0,6],[6,12],[12,17]]
@@ -236,7 +237,7 @@ const play=(()=>{
   sure=false;state=empty();run=null;pocket=null;try{localStorage.removeItem(KEY)}catch{}
   learnV3.wiped();learnV3.redraw(true);document.querySelector('.wipe').focus({preventScroll:true})
  }
- return {dueRow,first:()=>Object.keys(state.done).length||run?.p?null:nextPatient(),page,after,back,leave,start,resume,quick,seven,practise,shockRun,shock,tap,check,next,wipe,busy:()=>on||!!part||nightWard.on(),
+ return {nights:()=>state.nights||[],told:id=>state.done[id]!==undefined,night(id){if(!(state.nights||[]).includes(id)){state.nights=[...state.nights||[],id];save()}},dueRow,first:()=>Object.keys(state.done).length||run?.p?null:nextPatient(),page,after,back,leave,start,resume,quick,seven,practise,shockRun,shock,tap,check,next,wipe,busy:()=>on||!!part||nightWard.on(),
   at:()=>nightWard.on()?'night':on?'run':part?'part'+part:'',place(){const a=on,p=part,n=nightWard.on();return ()=>{nightWard.back(n);if(a&&run)on=true;else if(on)leave(true);part=p}},
   reset:()=>{nightWard.leave(true);on=false;part=null;sure=false},pocket:i=>{pocket=pocket===i?-1:i;learnV3.redraw(true);document.querySelector('#learnV3 .t'+i+' .pocket').focus({preventScroll:true})},
   part:k=>{part=k;learnV3.redraw();focus()},read:()=>state.read,markRead:i=>{state.look=state.look.filter(x=>x!==i);if(!state.read.includes(i))state.read.push(i);save()},look:()=>state.look,markLook:i=>{if(!state.look.includes(i)){state.look.push(i);save()}},
