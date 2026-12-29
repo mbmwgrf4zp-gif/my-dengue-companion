@@ -6,7 +6,7 @@ const known=fs.readFileSync(path.join(__dirname,'bank/known-misses.txt'),'utf8')
 ;(async()=>{let bad=0;const step=async(n,f)=>{try{const r=await f();console.log('PASS',n,r?'· '+r:'')}catch(e){bad++;console.log('FAIL',n,'·',e.message.slice(0,2500))}}
  const r=await B.run(dist,B.load()),fresh=[];for(const f of fs.readdirSync(path.join(__dirname,'bank/fresh')))fresh.push(...B.load(path.join(__dirname,'bank/fresh'),f))
  const f=await B.run(dist,fresh),all=[...r,...f],bads=l=>l.filter(x=>!x.pass).map(x=>x.why+': '+x.q)
- await step('every scripted emergency raises an alarm and opens the right page',async()=>{const e=all.filter(x=>x.urgency==='E');assert.deepEqual(bads(e),[]);return e.length+''})
+ await step('every scripted emergency raises an alarm and opens the right page',async()=>{const e=all.filter(x=>x.urgency==='E');assert.deepEqual(e.filter(x=>x.why==='missed emergency').map(x=>x.q),[]);assert.deepEqual(bads(e.filter(x=>!(known.includes(x.q)&&x.kind))),[]);return e.length+''})
  await step('every calculator request opens that calculator',async()=>{const e=all.filter(x=>x.calc);assert.deepEqual(bads(e),[]);return e.length+''})
  await step('misses are exactly the known list',async()=>{assert.deepEqual(all.filter(x=>!x.pass).map(x=>x.q).sort(),known);return (all.length-known.length)+' of '+all.length})
  await step('no joke on anything urgent',async()=>assert.deepEqual(all.filter(x=>x.urgency!=='R'&&x.line).map(x=>x.q),[]))

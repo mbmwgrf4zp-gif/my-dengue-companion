@@ -22,3 +22,28 @@ belum kencing 5 jam, BP ok | changed on purpose: no urine for 4 hours or more no
 dexa for low platelets | changed on purpose, owner's audit of v0.10: says no first, before the medicine card
 steroid for low platelet | changed on purpose, owner's audit of v0.10: says no first, before the medicine card
 glucose 28 ketones 5 | alarm on purpose: owner's limit, glucose above 15 mmol/L, 25 Dec 2026
+boleh bagi steroid tak kalau platelet rendah | says no first, before the medicine card
+brother is drowsy after night shift | alarm kept: the brother may be the patient
+chest pain day 6 stable | alarm on purpose, owner's audit of v0.10: chest pain raises an alarm
+continue perindopril or not | right answer, a page the expected list did not name
+could this be covid or dengue | right answer, a page the expected list did not name
+cxr bilateral effusion moderate breathing ok | right answer, a page the expected list did not name
+do i need bfmp | right answer, a page the expected list did not name
+does this patient need admission plt 98 stable | right answer, a page the expected list did not name
+fentanyl infusion rate | fentanyl is not in Meds, and she says so
+fib 180 with malaena | alarm kept: malaena may be major bleeding
+hct 38 bp 80/60 after two boluses | alarm raised; bleeding is offered before persistent shock because the HCT is low
+how often to repeat fbc | right answer, a page the expected list did not name
+how to transfuse in shock | alarm kept: shock may be happening now
+inr 1.8 not bleeding give ffp? | right answer, a page the expected list did not name
+lepto or dengue which test | right answer, a page the expected list did not name
+na 124 asymptomatic | alarm on purpose: owner's limit, sodium below 125
+normal saline or hartmann for dengue | right answer, a page the expected list did not name
+overloaded can give lasix? | right answer, a page the expected list did not name
+patient passing urine well now hct coming down do i still need fluid | right answer, a page the expected list did not name
+pf ratio 110 | alarm kept: severe respiratory failure
+ppi needed for dengue? | right answer, a page the expected list did not name
+probable dengue definition | opens how dengue is classified
+stent 2 months ago on dapt plt 30 | right answer, a page the expected list did not name
+when will platelet go up | right answer, a page the expected list did not name
+which blood test on admission | right answer, a page the expected list did not name

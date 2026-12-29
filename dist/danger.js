@@ -12,7 +12,7 @@ const cikDanger=(()=>{
   .replace(/\b(?:no|not having|denies|denied|without|nil|tiada|tak ada)(?: any)?(?: more)? (?:(?:difficulty|trouble|problems?)(?: in| with)? (?:breathing|with breathing)|breathing (?:difficulty|problems?|trouble)|difficulties breathing)\b/gi,' ').replace(/\bno (?:more|longer|further) (?:vomiting|coughing|passing)(?: up)? blood\b/gi,' ')
   .replace(/\b(?:previous|past|prior|old|history of|h\/o|known)(?: a| an)? (?:[a-z]+ ){1,4}\d{1,2} ?(?:years?|yrs?|months?|tahun|bulan) (?:ago|back|lepas|lalu)\b/gi,' ').replace(/\b(?:previous|past|prior) (?:[a-z]+ ?){1,3},? (?:but )?now (?:well|fine|ok|okay|stable|resolved|normal)\b/gi,' ')
  // Someone else is confused, or it is over, or it was last year.
- const others=s=>s.replace(/\b(?:family|relatives?|wife|husband|mother|father|son|daughter|parents?|keluarga|waris|nurses?|i am|i'm|we are|students?|housem[ae]n)(?: (?:is|are|was|very|a bit|so|still|getting|also))* confused\b|\bconfus(?:ed|ing) (?:by|about|over|regarding|with) (?:the |his |her |this |which |what |how )?(?:medic\w*|chart|discharge|plan|dose|dosage|instructions?|form|bill|results?|guidelines?|cpg|algorithm|drug|which|what|how)\b/gi,' ').replace(/\b(?:no longer|not anymore|no more) (?:confus\w*|delirious|drowsy|agitated|restless|breathless|hypotensive|shocked|in shock|bleeding)\b/gi,' ').replace(/\b(?:chest pain|stroke|seizures?|fits?|bleed\w*|syncope|collapse) (?:last (?:year|month)|(?:in|since) (?:19|20)\d\d|years? ago|tahun lepas|bulan lepas)\b/gi,' ')
+ const others=s=>s.replace(/\b(?:his|her|their|own)(?: own)? (?:child|children|kids)\b/gi,'family').replace(/\b(?:as a|when a|since|during) (?:child|kid|childhood|budak)\b/gi,'long ago').replace(/\b(?:history of|h\/o|past history of) (?:childhood |febrile )?(?:fits?|seizures?|epilepsy|strokes?)\b/gi,' ').replace(/\b(?:no|not|tiada|without|tak) (?:black|tarry|bloody|dark|hitam) (?:stools?|motions?|bo|najis)\b/gi,' ').replace(/\b(?:family|relatives?|wife|husband|mother|father|son|daughter|parents?|keluarga|waris|nurses?|i am|i'm|we are|students?|housem[ae]n)(?: (?:is|are|was|very|a bit|so|still|getting|also))* confused\b|\bconfus(?:ed|ing) (?:by|about|over|regarding|with) (?:the |his |her |this |which |what |how )?(?:medic\w*|chart|discharge|plan|dose|dosage|instructions?|form|bill|results?|guidelines?|cpg|algorithm|drug|which|what|how)\b/gi,' ').replace(/\b(?:no longer|not anymore|no more) (?:confus\w*|delirious|drowsy|agitated|restless|breathless|hypotensive|shocked|in shock|bleeding)\b/gi,' ').replace(/\b(?:chest pain|stroke|seizures?|fits?|bleed\w*|syncope|collapse) (?:last (?:year|month)|(?:in|since) (?:19|20)\d\d|years? ago|tahun lepas|bulan lepas)\b/gi,' ')
  const past=s=>others(settled(s)).replace(/\b(?:since|sejak|diagnosed at|from) (?:age |the age of |umur )?\d{1,2} ?(?:y ?\/? ?o|yo|yrs?|years?|tahun|thn)(?: old)?\b/gi,' since long ago ')
  const tens={twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90},ones={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9}
  // The names that matter most are read even when misspelt: one slip, or two in a long word.
@@ -170,6 +170,7 @@ const cikDanger=(()=>{
   if(!m||/\b(?:year|month|tahun|bulan|target|aim|plt|platelets?|hct|pcv|bp|sbp|map|pp|hr|rr|pulse|crt|spo2|temp|day|hari ke|lactate|wbc|twc|inr|gcs|k|na|ph|kg|bed|give|need|transfuse)\b/.test(m[3])||/\b(?:years?|months?|tahun|bulan) (?:ago|lepas|lalu)\b/.test(m[5]))return null
   const a=+m[2],b=+m[4],old=x=>new RegExp('\\b'+before+'\\b').test(x),now=x=>new RegExp('\\b'+after_+'\\b').test(x)
   if(old(m[5])&&(now(m[1])||now(m[3]))||old(m[5])&&!old(m[1])&&!now(m[3]))return {was:b,now:a}
+  if(/\b(?:was|from|dari|before|previously)[ :,]*$/.test(m[3])&&!old(m[1]))return {was:b,now:a}
   // Said in order, first to last. A range or a target goes up, so it is never read as a fall.
   return a>b||old(m[1])||old(m[3])||now(m[3])||now(m[5])?{was:a,now:b}:null
  }
@@ -187,6 +188,8 @@ const cikDanger=(()=>{
    re(q,'\\b(?:talk\\w*|speak\\w*|shout\\w*|bercakap) (?:to|with|dengan) (?:people|someone|somebody|persons?|orang|the wall|dinding|himself|herself|nobody|sorang)\\b.{0,16}(?:not there|not here|not real|tiada|isn not there|himself|herself|nobody|wall|dinding|sorang)|\\b(?:see|sees|seeing|hear|hears|hearing|nampak|dengar)\\b(?:\\s+[a-z]+){0,2}\\s+(?:things?|voices?|insects|ghosts?|hantu|people)\\b(?:.{0,14}not there)?')||
    re(q,'\\b(?:thinks?|says?|insists?|believes?)\\b(?:\\s+(?:it|that|this|he|she|is|its|we|are|in|the|year|at))*\\s+(?:19\\d\\d|20[01]\\d|at home|in school|at work)\\b')||
    re(q,'\\b(?:aggressive|combative|violent|mengamuk|thrashing)\\b(?! (?:fluid\\w*|resus\\w*|treatment|hydration|management|bolus\\w*|therapy|diuresis|transfusion|monitoring))')&&!teachy(q)||
+   re(q,'\\b(?:having|has|had|got|having had|another|started|in) (?:a |another )?(?:fits?|seizure|sawan)\\b')&&!/\bhad (?:a )?fits? (?:as|when|in|before|years?)|\bhistory\b|\bepilep\w*/.test(q)||
+   re(q,'\\b(?:repeat\\w*|asks?|asking|ulang)\\b(?:\\s+[a-z]+){0,2}\\s+same\\s+(?:question|thing|words?|sentence|soalan)\\b|\\bcannot (?:move|lift|raise|feel) (?:(?:his|her|the) )?(?:left|right|one) (?:arm|leg|hand|side|limb)\\b')||
    re(q,'\\bclimb\\w*\\b(?:\\s+[a-z]+){0,2}\\s+(?:bed|katil|rails?)\\b|\\beyes?\\b(?:\\s+[a-z]+){0,2}\\s+(?:roll\\w*|deviat\\w*|upward)\\b|\\bmata (?:naik|juling|terbeliak)\\b')||
    re(q,'\\b(?:whole body|body|badan|limbs?|arms?|legs?)\\b(?:\\s+(?:is|are|both|started|keeps?|suddenly))*\\s+(?:shak\\w*|jerk\\w*|stiff\\w*|kejang)\\b')&&!/\b(?:chills?|rigors?|menggigil|cold|sejuk|fever)\b/.test(q)||
    re(q,'\\b(?:left|right|one|kiri|kanan|sebelah)\\s+(?:side|arm|leg|hand|half|limb|tangan|kaki)\\b(?:\\s+(?:suddenly|now|is|can|also))*\\s+(?:cannot|not|tak|tak boleh|unable to)\\s*(?:able to |boleh )?(?:move|lift|raise|gerak|angkat|moving)\\b')||
@@ -207,9 +210,14 @@ const cikDanger=(()=>{
   // Circulation.
   if(!f.shock&&(re(q,'\\b(?:cold|cool|sejuk|icy|clammy)\\b(?:\\s+[a-z]+){0,1}\\s+(?:legs?|arms?|toes?|fingers?|knees?|feet|hands?|limbs?|kaki|tangan|jari)\\b|\\b(?:legs?|arms?|toes?|fingers?|knees?|kaki|tangan|jari)(?:\\s+(?:is|are|feels?|very|dah|getting|so|both|still))*\\s+(?:cold|cool|sejuk|icy|clammy)\\b')&&!/\b(?:not|no longer|no|tak|tidak) (?:cold|cool|sejuk|icy|clammy)\b/.test(q)||
    re(q,'\\b(?:nadi|pulse|radial)\\b(?:\\s+(?:is|laju|rapid|fast|and|dan|tapi|but|very|dah|\\d{2,3}))*\\s+(?:lemah|weak|halus|thready|feeble|faint)\\b')))add('shock','')
+  // “BP dropped” already raises the alarm. So does the same fall given as numbers, when it is 40 or more.
+  const d=new RegExp('\\b'+bpName+'\\b(?:\\s+(?:was|is|dropped|fell|down|went|dari|from|semalam|yesterday|earlier|just now))*\\s+(\\d{2,3})(?:\\s+(?:to|now|ke|jadi|then|today|dropped|down|it is|is|and))+\\s+(\\d{2,3})\\b(?! ?(?:\\/|kg|ml|min|h\\b|hours?))').exec(q);if(d&&!f.shock&&+d[1]<=250&&+d[2]>=30&&d[1]-d[2]>=40&&+d[2]<110)add('shock','Systolic fell from '+d[1]+' to '+d[2]+'.')
+  if(!f.shock&&re(q,'\\b(?:lost|losing|lose)\\b(?:\\s+(?:the|his|her))?\\s+(?:radials?|peripheral|pedal)\\b'))add('shock','No peripheral pulse.')
   // Breathing.
   for(const m of q.matchAll(/\b(?:breath\w*|respirations?|nafas)\b[^\d,;]{0,12}(\d{2}) ?(?:\/|per|a|x|times)? ?(?:min\w*|minit)\b/g))if(!f.breath&&+m[1]>=30&&+m[1]<=90)add('breath','Breathing rate '+m[1]+'.')
-  if(!f.breath&&(re(q,'\\b(?:say|says|speak\\w*|talk\\w*|manage|cakap)\\b(?:\\s+(?:only|just|in|a|few))*\\s+(?:one|two|three|single|couple of|1|2|3|few)\\s+(?:words?|perkataan)\\b')||
+  const o2=/\b(?:oxygen|o2)\b[^\d,;]{0,26}(\d{1,2}) ?(?:l|litres?|liters?)?\b (?:to|ke) (\d{1,2}) ?(?:l|litres?|liters?|lpm)\b/.exec(q);if(o2&&!f.breath&&+o2[2]>=10&&+o2[2]>+o2[1])add('breath','')
+  if(!f.breath&&(re(q,'\\bpink(?:ish)? (?:froth\\w*|foam\\w*|sputum)|\\bfroth\\w* (?:pink|sputum|secretion\\w*)')||re(q,'\\b(?:needs?|needing|requir\\w*|started|put|escalat\\w*|now|on)\\b(?:\\s+(?:on|to|a|the|him|her))*\\s+(?:nrbm|nrb|nrm|non ?-?rebreath\\w*|reservoir mask|high flow mask|hfm)\\b')||
+   re(q,'\\b(?:breathing|nafas|breath|respiration)\\b(?:\\s+(?:is|getting|becoming|more|and more|makin|much|a lot|dah))*\\s+(?:harder|worse\\w*|difficult|labou?red|heavy|heavier|teruk|susah|faster and faster)\\b')||re(q,'\\b(?:say|says|speak\\w*|talk\\w*|manage|cakap)\\b(?:\\s+(?:only|just|in|a|few))*\\s+(?:one|two|three|single|couple of|1|2|3|few)\\s+(?:words?|perkataan)\\b')||
    re(q,'\\b(?:neck|accessory|shoulder|stomach|tummy) muscles?\\b')&&re(q,'\\b(?:breath\\w*|nafas|using|use)\\b')||
    re(q,'\\b(?:10|12|15) ?(?:l|litres?|liters?|lpm|l\\/min)\\b(?:\\s+(?:of|via|on|per|min\\w*))*\\s*(?:o2|oxygen|mask|nrbm|hfm|reservoir)\\b')))add('breath','')
   // Urine, said the other way round.
@@ -218,7 +226,7 @@ const cikDanger=(()=>{
   if(late(q))add('mother','')
  }
  const teachy=q=>general(q)
- const late=q=>/\b(?:baby|bayi|fetus|fetal|foetal)\b(?:\s+[a-z]+){0,2}\s+(?:not mov\w*|not kick\w*|stopped mov\w*|tak (?:ber)?gerak|kurang gerak|mov\w* less|less mov\w*)\b|\bnot feel\w* (?:the )?baby\b/.test(q)&&/\b(?:2\d|3\d|4[0-2]) ?(?:\/40|weeks?|wks?|minggu|w)\b/.test(q)
+ const late=q=>/\b(?:baby|bayi|fetus|fetal|foetal)\b(?:\s+[a-z]+){0,2}\s+(?:not mov\w*|not kick\w*|stopped mov\w*|tak (?:ber)?gerak|kurang gerak|mov\w* less|less mov\w*)\b|\b(?:reduced|less|decreased|no|kurang) (?:fetal|foetal|baby|bayi) (?:mov\w*|kick\w*|gerak\w*)|\bnot feel\w* (?:the )?baby\b/.test(q)&&/\b(?:2\d|3\d|4[0-2]) ?(?:\/40|weeks?|wks?|minggu|w)\b/.test(q)
  // Readings that cannot be right. Only plain impossibilities, so a rare but real value is never waved away.
  function odd(q){
   const o=[],t=(key,name,lo,hi,say)=>{for(const x of values(q,key))if(x.now<lo||x.now>hi)o.push([name,x.now,say])}
