@@ -21,9 +21,14 @@ const play=(()=>{
   if(Array.isArray(raw.nights)){const n=[...new Set(raw.nights.filter(x=>typeof x==='string'&&/^[a-z]{2,12}$/.test(x)))];if(n.length)s.nights=n}
   // The Aedes family: 1 caught, 2 kept, and the day it happened.
   if(raw.kin&&typeof raw.kin==='object'){const k={};for(const [id,x] of Object.entries(raw.kin))if(kinQ[id]&&Array.isArray(x)&&(x[0]===1||x[0]===2)&&whole(x[1]))k[id]=[x[0],Math.min(x[1],day())];if(Object.keys(k).length)s.kin=k}
+  // Beds passed before an Aedes had questions: she was caught then, so she stays caught.
+  const old=(s.nights||[]).filter(id=>(kinQ[id]?.b||1)>(whole(raw.kb)?raw.kb:1)&&!s.kin?.[id])
+  if(old.length)s.kin={...s.kin,...Object.fromEntries(old.map(id=>[id,[1,day()]]))}
+  if(s.nights)s.kb=BATCH;kept=old.length>0
   return s
  }
- let state=load()
+ const BATCH=Math.max(...Object.values(kinQ).map(k=>k.b||1));let kept=false
+ let state=load();if(kept)save()
  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));canSave=true}catch{canSave=false}}
  // Right moves a card further away once it is due. Wrong brings it back tomorrow.
  function grade(id,ok){
@@ -230,7 +235,7 @@ const play=(()=>{
   sure=false;state=empty();run=null;pocket=null;try{localStorage.removeItem(KEY)}catch{}
   learnV3.wiped();learnV3.redraw(true);document.querySelector('.wipe').focus({preventScroll:true})
  }
- return {nights:()=>state.nights||[],kin:id=>state.kin?.[id]?.[0]||0,since:id=>state.kin?.[id]?day()-state.kin[id][1]:0,hold(id,stage){if((state.kin?.[id]?.[0]||0)<stage){state.kin={...state.kin,[id]:[stage,day()]};save()}},told:id=>state.done[id]!==undefined,night(id){if(!(state.nights||[]).includes(id)){state.nights=[...state.nights||[],id];save()}},dueRow,dues:()=>due().length,saved,streak:()=>state.streak,known17:a=>theSeventeen.slice(...part17.find(r=>r[0]===a)).filter(id=>state.cards[id]?.[0]>0).length,half:()=>run?.p&&!run.over?run.p:null,first:()=>Object.keys(state.done).length||run?.p?null:nextPatient(),page,after,back,leave,start,resume,quick,seven,practise,shockRun,shock,tap,check,next,wipe,busy:()=>on||!!part||nightWard.on(),
+ return {nights:()=>state.nights||[],kin:id=>state.kin?.[id]?.[0]||0,since:id=>state.kin?.[id]?day()-state.kin[id][1]:0,hold(id,stage){if((state.kin?.[id]?.[0]||0)<stage){state.kin={...state.kin,[id]:[stage,day()]};save()}},told:id=>state.done[id]!==undefined,night(id){if(!(state.nights||[]).includes(id)){state.nights=[...state.nights||[],id];state.kb=BATCH;save()}},dueRow,dues:()=>due().length,saved,streak:()=>state.streak,known17:a=>theSeventeen.slice(...part17.find(r=>r[0]===a)).filter(id=>state.cards[id]?.[0]>0).length,half:()=>run?.p&&!run.over?run.p:null,first:()=>Object.keys(state.done).length||run?.p?null:nextPatient(),page,after,back,leave,start,resume,quick,seven,practise,shockRun,shock,tap,check,next,wipe,busy:()=>on||!!part||nightWard.on(),
   at:()=>nightWard.on()?'night':on?'run':part?'part'+part:'',place(){const a=on,p=part,n=nightWard.on();return ()=>{nightWard.back(n);if(a&&run)on=true;else if(on)leave(true);part=p}},
   reset:()=>{nightWard.leave(true);on=false;part=null;sure=false},pocket:i=>{pocket=pocket===i?-1:i;learnV3.redraw(true);document.querySelector('#learnV3 .t'+i+' .pocket').focus({preventScroll:true})},
   part:k=>{part=k;learnV3.redraw();focus()},read:()=>state.read,markRead:i=>{state.look=state.look.filter(x=>x!==i);if(!state.read.includes(i))state.read.push(i);save()},look:()=>state.look,markLook:i=>{if(!state.look.includes(i)){state.look.push(i);save()}},

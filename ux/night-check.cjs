@@ -52,7 +52,7 @@ const {chromium}=require(process.env.PLAYWRIGHT),type={'.html':'text/html','.js'
  for(const [width,height] of [[320,640],[390,844],[820,1180],[1280,800],[1920,1080]]){
   const p=await open({viewport:{width,height}}),before=await p.evaluate('JSON.stringify(v)');await fits(p,'list '+width)
   for(const x of beds)await play(p,x,width===820?null:width===1280?4:L[x.id]<0?width===390?null:2:L[x.id]-(width===320?1:0),width,width!==1280)
-  await p.evaluate('nightWard.leave()');ok(await p.locator('.nwLevel').count()===4,'four levels');ok(await p.evaluate('JSON.stringify(v)')===before,'real session untouched');{const raw=JSON.parse(await p.evaluate('localStorage.getItem("dengue-learn")')||'{}');ok(Object.keys(raw).every(k=>/^(v|cards|done|read|look|streak|nights)$/.test(k))&&(raw.nights||[]).every(i=>beds.some(x=>x.id===i)),'only passed beds saved '+JSON.stringify(raw))}
+  await p.evaluate('nightWard.leave()');ok(await p.locator('.nwLevel').count()===4,'four levels');ok(await p.evaluate('JSON.stringify(v)')===before,'real session untouched');{const raw=JSON.parse(await p.evaluate('localStorage.getItem("dengue-learn")')||'{}');ok(Object.keys(raw).every(k=>/^(v|cards|done|read|look|streak|nights|kin|kb)$/.test(k))&&(raw.nights||[]).every(i=>beds.some(x=>x.id===i)),'only passed beds saved '+JSON.stringify(raw))}
   ok((await p.innerText('.kinHead')).includes('Caught: '+await p.evaluate('nightWard.count()')+' of 13'),'path counts');await p.context().close()
  }
  // The orders. Every page cited holds the words behind it, every path is walked, and a second wrong order is the only way to die.
@@ -112,6 +112,8 @@ const {chromium}=require(process.env.PLAYWRIGHT),type={'.html':'text/html','.js'
    await p.context().close()}
  }
  await family()
+ // Someone who passed beds before those Aedes had questions keeps them; a new pass still needs the questions.
+ {const p=await open({viewport:{width:390,height:844}});await p.evaluate(()=>localStorage.setItem('dengue-learn',JSON.stringify({v:1,cards:{},done:{},read:[],look:[],streak:0,nights:['razif','bakar','lim']})));await p.reload();const st=()=>p.evaluate(()=>['razif','bakar','lim','mariam'].map(i=>nightWard.state(i)).join());ok(await st()==='loose,caught,caught,out',await st());await p.evaluate("play.night('mariam')");ok(await st()==='loose,caught,caught,loose','a new pass needs her questions');await p.reload();ok(await st()==='loose,caught,caught,loose','the same after reopening');const raw=JSON.parse(await p.evaluate("localStorage.getItem('dengue-learn')"));ok(raw.kb===2&&raw.kin.bakar[0]===1,'saved once');await p.context().close()}
  // Back, the phone's own back, and Back to the chart.
  await p0.evaluate("nightWard.start('razif')");await sum(p0);await p0.click('text=Call the MO now');await p0.click('.nwBack');ok(await p0.isVisible('.nwGo'),'back to the chart');await p0.click('.learnBack');ok(await p0.isVisible('.taman')&&(await p0.innerText('.learnTabs [aria-pressed=true]'))==='Practise','back to the beds')
  await p0.click('.tmSpot >> nth=0');await p0.goBack();await p0.waitForTimeout(150);ok(await p0.locator('.nwLevel').count()===4,'phone back leaves the patient')
