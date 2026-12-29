@@ -201,7 +201,7 @@ const nightWard=(()=>{
  // The second chance was missed. Said plainly, then what turned it, and a way back to that moment.
  function dead(o){run.step='dead';run.turn=run.node;run.last=o;tried.add(run.x.id);show()}
  function rewind(){const r=run,to=r.turn;r.log.push([hour()+1,cap(r.x.he)+' died. You went back',null]);r.cols=r.saved[to].slice();r.node=to;r.sos=false;r.step='act';ready();show(false,'nwQ');reveal()}
- const orders=()=>'<section class="nwCard"><h4>Your orders</h4><ol class="nwTime">'+run.log.map(([h,t,ok])=>'<li><b>'+clock(h)+'</b><span class="'+(ok===null?'gone':ok?'good':'lim')+'">'+t+(ok===null?'':'<span class="vh">'+(ok?'. Right':'. Wrong')+'</span>')+'</span></li>').join('')+'</ol></section>'
+ const orders=()=>'<section class="nwCard"><h4>Your orders</h4><ol class="nwTime">'+run.log.map(([h,t,ok])=>'<li><b>'+clock(h)+'</b><span class="'+(ok===null?'nwGone':ok?'good':'lim')+'">'+t+(ok===null?'':'<span class="vh">'+(ok?'. Right':'. Wrong')+'</span>')+'</span></li>').join('')+'</ol></section>'
  function deadPage(){
   const {x,last}=run,n=x.nodes[run.turn]
   return '<div class="learnPage nwPage nwResult nwDead"><header class="nwWho"><p>Simulated patient</p><h3 id="qHead" tabindex="-1">'+x.name+' died before '+spoken(hour()+1).replace(' ','&nbsp;')+'</h3><p>'+last[1]+' '+cite(last[2])+'</p></header>'+
