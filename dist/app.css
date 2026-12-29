@@ -364,7 +364,7 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 #learnV3,#ask{
  --crimson:#a5122b;--ruby:#a5122b;--on:#fff;--hover:#860d21;--burgundy:#18202e;--rose:#fff;--rose-line:#8d99ad;--pink:#dfe5ee;
  --page:#eef1f5;--sheet:#fff;--well:#fff;--ink:#18202e;--soft:#505c70;--line:#d3dae4;--field:#6f7c92;--calm:#e0e5ed;--good:#17633f;--good-wash:#def2e6;--r:16px;
- color:var(--ink);color-scheme:light;accent-color:var(--crimson)}
+ color:var(--ink);color-scheme:only light;accent-color:var(--crimson)}
 #learnV3 .primary{background:var(--burgundy);border-color:var(--burgundy)}@media(hover:hover){#learnV3 .primary:hover{background:#2f3b52}}
 .learnHead{position:sticky;top:0;z-index:9;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 8px;margin:0 -16px;padding:env(safe-area-inset-top) 16px 0;background:var(--page)}
 .learnHead>button{background:none!important;border:0;padding:8px 4px;min-height:var(--bar)}.learnHead h2{text-align:center;font-size:17px}.learnHead :focus-visible{outline-offset:-3px}
@@ -920,7 +920,7 @@ body:has(.flow.off) :is(.bug,.sheIs,.fist,.tap,.bug .wing){animation-play-state:
 .learnHead.reading{padding-bottom:12px}@media(min-width:1024px){.learnHead.reading{padding-bottom:0}}
 .learnHead>.aeHead,.sheetTitle>.aeHead{padding:0;place-items:center}
 /* 1.8 handover card */
-#handCard{color:#18202e;background:#fff;color-scheme:light;height:auto}#handCard::backdrop{background:#0009}#handCard .sheetTitle{position:sticky;top:-8px;z-index:2;background:#fff;margin:0 -16px 4px;padding:8px 16px}
+#handCard{color:#18202e;background:#fff;color-scheme:only light;height:auto}#handCard::backdrop{background:#0009}#handCard .sheetTitle{position:sticky;top:-8px;z-index:2;background:#fff;margin:0 -16px 4px;padding:8px 16px}
 #handCard .hcLead{margin:0;color:#4b5563;font-size:15px}.hcWho{margin:2px 0 0;font-weight:600}#handCard section{margin-top:18px}#handCard h3{margin:0 0 8px;font-size:17px}
 .hcRow,.hcAmt{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.hcAmt{margin-top:10px}#handCard [data-k]{min-height:44px;padding:8px 14px;border:1px solid #8ea3c0;border-radius:12px;background:#fff;color:#18202e;font-size:15.5px;font-weight:600}#handCard [data-k][aria-pressed=true]{background:#18202e;border-color:#18202e;color:#fff}
 #handCard label{display:block;font-size:14.5px;color:#36435f;font-weight:500}#handCard input{display:block;min-height:44px;margin-top:4px;border:1px solid #8ea3c0;border-radius:12px;background:#fff;color:#18202e;font-size:16px;padding:8px 12px}.hcAmt input{width:150px}.hcTime{margin-top:10px}.hcNote{margin-top:18px!important}.hcNote input{width:100%}.hcNote small{display:block;margin-top:4px;font-size:13.5px;color:#4b5563}
