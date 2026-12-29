@@ -171,16 +171,7 @@ const play=(()=>{
    '<div class="wallet" aria-label="All patients">'+patientGroups.map((g,i)=>{const list=patients.filter(p=>p.g===i),done=list.filter(p=>state.done[p.id]!==undefined).length,open=pocket===i
     return '<section class="t'+i+(open?' open':'')+'"><h3><button type="button" class="pocket" aria-expanded="'+open+'" onclick="play.pocket('+i+')"><span>'+g+'</span><small>'+(done?done+' of '+list.length+' seen':list.length+' patients')+'</small></button></h3>'+(open?list.map(p=>'<button type="button" class="lessonRow" onclick="play.start(\''+p.id+'\')"><span>'+p.title+'<small>'+p.name+'</small></span>'+(state.done[p.id]!==undefined?'<b>'+state.done[p.id]+'/'+p.beats.length+'</b>':'')+'</button>').join(''):'')+'</section>'}).join('')+'</div></div>'
  }
- // The door to all practice: the next patient, two quick drills, and everything else in one list.
  const dueRow=()=>{const d=due().length;return d?'<button type="button" class="dueRow" onclick="play.quick()"><b>'+d+(d===1?' card is':' cards are')+' ready to review</b><small>Answer before you forget</small></button>':''}
- function hubPage(){
-  const n=nextPatient(),seen=Object.keys(state.done).length,carry=run?.p&&!run.over?run.p:null,hero=carry||n,known=sections.filter(s=>level(s[0]).name==='Known').length
-  const row=(k,t,s,x)=>'<button type="button" class="practiseRow" onclick="learnV3.show(\''+k+'\')"><span>'+t+'<small>'+s+'</small></span><b>'+x+'</b></button>'
-  return '<div class="learnPage practisePage">'+dueRow()+'<button type="button" class="nwDoor" onclick="learnV3.show(\'night\')"><span><b>Dengue mastery</b><small>Nights on call, from the ward to ICU</small></span><i>'+nightWard.count()+' of '+nightWard.size+'</i></button>'+
-   (hero?'<button type="button" class="hero t'+hero.g+'" onclick="'+(carry?'play.resume()':"play.start('"+hero.id+"')")+'"><small>'+(carry?'Carry on':seen?'Next patient':'Your first patient')+'</small><b>'+hero.title+'</b><span>'+hero.name+'. '+hero.line+'</span><i>About '+(hero.beats.length>4?3:2)+' minutes</i></button>':'')+
-   '<div class="drills"><button type="button" class="drill" onclick="play.quick()"><b>Quick round</b><small>'+SIZE+' questions, 1 minute</small></button><button type="button" class="drill" onclick="play.shockRun()"><b>Shock or not?</b><small>'+(state.streak?'Best streak '+state.streak:'Read the numbers, decide')+'</small></button></div>'+
-   '<h3>More practice</h3>'+row('patients','All patients','Fictional, from clinic to ICU',seen+' of '+patients.length)+row('quick','The 17 recommendations','What the CPG most wants you to remember',theSeventeen.filter(id=>state.cards[id]?.[0]>0).length+' of 17')+row('map','CPG map','Which sections you still know',known+' of '+sections.length)+row('cases','Case questions','The question from each lesson, one after another',dengueLessons.length)+saved()+'</div>'
- }
  const part17=[[0,6],[6,12],[12,17]]
  function quickPage(){
   return '<div class="learnPage quickPage"><p>What the CPG most wants you to remember.</p><div class="sevens">'+part17.map(([a,z])=>{const k=theSeventeen.slice(a,z).filter(id=>state.cards[id]?.[0]>0).length;return btn('play.seven('+a+')','<b>'+(a+1)+' to '+z+'</b><small>'+k+' of '+(z-a)+' known</small>')}).join('')+'</div>'+saved()+'</div>'
@@ -210,7 +201,7 @@ const play=(()=>{
   const d=due().slice(0,SIZE),met=new Set(Object.keys(state.cards).map(id=>id.slice(0,3))),unseen=shuffle(ids.filter(id=>!state.cards[id])).sort((a,b)=>met.has(b.slice(0,3))-met.has(a.slice(0,3)))
   const rest=shuffle(ids.filter(id=>state.cards[id]&&!d.includes(id)));learnV3.at('practise');deal([...d,...unseen,...rest].slice(0,SIZE))
  }
- const seven=a=>{const [x,z]=part17.find(r=>r[0]===a);learnV3.at('quick');deal(theSeventeen.slice(x,z),{seventeen:true})}
+ const seven=(a,from='quick')=>{const [x,z]=part17.find(r=>r[0]===a);learnV3.at(from);deal(theSeventeen.slice(x,z),{seventeen:true})}
  const practise=k=>{learnV3.at('map');deal(shuffle(of(k)),{from:'map'})}
  const shockRun=()=>{learnV3.at('practise');begin({n:0,from:'quick',shock:{list:shuffle(shockOrNot),at:0,streak:0,last:null}})}
  function next(){
@@ -227,7 +218,7 @@ const play=(()=>{
  function page(view){
   if(view==='night')return nightWard.page()
   if(on&&run)return run.shock?shockPage():run.over?finish():run.p?bedside():quickOne()
-  return view==='practise'?hubPage():view==='patients'?patientsPage():view==='quick'?quickPage():mapPage()
+  return view==='practise'?nightWard.path():view==='patients'?patientsPage():view==='quick'?quickPage():mapPage()
  }
  const after=()=>{if(on&&run&&!run.over&&!run.shock)paint()}
  let timer=0
@@ -237,7 +228,7 @@ const play=(()=>{
   sure=false;state=empty();run=null;pocket=null;try{localStorage.removeItem(KEY)}catch{}
   learnV3.wiped();learnV3.redraw(true);document.querySelector('.wipe').focus({preventScroll:true})
  }
- return {nights:()=>state.nights||[],told:id=>state.done[id]!==undefined,night(id){if(!(state.nights||[]).includes(id)){state.nights=[...state.nights||[],id];save()}},dueRow,first:()=>Object.keys(state.done).length||run?.p?null:nextPatient(),page,after,back,leave,start,resume,quick,seven,practise,shockRun,shock,tap,check,next,wipe,busy:()=>on||!!part||nightWard.on(),
+ return {nights:()=>state.nights||[],told:id=>state.done[id]!==undefined,night(id){if(!(state.nights||[]).includes(id)){state.nights=[...state.nights||[],id];save()}},dueRow,dues:()=>due().length,saved,streak:()=>state.streak,known17:a=>theSeventeen.slice(...part17.find(r=>r[0]===a)).filter(id=>state.cards[id]?.[0]>0).length,half:()=>run?.p&&!run.over?run.p:null,first:()=>Object.keys(state.done).length||run?.p?null:nextPatient(),page,after,back,leave,start,resume,quick,seven,practise,shockRun,shock,tap,check,next,wipe,busy:()=>on||!!part||nightWard.on(),
   at:()=>nightWard.on()?'night':on?'run':part?'part'+part:'',place(){const a=on,p=part,n=nightWard.on();return ()=>{nightWard.back(n);if(a&&run)on=true;else if(on)leave(true);part=p}},
   reset:()=>{nightWard.leave(true);on=false;part=null;sure=false},pocket:i=>{pocket=pocket===i?-1:i;learnV3.redraw(true);document.querySelector('#learnV3 .t'+i+' .pocket').focus({preventScroll:true})},
   part:k=>{part=k;learnV3.redraw();focus()},read:()=>state.read,markRead:i=>{state.look=state.look.filter(x=>x!==i);if(!state.read.includes(i))state.read.push(i);save()},look:()=>state.look,markLook:i=>{if(!state.look.includes(i)){state.look.push(i);save()}},

@@ -84,15 +84,40 @@ const nightWard=(()=>{
 
  // ---- pages ----
  const who=x=>'<header class="nwWho"><h3 id="qHead" tabindex="-1">'+x.name+', '+x.age+'. Day '+x.day+'</h3><p>'+x.line+' Usual HCT '+x.usual+'%.</p></header>'
- // One card a level. The older patient stories sit under the level they fit.
- function listPage(){
-  const next=every.find(x=>!passed(x.id))
-  return '<div class="learnPage nwPage"><header class="nwWho"><h3>Dengue mastery</h3><p>Nights on call, from the ward to ICU. Start at any level.</p></header>'+
-   levels.map(([t,s],i)=>{const list=every.filter(x=>lvl(x)===i+1),n=list.filter(x=>passed(x.id)).length,old=patients.filter(p=>stories[i].includes(p.g)),read=old.filter(p=>play.told(p.id)).length
-    return '<section class="nwLevel"><header><h4>'+(i+1)+'. '+t+'</h4><b>'+n+' of '+list.length+'</b></header><p>'+s+'</p><div class="nwBeds">'+list.map(x=>'<button type="button" class="'+(passed(x.id)?'pass':x===next?'up':'')+'" onclick="nightWard.start(\''+x.id+'\')"><b>Bed '+x.bed+(passed(x.id)?' <span aria-hidden="true">✓</span><span class="vh">passed</span>':'')+'</b><small>'+(x.tag||x.age+' years, day '+x.day)+'</small></button>').join('')+'</div>'+
+ // The path: one thing to do next, then four levels. Each level ends with a short stop, and holds its beds, the older patient stories and nothing locked.
+ // Cik Aedes stands at the top only. One of her family is caught for each bed passed.
+ const stops=[["play.shockRun()",'Shock or not?',()=>play.streak()?'Best streak '+play.streak():'Read the numbers, decide'],...[0,6,12].map((a,i)=>['play.seven('+a+",'practise')",'Recommendations '+(a+1)+' to '+[6,12,17][i],()=>play.known17(a)+' of '+[6,6,5][i]+' known'])]
+ function path(){
+  const next=every.find(x=>!passed(x.id)),n=caught(),half=play.half(),lost=x=>tried.has(x.id)&&!passed(x.id)
+  return '<div class="learnPage practisePage nwPage pathPage"><button type="button" class="kinHead" onclick="learnV3.show(\'night\')">'+cik.bug(n===every.length?'furious':n?'caught':'smug')+'<span><b>'+kin.says(n)+'</b><small>Caught: '+n+' of '+every.length+'. See them</small></span></button>'+
+   (half?'<button type="button" class="practiseRow carry" onclick="play.resume()"><span>Carry on<small>'+half.title+'</small></span></button>':'')+
+   (next?'<button type="button" class="hero nextBed" onclick="nightWard.start(\''+next.id+'\')"><small>'+(lost(next)?'She got away. Try again':n?'Next patient':'Start here')+'</small><b>Bed '+next.bed+'</b><span>'+(next.tag?next.tag+'. ':'')+next.age+' years, day '+next.day+' of dengue.</span><i>About '+(next.nodes?4:3)+' minutes</i></button>':
+    '<section class="nwCard"><h4>Every patient passed</h4><p>Play any bed again, or keep the questions fresh.</p></section>')+
+   '<button type="button" class="quizMe" onclick="play.quick()"><b>Just quiz me</b><small>6 questions, 1 minute'+(play.dues()?'. '+play.dues()+' to review':'')+'</small></button>'+
+   levels.map(([t,s],i)=>{const list=every.filter(x=>lvl(x)===i+1),k=list.filter(x=>passed(x.id)).length,old=patients.filter(p=>stories[i].includes(p.g)),read=old.filter(p=>play.told(p.id)).length,[js,name,say]=stops[i]
+    return '<section class="nwLevel'+(k===list.length?' done':'')+'"><header><h4>'+(i+1)+'. '+t+'</h4><b>'+k+' of '+list.length+'</b></header><p>'+s+'</p><div class="nwBeds">'+list.map(x=>'<button type="button" class="'+(passed(x.id)?'pass':x===next?'up':'')+'" onclick="nightWard.start(\''+x.id+'\')"><b>Bed '+x.bed+(passed(x.id)?' <span aria-hidden="true">✓</span><span class="vh">passed</span>':'')+'</b><small>'+(lost(x)&&x!==next?'Got away':x.tag||x.age+' years, day '+x.day)+'</small></button>').join('')+'</div>'+
+     '<button type="button" class="pathStop" onclick="'+js+'"><span>'+name+'<small>'+say()+'</small></span></button>'+
      '<details class="nwOld"><summary>Patient stories<span>'+read+' of '+old.length+'</span></summary>'+old.map(p=>'<button type="button" onclick="play.start(\''+p.id+'\')"><span>'+p.title+'<small>'+p.name+'</small></span><b>'+(play.told(p.id)?'Done':'')+'</b></button>').join('')+'</details></section>'}).join('')+
-   '<section class="nwCard"><h4>To pass a bed</h4><p>Catch it early, treat by the CPG, and hand over well. There is no timer.</p></section>'+limitList()+'<p class="learnNote">All patients are fictional and every response is simulated. Passing a bed is practice, not proof of competence. Only the beds you pass are saved, on this device.</p></div>'
+   '<section class="nwCard"><h4>To pass a bed</h4><p>Catch it early, treat by the CPG, and hand over well. There is no timer.</p></section>'+limitList()+'<p class="learnNote">All patients are fictional and every response is simulated. Passing a bed is practice, not proof of competence.</p>'+play.saved()+'</div>'
  }
+ const caught=()=>every.filter(x=>passed(x.id)).length
+ // The shelf: everyone caught so far, each with her trick. The others are empty glasses.
+ function shelf(){
+  const n=caught(),got=every.filter(x=>passed(x.id)),out=every.filter(x=>!passed(x.id))
+  return '<div class="learnPage nwPage shelfPage"><header class="nwWho"><h3>'+n+' of '+every.length+' caught</h3><p>Pass a patient to catch one of her family. Each carries one trick that dengue plays.</p></header>'+
+   got.map(x=>{const k=kin.of(x.id);return '<article class="kinCard">'+kin.draw(x.id)+'<div>'+tell(k)+'</div></article>'}).join('')+
+   (out.length?'<section class="nwCard"><h4>Still flying</h4><div class="glasses">'+out.map(x=>'<button type="button" onclick="nightWard.start(\''+x.id+'\')">'+kin.empty+'<span>Bed '+x.bed+'</span></button>').join('')+'</div></section>':'')+
+   '<p class="learnNote">Dengue spreads through the bites of female Aedes aegypti and Aedes albopictus. '+cite(2)+' The characters are ours, not the CPG’s.</p></div>'
+ }
+ const tell=k=>'<h4>'+k.nick+'</h4><p class="kinWho">'+k.who+', '+(k.albo?'<i>'+k.role+'</i>':k.role)+'</p><p>'+k.trick+(k.bite?' '+cite(k.bite):'')+'</p><p><b>'+k.tell+'</b> '+cite(k.p)+'</p>'
+ // On its own screen, after the result and never on it.
+ function catchPage(){
+  const {x}=run,k=kin.of(x.id),n=caught(),next=nextBed(x),mine=every.filter(b=>lvl(b)===lvl(x)),whole=mine.every(b=>passed(b.id))
+  return '<div class="learnPage nwPage catchPage"><h3 id="qHead" tabindex="-1">You caught '+k.who+'</h3>'+kin.draw(x.id,'fresh')+'<section class="nwCard">'+tell(k)+'</section>'+
+   (n===every.length?'<section class="kinHead">'+cik.bug('furious')+'<span><b>'+kin.says(n)+'</b><small>All '+n+' caught</small></span></section>':'<p class="kinCount">'+(whole?'Level '+lvl(x)+' complete. ':'')+n+' of '+every.length+' caught</p>')+
+   '<div class="learnNext">'+(next?btn("start('"+next.id+"')",'Next: bed '+next.bed,'primary'):'')+btn('leave()','Back to the path',next?'':'primary')+'</div></div>'
+ }
+ function seeCatch(){if(run?.fresh&&run.step==='result'){run.step='catch';show()}}
  function sums(){
   const {x,at}=run,[s,d]=pair(x.bp[at])
   return '<div class="nwAsk"><h4 id="nwQ" tabindex="-1">Pulse pressure at '+said[at]+'?</h4><p id="nwSay" aria-live="polite">'+(run.slip?'Not '+run.slip+'. Take the diastolic from the systolic: '+s+' minus '+d+'.':'Systolic BP minus diastolic BP')+'</p><div class="nwPick">'+run.opts.map(o=>btn('sum('+o+')',o)).join('')+'</div></div>'
@@ -166,7 +191,7 @@ const nightWard=(()=>{
    ways(next)+'</div>'
  }
  const nextBed=x=>{const i=every.indexOf(x);return [...every.slice(i+1),...every.slice(0,i)].find(b=>!passed(b.id))}
- const ways=next=>{const again=!run.marks.every(m=>m[0]);return '<div class="learnNext">'+(again?btn("start('"+run.x.id+"')",'Play again','primary'):next?btn("start('"+next.id+"')",'Next: bed '+next.bed,'primary'):'')+(again&&next?btn("start('"+next.id+"')",'Next: bed '+next.bed):'')+btn('leave()','All levels',again||next?'':'primary')+'</div><p class="learnNote">Fictional patient, simulated response. Only the beds you pass are saved, on this device.</p>'}
+ const ways=next=>{const again=!run.marks.every(m=>m[0]);if(run.fresh)return '<div class="learnNext">'+btn('seeCatch()','See who you caught','primary')+'</div><p class="learnNote">Fictional patient, simulated response. Only the beds you pass are saved, on this device.</p>';return '<div class="learnNext">'+(again?btn("start('"+run.x.id+"')",'Play again','primary'):next?btn("start('"+next.id+"')",'Next: bed '+next.bed,'primary'):'')+(again&&next?btn("start('"+next.id+"')",'Next: bed '+next.bed):'')+btn('leave()','Back to the path',again||next?'':'primary')+'</div><p class="learnNote">Fictional patient, simulated response. Only the beds you pass are saved, on this device.</p>'}
 
  // ---- giving the orders, levels 3 and 4 ----
  const clock=h=>{h%=24;return h===0?'12 mn':h<12?h+' am':h===12?'12 noon':h-12+' pm'},spoken=h=>{h%=24;return h===0?'midnight':h<12?h+' a.m.':h===12?'noon':h-12+' p.m.'}
@@ -210,7 +235,7 @@ const nightWard=(()=>{
   return '<div class="learnPage nwPage nwResult nwDead"><header class="nwWho"><p>Simulated patient</p><h3 id="qHead" tabindex="-1">'+x.name+' died before '+spoken(hour()+gap(x)).replace(' ','&nbsp;')+'</h3><p>'+last[1]+' '+cite(last[2])+'</p></header>'+
    '<section class="nwCard"><h4>The turning point</h4><p>'+n.t+'</p><p><b>What could have saved '+him(x)+':</b> '+n.ok[0]+'. '+n.ok[2]+' '+cite(n.ok[3])+'</p></section>'+orders()+
    lesson(x,x.what,x.rule+' '+cite(x.p))+
-   '<div class="learnNext">'+btn('rewind()','Go back to that moment','primary')+btn('leave()','All levels')+'</div><p class="learnNote">This was a simulation. Real patients do not always follow the right order, or the wrong one.</p></div>'
+   '<div class="learnNext">'+btn('rewind()','Go back to that moment','primary')+btn('leave()','Back to the path')+'</div><p class="learnNote">This was a simulation. Real patients do not always follow the right order, or the wrong one.</p></div>'
  }
  function over_(){const x=run.x;run.step='call';run.picked=[];run.list=shuffle([...Object.keys(x.facts),...x.less]);show()}
  function actEnd(){
@@ -225,7 +250,7 @@ const nightWard=(()=>{
    (missed.length?'<p><b>Add next time:</b></p><ul>'+missed.map(k=>'<li>'+x.facts[k]+'</li>').join('')+'</ul>':'')+'</section>'+
    '<details class="nwLimits"><summary>See the last readings</summary>'+chart(v,v.last,true,true)+'<p>Red boxes are the chart’s limits. '+cite(113)+'</p></details>'+ways(nextBed(x))+'</div>'
  }
- const page=()=>!on?listPage():run.x.nodes?(run.step==='act'?actPage():run.step==='dead'?deadPage():run.step==='call'?callPage():actResult()):run.step==='call'?callPage():run.step==='result'?resultPage():chartPage()
+ const page=()=>!on?shelf():run.step==='catch'?catchPage():run.x.nodes?(run.step==='act'?actPage():run.step==='dead'?deadPage():run.step==='call'?callPage():actResult()):run.step==='call'?callPage():run.step==='result'?resultPage():chartPage()
 
  // ---- moves ----
  const show=(keep,id='qHead')=>{learnV3.redraw(keep);$n(id)?.focus({preventScroll:true})}
@@ -242,7 +267,7 @@ const nightWard=(()=>{
  function unsay(){run.step='chart';run.called=null;show(false,'nwQ');reveal()}
  function pick(i){const p=run.picked,n=p.indexOf(i);if(n>=0)p.splice(n,1);else if(p.length<five)p.push(i);else return;learnV3.redraw(true);document.querySelectorAll('.nwFacts button')[i].focus({preventScroll:true})}
  function make(){if(run?.picked.length!==five)return;run.made=true;end()}
- function end(){if(run.x.nodes)actEnd();else mark();run.step='result';tried.add(run.x.id);if(run.marks.every(m=>m[0]))play.night(run.x.id);show()}
- function leave(silent){on=false;if(!silent){learnV3.redraw();document.querySelector('#learnV3 h2').focus({preventScroll:true})}}
- return {page,start,sum,wait,call,unsay,pick,make,leave,on:()=>on,back:v=>{on=v&&!!run},order,on_,rewind,count:()=>every.filter(x=>passed(x.id)).length,size:every.length,ids:every.map(x=>x.id),test:{beds,acts:nightActs,view_,T,limits,over,limitAt,pp,map,fact,get run(){return run}}}
+ function end(){if(run.x.nodes)actEnd();else mark();run.step='result';tried.add(run.x.id);if(run.marks.every(m=>m[0])){run.fresh=!passed(run.x.id);play.night(run.x.id)}show()}
+ function leave(silent){on=false;if(!silent)learnV3.show('practise')}
+ return {page,path,seeCatch,start,sum,wait,call,unsay,pick,make,leave,on:()=>on,back:v=>{on=v&&!!run},order,on_,rewind,count:caught,size:every.length,ids:every.map(x=>x.id),test:{beds,acts:nightActs,view_,T,limits,over,limitAt,pp,map,fact,get run(){return run}}}
 })()

@@ -3,7 +3,7 @@ const learnV3=(()=>{
  const topics=dengueLessons,order=lessonOrder,groups=[...new Set(order.map(i=>topics[i].group))]
  // Three doors. Everything else is one page behind one of them, with Back to the door it came from.
  const doing=['practise','patients','quick','map','night'],tops=[['lessons','Learn'],['practise','Practise'],['lookup','Look up']]
- const under={night:['practise','Dengue mastery'],patients:['practise','All patients'],quick:['practise','17 recommendations'],map:['practise','CPG map'],cases:['practise','Case questions'],atlas:['lookup','Atlas'],guides:['lookup','Visual guides']}
+ const under={night:['practise','Caught Aedes'],patients:['practise','All patients'],quick:['lookup','17 recommendations'],map:['lookup','CPG map'],cases:['practise','Case questions'],atlas:['lookup','Atlas'],guides:['lookup','Visual guides']}
  // Read these before the first ward call. The owner approves this list; the order is the order of an illness.
  const must=[1,3,25,30,33,36,7,6,41,42,43,18]
  // The shock chapter is long, so it carries small headings. Key = the first lesson under each.
@@ -83,7 +83,7 @@ const learnV3=(()=>{
   const row=(js,t,s,pic)=>'<button type="button" class="lookCard" onclick="'+js+'">'+(pic?'<img src="'+pic+'" alt="" loading="lazy">':'')+'<span><b>'+t+'</b><small>'+s+'</small></span></button>'
   return '<div class="learnPage lookPage">'+cik.entry()+'<h3>Algorithms</h3><div class="algs">'+[1,2,3,4].map(n=>{const x=find('alg-'+n);return '<button type="button" onclick="learnV3.pic(\'alg-'+n+'\')"><b>'+n+'</b><span>'+x[1].replace(/^Algorithm \d\. /,'')+'</span></button>'}).join('')+'</div><h3>Pictures and guides</h3>'+
    row("learnV3.show('atlas')",'Atlas','Every figure, table and form in the CPG',find('fig-7')[4])+row("learnV3.show('guides')",'Visual guides','21 guides to bedside readings and trends',find('fig-10')[4])+row('learnV3.trajectory()','Disease trajectory','How each number moves through the illness',find('fig-8')[4])+
-   '<a class="readCpg" target="_blank" rel="noopener" href="./cpg-2026.pdf">Open the full CPG ↗</a></div>'
+   '<h3>What you know so far</h3>'+[['map','CPG map','Which sections of the CPG you still know'],['quick','The 17 recommendations','What the CPG most wants you to remember']].map(([k,t,s])=>'<button type="button" class="practiseRow" onclick="learnV3.show(\''+k+'\')"><span>'+t+'<small>'+s+'</small></span></button>').join('')+'<a class="readCpg" target="_blank" rel="noopener" href="./cpg-2026.pdf">Open the full CPG ↗</a></div>'
  }
  function renderIndex(){
   const q=query.trim().toLowerCase()

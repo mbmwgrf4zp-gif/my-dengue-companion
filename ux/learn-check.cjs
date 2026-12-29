@@ -73,7 +73,7 @@ const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
   const st=await p.evaluate('Object.keys(play.test.state.cards).length');ok(st===ids.length,'every card reachable');await p.context().close()}
  // Progress: saved, survives New patient and reload, returns when due, fades, clears.
  {const p=await open();await p.evaluate('learnV3.open()');ok(await p.evaluate('localStorage.length')===0,'nothing saved until something is answered')
-  await p.evaluate("learnV3.show('practise')");await p.click('.hero');await answer(p,false);await p.click('.goOn');await answer(p,true)
+  await p.evaluate("learnV3.show('patients')");await p.click('.hero');await answer(p,false);await p.click('.goOn');await answer(p,true)
   await p.click('.learnBack');ok(/Carry on/.test(await p.innerText('.hero')),'keeps the place');await p.click('.hero');ok(await p.evaluate('play.test.run.i')===1,'resumes')
   const raw=await p.evaluate('localStorage.getItem("dengue-learn")');ok(/^\{"v":1,"cards":\{[^}]*\},"done":\{[^}]*\},"read":\[\],"look":\[\],"streak":0\}$/.test(raw),raw)
   await p.reload();ok(await p.evaluate('Object.keys(play.test.state.cards).length')===2,'survives a reload')
