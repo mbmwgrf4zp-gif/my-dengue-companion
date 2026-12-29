@@ -92,4 +92,5 @@
 - 2.15: Learn. The other 14 shock and bleeding lessons in the new order, each with a new patient. A drawing of what is inside each blood product, for “Bleeding and blood products”. Six CPG boxes and lists added to the atlas (pp. 52, 53, 54, 55, 57, 64). No protected file changed. The owner approved the wording on 29 Dec 2026.
 - 2.16: Learn. The 14 lessons on complications and special patients in the new order, each with a new patient. Twelve CPG recommendations and lists added to the atlas (pp. 63 to 79). No protected file changed. The owner approved the wording on 29 Dec 2026.
 - 2.17: Learn. The 15 lessons on tests, clinic, ward and ultrasound in the new order, each with a new patient. Seven CPG boxes and passages added to the atlas (pp. 20 to 53). No protected file changed. The owner approved the wording on 29 Dec 2026.
+- 2.18: Learn. The last 14 lessons (the disease, recovery, vaccines, forms) in the new order. All 70 lessons now end with a new patient and show a CPG picture. Five CPG passages added to the atlas (pp. 7, 80, 81, 83). No protected file changed.
 - Next small fixes are 2.13.1 and so on. A larger change is 3.0.
