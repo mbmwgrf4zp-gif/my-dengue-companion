@@ -96,4 +96,5 @@
 - 2.19: Night on the ward, in Learn, Practise. Five fictional patients on the monitoring chart of Appendix 10: work out the pulse pressure, decide when to call the MO, choose what to say. Limits as printed on p. 113. Numbers and wording approved by the owner on 29 Dec 2026. Nothing saved. No protected file changed.
 - 2.20: Drinking advice. About 200 ml every hour, include drinks with salts; water is fine too, but not water only (CPG p. 31). On the febrile page, in Cik Aedes (English and Malay) and in Learn. Cik Aedes asks why the sodium is low and checks perfusion before fluid is restricted (not from the dengue CPG). One new fictional patient. Protected files changed: answers.js, intent.js, journey.js, stories.js. The owner approved the wording on 29 Dec 2026.
 - 2.21: Febrile page: Drinking and Fluids are one entry, reworded at the owner’s request. Same advice. Protected file changed: journey.js. The Learn card is no longer cut by the shock button on iPhone.
+- 2.22: Lighter navy background, chosen by the owner. Colours only. No protected file changed.
 - Next small fixes are 2.13.1 and so on. A larger change is 3.0.
