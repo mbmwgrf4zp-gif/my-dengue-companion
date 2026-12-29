@@ -177,7 +177,7 @@ const play=(()=>{
   const row=(k,t,s,x)=>'<button type="button" class="practiseRow" onclick="learnV3.show(\''+k+'\')"><span>'+t+'<small>'+s+'</small></span><b>'+x+'</b></button>'
   return '<div class="learnPage practisePage">'+dueRow()+
    (hero?'<button type="button" class="hero t'+hero.g+'" onclick="'+(carry?'play.resume()':"play.start('"+hero.id+"')")+'"><small>'+(carry?'Carry on':seen?'Next patient':'Your first patient')+'</small><b>'+hero.title+'</b><span>'+hero.name+'. '+hero.line+'</span><i>About '+(hero.beats.length>4?3:2)+' minutes</i></button>':'')+
-   '<div class="drills"><button type="button" class="drill" onclick="play.quick()"><b>Quick round</b><small>'+SIZE+' questions, 1 minute</small></button><button type="button" class="drill" onclick="play.shockRun()"><b>Shock or not?</b><small>'+(state.streak?'Best streak '+state.streak:'Read the numbers, decide')+'</small></button></div>'+
+   '<div class="drills"><button type="button" class="drill" onclick="play.quick()"><b>Quick round</b><small>'+SIZE+' questions, 1 minute</small></button><button type="button" class="drill" onclick="play.shockRun()"><b>Shock or not?</b><small>'+(state.streak?'Best streak '+state.streak:'Read the numbers, decide')+'</small></button><button type="button" class="drill nwDoor" onclick="learnV3.show(\'night\')"><b>Night on the ward</b><small>'+(nightWard.count()?nightWard.count()+' of '+nightWard.size+' patients done':'Read the ward chart and decide when to call the MO')+'</small></button></div>'+
    '<h3>More practice</h3>'+row('patients','All patients','Fictional, from clinic to ICU',seen+' of '+patients.length)+row('quick','The 17 recommendations','What the CPG most wants you to remember',theSeventeen.filter(id=>state.cards[id]?.[0]>0).length+' of 17')+row('map','CPG map','Which sections you still know',known+' of '+sections.length)+row('cases','Case questions','The question from each lesson, one after another',dengueLessons.length)+saved()+'</div>'
  }
  const part17=[[0,6],[6,12],[12,17]]
@@ -222,8 +222,9 @@ const play=(()=>{
  const resume=()=>{on=true;learnV3.redraw();focus()}
  // Leaving a patient half way keeps the place until the page closes. Everything else ends.
  function leave(silent){on=false;if(run&&(run.over||!run.p))run=null;if(!silent){learnV3.redraw();document.querySelector('#learnV3 h2').focus({preventScroll:true})}}
- const back=()=>{if(on)leave();else if(part){part=null;learnV3.redraw();document.querySelector('#learnV3 h2').focus({preventScroll:true})}}
+ const back=()=>{if(nightWard.on())nightWard.leave();else if(on)leave();else if(part){part=null;learnV3.redraw();document.querySelector('#learnV3 h2').focus({preventScroll:true})}}
  function page(view){
+  if(view==='night')return nightWard.page()
   if(on&&run)return run.shock?shockPage():run.over?finish():run.p?bedside():quickOne()
   return view==='practise'?hubPage():view==='patients'?patientsPage():view==='quick'?quickPage():mapPage()
  }
@@ -235,9 +236,9 @@ const play=(()=>{
   sure=false;state=empty();run=null;pocket=null;try{localStorage.removeItem(KEY)}catch{}
   learnV3.wiped();learnV3.redraw(true);document.querySelector('.wipe').focus({preventScroll:true})
  }
- return {dueRow,first:()=>Object.keys(state.done).length||run?.p?null:nextPatient(),page,after,back,leave,start,resume,quick,seven,practise,shockRun,shock,tap,check,next,wipe,busy:()=>on||!!part,
-  at:()=>on?'run':part?'part'+part:'',place(){const a=on,p=part;return ()=>{if(a&&run)on=true;else if(on)leave(true);part=p}},
-  reset:()=>{on=false;part=null;sure=false},pocket:i=>{pocket=pocket===i?-1:i;learnV3.redraw(true);document.querySelector('#learnV3 .t'+i+' .pocket').focus({preventScroll:true})},
+ return {dueRow,first:()=>Object.keys(state.done).length||run?.p?null:nextPatient(),page,after,back,leave,start,resume,quick,seven,practise,shockRun,shock,tap,check,next,wipe,busy:()=>on||!!part||nightWard.on(),
+  at:()=>nightWard.on()?'night':on?'run':part?'part'+part:'',place(){const a=on,p=part,n=nightWard.on();return ()=>{nightWard.back(n);if(a&&run)on=true;else if(on)leave(true);part=p}},
+  reset:()=>{nightWard.leave(true);on=false;part=null;sure=false},pocket:i=>{pocket=pocket===i?-1:i;learnV3.redraw(true);document.querySelector('#learnV3 .t'+i+' .pocket').focus({preventScroll:true})},
   part:k=>{part=k;learnV3.redraw();focus()},read:()=>state.read,markRead:i=>{state.look=state.look.filter(x=>x!==i);if(!state.read.includes(i))state.read.push(i);save()},look:()=>state.look,markLook:i=>{if(!state.look.includes(i)){state.look.push(i);save()}},
   test:{get ask(){return ask},get run(){return run},get state(){return state},level,due,day,grade,load:()=>{state=load()}}}
 })()
