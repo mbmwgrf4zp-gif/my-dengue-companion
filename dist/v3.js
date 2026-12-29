@@ -3,7 +3,7 @@ const learnV3=(()=>{
  const topics=dengueLessons,order=lessonOrder,groups=[...new Set(order.map(i=>topics[i].group))]
  // Three doors. Everything else is one page behind one of them, with Back to the door it came from.
  const doing=['practise','patients','quick','map','night'],tops=[['lessons','Learn'],['practise','Practise'],['lookup','Look up']]
- const under={night:['practise','Caught Aedes'],patients:['practise','All patients'],quick:['lookup','17 recommendations'],map:['lookup','CPG map'],cases:['practise','Case questions'],atlas:['lookup','Atlas'],guides:['lookup','Visual guides']}
+ const under={night:['practise','On the road'],patients:['practise','All patients'],quick:['lookup','17 recommendations'],map:['lookup','CPG map'],cases:['practise','Case questions'],atlas:['lookup','Atlas'],guides:['lookup','Visual guides']}
  // Read these before the first ward call. The owner approves this list; the order is the order of an illness.
  const must=[1,3,25,30,33,36,7,6,41,42,43,18]
  // The shock chapter is long, so it carries small headings. Key = the first lesson under each.

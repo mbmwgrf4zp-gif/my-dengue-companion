@@ -3,7 +3,13 @@
 const play=(()=>{
  const KEY='dengue-learn',GAP=[1,3,7,21,60],SIZE=6
  const cards=Object.fromEntries(recallCards.map(([id,q,right,wrong,why,p])=>[id,{id,q,right,wrong,why,p}]))
- const ids=Object.keys(cards),sections=cpgMap.flatMap(([,s])=>s),of=k=>ids.filter(id=>id.slice(0,3)===k)
+ const ids=Object.keys(cards)
+ // The 130 questions written for the Aedes family live in the quick rounds. Each belongs to the CPG section its page is in, but only the first cards fill the vials.
+ const flat=cpgMap.flatMap(([,s])=>s),late=[[100,'dia'],[101,'opd'],[108,'eme'],[110,'mon'],[114,'flu'],[115,'res'],[117,'icu']]
+ const home=p=>typeof p==='string'?'dss':(p>=100?late.filter(b=>b[0]<=p).at(-1)[1]:(flat.filter(s=>s[2]<=p).sort((a,b)=>a[2]-b[2]).at(-1)||flat[0])[0]),extra={}
+ for(const [who,{q}] of Object.entries(kinQ))q.forEach((x,i)=>{const id='q'+who+i;extra[id]=home(x[4]);cards[id]={id,q:x[0],right:x[1],wrong:x[2],why:x[3],p:x[4],pic:x[6],after:x[7]}})
+ const every=Object.keys(cards),sec=id=>extra[id]||id.slice(0,3)
+ const sections=cpgMap.flatMap(([,s])=>s),of=k=>ids.filter(id=>id.slice(0,3)===k)
  const day=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)}
  const empty=()=>({v:1,cards:{},done:{},read:[],look:[],streak:0})
  const whole=n=>Number.isInteger(n)&&n>=0
@@ -18,6 +24,8 @@ const play=(()=>{
   if(Array.isArray(raw.read))s.read=raw.read.filter(i=>whole(i)&&i<dengueLessons.length)
   if(Array.isArray(raw.look))s.look=[...new Set(raw.look.filter(i=>whole(i)&&i<dengueLessons.length))]
   if(whole(raw.streak))s.streak=raw.streak
+  // Case files finished.
+  if(Array.isArray(raw.files)){const f=[...new Set(raw.files.filter(id=>caseFiles[id]))];if(f.length)s.files=f}
   if(Array.isArray(raw.nights)){const n=[...new Set(raw.nights.filter(x=>typeof x==='string'&&/^[a-z]{2,12}$/.test(x)))];if(n.length)s.nights=n}
   // The Aedes family: 1 caught, 2 kept, and the day it happened.
   if(raw.kin&&typeof raw.kin==='object'){const k={};for(const [id,x] of Object.entries(raw.kin))if(kinQ[id]&&Array.isArray(x)&&(x[0]===1||x[0]===2)&&whole(x[1]))k[id]=[x[0],Math.min(x[1],day())];if(Object.keys(k).length)s.kin=k}
@@ -38,7 +46,7 @@ const play=(()=>{
   else if(x[1]<=now){const b=Math.min(x[0]+1,GAP.length-1);state.cards[id]=[b,now+GAP[b]]}
   save()
  }
- const due=()=>ids.filter(id=>state.cards[id]&&state.cards[id][1]<=day()).sort((a,b)=>state.cards[a][1]-state.cards[b][1])
+ const due=()=>every.filter(id=>state.cards[id]&&state.cards[id][1]<=day()).sort((a,b)=>state.cards[a][1]-state.cards[b][1])
  function level(k){
   const list=of(k),now=day(),known=id=>state.cards[id]?.[0]>0
   const late=list.some(id=>known(id)&&state.cards[id][1]<=now)
@@ -53,9 +61,9 @@ const play=(()=>{
  const pdf=p=>typeof p==='string'?18+['xiv','xv','xvi','xvii'].indexOf(p)+1:p+22
  const cite=p=>'<a class="cite" target="_blank" rel="noopener" href="./cpg-2026.pdf#page='+pdf(p)+'">CPG p. '+p+' ↗</a>'
  const btn=(js,label,cls='')=>'<button type="button"'+(cls?' class="'+cls+'"':'')+' onclick="'+js+'">'+label+'</button>'
- const grim=/\bdeath|\bdied|\bshock|bleed|haemorrh|liver failure|refractory|tamponade/i
+ const grim=/\bdeath|\bdied|mortem|mortality|fatal|\bshock|bleed|haemorrh|liver failure|refractory|tamponade/i
  const plain=['dss','ble','sev','aci','icu','org','prg'] // she stays away from these sections
- const quiet=x=>x.grave||(x.c||[]).some?.(id=>plain.includes(id.slice(0,3)))||grim.test([x.q,x.t,x.right].join(' '))
+ const quiet=x=>x.grave||(x.c||[]).some?.(id=>plain.includes(sec(id)))||grim.test([x.q,x.t,x.right].join(' '))
  const lines={right:['Who told you?!','Lucky guess.','Stop studying.','I felt that.','Fine. Next one.'],wrong:['One point to me.','Delicious.','I’ll see you tomorrow.','Read it again. I’ll wait.','Thank you for your donation.']}
  let turn=0
  const she=(ok,x)=>quiet(x)?'':'<div class="she '+(ok?'cross':'smug')+'">'+cik.bug(ok?'furious':'smug')+'<p>'+lines[ok?'right':'wrong'][turn++%5]+'</p></div>'
@@ -81,7 +89,7 @@ const play=(()=>{
  function verdict(){
   const {b,over,miss,k}=ask;if(!over)return ''
   const right=!miss,head=right?'Correct.':k==='one'?'Not quite.':k==='pick'?'Not all of them.':k==='sort'?(b.items.length-miss)+' of '+b.items.length+' right.':'Right order now.'
-  return '<div class="learnFeedback'+(right?'':' off')+'"><strong>'+head+'</strong><p>'+b.w+'</p>'+cite(b.p)+she(right,b)+'</div>'+
+  return '<div class="learnFeedback'+(right?'':' off')+'"><strong>'+head+'</strong><p>'+b.w+'</p>'+cite(b.p)+(b.after?figure(b.after):'')+she(right,b)+'</div>'+
    btn('play.next()',run.i+1<run.n?'Continue':'Finish','primary goOn')
  }
  function paint(){
@@ -126,7 +134,7 @@ const play=(()=>{
  }
  const pips=()=>'<div id="pips" role="img" aria-label="Step '+Math.min(run.i+1,run.n)+' of '+run.n+'">'+Array.from({length:run.n},(_,i)=>'<i class="'+(run.marks[i]===true?'ok':run.marks[i]===false?'no':i===run.i?'now':'')+'"></i>').join('')+'</div>'
  const asked='<h4 id="qHead" tabindex="-1"></h4><div id="qBox"></div><div id="qSay" aria-live="polite"></div>'
- const cardBeat=id=>{const x=cards[id];return {id,q:x.q,right:x.right,o:[x.right,...x.wrong],w:x.why,p:x.p,c:[id]}}
+ const cardBeat=id=>{const x=cards[id];return {id,q:x.q,right:x.right,o:[x.right,...x.wrong],w:x.why,p:x.p,c:[id],pic:x.pic,after:x.after}}
  function beat(){
   if(run.p){const p=run.p,b=p.beats[run.i];return {...b,c:[].concat(b.c),grave:p.grave}}
   if(run.shock)return null
@@ -138,15 +146,16 @@ const play=(()=>{
    '<div class="ask1">'+(b.t?'<p class="scene">'+b.t+'</p>':'')+asked+'</div></div>'
  }
  function quickOne(){
-  const id=run.deck[run.i],s=sections.find(x=>x[0]===id.slice(0,3)),n=theSeventeen.indexOf(id)
-  return '<div class="learnPage playing cardRun"><header id="bed" class="small t0">'+pips()+'<p class="who">'+(run.seventeen?'Recommendation '+(n+1)+' of 17':s[1])+'</p></header><div class="ask1">'+asked+'</div></div>'
+  const id=run.deck[run.i],s=sections.find(x=>x[0]===sec(id)),b=ask.b,n=theSeventeen.indexOf(id)
+  return '<div class="learnPage playing cardRun"><header id="bed" class="small t0">'+pips()+'<p class="who">'+(run.seventeen?'Recommendation '+(n+1)+' of 17':s[1])+'</p></header><div class="ask1">'+(b.pic?figure(b.pic):'')+asked+'</div></div>'
  }
+ const figure=g=>'<img class="kinPic" src="cpg-'+g+'.webp" alt="From the CPG: '+learnV3.figure(g)+'">'
  const vial=(s,big='')=>{const l=level(s[0]);return '<svg class="vial'+big+'" viewBox="0 0 44 70" aria-hidden="true"><path d="M9 14h26v42a13 13 0 0 1-26 0z" class="glass"/><g clip-path="url(#vialClip)"><rect class="'+(l.name==='Fading'?'pale':'full')+'" x="9" width="26" height="55" y="'+(69-l.fill*53).toFixed(1)+'"/></g><rect x="6" y="6" width="32" height="8" rx="3" class="cap"/></svg>'}
  const clip='<svg class="defs" aria-hidden="true"><clipPath id="vialClip"><path d="M9 14h26v42a13 13 0 0 1-26 0z"/></clipPath></svg>'
  const saved=()=>'<p class="learnNote">'+(canSave?'Your learning progress is saved on this device only. No patient information is kept.':'This browser cannot save progress, so it will be lost when you close the page.')+'</p>'
  function finish(){
   const ok=run.marks.filter(Boolean).length,n=run.n,missed=[...new Set(run.missed)],hers=missed.length&&!run.p?.grave&&!missed.some(id=>quiet(cardBeat(id)))
-  const met=[...new Set((run.p?run.p.beats.flatMap(b=>[].concat(b.c)):run.deck).map(id=>id.slice(0,3)))].map(k=>sections.find(s=>s[0]===k))
+  const met=[...new Set((run.p?run.p.beats.flatMap(b=>[].concat(b.c)):run.deck)  .map(sec))].map(k=>sections.find(s=>s[0]===k))
   const after=run.p&&nextPatient(),lesson=run.p&&dengueLessons[run.p.read]
   return '<div class="learnPage result"><h3 tabindex="-1" id="qHead">'+ok+' of '+n+'</h3><p class="big">right first time</p>'+
    (run.p?.grave?'':'<div class="she">'+cik.bug(ok===n?'furious':'smug')+'<p>'+(ok===n?'I want a rematch.':hers?'I’ll bring those back tomorrow.':'Not bad. I hate it.')+'</p></div>')+
@@ -205,8 +214,8 @@ const play=(()=>{
  const start=id=>{const p=patients.find(x=>x.id===id);if(p){pocket=p.g;part=null;learnV3.at('patients');begin({p,n:p.beats.length})}}
  const deal=(deck,o)=>begin({deck,n:deck.length,from:'quick',...o})
  function quick(){
-  const d=due().slice(0,SIZE),met=new Set(Object.keys(state.cards).map(id=>id.slice(0,3))),unseen=shuffle(ids.filter(id=>!state.cards[id])).sort((a,b)=>met.has(b.slice(0,3))-met.has(a.slice(0,3)))
-  const rest=shuffle(ids.filter(id=>state.cards[id]&&!d.includes(id)));learnV3.at('practise');deal([...d,...unseen,...rest].slice(0,SIZE))
+  const d=due().slice(0,SIZE),unseen=shuffle(every.filter(id=>!state.cards[id]))
+  const rest=shuffle(every.filter(id=>state.cards[id]&&!d.includes(id)));learnV3.at('practise');deal([...d,...unseen,...rest].slice(0,SIZE))
  }
  const seven=(a,from='quick')=>{const [x,z]=part17.find(r=>r[0]===a);learnV3.at(from);deal(theSeventeen.slice(x,z),{seventeen:true})}
  const practise=k=>{learnV3.at('map');deal(shuffle(of(k)),{from:'map'})}
@@ -235,7 +244,7 @@ const play=(()=>{
   sure=false;state=empty();run=null;pocket=null;try{localStorage.removeItem(KEY)}catch{}
   learnV3.wiped();learnV3.redraw(true);document.querySelector('.wipe').focus({preventScroll:true})
  }
- return {nights:()=>state.nights||[],kin:id=>state.kin?.[id]?.[0]||0,since:id=>state.kin?.[id]?day()-state.kin[id][1]:0,hold(id,stage){if((state.kin?.[id]?.[0]||0)<stage){state.kin={...state.kin,[id]:[stage,day()]};save()}},told:id=>state.done[id]!==undefined,night(id){if(!(state.nights||[]).includes(id)){state.nights=[...state.nights||[],id];state.kb=BATCH;save()}},dueRow,dues:()=>due().length,saved,streak:()=>state.streak,known17:a=>theSeventeen.slice(...part17.find(r=>r[0]===a)).filter(id=>state.cards[id]?.[0]>0).length,half:()=>run?.p&&!run.over?run.p:null,first:()=>Object.keys(state.done).length||run?.p?null:nextPatient(),page,after,back,leave,start,resume,quick,seven,practise,shockRun,shock,tap,check,next,wipe,busy:()=>on||!!part||nightWard.on(),
+ return {nights:()=>state.nights||[],files:()=>state.files||[],file(id){if(!(state.files||[]).includes(id)){state.files=[...state.files||[],id];save()}},kin:id=>state.kin?.[id]?.[0]||0,since:id=>state.kin?.[id]?day()-state.kin[id][1]:0,hold(id,stage){if((state.kin?.[id]?.[0]||0)<stage){state.kin={...state.kin,[id]:[stage,day()]};save()}},told:id=>state.done[id]!==undefined,night(id){if(!(state.nights||[]).includes(id)){state.nights=[...state.nights||[],id];state.kb=BATCH;save()}},dueRow,dues:()=>due().length,saved,streak:()=>state.streak,known17:a=>theSeventeen.slice(...part17.find(r=>r[0]===a)).filter(id=>state.cards[id]?.[0]>0).length,half:()=>run?.p&&!run.over?run.p:null,first:()=>Object.keys(state.done).length||run?.p?null:nextPatient(),page,after,back,leave,start,resume,quick,seven,practise,shockRun,shock,tap,check,next,wipe,busy:()=>on||!!part||nightWard.on(),
   at:()=>nightWard.on()?'night':on?'run':part?'part'+part:'',place(){const a=on,p=part,n=nightWard.on();return ()=>{nightWard.back(n);if(a&&run)on=true;else if(on)leave(true);part=p}},
   reset:()=>{nightWard.leave(true);on=false;part=null;sure=false},pocket:i=>{pocket=pocket===i?-1:i;learnV3.redraw(true);document.querySelector('#learnV3 .t'+i+' .pocket').focus({preventScroll:true})},
   part:k=>{part=k;learnV3.redraw();focus()},read:()=>state.read,markRead:i=>{state.look=state.look.filter(x=>x!==i);if(!state.read.includes(i))state.read.push(i);save()},look:()=>state.look,markLook:i=>{if(!state.look.includes(i)){state.look.push(i);save()}},

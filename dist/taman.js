@@ -1,10 +1,23 @@
-// The taman: Dengue mastery as one map, from home to hospital. Thirteen small pools of still water, each hiding one of the Aedes family.
-// The places are pictures only. The CPG says to eliminate breeding sites (p. 81) and to look for them in and around the home (p. 105); it does not list them.
+// The road: Dengue mastery as one road through six places, from a morning in the taman to a night in ICU and home at sunrise.
+// Thirteen small pools of still water, each hiding one of the Aedes family. The CPG says to eliminate breeding sites (p. 81) and to look for them in and around the home (p. 105); it does not list these.
 const taman=(()=>{
- const W=360,H=972
- // Where each one hides, and the four areas, one for each level.
- const at={razif:[92,100,'pot'],mei:[214,74,'bath'],salmah:[306,158,'pail'],hashim:[184,191,'tyre'],kumar:[72,216,'can'],hidayah:[92,404,'vase'],bakar:[302,540,'drum'],mariam:[182,568,'nut'],lim:[68,598,'gutter'],vincent:[292,750,'tank'],rajan:[178,774,'tin'],osman:[66,822,'barrow'],amir:[200,896,'sheet']}
- const areas=[[0,320,'Front yard'],[320,150,'Inside the house'],[470,220,'Back lane'],[690,282,'Building site']],signs=[[278,292],[240,404],[232,666],[78,932]]
+ const W=360
+ // Each place: its beds in road order, a quiz on the way, and the CPG chapters it holds. Every page a case file uses belongs to one place only.
+ const places=[
+  {name:'Taman',when:'Morning',line:'How dengue spreads, and how to stop it.',beds:['razif','mei'],y:0,h:196,x:62,sky:['#cfeaf6','#dcebd6'],
+   ch:[['Spread and serotypes',[[2,4]]],['Home care',[[104,107]]],['Vaccines and mosquito control',[[81,83]]]]},
+  {name:'Klinik',when:'Midday',line:'History, tests, notification and high-risk patients.',beds:['hashim','hidayah'],stop:1,y:196,h:200,x:298,sky:['#dff0e4','#cfe5d8'],
+   ch:[['Look-alikes',[[13]]],['Notification',[[16]]],['Tests',[[17,22],[100]]],['Outpatient care and medicines',[[27,34],[101,103]]],['Pregnancy',[[70,73]]],['Hypertension and older adults',[[76,78]]]]},
+  {name:'Emergency',when:'Afternoon',line:'Triage, ultrasound and the first bolus.',beds:['mariam','lim'],stop:0,y:396,h:200,x:62,sky:['#f6e3c8','#f3d9c0'],
+   ch:[['Warning signs and phases',[[9,12],[14,15]]],['Who gets severe dengue',[[23,26]]],['Triage',[[35,36],[108]]],['Shock algorithms',[['xiv'],['xv'],['xvi'],['xvii'],[47,48]]],['Obesity',[[79]]],['Ultrasound',[[109]]]]},
+  {name:'Ward',when:'Evening',line:'Monitoring, fluid and bleeding.',beds:['salmah','kumar','bakar'],stop:2,y:596,h:312,x:288,sky:['#e9bfae','#b9a3c4'],
+   ch:[['Leakage',[[5,8]]],['Monitoring',[[37,39],[110,113]]],['Fluid and quota',[[40,46],[114]]],['Bleeding and blood',[[53,58]]]]},
+  {name:'ICU',when:'Night',line:'Heart, brain, liver, kidneys and HLH.',beds:['vincent','rajan','osman','amir'],y:908,h:322,x:180,sky:['#2b3566','#1c2547'],
+   ch:[['Fluid response',[[49,52],[115,116]]],['Organs and HLH',[[59,64]]],['Intensive care',[[65,69],[117]]],['Heart, kidney, liver, diabetes',[[74,75]]],['Thalassaemia and papaya leaf',[[80]]]]},
+  {name:'Home',when:'Sunrise',line:'Discharge, follow-up and the end of the road.',beds:[],stop:3,y:1230,h:190,x:92,sky:['#f7b98b','#fbe3b4'],
+   ch:[['Discharge',[[84]]],['Review and audit',[[85,87]]]]}]
+ const H=1420
+ const at={razif:[176,104,'pot'],mei:[292,104,'bath'],hashim:[62,304,'tyre'],hidayah:[178,304,'vase'],mariam:[180,504,'nut'],lim:[296,504,'gutter'],salmah:[62,712,'pail'],kumar:[178,704,'can'],bakar:[82,844,'drum'],vincent:[62,1032,'tank'],rajan:[298,1032,'tin'],osman:[108,1164,'barrow'],amir:[252,1164,'sheet']}
  const water=(x,y,rx,ry=5)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="#58a9d8"/>'
  // Each holder in a 64 by 48 box, with its water. Dry ones lie on their side.
  const box={
@@ -21,24 +34,39 @@ const taman=(()=>{
   tin:['<path d="M15 12H49V44H15Z" fill="#dfe4ec"/><path d="M15 22H49V36H15Z" fill="#e08a2c"/>',water(32,12,17,4)],
   barrow:['<path d="M6 14H54L44 34H18Z" fill="#d79a22"/><path d="M50 18L63 10M22 34L14 45M40 34L46 45" stroke="#5a6373" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="42" r="6" fill="#262b35"/>',water(30,15,21,4)],
   sheet:['<path d="M2 36Q8 14 20 20T34 16T48 20T62 36Q32 48 2 36Z" fill="#3f86b5"/>',water(32,30,17,5)]}
+
  const holder=(k,dry)=>'<svg class="tmBox'+(dry?' dry':'')+'" viewBox="0 -14 64 62" aria-hidden="true">'+box[k][0]+(dry?'':box[k][1])+'</svg>'
- const road='M60 42C150 26 346 60 322 148S96 158 60 236S190 318 262 300S352 372 250 398S60 380 58 440S190 470 292 500S260 566 170 584S20 610 60 668S230 640 300 712S230 780 160 800S22 836 60 900S210 948 306 916'
- const tree=(x,y,s=1)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-3 0H3V18H-3Z" fill="#8a6440"/><circle cy="-6" r="15" fill="#7fb283"/><circle cx="-9" cy="2" r="9" fill="#7fb283"/><circle cx="9" cy="2" r="9" fill="#7fb283"/></g>'
- const land=()=>'<svg class="tmLand" viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+['#dcebd6','#efe8d8','#d9e5e6','#e9e2da'].map((c,i)=>'<rect y="'+areas[i][0]+'" width="'+W+'" height="'+areas[i][1]+'" fill="'+c+'"/>').join('')+
-  '<path d="M0 320H360M0 470H360M0 690H360" stroke="#fff" stroke-width="5"/><path d="M0 368H360M0 420H360M60 322V468M150 322V468M330 322V468" stroke="#e0d6c1" stroke-width="2"/><path d="M0 676H360" stroke="#b9c9cb" stroke-width="9"/><path d="M0 676H360" stroke="#8fb9cc" stroke-width="4"/>'+
-  '<path d="'+road+'" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="'+road+'" fill="none" stroke="#b4c0cf" stroke-width="2.5" stroke-dasharray="8 9"/>'+
-  tree(336,42,.9)+tree(142,150,.8)+tree(338,250)+tree(24,164,.7)+'<g transform="translate(10 32)"><path d="M0 20L26 0L52 20V52H0Z" fill="#f6f1e6"/><path d="M-5 21L26 -4L57 21L52 26L26 6L0 26Z" fill="#b4502f"/><path d="M20 32H32V52H20Z" fill="#7b5634"/></g>'+
-  '<g transform="translate(296 334)"><rect width="46" height="34" rx="3" fill="#bfe0f1"/><path d="M23 0V34M0 17H46" stroke="#fff" stroke-width="4"/></g><g transform="translate(136 432)"><rect width="66" height="22" rx="8" fill="#c98b6b"/><rect x="-6" y="8" width="12" height="20" rx="5" fill="#b67656"/><rect x="60" y="8" width="12" height="20" rx="5" fill="#b67656"/></g>'+
-  '<g transform="translate(330 610)" fill="#a9b7b9"><rect x="-16" y="-22" width="32" height="40" rx="4"/><rect x="-20" y="-28" width="40" height="8" rx="3" fill="#8f9fa2"/></g>'+
-  '<g stroke="#d08a1f" stroke-width="5" fill="none"><path d="M232 698V752M168 704H262M232 698L204 704"/><path d="M178 704V722" stroke-width="2.5"/></g><g fill="#c0714c"><rect x="318" y="826" width="24" height="10"/><rect x="306" y="838" width="24" height="10"/><rect x="332" y="838" width="24" height="10"/></g>'+
-  '<g transform="translate(272 872)"><rect width="78" height="66" rx="5" fill="#fff" stroke="#8d9db5" stroke-width="2.5"/><path d="M39 9V35M26 22H52" stroke="#c8213b" stroke-width="8"/><path d="M31 44H47V66H31Z" fill="#bfd0e6"/><path d="M10 44H22V54H10ZM56 44H68V54H56Z" fill="#bfd0e6"/></g></svg>'
+ const road='M-10 140C60 168 130 172 200 164S330 190 318 238S220 352 120 364S20 392 40 440S120 560 220 568S350 580 330 640S250 768 170 772S20 740 26 830S150 912 230 904S340 930 336 1000S250 1100 180 1090S30 1080 40 1160S150 1232 220 1226S330 1240 318 1300S230 1392 140 1396'
+ const tree=(x,y,s=1,c='#7fb283')=>'<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-3 0H3V18H-3Z" fill="#7d5c3d"/><circle cy="-6" r="15" fill="'+c+'"/><circle cx="-9" cy="2" r="9" fill="'+c+'"/><circle cx="9" cy="2" r="9" fill="'+c+'"/></g>'
+ // The six buildings, each in a 104 by 84 box.
+ const house=(roof,wall,x,y,s=1)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M4 26H56V60H4Z" fill="'+wall+'"/><path d="M-2 28L30 2L62 28L56 33L30 12L4 33Z" fill="'+roof+'"/><path d="M23 38H37V60H23Z" fill="#7b5634"/></g>'
+ const panes=(x,y,c,r,on,off,w=12,h=10)=>Array.from({length:c*r},(_,i)=>'<rect x="'+(x+i%c*(w+6))+'" y="'+(y+(i/c|0)*(h+7))+'" width="'+w+'" height="'+h+'" rx="1.5" fill="'+(i%4===2?off:on)+'"/>').join('')
+ const cross=(x,y,c,s=1)=>'<path d="M'+(x-3*s)+' '+(y-9*s)+'h'+6*s+'v'+6*s+'h'+6*s+'v'+6*s+'h-'+6*s+'v'+6*s+'h-'+6*s+'v-'+6*s+'h-'+6*s+'v-'+6*s+'h'+6*s+'z" fill="'+c+'"/>'
+ const art=[
+  house('#b4502f','#f6f1e6',2,20,.95)+house('#4d7f9c','#fbf3df',46,30,.88),
+  '<path d="M8 28H96V82H8Z" fill="#fff"/><path d="M2 18H102V30H2Z" fill="#2f7d5b"/>'+cross(52,50,'#2f7d5b',1.3)+'<path d="M16 42H34V56H16ZM70 42H88V56H70Z" fill="#bfe0d2"/><path d="M42 66H62V82H42Z" fill="#8fbfa9"/>',
+  '<path d="M4 20H80V82H4Z" fill="#fff"/><path d="M0 12H84V24H0Z" fill="#c8213b"/>'+cross(24,46,'#c8213b',1.2)+'<path d="M44 34H72V48H44Z" fill="#c4d6e8"/><path d="M40 56H76V82H40Z" fill="#94a8bf"/><g transform="translate(50 54)"><path d="M0 4H34V24H0Z" fill="#fff" stroke="#c9d1dc"/><path d="M34 10H46L52 18V24H34Z" fill="#fff" stroke="#c9d1dc"/><path d="M0 16H52V19H0Z" fill="#c8213b"/><path d="M37 12H45L48 17H37Z" fill="#7fb0d6"/><path d="M14 0H22V4H14Z" fill="#2f6fd0"/><circle cx="11" cy="25" r="5" fill="#262b35"/><circle cx="41" cy="25" r="5" fill="#262b35"/></g>',
+  '<path d="M6 8H98V82H6Z" fill="#f2eef4"/><path d="M2 2H102V12H2Z" fill="#6f5a8c"/>'+panes(15,20,4,3,'#ffd873','#c9c0d8',14,12)+'<path d="M42 66H62V82H42Z" fill="#8d7ba6"/>',
+  '<path d="M6 14H98V82H6Z" fill="#e8edf8"/><path d="M2 8H102V18H2Z" fill="#5f79b8"/><rect x="14" y="26" width="76" height="28" rx="4" fill="#0e1730"/><path d="M18 41H34L38 33L44 49L49 37L53 41H86" fill="none" stroke="#57e09a" stroke-width="2.5"/><path d="M42 62H62V82H42Z" fill="#8fa5d8"/><path d="M14 62H32V72H14ZM72 62H90V72H72Z" fill="#ffd873"/>',
+  house('#b4502f','#fff6e2',20,16,1.12)+'<circle cx="14" cy="66" r="10" fill="#7fae6f"/><circle cx="92" cy="68" r="9" fill="#7fae6f"/>']
+ const building=(i,cls='')=>'<svg class="tmHouse '+cls+'" viewBox="-4 -2 112 88" aria-hidden="true">'+art[i]+'</svg>'
+ const drop='<svg viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0Q10 7 10 9.5A5 4.5 0 0 1 0 9.5Q0 7 5 0Z"/></svg>'
+ const drops=n=>'<span class="tmDrops"><span class="vh">Difficulty '+n+' of 4</span>'+drop.repeat(n)+'</span>'
+ const stars=[[92,922],[250,926],[330,938],[214,944],[20,980],[344,984],[150,1000],[214,1216],[24,1100],[336,1106]]
+ const land=()=>'<svg class="tmLand" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><defs>'+places.map((p,i)=>'<linearGradient id="tmSky'+i+'" x2="0" y2="1"><stop stop-color="'+p.sky[0]+'"/><stop offset="1" stop-color="'+(places[i+1]?p.sky[1]:p.sky[1])+'"/></linearGradient>').join('')+'</defs>'+places.map((p,i)=>'<rect y="'+p.y+'" width="'+W+'" height="'+(p.h+1)+'" fill="url(#tmSky'+i+')"/>').join('')+
+  '<circle cx="334" cy="20" r="26" fill="#ffd24d"/><g fill="#fff" opacity=".85"><ellipse cx="238" cy="26" rx="26" ry="8"/><ellipse cx="256" cy="20" rx="16" ry="9"/></g><circle cx="196" cy="626" r="20" fill="#e8703f"/><g fill="#fff" opacity=".35"><ellipse cx="150" cy="640" rx="50" ry="6"/><ellipse cx="236" cy="616" rx="34" ry="5"/></g>'+
+  '<path d="M300 930a19 19 0 1 0 17 27a16 16 0 1 1-17-27z" fill="#fff3c4"/>'+stars.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="1.8" fill="#fff"/>').join('')+
+  '<g transform="translate(250 1290)"><circle r="40" fill="#ffd24d"/></g>'+
+  '<path d="'+road+'" fill="none" stroke="#fff" stroke-width="28" stroke-linecap="round"/><path d="'+road+'" fill="none" stroke="#a3b0c2" stroke-width="2.5" stroke-dasharray="8 9"/>'+
+  tree(238,96,.8)+tree(346,170,.7)+tree(116,238,.8,'#6fa888')+tree(348,372,.7,'#6fa888')+tree(16,566,.7,'#a9b06a')+tree(236,470,.6,'#a9b06a')+tree(346,860,.9,'#6d7f86')+tree(230,860,.7,'#6d7f86')+tree(20,1360,.9,'#7fae6f')+tree(196,1360,.7,'#7fae6f')+'</svg>'
  const pc=(v,all)=>(v/all*100).toFixed(2)+'%'
- // items: {id, bed, state, say, js}. stops: [js, name]. tally: 'n of m' for each area.
- function draw(items,stops,levels,tally,next){
-  return '<div class="taman">'+land()+areas.map(([y],i)=>'<p class="tmArea'+(tally[i][0]===tally[i][1]?' clean':'')+'" style="top:'+pc(y+(i?8:292),H)+'"><b>'+(i+1)+'. '+levels[i]+'</b> <span>'+(tally[i][0]===tally[i][1]?'All clean':tally[i][0]+' of '+tally[i][1])+'</span></p>').join('')+
-   items.map(x=>{const [cx,cy,k]=at[x.id],held=!['out','loose'].includes(x.state),out=x.state==='out'
-    return '<button type="button" class="tmSpot is-'+x.state+(x.id===next?' next':'')+'" style="left:'+pc(cx,W)+';top:'+pc(cy,H)+'" onclick="'+x.js+'" aria-label="Bed '+x.bed+'. '+x.say+'"><i aria-hidden="true">'+holder(k,!out)+kin.draw(x.id,out?'shadow':x.state==='loose'||x.state==='rattle'?x.state:'')+(x.id===next?'<em>Next</em>':'')+'</i><b aria-hidden="true">Bed '+x.bed+(x.state==='kept'?' ✓':'')+'</b></button>'}).join('')+
-   stops.map(([js,name],i)=>'<button type="button" class="tmSign" style="left:'+pc(signs[i][0],W)+';top:'+pc(signs[i][1],H)+'" onclick="'+js+'">'+name+'</button>').join('')+'</div>'
+ // items: {id, bed, lvl, state, say, js}. tally: [caught, all] for each place. won: every one caught.
+ function draw(items,tally,next,won){
+  return '<div class="taman">'+land()+places.map((p,i)=>{const [a,b]=tally[i],clean=b?a===b:won,y=p.y+(p.beds.length===4?30:p.beds.length===3?92:46)
+    return '<p class="tmWhen'+(i===4?' night':'')+'" style="top:'+pc(p.y+8,H)+'" aria-hidden="true">'+p.when+'</p><button type="button" class="tmPlace'+(clean?' clean':'')+'" style="left:'+pc(p.x,W)+';top:'+pc(y,H)+'" onclick="nightWard.place('+i+')"><i aria-hidden="true">'+building(i)+'</i><b>'+p.name+'</b><span>'+(b?a+' of '+b+'<em> caught</em>':won?'All clear':'Finish here')+'</span></button>'}).join('')+
+   '<i class="tmCik" style="left:'+pc(270,W)+';top:'+pc(1286,H)+'" aria-hidden="true">'+cik.bug(won?'furious':'smug')+'</i>'+
+   items.map(x=>{const [cx,cy,k]=at[x.id],out=x.state==='out'
+    return '<button type="button" class="tmSpot is-'+x.state+(x.id===next?' next':'')+(cy>908&&cy<1230?' night':'')+'" style="left:'+pc(cx,W)+';top:'+pc(cy,H)+'" onclick="'+x.js+'" aria-label="Bed '+x.bed+'. '+x.say+'"><i aria-hidden="true">'+holder(k,!out)+kin.draw(x.id,out?'shadow':x.state==='loose'||x.state==='rattle'?x.state:'')+(x.id===next?'<em>Next</em>':'')+'</i><b aria-hidden="true">Bed '+x.bed+(x.state==='kept'?' ✓':'')+drops(x.lvl)+'</b></button>'}).join('')+'</div>'
  }
- return {draw,at,holders:Object.keys(box)}
+ return {draw,at,places,building,drops,holders:Object.keys(box)}
 })()
