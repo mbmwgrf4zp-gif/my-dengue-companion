@@ -1,4 +1,4 @@
-// DRAFT, not in the app. First 50 questions for the Aedes family, awaiting the owner's approval.
+// Questions for the Aedes family, approved by the owner on 29 Dec 2026. The first five of each ten are on her trick (to catch her), the last five on the CPG's small print (to keep her).
 // [question, right, [wrong, wrong], why, printed page, CPG words that prove it (null: read from a picture or table), picture shown with the question, picture shown after]
 const kinQ={
 razif:{small:'The monitoring chart and capillary refill',q:[

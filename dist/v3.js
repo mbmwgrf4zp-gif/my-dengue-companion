@@ -208,5 +208,5 @@ const learnV3=(()=>{
   return {key:busy?play.at():read?'lesson'+active:seen?'pic'+pic:under[view]?'learn:'+view:'learn',label:busy?'Practice':read?'Lesson':seen?'Picture':view==='atlas'?'Atlas':view==='guides'?'Guides':'Learn',
    open(){[view,active,caseAt,query,pocket,listY,readY,pic,picFrom,picQ,zoomed,picDoor,mustOpen,restOpen,onPath]=s;if(doing.includes(view))place();open(true)}}
  }
- return {mark,up,must:openMust,rest:openRest,mustKnow:must,pic:showPic,leavePic,zoom,cards,tool:k=>cik.test(k),order,redraw,at,wiped:()=>completed.clear(),open,close,index,show,topic,turn,caseGo,answer,tryIt,guide,trajectory,pocket:openPocket,resetSearch,forget:()=>{returnFrom=null}}
+ return {mark,up,must:openMust,rest:openRest,mustKnow:must,pic:showPic,figure:id=>find(id)?.[1]||'',leavePic,zoom,cards,tool:k=>cik.test(k),order,redraw,at,wiped:()=>completed.clear(),open,close,index,show,topic,turn,caseGo,answer,tryIt,guide,trajectory,pocket:openPocket,resetSearch,forget:()=>{returnFrom=null}}
 })()

@@ -90,7 +90,7 @@ const nightWard=(()=>{
  function path(){
   const next=every.find(x=>!passed(x.id)),n=caught(),half=play.half(),lost=x=>tried.has(x.id)&&!passed(x.id)
   return '<div class="learnPage practisePage nwPage pathPage"><button type="button" class="kinHead" onclick="learnV3.show(\'night\')">'+cik.bug(n===every.length?'furious':n?'caught':'smug')+'<span><b>'+kin.says(n)+'</b><small>Caught: '+n+' of '+every.length+'. See them</small></span></button>'+
-   (half?'<button type="button" class="practiseRow carry" onclick="play.resume()"><span>Carry on<small>'+half.title+'</small></span></button>':'')+
+   waiting()+(half?'<button type="button" class="practiseRow carry" onclick="play.resume()"><span>Carry on<small>'+half.title+'</small></span></button>':'')+
    (next?'<button type="button" class="hero nextBed" onclick="nightWard.start(\''+next.id+'\')"><small>'+(lost(next)?'She got away. Try again':n?'Next patient':'Start here')+'</small><b>Bed '+next.bed+'</b><span>'+(next.tag?next.tag+'. ':'')+next.age+' years, day '+next.day+' of dengue.</span><i>About '+(next.nodes?4:3)+' minutes</i></button>':
     '<section class="nwCard"><h4>Every patient passed</h4><p>Play any bed again, or keep the questions fresh.</p></section>')+
    '<button type="button" class="quizMe" onclick="play.quick()"><b>Just quiz me</b><small>6 questions, 1 minute'+(play.dues()?'. '+play.dues()+' to review':'')+'</small></button>'+
@@ -100,24 +100,51 @@ const nightWard=(()=>{
      '<details class="nwOld"><summary>Patient stories<span>'+read+' of '+old.length+'</span></summary>'+old.map(p=>'<button type="button" onclick="play.start(\''+p.id+'\')"><span>'+p.title+'<small>'+p.name+'</small></span><b>'+(play.told(p.id)?'Done':'')+'</b></button>').join('')+'</details></section>'}).join('')+
    '<section class="nwCard"><h4>To pass a bed</h4><p>Catch it early, treat by the CPG, and hand over well. There is no timer.</p></section>'+limitList()+'<p class="learnNote">All patients are fictional and every response is simulated. Passing a bed is practice, not proof of competence.</p>'+play.saved()+'</div>'
  }
- const caught=()=>every.filter(x=>passed(x.id)).length
+ // Passing the bed brings the glass down. Five questions on her trick catch her. Three days later she rattles, and five from the CPG's small print keep her for good. A caught one is never lost.
+ const REST=3,has=x=>!!kinQ[x.id],state=x=>!passed(x.id)?'out':!has(x)||play.kin(x.id)===2?'kept':!play.kin(x.id)?'loose':play.since(x.id)>=REST?'rattle':'caught'
+ const held=x=>!['out','loose'].includes(state(x)),caught=()=>every.filter(held).length
  // The shelf: everyone caught so far, each with her trick. The others are empty glasses.
  function shelf(){
-  const n=caught(),got=every.filter(x=>passed(x.id)),out=every.filter(x=>!passed(x.id))
-  return '<div class="learnPage nwPage shelfPage"><header class="nwWho"><h3>'+n+' of '+every.length+' caught</h3><p>Pass a patient to catch one of her family. Each carries one trick that dengue plays.</p></header>'+
-   got.map(x=>{const k=kin.of(x.id);return '<article class="kinCard">'+kin.draw(x.id)+'<div>'+tell(k)+'</div></article>'}).join('')+
+  const n=caught(),got=every.filter(held),out=every.filter(x=>state(x)==='out')
+  return '<div class="learnPage nwPage shelfPage"><header class="nwWho"><h3>'+n+' of '+every.length+' caught</h3><p>Pass a patient, then answer for one of her family. Each carries one trick that dengue plays.</p></header>'+waiting()+
+   got.map(x=>{const k=kin.of(x.id);return '<article class="kinCard">'+kin.draw(x.id)+'<div>'+tell(k)+(has(x)?'<p class="kinState">'+(state(x)==='kept'?'Yours for good':state(x)==='rattle'?'Rattling the glass':'Caught. She will rattle in '+(REST-play.since(x.id))+(REST-play.since(x.id)===1?' day':' days'))+'</p>':'')+'</div></article>'}).join('')+
    (out.length?'<section class="nwCard"><h4>Still flying</h4><div class="glasses">'+out.map(x=>'<button type="button" onclick="nightWard.start(\''+x.id+'\')">'+kin.empty+'<span>Bed '+x.bed+'</span></button>').join('')+'</div></section>':'')+
    '<p class="learnNote">Dengue spreads through the bites of female Aedes aegypti and Aedes albopictus. '+cite(2)+' The characters are ours, not the CPG’s.</p></div>'
  }
  const tell=k=>'<h4>'+k.nick+'</h4><p class="kinWho">'+k.who+', '+(k.albo?'<i>'+k.role+'</i>':k.role)+'</p><p>'+k.trick+(k.bite?' '+cite(k.bite):'')+'</p><p><b>'+k.tell+'</b> '+cite(k.p)+'</p>'
  // On its own screen, after the result and never on it.
  function catchPage(){
-  const {x}=run,k=kin.of(x.id),n=caught(),next=nextBed(x),mine=every.filter(b=>lvl(b)===lvl(x)),whole=mine.every(b=>passed(b.id))
-  return '<div class="learnPage nwPage catchPage"><h3 id="qHead" tabindex="-1">You caught '+k.who+'</h3>'+kin.draw(x.id,'fresh')+'<section class="nwCard">'+tell(k)+'</section>'+
+  const {x}=run,k=kin.of(x.id),n=caught(),next=nextBed(x),mine=every.filter(b=>lvl(b)===lvl(x)),whole=mine.every(held),st=state(x)
+  if(st==='loose')return '<div class="learnPage nwPage catchPage"><h3 id="qHead" tabindex="-1">'+(run.slipped?'She slipped out':'Quick. She is still loose')+'</h3>'+kin.draw(x.id,'loose')+'<section class="nwCard"><h4>'+k.nick+'</h4><p class="kinWho">'+k.who+', '+(k.albo?'<i>'+k.role+'</i>':k.role)+'</p><p>'+(run.slipped?'You had '+(run.slipped-1)+' of 5. ':'')+'Answer 5 questions on '+(k.male?'his':'her')+' trick. Get 4 right to catch '+(k.male?'him':'her')+'.</p></section><div class="learnNext">'+btn("quiz('"+x.id+"')",run.slipped?'Try again':'5 questions','primary')+btn('leave()','Later')+'</div></div>'
+  return '<div class="learnPage nwPage catchPage"><h3 id="qHead" tabindex="-1">'+(st==='kept'&&has(x)?k.who+' is yours for good':'You caught '+k.who)+'</h3>'+kin.draw(x.id,'fresh')+'<section class="nwCard">'+tell(k)+'</section>'+
    (n===every.length?'<section class="kinHead">'+cik.bug('furious')+'<span><b>'+kin.says(n)+'</b><small>All '+n+' caught</small></span></section>':'<p class="kinCount">'+(whole?'Level '+lvl(x)+' complete. ':'')+n+' of '+every.length+' caught</p>')+
    '<div class="learnNext">'+(next?btn("start('"+next.id+"')",'Next: bed '+next.bed,'primary'):'')+btn('leave()','Back to the path',next?'':'primary')+'</div></div>'
  }
  function seeCatch(){if(run?.fresh&&run.step==='result'){run.step='catch';show()}}
+ // Rows on the path and the shelf: who rattles, and who is still loose.
+ const waiting=()=>every.filter(x=>['loose','rattle'].includes(state(x))).slice(0,2).map(x=>'<button type="button" class="practiseRow kinWait" onclick="nightWard.quiz(\''+x.id+'\')"><span>'+kin.of(x.id).who+(state(x)==='loose'?' is still loose':' is rattling the glass')+'<small>5 questions, 4 right to '+(state(x)==='loose'?'catch':'keep')+' '+(kin.of(x.id).male?'him':'her')+'</small></span></button>').join('')
+ // The questions. No mosquito here: some of them are about deaths.
+ let set=null
+ function quiz(id){
+  const x=every.find(b=>b.id===id);if(!x||!['loose','rattle'].includes(state(x)))return
+  const half=state(x)==='loose'?0:5;set={x,half,list:shuffle(kinQ[id].q.slice(half,half+5)),at:0,right:0,said:null};mixUp();on=true;learnV3.at('night');show()
+ }
+ const mixUp=()=>{const q=set.list[set.at],o=[q[1],...q[2]];set.opts=o.every(t=>/^[\d.,]+%?$/.test(t))?o.sort((a,b)=>parseFloat(a.replace(',',''))-parseFloat(b.replace(',',''))):shuffle(o)}
+ const figure=g=>'<img class="kinPic" src="cpg-'+g+'.webp" alt="From the CPG: '+learnV3.figure(g)+'">'
+ function quizPage(){
+  const {list,at,said,opts,half,x}=set,[q,right,,why,p,,before,after]=list[at]
+  return '<div class="learnPage nwPage kinQuiz"><p class="who">'+(half?'Small print: '+kinQ[x.id].small.toLowerCase():kin.of(x.id).nick)+'. '+(at+1)+' of 5</p><section class="nwCard"><h3 id="qHead" tabindex="-1">'+q+'</h3>'+(before?figure(before):'')+'<div class="nwOrders">'+opts.map((o,i)=>'<button type="button" class="'+(said===null?'':o===right?'yes':i===said?'no':'')+'"'+(said===null?'':' disabled')+' onclick="nightWard.answer('+i+')">'+o+(said!==null&&o===right?'<span class="vh"> right answer</span>':'')+'</button>').join('')+'</div>'+
+   '<div aria-live="polite">'+(said===null?'':'<p class="kinWhy"><b>'+(opts[said]===right?'Correct.':'No.')+'</b> '+why+' '+cite(p)+'</p>'+(after?figure(after):''))+'</div></section>'+(said===null?'':'<div class="learnNext">'+btn('more()',at<4?'Next question':'Finish','primary')+'</div>')+'</div>'
+ }
+ function answer(i){if(!set||set.said!==null)return;set.said=i;if(set.opts[i]===set.list[set.at][1])set.right++;learnV3.redraw(true);document.querySelector('.kinQuiz .learnNext .primary')?.focus({preventScroll:true});requestAnimationFrame(()=>document.querySelector('.kinWhy')?.scrollIntoView({block:'nearest'}))}
+ function more(){
+  if(!set||set.said===null)return
+  if(set.at<4){set.at++;set.said=null;mixUp();return show()}
+  const {x,right,half}=set;set=null;if(right>=4)play.hold(x.id,half?2:1)
+  if(right<4&&half)run={x,step:'shaky',right};else run={x,step:'catch',slipped:right<4?right+1:0};show()
+ }
+ // A caught one is never lost: she only goes on rattling.
+ const shakyPage=()=>{const {x,right}=run,k=kin.of(x.id);return '<div class="learnPage nwPage catchPage"><h3 id="qHead" tabindex="-1">Still rattling</h3>'+kin.draw(x.id,'rattle')+'<section class="nwCard"><p>You had '+right+' of 5, and 4 keep '+(k.male?'him':'her')+' for good. '+(k.male?'He':'She')+' is still caught.</p></section><div class="learnNext">'+btn("quiz('"+x.id+"')",'Try again','primary')+btn('leave()','Later')+'</div></div>'}
  function sums(){
   const {x,at}=run,[s,d]=pair(x.bp[at])
   return '<div class="nwAsk"><h4 id="nwQ" tabindex="-1">Pulse pressure at '+said[at]+'?</h4><p id="nwSay" aria-live="polite">'+(run.slip?'Not '+run.slip+'. Take the diastolic from the systolic: '+s+' minus '+d+'.':'Systolic BP minus diastolic BP')+'</p><div class="nwPick">'+run.opts.map(o=>btn('sum('+o+')',o)).join('')+'</div></div>'
@@ -191,7 +218,7 @@ const nightWard=(()=>{
    ways(next)+'</div>'
  }
  const nextBed=x=>{const i=every.indexOf(x);return [...every.slice(i+1),...every.slice(0,i)].find(b=>!passed(b.id))}
- const ways=next=>{const again=!run.marks.every(m=>m[0]);if(run.fresh)return '<div class="learnNext">'+btn('seeCatch()','See who you caught','primary')+'</div><p class="learnNote">Fictional patient, simulated response. Only the beds you pass are saved, on this device.</p>';return '<div class="learnNext">'+(again?btn("start('"+run.x.id+"')",'Play again','primary'):next?btn("start('"+next.id+"')",'Next: bed '+next.bed,'primary'):'')+(again&&next?btn("start('"+next.id+"')",'Next: bed '+next.bed):'')+btn('leave()','Back to the path',again||next?'':'primary')+'</div><p class="learnNote">Fictional patient, simulated response. Only the beds you pass are saved, on this device.</p>'}
+ const ways=next=>{const again=!run.marks.every(m=>m[0]);if(run.fresh)return '<div class="learnNext">'+btn('seeCatch()',state(run.x)==='loose'?'Now catch '+(kin.of(run.x.id).male?'him':'her'):'See who you caught','primary')+'</div><p class="learnNote">Fictional patient, simulated response. Only the beds you pass are saved, on this device.</p>';return '<div class="learnNext">'+(again?btn("start('"+run.x.id+"')",'Play again','primary'):next?btn("start('"+next.id+"')",'Next: bed '+next.bed,'primary'):'')+(again&&next?btn("start('"+next.id+"')",'Next: bed '+next.bed):'')+btn('leave()','Back to the path',again||next?'':'primary')+'</div><p class="learnNote">Fictional patient, simulated response. Only the beds you pass are saved, on this device.</p>'}
 
  // ---- giving the orders, levels 3 and 4 ----
  const clock=h=>{h%=24;return h===0?'12 mn':h<12?h+' am':h===12?'12 noon':h-12+' pm'},spoken=h=>{h%=24;return h===0?'midnight':h<12?h+' a.m.':h===12?'noon':h-12+' p.m.'}
@@ -250,7 +277,7 @@ const nightWard=(()=>{
    (missed.length?'<p><b>Add next time:</b></p><ul>'+missed.map(k=>'<li>'+x.facts[k]+'</li>').join('')+'</ul>':'')+'</section>'+
    '<details class="nwLimits"><summary>See the last readings</summary>'+chart(v,v.last,true,true)+'<p>Red boxes are the chart’s limits. '+cite(113)+'</p></details>'+ways(nextBed(x))+'</div>'
  }
- const page=()=>!on?shelf():run.step==='catch'?catchPage():run.x.nodes?(run.step==='act'?actPage():run.step==='dead'?deadPage():run.step==='call'?callPage():actResult()):run.step==='call'?callPage():run.step==='result'?resultPage():chartPage()
+ const page=()=>!on?shelf():set?quizPage():run.step==='shaky'?shakyPage():run.step==='catch'?catchPage():run.x.nodes?(run.step==='act'?actPage():run.step==='dead'?deadPage():run.step==='call'?callPage():actResult()):run.step==='call'?callPage():run.step==='result'?resultPage():chartPage()
 
  // ---- moves ----
  const show=(keep,id='qHead')=>{learnV3.redraw(keep);$n(id)?.focus({preventScroll:true})}
@@ -268,6 +295,6 @@ const nightWard=(()=>{
  function pick(i){const p=run.picked,n=p.indexOf(i);if(n>=0)p.splice(n,1);else if(p.length<five)p.push(i);else return;learnV3.redraw(true);document.querySelectorAll('.nwFacts button')[i].focus({preventScroll:true})}
  function make(){if(run?.picked.length!==five)return;run.made=true;end()}
  function end(){if(run.x.nodes)actEnd();else mark();run.step='result';tried.add(run.x.id);if(run.marks.every(m=>m[0])){run.fresh=!passed(run.x.id);play.night(run.x.id)}show()}
- function leave(silent){on=false;if(!silent)learnV3.show('practise')}
- return {page,path,seeCatch,start,sum,wait,call,unsay,pick,make,leave,on:()=>on,back:v=>{on=v&&!!run},order,on_,rewind,count:caught,size:every.length,ids:every.map(x=>x.id),test:{beds,acts:nightActs,view_,T,limits,over,limitAt,pp,map,fact,get run(){return run}}}
+ function leave(silent){on=false;set=null;if(!silent)learnV3.show('practise')}
+ return {page,path,seeCatch,quiz,answer,more,state:id=>state(every.find(x=>x.id===id)),start,sum,wait,call,unsay,pick,make,leave,on:()=>on,back:v=>{on=v&&!!(run||set)},order,on_,rewind,count:caught,size:every.length,ids:every.map(x=>x.id),test:{beds,acts:nightActs,view_,T,limits,over,limitAt,pp,map,fact,get run(){return run},get set(){return set}}}
 })()
