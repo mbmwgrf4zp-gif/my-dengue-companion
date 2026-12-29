@@ -58,7 +58,7 @@ const nightActs=[
   what:'Myocardial dysfunction',rule:'Shock that does not match the HCT: look at the heart before the next bolus.',p:62,
   real:[['A 37-year-old woman came in cold, with no recordable BP. Her HCT was only 40%, and echo showed severe left ventricular dysfunction. She died about 2 hours later of dengue myocarditis.','Case report with autopsy','https://pmc.ncbi.nlm.nih.gov/articles/PMC3821802/']]},
  {id:'mariam',lvl:3,bed:17,tag:'Wants to go home',name:'Puan Mariam',age:41,he:'she',day:4,usual:36,from:16,step:2,to:'The medical specialist',
-  line:'55 kg. In the emergency department since 4 p.m. The fever has settled.',
+  line:'55 kg. In the emergency department since 4 p.m. The fever has settled.',
   cols:[['110/70',92,18,99,2,'Warm',38,40],['108/72',96,18,98,2,'Warm','',35],['106/74',102,20,98,3,'Warm',42,20]],
   nodes:[
    {t:'She feels better and wants to go home. She has vomited four times today. HCT is up from 38% to 42%, and platelets are down from 110 to 62.',q:'Can she go?',

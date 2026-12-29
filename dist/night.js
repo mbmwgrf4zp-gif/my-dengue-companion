@@ -40,7 +40,7 @@ const nightWard=(()=>{
  let run=null,on=false
  const $n=id=>document.getElementById(id),cap=t=>t[0].toUpperCase()+t.slice(1),him=x=>x.he==='he'?'him':'her',his=x=>x.he==='he'?'his':'her'
  // The lesson from the CPG first, then a published death with the same turning point, named as not from the CPG.
- const lesson=(x,head,say)=>'<section class="nwCard'+(x.real?' nwReal':'')+'">'+(x.real?'<b class="nwTag">Mortality learning point</b>':'')+'<h4>'+head+'</h4><p>'+say+'</p>'+(x.real?'<h5>This has happened</h5>'+x.real.map(([t,n,u])=>'<p>'+t+' <a target="_blank" rel="noopener noreferrer" href="'+u+'">'+n+' ↗</a></p>').join('')+'<small>Published deaths, not from the CPG or a hospital review. They shaped this story, not the treatment.</small>':'')+'</section>'
+ const lesson=(x,head,say)=>'<section class="nwCard'+(x.real?' nwReal':'')+'">'+(x.real?'<b class="nwTag">Mortality learning point</b>':'')+'<h4>'+head+'</h4><p>'+say+'</p>'+(x.real?'<h5>This has happened</h5>'+x.real.map(([t,n,u])=>'<p>'+t+' <a target="_blank" rel="noopener noreferrer" href="'+u+'">'+n+'&nbsp;↗</a></p>').join('')+'<small>Published deaths, not from the CPG or a hospital review. They shaped this story, not the treatment.</small>':'')+'</section>'
  const btn=(js,label,cls='')=>'<button type="button"'+(cls?' class="'+cls+'"':'')+' onclick="nightWard.'+js+'">'+label+'</button>'
  const cite=p=>'<a class="cite" target="_blank" rel="noopener" href="./cpg-2026.pdf#page='+(p+22)+'">CPG p. '+p+' ↗</a>'
  const limitList=()=>'<details class="nwLimits"><summary>When the chart says to call</summary><ul>'+limits.map(l=>'<li>'+l[0]+'</li>').join('')+'</ul><p>Printed in red as well: pale or mottled skin, CRT over 3 seconds, cold hands, weak pulse. '+cite(113)+'</p></details>'
@@ -204,7 +204,7 @@ const nightWard=(()=>{
  // The second chance was missed. Said plainly, then what turned it, and a way back to that moment.
  function dead(o){run.step='dead';run.turn=run.node;run.last=o;tried.add(run.x.id);show()}
  function rewind(){const r=run,to=r.turn;r.log.push([hour()+gap(r.x),cap(r.x.he)+' died. You went back',null]);r.cols=r.saved[to].slice();r.node=to;r.sos=false;r.step='act';ready();show(false,'nwQ');reveal()}
- const orders=()=>'<section class="nwCard"><h4>Your orders</h4><ol class="nwTime">'+run.log.map(([h,t,ok])=>'<li><b>'+clock(h)+'</b><span class="'+(ok===null?'gone':ok?'good':'lim')+'">'+t+(ok===null?'':'<span class="vh">'+(ok?'. Right':'. Wrong')+'</span>')+'</span></li>').join('')+'</ol></section>'
+ const orders=()=>'<section class="nwCard"><h4>Your orders</h4><ol class="nwTime">'+run.log.map(([h,t,ok])=>'<li><b>'+clock(h)+'</b><span class="'+(ok===null?'nwGone':ok?'good':'lim')+'">'+t+(ok===null?'':'<span class="vh">'+(ok?'. Right':'. Wrong')+'</span>')+'</span></li>').join('')+'</ol></section>'
  function deadPage(){
   const {x,last}=run,n=x.nodes[run.turn]
   return '<div class="learnPage nwPage nwResult nwDead"><header class="nwWho"><p>Simulated patient</p><h3 id="qHead" tabindex="-1">'+x.name+' died before '+spoken(hour()+gap(x)).replace(' ','&nbsp;')+'</h3><p>'+last[1]+' '+cite(last[2])+'</p></header>'+
