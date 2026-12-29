@@ -255,7 +255,7 @@ const lessonPaths={
  'Encik Ram','Long shock, acidosis and an NSAID all raise his risk. His higher platelet count does not protect him.',
  'Cik May','Her count is lower, but the count does not predict bleeding. She has good perfusion and no other risk.',
  'Both the same','Dengue lowers platelets in both, but only one has hours of shock, acidosis and an NSAID.']},
-24:{fig:'tab-2',act:[['Put four things together: exposure, how the illness moves, blood trends and tests.','13'],['Send a malaria smear (BFMP) for every dengue suspect. This is hospital practice in Malaysia, not from the dengue CPG.',''],['Negative dengue tests: look for the cause.','21'],['A positive test does not rule out a second illness.',''],['Think again about the diagnosis at every review.','31']],
+24:{fig:'tab-2',act:[['Put four things together: exposure, how the illness moves, blood trends and tests.','13'],['Send a malaria smear (BFMP) for every dengue suspect. This is hospital practice, not from the dengue CPG.',''],['Negative dengue tests: look for the cause.','21'],['A positive test does not rule out a second illness.',''],['Think again about the diagnosis at every review.','31']],
  check:['Encik Jo came back from logging camps in Sabah 10 days ago. Fever comes and goes with hard shaking. NS1 negative, platelets 48, Hb 9, eyes yellow. What do you look for first?',
  'Malaria, with a blood film now','Jungle work, shaking fevers, anaemia and jaundice fit malaria. It is on the CPG’s list of mimics, and it needs its own treatment at once.',
  'Dengue, with another NS1 tomorrow','Low platelets fit dengue, but they fit malaria too. Repeat the test, but do not wait for it.',
