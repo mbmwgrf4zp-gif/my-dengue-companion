@@ -1,7 +1,7 @@
 // Illustrated lessons and the atlas: every quoted fact against the guideline PDF, then every control on every page size. Needs PLAYWRIGHT and pdftotext.
 const fs=require('fs'),path=require('path'),cp=require('child_process'),http=require('http'),assert=require('assert/strict')
 const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,'dist',f),'utf8')
-const TOTAL=70,DRAWN=69
+const TOTAL=70,DRAWN=70
 let n=0;const ok=(x,m)=>{n++;assert(x,m)}
 const text=a=>cp.execFileSync('pdftotext',[...a,path.join(root,'dist/cpg-2026.pdf'),'-'],{maxBuffer:1e8}).toString().split('\f')
 const norm=s=>s.replace(/\s+/g,' ').replace(/[’‘]/g,"'").toLowerCase(),A=text(['-layout']).map(norm),B=text([]).map(norm),on=(p,e)=>A[p+21]?.includes(norm(e))||B[p+21]?.includes(norm(e))

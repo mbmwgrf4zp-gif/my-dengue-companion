@@ -1,6 +1,6 @@
 // Stage 4 drawings: recovery, prevention, vaccines and forms. Same rules as draw.js.
 ;(()=>{
- const {clamp,svg,txt,arrow,tabs,flips,h,sorter}=vis.kit,add=(k,d)=>{vis.all[k]=d}
+ const {clamp,svg,txt,arrow,cell,tabs,flips,h,sorter}=vis.kit,add=(k,d)=>{vis.all[k]=d}
  const list=rows=>'<dl class="send">'+rows.map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('')+'</dl>'
 
  // ---- Discharge: every criterion, not one
@@ -9,6 +9,18 @@
   controls:()=>flips(Object.entries(G).map(([k,x])=>[k,x[0]]),'Switch on what he has reached'),
   scene:s=>{const K=Object.keys(G),n=K.filter(k=>s[k]).length;return svg(130,K.map((k,i)=>'<circle cx="'+(32+i*37)+'" cy="44" r="15" class="'+(s[k]?'yes':'peeOff')+'"/>'+(s[k]?'<path class="gl" d="M'+(25+i*37)+' 44l5 5l9 -11"/>':'')).join('')+'<path class="tick" d="M'+(32+5.5*37)+' 22v44"/>'+txt(106,86,'Clinical','','middle')+txt(291,86,'Laboratory','','middle')+txt(180,118,n===9?'Ready to go home':(9-n)+' still missing','b big','middle'))},
   say:s=>{const K=Object.keys(G),n=K.filter(k=>s[k]).length;return n===9?h('All nine','Now give the advice, spoken and written: fluid, old medicines, no hard exercise, and where to go for review.','Check that he has a way to come back.'):n===1&&s.g?h('Only the platelets are rising','This is how many patients are sent home. The other eight are not met yet, so he is not ready.','Switch the rest on, one at a time.'):h(s[s.last]?G[s.last][0]:'Not reached: '+G[s.last][0],G[s.last][1],'One missing criterion is enough to wait. Ask why it is missing.')}})
+
+ // ---- What is in each bag
+ const BC={red:['Red cells','bloodF','Red cells, which carry oxygen','Blood that has been lost','Significant bleeding: 5 to 10 ml/kg, without waiting for the HCT to fall.','A patient without significant bleeding. Thalassaemia has its own rules (p. 80).'],
+  plt:['Platelets','plt','Platelets, which plug a hole in a vessel','The first plug','Significant bleeding. May be considered before a procedure with a high risk of bleeding.','A low count alone, or a nosebleed or gum bleeding that stops by itself.'],
+  ffp:['Plasma','serumF','All the clotting factors, spread through a large volume','Clotting factors','Consider it in significant bleeding when fibrinogen is 100 mg/dL or more and PT or aPTT is over 1.5 times normal.','A long INR without bleeding. It also adds volume, so watch the lungs.'],
+  cryo:['Cryoprecipitate','cryoF','Fibrinogen, packed into a small volume','The mesh that holds the clot','Significant bleeding with fibrinogen below 100 mg/dL.','A low fibrinogen without significant bleeding.']}
+ add('contents',{note:'When to give each one is from pp. 56–57 of the CPG. What is in each bag is general transfusion knowledge.',start:{k:'red'},
+  controls:()=>tabs('k',Object.entries(BC).map(([k,x])=>[k,x[0]]),'Choose a blood product'),
+  scene:s=>{const x=BC[s.k],P=[[232,62],[268,50],[300,72],[246,96],[284,100],[224,128],[262,134],[302,124]],mesh='<path class="fib" d="M206 72Q250 100 322 70M204 104Q260 80 326 112M214 134Q262 108 316 138M234 44Q246 96 228 150M268 38Q262 96 282 156M304 52Q290 100 304 146"/>'
+   const inside=s.k==='red'?P.map(([a,b])=>cell(a,b,15)).join(''):s.k==='plt'?P.concat([[318,96],[208,96],[266,74]]).map(([a,b])=>'<ellipse class="plt" cx="'+a+'" cy="'+b+'" rx="9" ry="6.5"/>').join(''):s.k==='ffp'?P.map(([a,b],i)=>'<circle class="prot" cx="'+a+'" cy="'+b+'" r="'+(4+i%3)+'"/>').join('')+'<path class="fib" d="M226 82l20 6M282 118l20 -6"/>':mesh
+   return svg(196,'<path class="glassT" d="M34 26h84a14 14 0 0 1 14 14v92q-4 30-46 32h-20q-42-2-46-32V40a14 14 0 0 1 14-14z"/><path class="'+x[1]+'" d="M23 52h106v80q-4 28-44 30h-18q-40-2-44-30z"/><path class="tick" d="M76 164v24"/><path class="dimL" d="M130 84L200 66M130 110L206 134"/><clipPath id="lens"><circle cx="265" cy="96" r="70"/></clipPath><circle cx="265" cy="96" r="70" class="lensB"/><g clip-path="url(#lens)">'+inside+'</g><circle cx="265" cy="96" r="70" class="lensE"/>'+txt(265,188,'What is inside','','middle'))},
+  say:s=>{const x=BC[s.k];return h(x[0],'<b>Contains:</b> '+x[2].charAt(0).toLowerCase()+x[2].slice(1)+'.','<b>Replaces:</b> '+x[3].charAt(0).toLowerCase()+x[3].slice(1)+'.','<b>Give for:</b> '+x[4].charAt(0).toLowerCase()+x[4].slice(1),'<b>Not for:</b> '+x[5].charAt(0).toLowerCase()+x[5].slice(1))}})
 
  // ---- Warning signs in two languages. English and Malay lines are the CPG's own (p. 106).
  const W=[['General condition worsening, or symptoms more severe','Keadaan badan semakin lemah atau simptom semakin teruk','“Are you better or worse than yesterday?”'],['Severe abdominal pain','Sakit perut yang teruk','“Show me with one finger where it hurts.”'],['Persistent vomiting','Muntah berterusan','“How many times since morning?”'],['Extreme fatigue','Keletihan melampau','“Can you walk to the toilet alone?”'],['Difficulty breathing, or rapid breathing','Susah bernafas atau pernafasan laju','“Can you say a full sentence?”'],['Fainting spells','Pitam','“Do you feel dizzy when you stand?”'],['Bleeding from gums or nose, or blood in vomit, urine or stool','Pendarahan pada gusi atau hidung, atau darah dalam muntah, air kencing atau najis','“What colour is your stool?”'],['Urine less than 4 times a day','Kekerapan kencing kurang dari 4 kali sehari','“When did you last pass urine?”']]

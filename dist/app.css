@@ -1123,3 +1123,4 @@ body.stillAir :is(.bug,.bug *,.mateBug,.mateBug *,.hubWing,.breath,.wing,.drop,.
 .nextDo ol{padding-left:22px;font-size:17px;line-height:1.55;max-width:64ch;margin:0}.nextDo li+li{margin-top:8px}.nextDo small{color:var(--soft);font-size:14px}.nextDo .figRow{margin-top:14px}
 .moreText{margin-top:26px;background:#fff;border-radius:18px;padding:0 18px}.moreText summary{min-height:52px;display:flex;align-items:center;font-weight:700;font-size:17px;cursor:pointer}.moreText summary::after{content:"";margin-left:auto;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px)}.moreText summary{overflow:clip;padding-right:6px}.moreText[open] summary::after{transform:rotate(225deg)}.moreText[open]{padding-bottom:18px}.moreText section:first-of-type{margin-top:4px}
 .lookAgain{color:#8a4b00}
+.lensB{fill:#fff8f5}.lensE{fill:none;stroke:#8d99ad;stroke-width:4}
