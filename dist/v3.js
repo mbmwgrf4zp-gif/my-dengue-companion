@@ -104,7 +104,7 @@ const learnV3=(()=>{
   const body=!p?(t.draw?vis.html(t.draw,t.title):'')+parts+at+slips+take:
    ask('Try it first',quiz,t.q,'try')+(t.draw?'<h4 class="seeWhy">See why</h4>'+vis.html(t.draw,t.title):'')+
    '<section><h4>What the CPG says</h4>'+bigFig(p.fig)+'</section>'+at+
-   '<section class="nextDo"><h4>What to do next</h4><ol>'+p.act.map(([x,pg])=>'<li>'+x+(pg?' <small class="nw">p. '+pg+'</small>':'')+'</li>').join('')+'</ol>'+figs+'</section>'+slips+take+
+   '<section class="nextDo"><h4>What to do next</h4><ol>'+p.act.map(([x,pg])=>'<li>'+x+(pg?' <small class="nw">p.&nbsp;'+pg+'</small>':'')+'</li>').join('')+'</ol>'+figs+'</section>'+slips+take+
    ask('Now a new patient','<p class="learnExample">Fictional teaching case. This one completes the lesson.</p>',p.check.q,'learn')+'<details class="moreText"><summary>Read more</summary>'+parts+'</details>'
   return '<article class="learnArticle t'+groups.indexOf(t.group)+(p?' guided':'')+'"><header><p>'+t.group+'</p><h3 tabindex="-1" id="lessonTitle">'+t.title+'</h3><p>'+t.intro+'</p></header>'+
    '<div class="learnText">'+body+'</div>'+
@@ -123,7 +123,7 @@ const learnV3=(()=>{
  function atlasGrid(){
   const q=picQ.trim().toLowerCase().split(/\s+/).filter(Boolean),hit=cpgAtlas.filter(x=>q.every(w=>(x[1]+' '+x[3]+' '+(x[5]||'')).toLowerCase().includes(w)))
   const part=(t,re)=>{const l=hit.filter(x=>re.test(x[0]));return l.length?'<h4>'+t+'</h4><div class="figGrid">'+l.map(x=>figCard(x[0])).join('')+'</div>':''}
-  return hit.length?part('Figures',/^fig/)+part('Tables and lists',/^(tab|dis|tol|rec|aci|occ|icu)/)+part('Algorithms',/^alg/)+part('Appendices',/^app/):'<p>Nothing by that name. Try one word, such as “fluid” or “IgM”.</p>'
+  return hit.length?part('Figures',/^fig/)+part('Tables and lists',/^(?!fig|alg|app)/)+part('Algorithms',/^alg/)+part('Appendices',/^app/):'<p>Nothing by that name. Try one word, such as “fluid” or “IgM”.</p>'
  }
  const thanks='Malaysia. Clinical Practice Guidelines: Management of Dengue in Adults (4th ed., 2026). MaHTAS, Ministry of Health Malaysia.'
  function atlasPage(){return '<div class="learnPage atlas"><p>The guideline’s own figures and tables. Tap one to enlarge it.</p><label class="learnSearch">Find a figure<input type="search" id="atlasSearch" placeholder="IgM, shock, fluid" autocomplete="off"></label><div id="atlasGrid" aria-live="polite">'+atlasGrid()+'</div><p class="learnNote">Shown unchanged with acknowledgement to '+thanks+' Items from other publishers carry their printed credit.</p></div>'}
