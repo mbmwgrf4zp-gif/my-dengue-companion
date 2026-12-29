@@ -5,10 +5,10 @@ const TOTAL=70,DRAWN=69
 let n=0;const ok=(x,m)=>{n++;assert(x,m)}
 const text=a=>cp.execFileSync('pdftotext',[...a,path.join(root,'dist/cpg-2026.pdf'),'-'],{maxBuffer:1e8}).toString().split('\f')
 const norm=s=>s.replace(/\s+/g,' ').replace(/[’‘]/g,"'").toLowerCase(),A=text(['-layout']).map(norm),B=text([]).map(norm),on=(p,e)=>A[p+21]?.includes(norm(e))||B[p+21]?.includes(norm(e))
-const L=new Function(read('learn-content.js')+read('lessons.js')+read('lessons2.js')+read('lessons3.js')+read('lessons4.js')+read('atlas.js')+read('stories.js')+';return {t:dengueLessons,order:lessonOrder,atlas:cpgAtlas,cards:recallCards}')()
+const L=new Function(read('learn-content.js')+read('lessons.js')+read('lessons2.js')+read('lessons3.js')+read('lessons4.js')+read('lesson-cases.js')+read('atlas.js')+read('stories.js')+';return {t:dengueLessons,order:lessonOrder,atlas:cpgAtlas,cards:recallCards}')()
 const old=new Function(read('learn-content.js')+';return dengueLessons')()
-// The first nineteen lessons keep their words.
-old.forEach((x,i)=>{for(const k of ['title','intro','sections','take','q','options','correct','why','pp','pdf'])ok(JSON.stringify(x[k])===JSON.stringify(L.t[i][k]),i+' '+k)})
+// The first nineteen lessons keep their words. Their case questions are in lesson-cases.js, checked by cases-check.cjs.
+old.forEach((x,i)=>{for(const k of ['title','intro','sections','take','pp','pdf'])ok(JSON.stringify(x[k])===JSON.stringify(L.t[i][k]),i+' '+k)})
 ok(L.t.length===TOTAL&&new Set(L.order).size===TOTAL&&L.order.every(i=>L.t[i]),'every lesson is in the reading order once')
 const drawn=L.t.filter(t=>t.draw);ok(drawn.length===DRAWN&&new Set(drawn.map(t=>t.draw)).size===DRAWN,'one drawing each')
 for(const t of drawn){ok(t.at&&t.slips.length>1&&t.take&&t.q&&t.why&&t.options.length===3&&new Set(t.options).size===3&&t.options[t.correct]&&t.cards&&t.pdf,t.title);ok(L.cards.some(c=>c[0].startsWith(t.cards)),'cards for '+t.title);for(const f of t.figs)ok(L.atlas.some(x=>x[0]===f),f)}

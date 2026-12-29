@@ -75,7 +75,7 @@ const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
  {const p=await open();await p.evaluate('learnV3.open()');ok(await p.evaluate('localStorage.length')===0,'nothing saved until something is answered')
   await p.evaluate("learnV3.show('practise')");await p.click('.hero');await answer(p,false);await p.click('.goOn');await answer(p,true)
   await p.click('.learnBack');ok(/Carry on/.test(await p.innerText('.hero')),'keeps the place');await p.click('.hero');ok(await p.evaluate('play.test.run.i')===1,'resumes')
-  const raw=await p.evaluate('localStorage.getItem("dengue-learn")');ok(/^\{"v":1,"cards":\{[^}]*\},"done":\{[^}]*\},"read":\[\],"streak":0\}$/.test(raw),raw)
+  const raw=await p.evaluate('localStorage.getItem("dengue-learn")');ok(/^\{"v":1,"cards":\{[^}]*\},"done":\{[^}]*\},"read":\[\],"look":\[\],"streak":0\}$/.test(raw),raw)
   await p.reload();ok(await p.evaluate('Object.keys(play.test.state.cards).length')===2,'survives a reload')
   const t=await p.evaluate(()=>{const s=play.test.state,d=play.test.day();return [s.cards.dia1,s.cards.not1,d]});assert.deepEqual(t.slice(0,2),[[0,t[2]+1],[1,t[2]+3]]);n++
   await p.evaluate('play.test.grade("not1",true)');ok(await p.evaluate('play.test.state.cards.not1[0]')===1,'answering early does not push it further')

@@ -5,7 +5,7 @@ const play=(()=>{
  const cards=Object.fromEntries(recallCards.map(([id,q,right,wrong,why,p])=>[id,{id,q,right,wrong,why,p}]))
  const ids=Object.keys(cards),sections=cpgMap.flatMap(([,s])=>s),of=k=>ids.filter(id=>id.slice(0,3)===k)
  const day=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)}
- const empty=()=>({v:1,cards:{},done:{},read:[],streak:0})
+ const empty=()=>({v:1,cards:{},done:{},read:[],look:[],streak:0})
  const whole=n=>Number.isInteger(n)&&n>=0
  let canSave=true
  // Anything unreadable or damaged is dropped, never trusted.
@@ -16,6 +16,7 @@ const play=(()=>{
   for(const [id,x] of Object.entries(raw.cards||{}))if(cards[id]&&Array.isArray(x)&&whole(x[0])&&x[0]<GAP.length&&whole(x[1]))s.cards[id]=[x[0],Math.min(x[1],day()+GAP.at(-1))]
   for(const p of patients)if(whole(raw.done?.[p.id])&&raw.done[p.id]<=p.beats.length)s.done[p.id]=raw.done[p.id]
   if(Array.isArray(raw.read))s.read=raw.read.filter(i=>whole(i)&&i<dengueLessons.length)
+  if(Array.isArray(raw.look))s.look=[...new Set(raw.look.filter(i=>whole(i)&&i<dengueLessons.length))]
   if(whole(raw.streak))s.streak=raw.streak
   return s
  }
@@ -237,6 +238,6 @@ const play=(()=>{
  return {dueRow,first:()=>Object.keys(state.done).length||run?.p?null:nextPatient(),page,after,back,leave,start,resume,quick,seven,practise,shockRun,shock,tap,check,next,wipe,busy:()=>on||!!part,
   at:()=>on?'run':part?'part'+part:'',place(){const a=on,p=part;return ()=>{if(a&&run)on=true;else if(on)leave(true);part=p}},
   reset:()=>{on=false;part=null;sure=false},pocket:i=>{pocket=pocket===i?-1:i;learnV3.redraw(true);document.querySelector('#learnV3 .t'+i+' .pocket').focus({preventScroll:true})},
-  part:k=>{part=k;learnV3.redraw();focus()},read:()=>state.read,markRead:i=>{if(!state.read.includes(i)){state.read.push(i);save()}},
+  part:k=>{part=k;learnV3.redraw();focus()},read:()=>state.read,markRead:i=>{state.look=state.look.filter(x=>x!==i);if(!state.read.includes(i))state.read.push(i);save()},look:()=>state.look,markLook:i=>{if(!state.look.includes(i)){state.look.push(i);save()}},
   test:{get ask(){return ask},get run(){return run},get state(){return state},level,due,day,grade,load:()=>{state=load()}}}
 })()

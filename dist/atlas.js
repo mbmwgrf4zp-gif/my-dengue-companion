@@ -18,6 +18,7 @@ const cpgAtlas=[
 ['tab-3','Table 3. Classification of severity',14,'warning signs severe','cpg-tab-3.webp','Adapted from PAHO, 2020'],
 ['tab-4','Table 4. ICD-11 codes',16,'1D20 1D21 1D22 code notification','cpg-tab-4.webp',''],
 ['tab-5','Table 5. Reading the rapid test',20,'RDT NS1 IgM IgG','cpg-tab-5.webp',''],
+['dis','Discharge criteria',84,'recovery home platelets discharge','cpg-dis.webp',''],
 ['app-3','Appendix 3. Sample collection for dengue tests',100,'tube container laboratory PCR post-mortem','cpg-app-3.webp','National Public Health Laboratory Test Handbook, 2022, and SMIS'],
 ['alg-1','Algorithm 1. Warning signs without shock','xiv','fluid quota group B2','cpg-alg-1.webp',''],
 ['alg-2','Algorithm 2. Fluid in compensated shock','xv','bolus group C','cpg-alg-2.webp',''],

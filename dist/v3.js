@@ -60,12 +60,15 @@ const learnV3=(()=>{
  }
  function mustList(){
   const k=must.filter(i=>completed.has(i)).length
-  return '<section class="must'+(mustOpen?' open':'')+'"><h4><button type="button" class="mustHead" aria-expanded="'+mustOpen+'" onclick="learnV3.must()"><span>Must know<small>12 lessons to read before your first ward call</small></span><b>'+(k===must.length?'All read':k+' of '+must.length)+'</b></button></h4>'+(mustOpen?'<ol>'+must.map((i,n)=>'<li><button type="button" class="mustRow" onclick="learnV3.topic('+i+',true)"><i>'+(n+1)+'</i><span>'+topics[i].title+'</span>'+(completed.has(i)?'<b>Done</b>':'')+'</button></li>').join('')+'</ol>':'')+'</section>'
+  return '<section class="must'+(mustOpen?' open':'')+'"><h4><button type="button" class="mustHead" aria-expanded="'+mustOpen+'" onclick="learnV3.must()"><span>Must know<small>12 lessons to read before your first ward call</small></span><b>'+(k===must.length?'All read':k+' of '+must.length)+'</b></button></h4>'+(mustOpen?'<ol>'+must.map((i,n)=>'<li><button type="button" class="mustRow" onclick="learnV3.topic('+i+',true)"><i>'+(n+1)+'</i><span>'+topics[i].title+'</span>'+state(i)+'</button></li>').join('')+'</ol>':'')+'</section>'
  }
+ // Lessons whose last answer was wrong.
+ const lookRow=()=>{const l=order.filter(i=>play.look().includes(i));return l.length?'<button type="button" class="dueRow" onclick="learnV3.topic('+l[0]+')"><b>'+l.length+(l.length===1?' lesson':' lessons')+' to look at again</b><small>Next: '+topics[l[0]].title+'</small></button>':''}
+ const state=i=>play.look().includes(i)?'<b class="lookAgain">Look again</b>':completed.has(i)?'<b>Done</b>':''
  function overview(){
   const [next,word,path]=going(),card=party?cik.done(party,size(party)):'',first=!completed.size&&play.first();if(active===null)party=''
   return '<div class="learnOverview">'+card+'<p class="learnCount"><b>'+completed.size+' of '+topics.length+'</b> lessons complete</p>'+
-   (next>=0?'<button type="button" class="hero nextUp book" onclick="learnV3.turn(this,'+next+','+path+')"><i class="bookCover" aria-hidden="true"><i class="bookPage"></i><img src="cpg-cover.webp" alt="" width="336" height="518"></i><span class="bookText"><small>'+(completed.size?path?'Next must-know lesson':word:word)+'</small><b>'+topics[next].title+'</b><span>'+topics[next].intro+'</span></span></button>':'<p><b>All lessons complete.</b></p>')+play.dueRow()+
+   (next>=0?'<button type="button" class="hero nextUp book" onclick="learnV3.turn(this,'+next+','+path+')"><i class="bookCover" aria-hidden="true"><i class="bookPage"></i><img src="cpg-cover.webp" alt="" width="336" height="518"></i><span class="bookText"><small>'+(completed.size?path?'Next must-know lesson':word:word)+'</small><b>'+topics[next].title+'</b><span>'+topics[next].intro+'</span></span></button>':'<p><b>All lessons complete.</b></p>')+lookRow()+play.dueRow()+
    (first?'<button type="button" class="firstOne" onclick="play.start(\''+first.id+'\')"><span>Rather meet a patient first?<small>'+first.title+', about 3 minutes</small></span></button>':'')+mustList()+note+'</div>'
  }
  // The cover opens, then the lesson shows. A second tap, or reduced motion, goes straight in.
@@ -89,15 +92,23 @@ const learnV3=(()=>{
    (q?'':'<section class="must rest'+(restOpen?' open':'')+'"><h4><button type="button" class="mustHead" aria-expanded="'+restOpen+'" onclick="learnV3.rest()"><span>Other lessons<small>'+(topics.length-must.length)+' more, by chapter</small></span><b>'+[...completed].filter(i=>!must.includes(i)).length+' of '+(topics.length-must.length)+'</b></button></h4></section>')+
    (matched.length?'<div class="wallet'+(q||restOpen?'':' folded')+'">'+groups.map((g,n)=>{
     const rows=matched.filter(({t})=>t.group===g),all=topics.flatMap((t,i)=>t.group===g?[i]:[]),done=all.filter(i=>completed.has(i)).length,open=!!q||pocket===n
-    return rows.length?'<section class="t'+n+(open?' open':'')+'"><h3><button type="button" class="pocket" aria-expanded="'+open+'" onclick="learnV3.pocket('+n+')"><span>'+g+'</span><small>'+(done?done+' of '+all.length+' done':all.length+' lessons')+'</small></button></h3>'+rows.map(({t,i})=>(!q&&heads[i]?'<h4 class="rowHead">'+heads[i]+'</h4>':'')+'<button type="button" class="lessonRow" onclick="learnV3.topic('+i+')"'+(active===i?' aria-current="true"':'')+'><span>'+t.title+'<small>'+t.intro+'</small></span>'+(completed.has(i)?'<b>Done</b>':must.includes(i)?'<i class="drawn">Must know</i>':t.draw?'<i class="drawn">Interactive</i>':'')+'</button>').join('')+'</section>':''}).join('')+'</div>':'<div class="learnEmpty">'+cik.bug()+'<strong>No lesson on that.</strong><p>Try another word, or ask me.</p><button type="button" class="primary" onclick="cik.open();cik.put(document.getElementById(\'learnSearch\').value)">Ask Cik Aedes</button><button type="button" onclick="learnV3.resetSearch()">Clear search</button></div>')
+    return rows.length?'<section class="t'+n+(open?' open':'')+'"><h3><button type="button" class="pocket" aria-expanded="'+open+'" onclick="learnV3.pocket('+n+')"><span>'+g+'</span><small>'+(done?done+' of '+all.length+' done':all.length+' lessons')+'</small></button></h3>'+rows.map(({t,i})=>(!q&&heads[i]?'<h4 class="rowHead">'+heads[i]+'</h4>':'')+'<button type="button" class="lessonRow" onclick="learnV3.topic('+i+')"'+(active===i?' aria-current="true"':'')+'><span>'+t.title+'<small>'+t.intro+'</small></span>'+(state(i)||(must.includes(i)?'<i class="drawn">Must know</i>':t.draw?'<i class="drawn">Interactive</i>':''))+'</button>').join('')+'</section>':''}).join('')+'</div>':'<div class="learnEmpty">'+cik.bug()+'<strong>No lesson on that.</strong><p>Try another word, or ask me.</p><button type="button" class="primary" onclick="cik.open();cik.put(document.getElementById(\'learnSearch\').value)">Ask Cik Aedes</button><button type="button" onclick="learnV3.resetSearch()">Clear search</button></div>')
  }
  const quiz='<p class="learnExample">Fictional teaching case</p>'
+ // Lessons with a path start with the case and end with a new patient. The others keep the case at the end.
  function lesson(i){
-  const t=topics[i]
-  return '<article class="learnArticle t'+groups.indexOf(t.group)+'"><header><p>'+t.group+'</p><h3 tabindex="-1" id="lessonTitle">'+t.title+'</h3><p>'+t.intro+'</p></header>'+
-   '<div class="learnText">'+(t.draw?vis.html(t.draw,t.title):'')+t.sections.map(([title,body])=>'<section><h4>'+title+'</h4><p>'+body+'</p></section>').join('')+(t.at?'<section><h4>At the bedside</h4><p>'+t.at+'</p></section>':'')+(t.slips?'<section class="slips"><h4>Easy to get wrong</h4><ul>'+t.slips.map(x=>'<li>'+x+'</li>').join('')+'</ul></section>':'')+'<div class="learnTake"><h4>Clinical takeaway</h4><p>'+t.take+'</p></div></div>'+
-   '<div class="learnAside"><section class="learnPractice"><h4>Apply it</h4>'+quiz+'<p class="learnCase">'+t.q+'</p><div id="learnOptions"></div><div id="learnFeedback" aria-live="polite"></div></section>'+
-   (t.figs?.length?'<section><h4>In the CPG</h4><div class="figRow">'+t.figs.map(figCard).join('')+'</div></section>':'')+
+  const t=topics[i],p=t.path,li=x=>'<li>'+x+'</li>',rest=p?t.figs.filter(f=>f!==p.fig):t.figs||[]
+  const parts=t.sections.map(([title,body])=>'<section><h4>'+title+'</h4><p>'+body+'</p></section>').join('')
+  const at=t.at?'<section><h4>At the bedside</h4><p>'+t.at+'</p></section>':'',slips=t.slips?'<section class="slips"><h4>Easy to get wrong</h4><ul>'+t.slips.map(li).join('')+'</ul></section>':'',take='<div class="learnTake"><h4>Clinical takeaway</h4><p>'+t.take+'</p></div>',figs=rest.length?'<div class="figRow">'+rest.map(figCard).join('')+'</div>':''
+  const ask=(h,note,q,id)=>'<section class="learnPractice"><h4>'+h+'</h4>'+note+'<p class="learnCase">'+q+'</p><div id="'+id+'Options"></div><div id="'+id+'Feedback" aria-live="polite"></div></section>'
+  const body=!p?(t.draw?vis.html(t.draw,t.title):'')+parts+at+slips+take:
+   ask('Try it first',quiz,t.q,'try')+(t.draw?'<h4 class="seeWhy">See why</h4>'+vis.html(t.draw,t.title):'')+
+   '<section><h4>What the CPG says</h4>'+bigFig(p.fig)+'</section>'+at+
+   '<section class="nextDo"><h4>What to do next</h4><ol>'+p.act.map(([x,pg])=>'<li>'+x+(pg?' <small class="nw">p. '+pg+'</small>':'')+'</li>').join('')+'</ol>'+figs+'</section>'+slips+take+
+   ask('Now a new patient','<p class="learnExample">Fictional teaching case. This one completes the lesson.</p>',p.check.q,'learn')+'<details class="moreText"><summary>Read more</summary>'+parts+'</details>'
+  return '<article class="learnArticle t'+groups.indexOf(t.group)+(p?' guided':'')+'"><header><p>'+t.group+'</p><h3 tabindex="-1" id="lessonTitle">'+t.title+'</h3><p>'+t.intro+'</p></header>'+
+   '<div class="learnText">'+body+'</div>'+
+   '<div class="learnAside">'+(p?'':ask('Apply it',quiz,t.q,'learn')+(figs?'<section><h4>In the CPG</h4>'+figs+'</section>':''))+
    (t.cards||t.tool?'<section><h4>Practise and use</h4><div class="guideLinks">'+(t.cards?'<button type="button" class="guideLink" onclick="learnV3.cards(\''+t.cards+'\')">Recall cards on this topic</button>':'')+(t.tool?'<button type="button" class="guideLink" onclick="learnV3.tool(\''+t.tool[1]+'\')">Open the tool: '+t.tool[0]+'</button>':'')+'</div></section>':'')+
    (!t.trajectory&&!t.guides.length?'':'<section><h4>See it</h4><div class="guideLinks">'+(t.trajectory?'<button type="button" class="guideLink" onclick="learnV3.trajectory()">Animated disease trajectory</button>':'')+t.guides.map(guideLink).join('')+'</div></section>')+
    '<section><h4>Read the guideline</h4><p>Malaysia · Management of Dengue in Adults (4th ed., 2026), printed pp. '+t.pp+'. MaHTAS, Ministry of Health Malaysia.</p><a target="_blank" rel="noopener" href="./cpg-2026.pdf#page='+(t.pdf+1)+'">Open related CPG pages ↗</a><p><small>The full PDF is available offline once saved through Clinical sources.</small></p></section></div>'+
@@ -112,7 +123,7 @@ const learnV3=(()=>{
  function atlasGrid(){
   const q=picQ.trim().toLowerCase().split(/\s+/).filter(Boolean),hit=cpgAtlas.filter(x=>q.every(w=>(x[1]+' '+x[3]+' '+(x[5]||'')).toLowerCase().includes(w)))
   const part=(t,re)=>{const l=hit.filter(x=>re.test(x[0]));return l.length?'<h4>'+t+'</h4><div class="figGrid">'+l.map(x=>figCard(x[0])).join('')+'</div>':''}
-  return hit.length?part('Figures',/^fig/)+part('Tables',/^tab/)+part('Algorithms',/^alg/)+part('Appendices',/^app/):'<p>Nothing by that name. Try one word, such as “fluid” or “IgM”.</p>'
+  return hit.length?part('Figures',/^fig/)+part('Tables and lists',/^(tab|dis)/)+part('Algorithms',/^alg/)+part('Appendices',/^app/):'<p>Nothing by that name. Try one word, such as “fluid” or “IgM”.</p>'
  }
  const thanks='Malaysia. Clinical Practice Guidelines: Management of Dengue in Adults (4th ed., 2026). MaHTAS, Ministry of Health Malaysia.'
  function atlasPage(){return '<div class="learnPage atlas"><p>The guideline’s own figures and tables. Tap one to enlarge it.</p><label class="learnSearch">Find a figure<input type="search" id="atlasSearch" placeholder="IgM, shock, fluid" autocomplete="off"></label><div id="atlasGrid" aria-live="polite">'+atlasGrid()+'</div><p class="learnNote">Shown unchanged with acknowledgement to '+thanks+' Items from other publishers carry their printed credit.</p></div>'}
@@ -131,26 +142,44 @@ const learnV3=(()=>{
   const set=(title,from,to)=>'<section><h3>'+title+'</h3><div class="guideGrid">'+Array.from({length:to-from},(_,i)=>guideLink(from+i)).join('')+'</div></section>'
   return '<div class="learnPage"><p>21 illustrated guides for bedside interpretation. All values are teaching examples.</p>'+set('Reading a measurement',0,13)+set('Reading a trend',13,21)+note+'</div>'
  }
+ const bigFig=id=>{const x=find(id);return '<button type="button" class="bigFig" onclick="learnV3.pic(\''+id+'\')"><img src="'+x[4]+'" alt="'+x[1]+'"><span>'+x[1]+'<small>CPG p. '+x[2]+'. Tap to enlarge</small></span></button>'}
  function casePage(){
   const t=topics[caseAt]
-  return '<div class="learnPage learnCases">'+progress()+'<div class="caseNav"><button type="button" onclick="learnV3.caseGo('+((caseAt+topics.length-1)%topics.length)+')">‹ Previous</button><span>Case '+(caseAt+1)+' of '+topics.length+'</span><button type="button" onclick="learnV3.caseGo('+((caseAt+1)%topics.length)+')">Next ›</button></div><section class="learnPractice"><p class="learnExample">'+t.group+'. Fictional teaching case</p><p class="learnCase" tabindex="-1" id="caseText">'+t.q+'</p><div id="learnOptions"></div><div id="learnFeedback" aria-live="polite"></div><button type="button" class="guideLink" onclick="learnV3.topic('+caseAt+')">Read the lesson: '+t.title+'</button></section></div>'
+  return '<div class="learnPage learnCases">'+progress()+'<div class="caseNav"><button type="button" onclick="learnV3.caseGo('+((caseAt+topics.length-1)%topics.length)+')">‹ Previous</button><span>Case '+(caseAt+1)+' of '+topics.length+'</span><button type="button" onclick="learnV3.caseGo('+((caseAt+1)%topics.length)+')">Next ›</button></div><section class="learnPractice"><p class="learnExample">'+t.group+'. Fictional teaching case</p><p class="learnCase" tabindex="-1" id="caseText">'+final(t).q+'</p><div id="learnOptions"></div><div id="learnFeedback" aria-live="polite"></div><button type="button" class="guideLink" onclick="learnV3.topic('+caseAt+')">Read the lesson: '+t.title+'</button></section></div>'
  }
+ // The question that completes a lesson: the new patient where there is one, otherwise the case.
+ const final=t=>t.path?t.path.check:t
+ // The right answer is stored first, so each showing gets its own order.
+ const mixed=new Map(),mix=k=>{if(!mixed.has(k)){const a=[0,1,2];for(let n=2;n>0;n--){const m=Math.random()*(n+1)|0;[a[n],a[m]]=[a[m],a[n]]}mixed.set(k,a)}return mixed.get(k)}
+ const fresher=i=>{for(const k of [i,'try'+i]){answers.delete(k);mixed.delete(k)}}
+ // After an answer every option says why it is right or wrong.
+ function choices(x,k,js){
+  const picked=answers.get(k),told=picked!==undefined
+  return mix(k).map(j=>'<button type="button" class="learnAnswer'+(told&&j===0?' right':picked===j?' wrong':'')+(told?' told':'')+'" data-n="'+j+'" aria-pressed="'+(picked===j)+'"'+(told?' disabled':'')+' onclick="learnV3.'+js+'('+j+')"><span>'+clean(x.options[j])+(told?'<small>'+x.no[j]+'</small>':'')+'</span>'+(told&&j===0?'<b>Correct</b>':picked===j?'<b>Your answer</b>':'')+'</button>').join('')
+ }
+ function renderTry(i){
+  const t=topics[i],k='try'+i;if(!t.path||!$('tryOptions'))return
+  $('tryOptions').innerHTML=choices(t,k,'tryIt')
+  $('tryFeedback').innerHTML=answers.has(k)?'<p class="tryNext">'+(answers.get(k)===0?'Right. ':'Not this time. ')+'Now see why.</p>':''
+ }
+ function tryIt(j){if(active===null||!topics[active].path||answers.has('try'+active)||![0,1,2].includes(j))return;answers.set('try'+active,j);renderTry(active);$('tryFeedback').tabIndex=-1;$('tryFeedback').focus({preventScroll:true})}
  function renderQuiz(i){
-  const t=topics[i],picked=answers.get(i)
-  $('learnOptions').innerHTML=t.options.map((s,j)=>'<button type="button" class="learnAnswer'+(picked!==undefined&&j===t.correct?' right':picked===j?' wrong':'')+'" aria-pressed="'+(picked===j)+'" onclick="learnV3.answer('+j+')"><span>'+clean(s)+'</span>'+(picked!==undefined&&j===t.correct?'<b>Correct</b>':picked===j?'<b>Your answer</b>':'')+'</button>').join('')
-  $('learnFeedback').innerHTML=picked===undefined?'':'<div class="learnFeedback"><strong>'+(picked===t.correct?'Correct. Lesson complete.':'Not quite. Review the reasoning and try again.')+'</strong><p>'+t.why+'</p>'+(picked===t.correct&&fresh===i&&view==='lessons'?cik.done(t.group,size(t.group),cik.grave(t)):cik.quiz(picked===t.correct,t))+'</div>'
+  const t=topics[i],picked=answers.get(i);renderTry(i)
+  $('learnOptions').innerHTML=choices(final(t),i,'answer')
+  $('learnFeedback').innerHTML=picked===undefined?'':'<div class="learnFeedback"><strong>'+(picked===0?'Correct. Lesson complete.':'Not this time. Marked “Look again”.')+'</strong>'+(picked===0?'':'<p>Read the reasons, then come back to this lesson later and answer it again.</p>')+(picked===0&&fresh===i&&view==='lessons'?cik.done(t.group,size(t.group),cik.grave(t)):cik.quiz(picked===0,t))+'</div>'
  }
+ // The first answer counts. A wrong one keeps the lesson open and marks it to look at again.
  function answer(j){
   const i=view==='cases'?caseAt:active
-  if(i===null||!Number.isInteger(j)||j<0||j>=topics[i].options.length)return
-  answers.set(i,j);const had=completed.has(i);if(j===topics[i].correct){completed.add(i);play.markRead(i)}
+  if(i===null||![0,1,2].includes(j)||answers.has(i))return
+  answers.set(i,j);const had=completed.has(i);if(j===0){completed.add(i);play.markRead(i)}else play.markLook(i)
   // The group is finished by this answer, not by answering again later.
   fresh=!had&&topics.every((x,n)=>x.group!==topics[i].group||completed.has(n))?i:-1
   // Never beside a case on shock or bleeding: she waits on the lesson list instead.
   if(fresh>=0&&cik.grave(topics[i])&&!/shock|complication/i.test(topics[i].group))party=topics[i].group
   renderQuiz(i);if(view==='lessons')renderIndex()
   const bar=dialog().querySelector('.learnProgress');if(bar)bar.outerHTML=progress()
-  $('learnOptions').children[j].focus({preventScroll:true})
+  $('learnFeedback').tabIndex=-1;$('learnFeedback').focus({preventScroll:true})
  }
  // One topic card is open at a time, like pulling one card out of a wallet.
  function openPocket(n){pocket=pocket===n&&!query?null:n;renderIndex();$('learnResults').querySelector('.t'+n+' .pocket')?.focus({preventScroll:true})}
@@ -161,11 +190,11 @@ const learnV3=(()=>{
  function close(){if(dialog().open)dialog().close()}
  function show(k){remember();play.reset();view=k;active=null;pic=picFrom=null;draw();place(false);(under[view]?dialog().querySelector('h2'):dialog().querySelector('.learnTabs [aria-pressed=true]')).focus({preventScroll:true})}
  function index(){remember();active=null;view='lessons';draw();place(false);dialog().querySelector('h2').focus({preventScroll:true})}
- function topic(i,path=false){if(!topics[i])return;onPath=path===true;if(dialog().open)remember();view='lessons';active=i;pic=picFrom=null;pocket=groups.indexOf(topics[i].group);draw();if(!dialog().open)dialog().showModal();place(false);$('lessonTitle').focus({preventScroll:true})}
+ function topic(i,path=false){if(!topics[i])return;onPath=path===true;if(dialog().open)remember();fresher(i);view='lessons';active=i;pic=picFrom=null;pocket=groups.indexOf(topics[i].group);draw();if(!dialog().open)dialog().showModal();place(false);$('lessonTitle').focus({preventScroll:true})}
  function up(){show(under[view]?.[0]||'lessons')}
  function openRest(){restOpen=!restOpen;renderIndex();$('learnResults').querySelector('.mustHead').focus({preventScroll:true})}
  function openMust(){mustOpen=!mustOpen;const s=dialog().querySelector('.learnOverview .must');if(!s)return;s.outerHTML=mustList();dialog().querySelector('.learnOverview .mustHead').focus({preventScroll:true})}
- function caseGo(i){if(!topics[i])return;caseAt=i;draw();place(false);$('caseText').focus({preventScroll:true})}
+ function caseGo(i){if(!topics[i])return;fresher(i);caseAt=i;draw();place(false);$('caseText').focus({preventScroll:true})}
  function leaveTo(id,other){remember();returnFrom=id;close();other()}
  function guide(i){leaveTo('lesson',()=>guides.show(i))}
  function trajectory(){leaveTo('roundPanel',()=>roundUI.open(3))}
@@ -177,5 +206,5 @@ const learnV3=(()=>{
   return {key:busy?play.at():read?'lesson'+active:seen?'pic'+pic:under[view]?'learn:'+view:'learn',label:busy?'Practice':read?'Lesson':seen?'Picture':view==='atlas'?'Atlas':view==='guides'?'Guides':'Learn',
    open(){[view,active,caseAt,query,pocket,listY,readY,pic,picFrom,picQ,zoomed,picDoor,mustOpen,restOpen,onPath]=s;if(doing.includes(view))place();open(true)}}
  }
- return {mark,up,must:openMust,rest:openRest,mustKnow:must,pic:showPic,leavePic,zoom,cards,tool:k=>cik.test(k),order,redraw,at,wiped:()=>completed.clear(),open,close,index,show,topic,turn,caseGo,answer,guide,trajectory,pocket:openPocket,resetSearch,forget:()=>{returnFrom=null}}
+ return {mark,up,must:openMust,rest:openRest,mustKnow:must,pic:showPic,leavePic,zoom,cards,tool:k=>cik.test(k),order,redraw,at,wiped:()=>completed.clear(),open,close,index,show,topic,turn,caseGo,answer,tryIt,guide,trajectory,pocket:openPocket,resetSearch,forget:()=>{returnFrom=null}}
 })()
