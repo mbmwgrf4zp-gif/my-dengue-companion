@@ -8,7 +8,7 @@ function showInfo(id){
 async function shareApp(){
  const url=new URL('./',location.href).href
  const title='MY Dengue Companion'
- const text=title+'\n\nAdult dengue at the bedside, for clinicians. Based on the Malaysian CPG 2026.\n\nShock doses in mL, help for each phase, and 70 short lessons.\n\nOpen it, then Add to Home Screen. Works offline.\n\nStuck on the ward? Ask Cik Aedes. She started it.'
+ const text=title+'\n\nAdult dengue at the bedside, for clinicians. Based on the Malaysian CPG 2026.\n\n• Is it dengue? The CPG checklist\n• Shock and fluid volumes in mL\n• When to call ICU\n• Bleeding and blood products\n• 70 short lessons\n\nOpen it, then Add to Home Screen. Works offline.\n\nStuck on the ward? Ask Cik Aedes. She started it.'
  const message=text+'\n\n'+url
  const note=document.getElementById('footNote')
  try{

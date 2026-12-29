@@ -350,7 +350,7 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 .jumpPage{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);font-weight:600;text-decoration:none}
 .pdfOpen{display:block;text-align:center;padding:14px;border-radius:var(--r);font-weight:650;text-decoration:none}
 #sourcesApp h3~a:not(.jumpPage){display:inline-block;padding:4px 0}
-#aboutApp{width:min(92vw,520px);max-height:88dvh;border-radius:12px;padding:20px}#aboutApp p{margin:12px 0}
+#aboutApp{width:min(92vw,520px);max-height:88dvh;border-radius:12px;padding:20px}#aboutApp p{margin:6px 0 10px}#aboutApp h3{font-size:17px;margin:20px 0 4px}#aboutApp .primary{margin:4px 0}#aboutApp .aboutVer{margin:22px 0 0;font-size:14px;opacity:.8}
 :is(#sheet33,#hlExactDialog,#handCard){position:fixed;inset:auto 0 0;width:100%;max-width:560px;max-height:92dvh;margin:0 auto;overflow:auto;overscroll-behavior:contain;border-radius:14px 14px 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom))}
 .grab33{height:16px;display:grid;place-items:center;touch-action:none}.grab33::after{content:"";width:40px;height:4px;border-radius:2px;background:var(--rose-line)}
 .sheetTitle,.hlBar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.sheetTitle h2{font-size:23px}

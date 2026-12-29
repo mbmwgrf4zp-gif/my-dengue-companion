@@ -36,7 +36,7 @@ if('serviceWorker' in navigator){
   if(reg.waiting)waiting()
   reg.addEventListener('updatefound',()=>{const w=reg.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')waiting()})})
   await navigator.serviceWorker.ready
-  if(status&&!reg.waiting)status.textContent='App shell cached. '
+  if(status&&!reg.waiting)status.textContent='Saved for offline use. '
   await pdfCacheStatus44()
- }).catch(()=>{const status=document.getElementById('offline');if(status)status.textContent='Offline app not confirmed. '})
+ }).catch(()=>{const status=document.getElementById('offline');if(status)status.textContent='Not saved for offline use yet. '})
 }
