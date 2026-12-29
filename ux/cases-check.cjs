@@ -12,7 +12,7 @@ assert(long/sets.length<.2,'the right answer is not given away by its length: '+
 assert(must.every(i=>t[i].path)&&t[8].path,'every must-know lesson and shock has a path')
 for(const [i,x] of Object.entries(P)){assert(a.some(f=>f[0]===x.fig&&f[4]),'picture '+i);assert(x.act.length>=3,'what to do '+i);assert(x.check[0]!==t[i].q,'a new patient '+i)}
 const near=(x,y)=>assert(Math.abs(x-y)<.6,x+' '+y)
-near(110-92,18);near(9/46*100,20);near(8/36*100,22);near(7/35*100,20);near(6/30*100,20);near(7/31*100,23);near(53+.4*37,68);near(10*(66.4+.4*(120-66.4)),878);near(5400-1800-1200,2400);near(20*60,1200);near((16.5/14-1)*100,18);near((48-36)/48*100,25);near((90+53)/2,72)
+near(110-86,24);near(9/46*100,20);near(8/36*100,22);near(7/35*100,20);near(6/30*100,20);near(7/31*100,23);near(53+.4*37,68);near(10*(66.4+.4*(120-66.4)),878);near(5400-1800-1200,2400);near(20*60,1200);near((16.5/14-1)*100,18);near((48-36)/48*100,25);near((90+53)/2,72)
 console.log(sets.length+' questions. Right answer clearly the longest in '+long+'.')
 const {chromium}=require(process.env.PLAYWRIGHT||'playwright')
 ;(async()=>{
