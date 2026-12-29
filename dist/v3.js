@@ -69,7 +69,7 @@ const learnV3=(()=>{
   const [next,word,path]=going(),card=party?cik.done(party,size(party)):'',first=!completed.size&&play.first();if(active===null)party=''
   return '<div class="learnOverview">'+card+'<p class="learnCount"><b>'+completed.size+' of '+topics.length+'</b> lessons complete</p>'+
    (next>=0?'<button type="button" class="hero nextUp book" onclick="learnV3.turn(this,'+next+','+path+')"><i class="bookCover" aria-hidden="true"><i class="bookPage"></i><img src="cpg-cover.webp" alt="" width="336" height="518"></i><span class="bookText"><small>'+(completed.size?path?'Next must-know lesson':word:word)+'</small><b>'+topics[next].title+'</b><span>'+topics[next].intro+'</span></span></button>':'<p><b>All lessons complete.</b></p>')+lookRow()+play.dueRow()+
-   (first?'<button type="button" class="firstOne" onclick="play.start(\''+first.id+'\')"><span>Rather meet a patient first?<small>'+first.title+', about 3 minutes</small></span></button>':'')+mustList()+note+'</div>'
+   (first?'<button type="button" class="firstOne" onclick="play.start(\''+first.id+'\')"><span>Rather meet a patient first?<small>'+first.title+', about 3 minutes</small></span></button>':nightWard.strip())+mustList()+note+'</div>'
  }
  // The cover opens, then the lesson shows. A second tap, or reduced motion, goes straight in.
  let turning=0

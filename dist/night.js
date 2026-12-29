@@ -89,26 +89,33 @@ const nightWard=(()=>{
  const stops=[["play.shockRun()",'Shock or not?',()=>play.streak()?'Best streak '+play.streak():'Read the numbers, decide'],...[0,6,12].map((a,i)=>['play.seven('+a+",'practise')",'Recommendations '+(a+1)+' to '+[6,12,17][i],()=>play.known17(a)+' of '+[6,6,5][i]+' known'])]
  function path(){
   const next=every.find(x=>!passed(x.id)),n=caught(),half=play.half(),lost=x=>tried.has(x.id)&&!passed(x.id)
-  return '<div class="learnPage practisePage nwPage pathPage"><button type="button" class="kinHead" onclick="learnV3.show(\'night\')">'+cik.bug(n===every.length?'furious':n?'caught':'smug')+'<span><b>'+kin.says(n)+'</b><small>Caught: '+n+' of '+every.length+'. See them</small></span></button>'+
-   waiting()+(half?'<button type="button" class="practiseRow carry" onclick="play.resume()"><span>Carry on<small>'+half.title+'</small></span></button>':'')+
-   (next?'<button type="button" class="hero nextBed" onclick="nightWard.start(\''+next.id+'\')"><small>'+(lost(next)?'She got away. Try again':n?'Next patient':'Start here')+'</small><b>Bed '+next.bed+'</b><span>'+(next.tag?next.tag+'. ':'')+next.age+' years, day '+next.day+' of dengue.</span><i>About '+(next.nodes?4:3)+' minutes</i></button>':
+  const said={out:'Not caught yet. Meet the patient',loose:'Still loose. 5 questions to catch',caught:'Caught',rattle:'Rattling. 5 questions to keep',kept:'Caught for good'}
+  const spots=every.map(x=>{const st=state(x);return {id:x.id,bed:x.bed,state:st,say:said[st]+(st==='out'?'':'. '+kin.of(x.id).who),js:'nightWard.'+(st==='out'?'start':st==='loose'||st==='rattle'?'quiz':'meet')+"('"+x.id+"')"}})
+  const tally=levels.map((_,i)=>{const l=every.filter(x=>lvl(x)===i+1);return [l.filter(held).length,l.length]})
+  return '<div class="learnPage practisePage nwPage pathPage"><section class="kinHead">'+cik.bug(n===every.length?'furious':n?'caught':'smug')+'<span><b>'+kin.says(n)+'</b><small>Caught: '+n+' of '+every.length+'</small></span></section>'+waiting()+
+   (half?'<button type="button" class="practiseRow carry" onclick="play.resume()"><span>Carry on<small>'+half.title+'</small></span></button>':'')+
+   (next?'<button type="button" class="hero nextBed" onclick="nightWard.start(\''+next.id+'\')"><small>'+(lost(next)?'She got away. Try again':n?'Next patient':'Start here')+'</small><b>Bed '+next.bed+'</b><span>'+(next.tag?next.tag+'. ':'')+next.age+' years, day '+next.day+' of dengue. About '+(next.nodes?4:3)+' minutes.</span></button>':
     '<section class="nwCard"><h4>Every patient passed</h4><p>Play any bed again, or keep the questions fresh.</p></section>')+
+   taman.draw(spots,stops.map(([js,name])=>[js,name.replace('Recommendations','Quiz')]),levels.map(l=>l[0]),tally,next?.id)+
    '<button type="button" class="quizMe" onclick="play.quick()"><b>Just quiz me</b><small>6 questions, 1 minute'+(play.dues()?'. '+play.dues()+' to review':'')+'</small></button>'+
+   '<details class="mapList"><summary>See as a list, with patient stories</summary>'+
    levels.map(([t,s],i)=>{const list=every.filter(x=>lvl(x)===i+1),k=list.filter(x=>passed(x.id)).length,old=patients.filter(p=>stories[i].includes(p.g)),read=old.filter(p=>play.told(p.id)).length,[js,name,say]=stops[i]
     return '<section class="nwLevel'+(k===list.length?' done':'')+'"><header><h4>'+(i+1)+'. '+t+'</h4><b>'+k+' of '+list.length+'</b></header><p>'+s+'</p><div class="nwBeds">'+list.map(x=>'<button type="button" class="'+(passed(x.id)?'pass':x===next?'up':'')+'" onclick="nightWard.start(\''+x.id+'\')"><b>Bed '+x.bed+(passed(x.id)?' <span aria-hidden="true">✓</span><span class="vh">passed</span>':'')+'</b><small>'+(lost(x)&&x!==next?'Got away':x.tag||x.age+' years, day '+x.day)+'</small></button>').join('')+'</div>'+
      '<button type="button" class="pathStop" onclick="'+js+'"><span>'+name+'<small>'+say()+'</small></span></button>'+
-     '<details class="nwOld"><summary>Patient stories<span>'+read+' of '+old.length+'</span></summary>'+old.map(p=>'<button type="button" onclick="play.start(\''+p.id+'\')"><span>'+p.title+'<small>'+p.name+'</small></span><b>'+(play.told(p.id)?'Done':'')+'</b></button>').join('')+'</details></section>'}).join('')+
+     '<details class="nwOld"><summary>Patient stories<span>'+read+' of '+old.length+'</span></summary>'+old.map(p=>'<button type="button" onclick="play.start(\''+p.id+'\')"><span>'+p.title+'<small>'+p.name+'</small></span><b>'+(play.told(p.id)?'Done':'')+'</b></button>').join('')+'</details></section>'}).join('')+'</details>'+
    '<section class="nwCard"><h4>To pass a bed</h4><p>Catch it early, treat by the CPG, and hand over well. There is no timer.</p></section>'+limitList()+'<p class="learnNote">All patients are fictional and every response is simulated. Passing a bed is practice, not proof of competence.</p>'+play.saved()+'</div>'
  }
  // Passing the bed brings the glass down. Five questions on her trick catch her. Three days later she rattles, and five from the CPG's small print keep her for good. A caught one is never lost.
  const REST=3,has=x=>!!kinQ[x.id],state=x=>!passed(x.id)?'out':!has(x)||play.kin(x.id)===2?'kept':!play.kin(x.id)?'loose':play.since(x.id)>=REST?'rattle':'caught'
  const held=x=>!['out','loose'].includes(state(x)),caught=()=>every.filter(held).length
- // The shelf: everyone caught so far, each with her trick. The others are empty glasses.
- function shelf(){
-  const n=caught(),got=every.filter(held),out=every.filter(x=>state(x)==='out')
-  return '<div class="learnPage nwPage shelfPage"><header class="nwWho"><h3>'+n+' of '+every.length+' caught</h3><p>Pass a patient, then answer for one of her family. Each carries one trick that dengue plays.</p></header>'+waiting()+
-   got.map(x=>{const k=kin.of(x.id);return '<article class="kinCard">'+kin.draw(x.id)+'<div>'+tell(k)+(has(x)?'<p class="kinState">'+(state(x)==='kept'?'Yours for good':state(x)==='rattle'?'Rattling the glass':'Caught. She will rattle in '+(REST-play.since(x.id))+(REST-play.since(x.id)===1?' day':' days'))+'</p>':'')+'</div></article>'}).join('')+
-   (out.length?'<section class="nwCard"><h4>Still flying</h4><div class="glasses">'+out.map(x=>'<button type="button" onclick="nightWard.start(\''+x.id+'\')">'+kin.empty+'<span>Bed '+x.bed+'</span></button>').join('')+'</div></section>':'')+
+ // One of the caught, to read again. The others caught are one tap away.
+ let look=null
+ function meet(id){look=id;learnV3.show('night')}
+ function card(){
+  const got=every.filter(held),x=got.find(b=>b.id===look)||got[0];if(!x)return path()
+  const k=kin.of(x.id),st=state(x),i=got.indexOf(x),go=d=>got[(i+d+got.length)%got.length].id,days=REST-play.since(x.id)
+  return '<div class="learnPage nwPage catchPage"><h3 id="qHead" tabindex="-1">'+k.who+'</h3>'+kin.draw(x.id)+'<section class="nwCard">'+tell(k)+(has(x)?'<p class="kinState">'+(st==='kept'?'Yours for good':st==='rattle'?'Rattling the glass':'Rattles in '+days+(days===1?' day':' days'))+'</p>':'')+'</section>'+
+   '<div class="learnNext">'+(got.length>1?btn("meet('"+go(-1)+"')",'Previous')+btn("meet('"+go(1)+"')",'Next one'):'')+btn("start('"+x.id+"')",'Play bed '+x.bed+' again')+'</div>'+
    '<p class="learnNote">Dengue spreads through the bites of female Aedes aegypti and Aedes albopictus. '+cite(2)+' The characters are ours, not the CPG’s.</p></div>'
  }
  const tell=k=>'<h4>'+k.nick+'</h4><p class="kinWho">'+k.who+', '+(k.albo?'<i>'+k.role+'</i>':k.role)+'</p><p>'+k.trick+(k.bite?' '+cite(k.bite):'')+'</p><p><b>'+k.tell+'</b> '+cite(k.p)+'</p>'
@@ -121,7 +128,7 @@ const nightWard=(()=>{
    '<div class="learnNext">'+(next?btn("start('"+next.id+"')",'Next: bed '+next.bed,'primary'):'')+btn('leave()','Back to the path',next?'':'primary')+'</div></div>'
  }
  function seeCatch(){if(run?.fresh&&run.step==='result'){run.step='catch';show()}}
- // Rows on the path and the shelf: who rattles, and who is still loose.
+ // Rows above the map: who rattles, and who is still loose.
  const waiting=()=>every.filter(x=>['loose','rattle'].includes(state(x))).slice(0,2).map(x=>'<button type="button" class="practiseRow kinWait" onclick="nightWard.quiz(\''+x.id+'\')"><span>'+kin.of(x.id).who+(state(x)==='loose'?' is still loose':' is rattling the glass')+'<small>5 questions, 4 right to '+(state(x)==='loose'?'catch':'keep')+' '+(kin.of(x.id).male?'him':'her')+'</small></span></button>').join('')
  // The questions. No mosquito here: some of them are about deaths.
  let set=null
@@ -277,7 +284,7 @@ const nightWard=(()=>{
    (missed.length?'<p><b>Add next time:</b></p><ul>'+missed.map(k=>'<li>'+x.facts[k]+'</li>').join('')+'</ul>':'')+'</section>'+
    '<details class="nwLimits"><summary>See the last readings</summary>'+chart(v,v.last,true,true)+'<p>Red boxes are the chart’s limits. '+cite(113)+'</p></details>'+ways(nextBed(x))+'</div>'
  }
- const page=()=>!on?shelf():set?quizPage():run.step==='shaky'?shakyPage():run.step==='catch'?catchPage():run.x.nodes?(run.step==='act'?actPage():run.step==='dead'?deadPage():run.step==='call'?callPage():actResult()):run.step==='call'?callPage():run.step==='result'?resultPage():chartPage()
+ const page=()=>!on?card():set?quizPage():run.step==='shaky'?shakyPage():run.step==='catch'?catchPage():run.x.nodes?(run.step==='act'?actPage():run.step==='dead'?deadPage():run.step==='call'?callPage():actResult()):run.step==='call'?callPage():run.step==='result'?resultPage():chartPage()
 
  // ---- moves ----
  const show=(keep,id='qHead')=>{learnV3.redraw(keep);$n(id)?.focus({preventScroll:true})}
@@ -296,5 +303,5 @@ const nightWard=(()=>{
  function make(){if(run?.picked.length!==five)return;run.made=true;end()}
  function end(){if(run.x.nodes)actEnd();else mark();run.step='result';tried.add(run.x.id);if(run.marks.every(m=>m[0])){run.fresh=!passed(run.x.id);play.night(run.x.id)}show()}
  function leave(silent){on=false;set=null;if(!silent)learnV3.show('practise')}
- return {page,path,seeCatch,quiz,answer,more,state:id=>state(every.find(x=>x.id===id)),start,sum,wait,call,unsay,pick,make,leave,on:()=>on,back:v=>{on=v&&!!(run||set)},order,on_,rewind,count:caught,size:every.length,ids:every.map(x=>x.id),test:{beds,acts:nightActs,view_,T,limits,over,limitAt,pp,map,fact,get run(){return run},get set(){return set}}}
+ return {page,path,meet,strip:()=>{const n=every.find(x=>!passed(x.id));return every.some(x=>passed(x.id))?'<button type="button" class="practiseRow tmStrip" onclick="learnV3.show(\'practise\')"><span>'+caught()+' of '+every.length+' Aedes caught<small>'+(n?'Next: bed '+n.bed:'Every patient passed')+'</small></span></button>':''},seeCatch,quiz,answer,more,state:id=>state(every.find(x=>x.id===id)),start,sum,wait,call,unsay,pick,make,leave,on:()=>on,back:v=>{on=v&&!!(run||set)},order,on_,rewind,count:caught,size:every.length,ids:every.map(x=>x.id),test:{beds,acts:nightActs,view_,T,limits,over,limitAt,pp,map,fact,get run(){return run},get set(){return set}}}
 })()

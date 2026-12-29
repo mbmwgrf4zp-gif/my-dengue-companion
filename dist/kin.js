@@ -50,8 +50,7 @@ const kin=(()=>{
    '<path d="'+(x.lids||'M83 77a19 19 0 0 1 38 0ZM119 77a19 19 0 0 1 38 0Z')+'" fill="'+k.d+'" stroke="'+W+'" stroke-opacity=".25" stroke-width="1.5"/>'+(x.head||'')+'<path d="M106 109Q113 104 117 108" stroke="'+W+'" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M120 102Q119 118 112 132" stroke="'+k.d+'" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M120 102Q119 118 112 132" stroke="#8d99b0" stroke-width="4" fill="none" stroke-linecap="round"/></g></g>'+
    '<g class="kinGlass"><path d="'+glass+'" fill="#fff" fill-opacity=".12" stroke="#8d9db5" stroke-width="4"/><path d="M56 44L49 168" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-opacity=".8"/></g></svg>'
  }
- const empty='<svg class="kin" viewBox="0 0 240 250" aria-hidden="true"><path d="'+glass+'" fill="none" stroke="#a3b1c5" stroke-width="5" stroke-dasharray="14 11"/></svg>'
  // What Cik Aedes says on the path.
  const says=n=>n===0?'You will never catch my family.':n===all.length?'My whole family. Rude.':n===1?'One of us. There are 12 more.':n+' of my family. '+(all.length-n)+' still flying.'
- return {all,of,draw,empty,says}
+ return {all,of,draw,says}
 })()
