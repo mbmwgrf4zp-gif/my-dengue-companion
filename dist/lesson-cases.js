@@ -223,7 +223,7 @@ const lessonCases={
 // The must-know lessons, and shock: try a case, see why, the CPG's own picture, what to do, common mistakes, then a new patient.
 // fig = the CPG picture shown large. act = what to do next, with its printed page. check = the question that completes the lesson.
 const lessonPaths={
-1:{fig:'fig-8',act:[['Write down the day the fever began and the hour it settled.','10'],['Around that time, look for warning signs and check perfusion at every review.','10, 15'],['If a warning sign appears, read it with BP, pulse, HCT trend and urine output.','15'],['In recovery, reduce or stop fluid that is no longer needed.','40']],
+1:{fig:'fig-8',act:[['Write down the day the fever began and the hour it settled.','101'],['Around that time, look for warning signs and check perfusion at every review.','10, 15'],['If a warning sign appears, read it with BP, pulse, HCT trend and urine output.','15'],['In recovery, reduce or stop fluid that is no longer needed.','40']],
  check:['Puan Siti, day 7. No fever for 48 hours, eating, plenty of urine, warm hands, HCT steady. The drip is still running. What now?',
  'Recovery. Stop the fluid now','She shows the signs of recovery. Fluid that runs on into this phase can overload her.',
  'Critical phase. Finish the 48 hours of drip','Forty-eight hours is how long a leak usually lasts. It is not a course to complete.',
