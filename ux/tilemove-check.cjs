@@ -1,0 +1,18 @@
+// The four moving Tools tiles. node ux/tilemove-check.cjs   (needs Playwright)
+const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('path'),assert=require('assert/strict')
+;(async()=>{
+ const b=await chromium.launch(),err=[],open=async(o={})=>{const p=await(await b.newContext({viewport:{width:390,height:844},...o})).newPage();p.on('pageerror',e=>err.push(e.message));await p.goto('file://'+path.join(__dirname,'../dist/index.html'));await p.evaluate('gate.look();libraryOpen()');await p.waitForTimeout(250);return p}
+ const live=p=>p.evaluate(()=>document.getAnimations().filter(a=>a.effect.target?.closest?.('#matches')&&a.playState==='running').map(a=>[a.effect.target.closest('.tile').querySelector('span').textContent,a.animationName,a.effect.getTiming().iterations,a.effect.getTiming().duration]))
+ let p=await open(),l=await live(p);const names=[...new Set(l.map(x=>x[0].replace(/Bolus.*/,'').trim()))].sort()
+ assert.deepEqual(names,['Fluid volume','ROX','Urine output','Warning signs']);assert(l.every(x=>x[2]===Infinity),'keeps moving')
+ // The triangle beats slowly and never flashes: under one beat in two seconds, and it stays visible.
+ assert(l.find(x=>x[1]==='mvBeat')[3]>=2000);const op=await p.evaluate(async()=>{let m=1;for(let i=0;i<25;i++){m=Math.min(m,+getComputedStyle(document.querySelector('.mvBeat')).opacity);await new Promise(r=>setTimeout(r,60))}return m});assert.equal(op,1)
+ // Movement stays inside the tile, never pushes the page, and the tiles still work.
+ const box=()=>p.evaluate(()=>[...document.querySelectorAll('#matches .tile')].map(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round).join()}).join(' ')),a=await box();for(let i=0;i<8;i++){await p.waitForTimeout(300);assert.equal(await box(),a)}
+ await p.click('#matches >> text=ROX');await p.waitForTimeout(150);assert.deepEqual(await live(p),[],'rests when Tools is closed');await p.context().close()
+ // Still in a shock pathway, like everything else that moves for show.
+ p=await open();await p.evaluate("document.body.classList.add('stillAir')");assert.deepEqual(await live(p),[]);await p.context().close()
+ // Less motion: the still pictures, with no stray drops.
+ p=await open({reducedMotion:'reduce'});assert.deepEqual(await live(p),[]);assert.deepEqual(await p.evaluate("[...document.querySelectorAll('.mvDrop,.mvPee')].map(e=>getComputedStyle(e).opacity)"),['0','0']);await p.context().close()
+ assert.deepEqual(err,[]);await b.close();console.log('All tile movement checks passed')
+})().catch(e=>{console.log('FAIL',e.stack.slice(0,700));process.exit(1)})

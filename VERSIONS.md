@@ -125,4 +125,5 @@
 - 2.39.1: Tools and Medications fit on one screen on iPhones with a notch (the space at the top and bottom was not counted); the thin line through Ultrasound and Chest X-ray is gone; Call doctor? is on one line. The owner looked at ten other designs for this page on 30 Dec 2026 and kept this one.
 - 2.40: every Meds page shows the dose worked out for this patient, with a picture of how it is given. Pump tables for the pressors and inotropes. Added with sources and owner approval: suxamethonium 1 mg/kg for rapid sequence, and calcium gluconate 10% in mL. Other doses are unchanged.
 - 2.41: everything on a Meds page is open, with nothing to tap to read it. "Is this indicated?" is a line to read. Lorazepam and paracetamol use the actual weight for their cut-offs, so the dose always shows.
+- 2.42: on Tools, Fluid volume, Urine output, ROX and Warning signs keep moving. They stay still when the phone asks for less motion.
 - Next small fixes are 2.13.1 and so on. A larger change is 3.0.

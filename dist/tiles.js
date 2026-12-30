@@ -7,11 +7,11 @@ const tiles=(()=>{
  const lung='M24 3v10M24 13l-5 4M24 13l5 4',lobes='M19 9Q8 12 6 33q10 5 14-3zM29 9q11 3 13 24-10 5-14-3z',brain='M23 8c-3-5-11-3-11 2-6 1-7 8-3 11-2 5 2 10 7 9 2 4 7 4 8 0V9zM25 8c3-5 11-3 11 2 6 1 7 8 3 11 2 5-2 10-7 9-2 4-7 4-8 0V9z',heart='M24 35C10 26 6 20 6 14a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 6-4 12-18 21z',liver='M4 14C14 5 32 4 44 10c1 9-9 12-16 14-6 2-7 10-14 10S3 24 4 14z',kidney='M22 4C11 4 8 12 8 20s5 16 12 16 8-8 6-12 7-5 7-11S29 4 22 4z',pill='M10 24L24 10a7.500 7.500 0 0 1 11 11L21 35A7.500 7.500 0 0 1 10 24z'
  const pics={
   // Tools
-  bag:svg(f('M20 14h50v62q0 14-14 14H34q-14 0-14-14z',dk,'#fff')+f('M21.500 42q12-6 24 0t23 0v34q0 13-13 13H35q-13 0-13-13z',cy)+l('M45 4v10M45 90v26')+l('M60 28h10M62 52h8M62 66h8','#fff',2),'0 0 90 120','thick'),
+  bag:svg(f('M20 14h50v62q0 14-14 14H34q-14 0-14-14z',dk,'#fff')+'<clipPath id="mvBag"><path d="M21.500 15h47v61q0 13-13 13H35q-13 0-13-13z"/></clipPath><g clip-path="url(#mvBag)"><path class="mvLevel" d="M21.500 42q12-6 24 0t23 0v60h-47z" fill="'+cy+'" stroke="none"/></g>'+l('M45 4v10')+'<path class="mvLine" d="M45 90v26"/><circle class="mvDrop" cx="45" cy="98" r="4" fill="'+cy+'" stroke="none"/>'+l('M60 28h10M62 52h8M62 66h8','#fff',2),'0 0 90 120','thick'),
   pp:svg(l('M2 8h86M2 36h86','#9be7d8',1.500)+l('M2 36q8-34 16-26t10 14q5 9 16 12 8-34 16-26t10 14q5 9 16 12'),'0 0 90 44'),
   hct:svg(f('M8 3v32a7.500 7.500 0 0 0 15 0V3zM45 3v32a7.500 7.500 0 0 0 15 0V3z','#efe3b8','#fff')+f('M9.500 26v9a6 6 0 0 0 12 0v-9zM46.500 15v20a6 6 0 0 0 12 0V15z','#b22a40')+l('M29 26l10-10m0 7v-7h-7'),'0 0 68 46'),
   blood:svg(f('M9 6h28v26q0 8-8 8H17q-8 0-8-8z','#b22a40','#fff')+l('M23 40v5M23 1v5M17 23h12M23 17v12'),'0 0 46 46'),
-  jug:svg(f('M6 4h38l-5 52H11z',dk)+f('M8.500 30h33L39 56H11z',ye)+l('M6 4h38l-5 52H11zM11 18h8M12 30h7M13 42h7'),'0 0 50 60'),
+  jug:svg(f('M6 4h38l-5 52H11z',dk)+'<clipPath id="mvJug"><path d="M6 4h38l-5 52H11z"/></clipPath><g clip-path="url(#mvJug)"><path class="mvFill" d="M4 30h42v28H4z" fill="'+ye+'" stroke="none"/></g><circle class="mvPee" cx="25" cy="6" r="2.800" fill="'+ye+'" stroke="none"/>'+l('M6 4h38l-5 52H11zM11 18h8M12 30h7M13 42h7'),'0 0 50 60'),
   io:svg(f('M6 12h13v23H6z',cy)+f('M29 22h13v13H29z',ye)+l('M5 4v32h15V4M28 4v32h15V4')),
   tap:svg(f('M24 4q11 13 11 20a11 11 0 0 1-22 0q0-7 11-20z',cy)+l('M9 36L39 5','#fff',3.200)),
   body:svg(f('M30 3a9 10 0 0 1 9 10q0 6-4 9v4q14 2 16 11l6 28H3l6-28q2-9 16-11v-4q-4-3-4-9a9 10 0 0 1 9-10z','#8fb3e6')+c(35,28,4.500,'#0c8a6c','#fff')+c(50,54,4.500,'#0c8a6c','#fff')+c(44,37,4.500,'#c8142a','#fff'),'0 0 60 66'),
@@ -21,7 +21,7 @@ const tiles=(()=>{
   lac:svg(f('M12 3h20v8l10 22q1 5-4 5H6q-5 0-4-5l10-22z',dk,'#fff')+f('M8 25h28l4 8q1 3-2 3H6q-3 0-2-3z',vi)+l('M9 3h26'),'0 0 44 40'),
   lung:svg(f(lobes,'#d9a6d6','#fff')+l(lung)),
   vent:svg(l('M2 34h8V7l7 9h15v18h14')),
-  rox:svg(l('M6 31a18 18 0 0 1 36 0',gr,6)+l('M6 31A18 18 0 0 1 17 14.500','#ff7f90',6)+l('M24 31l-6-11','#fff',3)+c(24,31,3)),
+  rox:svg(l('M6 31a18 18 0 0 1 36 0',gr,6)+l('M6 31A18 18 0 0 1 17 14.500','#ff7f90',6)+'<g class="mvNeedle">'+l('M24 31l-6-11','#fff',3)+'</g>'+c(24,31,3)),
   mask:svg(f('M12 9q12-7 24 0v10q-2 14-12 15-10-1-12-15z','#6f8fc4','#fff')+l('M12 13L2 9M36 13l10-4M19 20h10M21 25h6')),
   kidney:svg(f(kidney,'#c4687a','#fff')+l('M29 20q9 1 9 17')),
   clot:svg(f('M2 7h44v14H2z','#f2bda8')+l('M2 7h44M2 21h44')+f('M13 8.500q8-2 12 1t11 0q5 4 0 8t-12 2q-9 2-12-2-3-5 1-9z','#a3152f')+f('M15 25q5 6 5 9a5 5 0 0 1-10 0q0-3 5-9z',re)+f('M32 26q4 5 4 8a4 4 0 0 1-8 0q0-3 4-8z',re)),
@@ -31,7 +31,7 @@ const tiles=(()=>{
   phone:svg(f('M14 4l6 9-4 4q3 8 11 11l4-4 9 6q-1 7-8 7Q9 35 6 11q0-7 8-7z','#fff')),
   kit:svg(f('M14 2h20q4 0 4 4v28q0 4-4 4H14q-4 0-4-4V6q0-4 4-4z','#fff')+l('M17 10h14M17 17h14','#b3123b',3)+c(24,29,4,'none','#7b889d')),
   risk:svg(c(20,7,5.500)+f('M15 15h9q3 6 8 9 2 7-5 9v6H15z','#fff')+c(26,25,3.500,re)),
-  warn:svg(f('M24 3l20 34H4z','#ffbe46')+l('M24 14v11M24 31v.5','#2a1b00',4)),
+  warn:svg('<g class="mvBeat">'+f('M24 3l20 34H4z','#ffbe46')+l('M24 14v11M24 31v.5','#2a1b00',4)+'</g>'),
   home:svg(l('M5 20L24 4l19 16M10 17v20h28V17M20 37V25h8v12')),
   // Medications
   gauge:svg(f('M4 13h34v14H4z',dk,'#fff')+f('M5 14.500h20v11H5z',cy)+l('M38 20h12M25 13v14M50 11v18M4 20H-4M12 27v5M20 27v5')+l('M28 20h10','#fff',4),'-5 4 60 32'),
