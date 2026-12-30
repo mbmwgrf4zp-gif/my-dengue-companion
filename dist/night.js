@@ -1,40 +1,43 @@
 // Dengue mastery: nights on the CPG's own monitoring chart (Appendix 10, p. 113), in four levels. All patients are fictional.
-// Levels 1 and 2: work out the pulse pressure, decide when to call the MO, and pick what to say. Levels 3 and 4 (nightcases.js): give the orders, and the next reading answers. A patient can die, in simulation only.
-// Limits are the ones printed on the chart, nothing else. It reads nothing from the patient session. It saves only which beds were passed (owner's approval, 29 Dec 2026).
+// Levels 1 and 2: work out what that bed turns on (pulse pressure, HCT rise or urine per kg), decide when to call the MO, and pick what to say. Levels 3 and 4 (nightcases.js): give the orders, and the next reading answers. A patient can die, in simulation only.
+// Limits are the ones printed on the chart, and two more from the CPG: HCT 20% or more above usual (p. 17) and urine below 0.5 mL/kg/h (p. 31). It reads nothing from the patient session. It saves only which beds were passed (owner's approval, 29 Dec 2026).
 const nightWard=(()=>{
  const T=['8 pm','10 pm','12 mn','2 am','4 am'],said=['8 p.m.','10 p.m.','midnight','2 a.m.','4 a.m.'],LAST=T.length-1
- // hct and urine are due every second reading. first = the first change worth noticing. keys = the five facts that matter in the call.
+ // work = the sum asked at each reading, '' for none. hct and urine are due every second reading. first = the first change worth noticing. keys = the five facts that matter in the call.
  const beds=[
-  {id:'razif',bed:4,name:'Encik Razif',age:32,he:'he',day:5,usual:40,line:'Abdominal pain and vomiting. The fever is settling.',
+  {id:'razif',bed:4,kg:70,work:['pp','pp','pp','pp','pp'],name:'Encik Razif',age:32,he:'he',day:5,usual:40,line:'Abdominal pain and vomiting. The fever is settling.',
    temp:[37.9,37.4,37.0,36.9,36.8],rr:[18,18,20,22,24],bp:['122/78','118/80','116/84','114/88','112/92'],pr:[92,96,102,110,118],sp:[98,98,98,97,97],crt:[2,2,2,3,4],hand:['Warm','Warm','Warm','Cold','Cold'],hct:[41,'',44,'',48],ur:[350,'',180,'',90],
    first:[2,'HCT up to 44%, urine output halved, and pulse pressure down to 32 mmHg'],keys:['bp','pr','hand','hct','ur'],less:['Platelets 48','NS1 was positive on day 3','He has an itchy rash'],
    sus:'plasma leakage and compensated shock',what:'Plasma leakage, going into compensated shock',why:'His systolic BP stayed normal all night, but his diastolic BP rose, so his pulse pressure narrowed. A normal systolic BP does not rule out compensated shock.',p:12,next:'Work out the pulse pressure every time. Do not wait for the systolic BP to fall.'},
-  {id:'mei',bed:7,name:'Cik Mei',age:24,he:'she',day:5,usual:38,line:'The fever went this morning. She is drinking well.',
-   temp:[37.1,36.9,36.8,36.8,36.7],rr:[16,16,18,16,16],bp:['112/70','108/68','110/70','106/68','110/72'],pr:[84,80,78,76,78],sp:[99,98,99,98,99],crt:[2,2,2,2,2],hand:['Warm','Warm','Warm','Warm','Warm'],hct:[39,'',40,'',39],ur:[320,'',300,'',340],
+  {id:'mei',bed:7,kg:52,work:['pp','','hct','pp','ur'],name:'Cik Mei',age:24,he:'she',day:5,usual:38,line:'The fever went this morning. Platelets are 24. She is drinking well.',
+   temp:[37.1,36.9,36.8,36.6,36.7],rr:[16,16,18,14,16],bp:['108/68','104/64','102/62','96/58','104/66'],pr:[82,80,78,66,76],sp:[99,98,99,97,99],crt:[2,2,2,2,2],hand:['Warm','Warm','Warm','Warm','Warm'],hct:[39,'',41,'',40],ur:[320,'',260,'',330],
    keys:[],less:[],
-   what:'A steady night',why:'A systolic BP of 106 mmHg looks low, but her pulse pressure, pulse, hands, HCT and urine output all stayed the same. She is still in the days when leakage can happen, so vital signs go on every 2 to 4 hours.',p:38,next:'Look at the whole column, and compare it with the one before.'},
-  {id:'salmah',fell:49,when:' this morning',bed:2,name:'Puan Salmah',age:45,he:'she',day:6,usual:37,line:'In shock this morning, better after fluid. HCT was 49% then.',
-   temp:[36.9,36.8,36.8,36.6,36.4],rr:[18,20,22,24,28],bp:['114/74','112/76','108/76','100/74','92/72'],pr:[98,100,106,122,132],sp:[98,98,97,97,96],crt:[2,2,3,4,5],hand:['Warm','Warm','Warm','Cold','Cold'],hct:[45,'',39,'',34],ur:[280,'',150,'',60],
-   first:[2,'HCT down to 39%, but the pulse is faster and pulse pressure is narrower'],keys:['was','bp','pr','hand','hct'],was:'She was in shock this morning',less:['Platelets 31','NS1 was positive on day 2','She has a rash on both legs'],
-   sus:'occult bleeding',what:'Suspect occult bleeding',why:'A falling HCT can look like recovery. In recovery the patient gets better. She got worse, and the CPG says to suspect occult bleeding: bleeding you cannot see.',p:55,next:'When the HCT falls, look at the patient. Better, or worse?'},
-  {id:'hashim',bed:9,name:'Encik Hashim',age:64,he:'he',day:5,usual:42,line:'Usual BP 160/90. He takes a beta-blocker. The fever went today.',
-   temp:[37.2,37.0,36.9,36.8,36.7],rr:[18,18,20,22,24],bp:['148/86','140/88','132/88','124/90','118/92'],pr:[64,66,68,68,70],sp:[98,98,97,97,97],crt:[2,2,3,4,4],hand:['Warm','Warm','Warm','Cold','Cold'],hct:[43,'',46,'',50],ur:[300,'',170,'',70],
-   first:[2,'BP 132/88 mmHg, well below his usual 160/90. HCT up and urine output down'],keys:['was','bp','hand','hct','ur'],was:'His usual BP is 160/90, and he takes a beta-blocker',less:['Platelets 55','NS1 was positive on day 3','He has aching knees'],
-   sus:'early shock',what:'Early shock behind a “normal” BP',why:'A normal BP is low for him, and the beta-blocker hid the fast pulse. By 2 a.m. his hands were cold and CRT was 4 seconds, two hours before his pulse pressure fell below 30 mmHg.',p:76,next:'Ask for the usual BP and the medicines. Then assess peripheral perfusion: hands and CRT.'},
-  {id:'kumar',fell:41,bed:11,name:'Encik Kumar',age:58,he:'he',day:7,usual:40,line:'Eating again. On room air. IV fluid still runs at 3 mL/kg/h.',
+   what:'A steady night, with frightening numbers',why:'Platelets of 24 do not predict bleeding (p. 17). A BP of 96/58 came while she slept, with a slower pulse, warm hands and the same pulse pressure. HCT rose by 8% at most, and urine stayed above 1 mL/kg/h. She is still in the days when leakage can happen, so vital signs go on every 2 to 4 hours.',p:38,next:'One frightening number is not a trend. Look at the whole column, then the one before it.'},
+  {id:'salmah',fell:49,when:' this morning',bed:2,kg:60,work:['ur','','ur','','ur'],plot:'hct',name:'Puan Salmah',age:45,he:'she',day:6,usual:39,line:'In shock this morning, better after fluid. HCT was 49% then.',
+   temp:[36.9,36.8,36.8,36.6,36.4],rr:[18,18,20,22,24],bp:['112/70','112/68','110/66','110/66','104/62'],pr:[88,94,102,108,126],sp:[98,98,97,97,97],crt:[2,2,3,3,4],hand:['Warm','Warm','Warm','Warm','Cold'],hct:[45,'',39,'',34],ur:[280,'',150,'',90],
+   first:[2,'HCT down to 39%, but her pulse is faster and her urine output has almost halved'],keys:['was','pr','hand','hct','ur'],was:'She was in shock this morning',less:['Platelets 31','NS1 was positive on day 2','She has a rash on both legs'],
+   sus:'occult bleeding',what:'Suspect occult bleeding',why:'A falling HCT can look like recovery, and her pulse pressure stayed above 40 mmHg all night. But in recovery the patient gets better. Her pulse climbed and her urine fell, and the CPG says to suspect occult bleeding: bleeding you cannot see.',p:55,next:'When the HCT falls, look at the pulse, hands and urine. Better, or worse?'},
+  {id:'hashim',bed:9,kg:66,work:['pp','','hct','','hct'],plot:'hct',name:'Encik Hashim',age:64,he:'he',day:5,usual:42,line:'Usual BP 160/90. He takes a beta-blocker. The fever went today.',
+   temp:[37.2,37.0,36.9,36.8,36.7],rr:[18,18,20,22,24],bp:['148/86','140/84','132/80','124/78','116/74'],pr:[64,66,68,68,70],sp:[98,98,97,97,97],crt:[2,2,3,3,4],hand:['Warm','Warm','Warm','Warm','Cold'],hct:[43,'',47,'',51],ur:[300,'',170,'',70],
+   first:[2,'BP 132/80 mmHg, well below his usual 160/90. HCT up and urine output down'],keys:['was','bp','hand','hct','ur'],was:'His usual BP is 160/90, and he takes a beta-blocker',less:['Platelets 55','NS1 was positive on day 3','He has aching knees'],
+   sus:'early shock',what:'Early shock behind a “normal” BP',why:'A normal BP is low for him, and the beta-blocker hid the fast pulse. His pulse pressure never fell below 42 mmHg. Cold hands, CRT of 4 seconds, a rising HCT and falling urine gave it away.',p:76,next:'Ask for the usual BP and the medicines. Then assess peripheral perfusion: hands and CRT.'},
+  {id:'kumar',fell:41,bed:11,kg:70,work:['pp','','ur','',''],name:'Encik Kumar',age:58,he:'he',day:7,usual:40,line:'Eating again. On room air. IV fluid still runs at 3 mL/kg/h.',
    temp:[36.8,36.8,36.7,36.7,36.8],rr:[18,20,23,26,30],bp:['126/76','128/76','130/78','134/78','138/80'],pr:[82,84,88,94,100],sp:[98,97,96,95,92],crt:[2,2,2,2,2],hand:['Warm','Warm','Warm','Warm','Warm'],hct:[41,'',38,'',36],ur:[420,'',500,'',520],
    first:[2,'Respiratory rate up from 18 to 23/min, and SpO₂ slowly falling'],keys:['rr','sp','drip','hct','bp'],drip:'IV fluid is still running at 3 mL/kg/h',less:['Platelets 88 and rising','NS1 was positive on day 2','He has an itchy rash'],plot:'rr',
    sus:'fluid overload',what:'Fluid overload in recovery',why:'His pulse pressure was normal all night, but his respiratory rate kept rising. In recovery the leaked fluid returns to the circulation, so IV fluid should be reduced or stopped.',p:37,next:'Count the respiratory rate for a full minute, and ask if IV fluid is still needed.'},
-  {id:'hidayah',lvl:2,bed:3,tag:'30 weeks pregnant',name:'Puan Hidayah',age:29,he:'she',day:5,usual:33,line:'30 weeks pregnant. The fever is settling.',
-   temp:[38.0,37.4,37.1,36.9,36.8],rr:[20,20,20,22,24],bp:['104/62','102/64','102/68','100/72','98/74'],pr:[94,96,100,112,118],sp:[98,98,98,97,97],crt:[2,2,2,3,4],hand:['Warm','Warm','Warm','Cold','Cold'],hct:[33,'',37,'',40],ur:[340,'',200,'',100],
-   first:[2,'HCT 37%, up from her usual 33%. Pulse pressure narrower, and urine output down'],keys:['was','bp','pr','hand','hct'],was:'She is 30 weeks pregnant',less:['Platelets 78','NS1 was positive on day 2','She has an itchy rash'],
-   sus:'plasma leakage and compensated shock',ask:'Please come and review her now. Shall I call the obstetric team as well?',what:'Leakage hidden by pregnancy',why:'An HCT of 37% or 40% looks normal, but hers is usually 33%, and 40% is a rise of 21%. In pregnancy the HCT and BP are lower, the pulse is faster and pulse pressure is wider, so leakage is easy to miss.',p:71,next:'Compare her with her own booking results, and follow the trend.',
+  {id:'hidayah',lvl:2,bed:3,kg:62,work:['hct','','hct','','ur'],plot:'hct',tag:'30 weeks pregnant',name:'Puan Hidayah',age:29,he:'she',day:5,usual:33,line:'30 weeks pregnant. The fever is settling.',
+   temp:[38.0,37.4,37.1,36.9,36.8],rr:[20,20,20,20,22],bp:['108/62','108/60','106/60','106/58','106/60'],pr:[88,92,96,100,104],sp:[98,98,98,98,98],crt:[2,2,2,3,3],hand:['Warm','Warm','Warm','Warm','Warm'],hct:[33,'',37,'',40],ur:[340,'',200,'',100],
+   first:[2,'HCT 37%, up from her usual 33%, and urine output down'],keys:['was','bp','pr','hct','ur'],was:'She is 30 weeks pregnant',less:['Platelets 78','NS1 was positive on day 2','She has an itchy rash'],
+   sus:'plasma leakage',ask:'Please come and review her now. Shall I call the obstetric team as well?',what:'Leakage hidden by pregnancy',why:'Her hands stayed warm and her pulse pressure stayed wide, as it is in pregnancy. But an HCT of 40%, which looks normal, is a rise of 21% for her, and her urine fell to 0.4 mL/kg/h. She is leaking, and this is the time to act: before shock.',p:71,next:'Compare her with her own booking results, and follow the trend.',
    real:[['A healthy 29-year-old, late in her first pregnancy. Her baby died on day 4 in hospital and she died on day 7. The autopsy showed bleeding in many organs.','Case report, Sri Lanka','https://doi.org/10.4038/sljid.v9i1.8215']]}]
  const pair=b=>b.split('/').map(Number),pp=(x,i)=>{const [s,d]=pair(x.bp[i]);return s-d},map=(x,i)=>{const [s,d]=pair(x.bp[i]);return d+(s-d)/3}
  // The limits printed on the chart, p. 113.
  const limits=[['Respiratory rate above 24','rr',(x,i)=>x.rr[i]>24],['Pulse pressure below 30','pp',(x,i)=>pp(x,i)<30],['MAP below 65','map',(x,i)=>map(x,i)<65],['Pulse below 50','pr',(x,i)=>x.pr[i]<50],['Pulse above 120','pr',(x,i)=>x.pr[i]>120],['Pulse higher than the systolic BP','pr',(x,i)=>x.pr[i]>pair(x.bp[i])[0]],['SpO₂ 95% or less','sp',(x,i)=>x.sp[i]<=95]]
- const over=(x,i)=>limits.filter(l=>l[2](x,i)),limitAt=x=>T.findIndex((_,i)=>over(x,i).length)
- const small=t=>/^[PR][a-z]/.test(t)?t[0].toLowerCase()+t.slice(1):t
+ // Two more reasons to call, from the CPG itself. They are judged on the reading that brings the result.
+ const kgh=(x,i)=>x.ur[i]/4/x.kg,rise=(x,i)=>Math.round((x.hct[i]-x.usual)/x.usual*100)
+ const more=[['HCT 20% or more above usual','hct',(x,i)=>x.kg&&!x.act&&x.hct[i]!==''&&rise(x,i)>=20,17],['Urine below 0.5 mL/kg/h','ur',(x,i)=>x.kg&&!x.act&&x.ur[i]!==''&&kgh(x,i)<.5,31]]
+ const over=(x,i)=>[...limits,...more].filter(l=>l[2](x,i)),limitAt=x=>T.findIndex((_,i)=>over(x,i).length)
+ const small=t=>/^[PRU][a-z]/.test(t)?t[0].toLowerCase()+t.slice(1):t
  const levels=['Spot it','Charts that mislead','You are the MO','ICU nights']
  const stories=[[0,4],[3],[1],[2]],lvl=x=>x.lvl||1,all=[...beds,...nightActs],every=taman.places.flatMap(p=>p.beds).map(id=>all.find(x=>x.id===id)),tried=new Set(),passed=id=>play.nights().includes(id)
  let run=null,on=false
@@ -43,7 +46,7 @@ const nightWard=(()=>{
  const lesson=(x,head,say)=>'<section class="nwCard'+(x.real?' nwReal':'')+'">'+(x.real?'<b class="nwTag">Mortality learning point</b>':'')+'<h4>'+head+'</h4><p>'+say+'</p>'+(x.real?'<h5>This has happened</h5>'+x.real.map(([t,n,u])=>'<p>'+t+' <a target="_blank" rel="noopener noreferrer" href="'+u+'">'+n+'&nbsp;↗</a></p>').join('')+'<small>Published deaths, not from the CPG or a hospital review. They shaped this story, not the treatment.</small>':'')+'</section>'
  const btn=(js,label,cls='')=>'<button type="button"'+(cls?' class="'+cls+'"':'')+' onclick="nightWard.'+js+'">'+label+'</button>'
  const cite=p=>'<a class="cite" target="_blank" rel="noopener" href="./cpg-2026.pdf#page='+(p+22)+'">CPG p. '+p+' ↗</a>'
- const limitList=()=>'<details class="nwLimits"><summary>When the chart says to call</summary><ul>'+limits.map(l=>'<li>'+l[0]+'</li>').join('')+'</ul><p>Printed in red as well: pale or mottled skin, CRT over 3 seconds, cold hands, weak pulse. '+cite(113)+'</p></details>'
+ const limitList=()=>'<details class="nwLimits"><summary>When the chart says to call</summary><ul>'+limits.map(l=>'<li>'+l[0]+'</li>').join('')+'</ul><p>Printed in red as well: pale or mottled skin, CRT over 3 seconds, cold hands, weak pulse. '+cite(113)+'</p><p>Not on the chart’s list, but reasons to call as well: '+more.map(l=>small(l[0])+' '+cite(l[3])).join(', ')+'</p></details>'
 
  // ---- the chart ----
  const H=152
@@ -57,18 +60,18 @@ const nightWard=(()=>{
  }
  const axis=x=>{const {y,ticks}=scale(x);return '<div class="nwAxis" style="height:'+H+'px" aria-hidden="true">'+ticks.map(t=>'<i style="top:'+(y(t)-9).toFixed(1)+'px">'+t+'</i>').join('')+'</div>'}
  function chart(x,at,told,all){
-  const tt=x.tt||T,cols=tt.map((_,i)=>i),known=i=>i<at||i===at&&told
+  const tt=x.tt||T,cols=tt.map((_,i)=>i),known=i=>i<at||i===at&&told,shown=i=>known(i)||!!x.work&&x.work[i]!=='pp'
   const row=(name,cls,get,k,red)=>'<tr class="'+cls+'"><th scope="row">'+name+'</th>'+cols.map(i=>{if(i>at)return '<td class="nwNext"></td>';const t=get(i),call=known(i)&&k&&over(x,i).some(l=>l[1]===k);return '<td class="'+(call?'nwCall':red&&red(i)?'nwRed':'')+(i===at&&!all?' nwNow':'')+'">'+(t===''?'<span class="vh">not due</span>':t)+(call?'<span class="vh"> at the chart’s limit</span>':'')+'</td>'}).join('')+'</tr>'
   return '<div class="nwChart"><table><caption class="vh">Monitoring chart for '+x.name+'</caption><thead><tr><th scope="col">Time</th>'+tt.map((t,i)=>'<th scope="col"'+(i>at?' class="later"':'')+'>'+t+'</th>').join('')+'</tr></thead><tbody>'+
    (x.act?'':row('Temp','',i=>x.temp[i].toFixed(1)))+row('RR, /min','rr',i=>x.rr[i],'rr')+
-   '<tr class="nwGraph" aria-hidden="true"><th>'+axis(x)+'</th>'+cols.map(i=>'<td class="'+(i>at?'nwNext':'')+'">'+(i>at?'':column(x,i,known(i),i===at&&told&&!all))+'</td>').join('')+'</tr>'+
-   row('BP <span class="nwKey" aria-hidden="true">∨ ∧</span>','',i=>x.bp[i].replace('/','/<wbr>'))+row('Pulse <span class="nwKey p" aria-hidden="true">×</span>','',i=>x.pr[i],'pr')+row('Pulse pressure','pp',i=>known(i)?pp(x,i):'?','pp')+(x.map?row('MAP','',i=>Math.round(map(x,i)),'map'):'')+row('SpO₂','',i=>x.sp[i]+'%','sp')+
-   row('CRT','cc',i=>x.crt[i]+' s','',i=>x.crt[i]>3)+row('Hands','cc',i=>x.hand[i],'',i=>x.hand[i]==='Cold')+(x.extra?row(x.row,'',i=>x.extra[i]):'')+row('HCT','',i=>x.hct[i]===''?'':x.hct[i]+'%')+row(x.act?'Urine, mL/h':'Urine, mL','',i=>x.ur[i])+'</tbody></table></div>'
+   '<tr class="nwGraph" aria-hidden="true"><th>'+axis(x)+'</th>'+cols.map(i=>'<td class="'+(i>at?'nwNext':'')+'">'+(i>at?'':column(x,i,shown(i),i===at&&told&&!all))+'</td>').join('')+'</tr>'+
+   row('BP <span class="nwKey" aria-hidden="true">∨ ∧</span>','',i=>x.bp[i].replace('/','/<wbr>'))+row('Pulse <span class="nwKey p" aria-hidden="true">×</span>','',i=>x.pr[i],'pr')+row('Pulse pressure','pp',i=>shown(i)?pp(x,i):'?','pp')+(x.map?row('MAP','',i=>Math.round(map(x,i)),'map'):'')+row('SpO₂','',i=>x.sp[i]+'%','sp')+
+   row('CRT','cc',i=>x.crt[i]+' s','',i=>x.crt[i]>3)+row('Hands','cc',i=>x.hand[i],'',i=>x.hand[i]==='Cold')+(x.extra?row(x.row,'',i=>x.extra[i]):'')+row('HCT','',i=>x.hct[i]===''?'':x.hct[i]+'%','hct')+row(x.act?'Urine, mL/h':'Urine, mL','',i=>x.ur[i],'ur')+'</tbody></table></div>'
  }
 
  // ---- what to say ----
  const latest=(a,i)=>{let j=i;while(a[j]==='')j--;return j}
- const moved=(now,was)=>now===was?', the same as at 8 p.m.':', '+(now>was?'up':'down')+' from '+was
+ const moved=(now,was)=>now===was?', the same as at the start of the night':', '+(now>was?'up':'down')+' from '+was
  function fact(x,k,i){
   if(k==='was'||k==='drip')return x[k]
   if(k==='bp')return 'BP '+x.bp[i]+' mmHg, pulse pressure '+pp(x,i)+(i?moved(pp(x,i),pp(x,0)):'')
@@ -76,14 +79,14 @@ const nightWard=(()=>{
   if(k==='hand')return 'Hands '+x.hand[i].toLowerCase()+', CRT '+x.crt[i]+' seconds'
   if(k==='rr')return 'Respiratory rate '+x.rr[i]+'/min'+(i?moved(x.rr[i],x.rr[0]):'')
   if(k==='sp')return 'SpO₂ '+x.sp[i]+'% on room air'+(i?moved(x.sp[i],x.sp[0]):'')
-  if(k==='hct'){const j=latest(x.hct,i);return 'HCT '+x.hct[j]+'%, '+(x.fell?x.hct[j]===x.fell?'':'down from '+x.fell+'%'+(x.when||'')+', ':'')+'usual '+x.usual+'%'}
-  const j=latest(x.ur,i);return 'Urine output '+x.ur[j]+' mL in 4 hours'+(j?moved(x.ur[j],x.ur[0]):'')
+  if(k==='hct'){const j=latest(x.hct,i);return 'HCT '+x.hct[j]+'%, '+(x.fell?x.hct[j]===x.fell?'':'down from '+x.fell+'%'+(x.when||'')+', ':'')+'usual '+x.usual+'%'+(!x.fell&&x.hct[j]>x.usual?', up '+rise(x,j)+'%':'')}
+  const j=latest(x.ur,i);return 'Urine output '+x.ur[j]+' mL in 4 hours, '+kgh(x,j).toFixed(1)+' mL/kg/h'+(j?moved(x.ur[j],x.ur[0]):'')
  }
  const shuffle=a=>{const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[x[i],x[j]]=[x[j],x[i]]}return x}
  const five=5
 
  // ---- pages ----
- const who=x=>'<header class="nwWho"><h3 id="qHead" tabindex="-1">'+x.name+', '+x.age+'. Day '+x.day+'</h3><p>'+x.line+' Usual HCT '+x.usual+'%.</p></header>'
+ const who=x=>'<header class="nwWho"><h3 id="qHead" tabindex="-1">'+x.name+', '+x.age+'. Day '+x.day+'</h3><p>'+x.line+' Usual HCT '+x.usual+'%. '+x.kg+' kg.</p></header>'
  // The path: one thing to do next, then four levels. Each level ends with a short stop, and holds its beds, the older patient stories and nothing locked.
  // Cik Aedes stands at the top only. One of her family is caught for each bed passed.
  const stops=[["play.shockRun()",'Shock or not?',()=>play.streak()?'Best streak '+play.streak():'Read the numbers, decide'],...[0,6,12].map((a,i)=>['play.seven('+a+",'practise')",'Recommendations '+(a+1)+' to '+[6,12,17][i],()=>play.known17(a)+' of '+[6,6,5][i]+' known'])]
@@ -167,13 +170,18 @@ const nightWard=(()=>{
  function closed(id,review){const st=state(by(id));if(!review)play.file(id);const was=play.kin(id);if(review||st==='rattle')play.hold(id,2);else play.hold(id,1);set.fresh=passed(id)&&play.kin(id)>was}
  const after=(id,pass)=>{const x=by(id),k=kin.of(id),h=k.male?'him':'her';return !pass?btn('leave()','Later'):set.fresh?btn('caughtNow()',play.kin(id)===2?'See '+k.who:'Now catch '+h,'primary'):passed(id)?btn('leave()','Back to the road','primary'):'<p>'+k.who+' is still hiding. Pass the night shift at bed '+x.bed+' to catch '+h+'.</p>'+btn("start('"+id+"')",'Go to bed '+x.bed,'primary')+btn('leave()','Later')}
  function caughtNow(){const {x}=set;set=null;caseFile.drop();run={x,step:'catch'};show()}
+ // The sum changes from bed to bed, as the sign that gives the patient away does.
+ const kind=()=>run.x.work[run.at],WORK={
+  pp:{q:()=>'Pulse pressure at '+said[run.at]+'?',v:pp,f:v=>v,hint:()=>'Systolic BP minus diastolic BP',how:x=>{const [s,d]=pair(x.bp[run.at]);return 'Take the diastolic from the systolic: '+s+' minus '+d+'.'},say:()=>''},
+  hct:{q:()=>'How far is the HCT above usual?',v:rise,f:v=>v+'%',hint:x=>'(Now minus usual) ÷ usual. Usual is '+x.usual+'%.',how:x=>'Take '+x.usual+' from '+x.hct[run.at]+', then divide by '+x.usual+'.',say:(x,v)=>'HCT is '+(v?v+'% above usual':'at '+his(x)+' usual')+'. A rise of 20% marks plasma leakage. '+cite(17)},
+  ur:{q:()=>'Urine in mL/kg/h?',v:(x,i)=>+kgh(x,i).toFixed(1),f:v=>v.toFixed(1),hint:x=>x.ur[run.at]+' mL in 4 hours, '+x.kg+' kg',how:x=>'Divide '+x.ur[run.at]+' by 4 hours, then by '+x.kg+' kg.',say:(x,v)=>'Urine is '+v.toFixed(1)+' mL/kg/h. The CPG asks for at least 0.5. '+cite(31)}}
  function sums(){
-  const {x,at}=run,[s,d]=pair(x.bp[at])
-  return '<div class="nwAsk"><h4 id="nwQ" tabindex="-1">Pulse pressure at '+said[at]+'?</h4><p id="nwSay" aria-live="polite">'+(run.slip?'Not '+run.slip+'. Take the diastolic from the systolic: '+s+' minus '+d+'.':'Systolic BP minus diastolic BP')+'</p><div class="nwPick">'+run.opts.map(o=>btn('sum('+o+')',o)).join('')+'</div></div>'
+  const {x}=run,k=WORK[kind()]
+  return '<div class="nwAsk"><h4 id="nwQ" tabindex="-1">'+k.q()+'</h4><p id="nwSay" aria-live="polite">'+(run.slip?'Not '+run.slip+'. '+k.how(x):k.hint(x))+'</p><div class="nwPick">'+run.opts.map((o,i)=>btn('sum('+i+')',k.f(o))).join('')+'</div></div>'
  }
  function chartPage(){
   const {x,at,told}=run
-  return '<div class="learnPage nwPage nwPlay">'+who(x)+chart(x,at,told)+'<div class="nwDo">'+(told?'<h4 id="nwQ" tabindex="-1" class="vh">Call, or wait?</h4><div class="nwGo">'+btn('call()','Call the MO now','primary')+btn('wait()',at<LAST?'Next reading, '+said[at+1]:'Finish the night, no call')+'</div>':sums())+'</div></div>'
+  return '<div class="learnPage nwPage nwPlay">'+who(x)+chart(x,at,told)+'<div class="nwDo">'+(told?'<h4 id="nwQ" tabindex="-1" class="vh">Call, or wait?</h4>'+(kind()&&kind()!=='pp'?'<p class="nwSum">'+WORK[kind()].say(x,WORK[kind()].v(x,at))+'</p>':'')+'<div class="nwGo">'+btn('call()','Call the MO now','primary')+btn('wait()',at<LAST?'Next reading, '+said[at+1]:'Finish the night, no call')+'</div>':sums())+'</div></div>'
  }
  function callPage(){
   const {x,at,picked,list}=run,left=five-picked.length
@@ -185,11 +193,11 @@ const nightWard=(()=>{
  function verdict(){
   const {x,called}=run,L=limitAt(x),F=x.first?.[0]
   const names=L<0?'':over(x,L).map(l=>small(l[0])).join(', ')
-  if(L<0)return called===null?['Right. No call needed','Nothing reached the chart’s limits, and nothing was changing.']:['You called at '+said[called],'Nothing had reached the chart’s limits, and nothing was changing. If you are worried, calling is still fine.']
-  if(called===null)return ['Nobody called tonight','The chart asked for a call at '+said[L]+': '+names+'.']
-  if(called>L)return ['You called at '+said[called]+', '+2*(called-L)+' hours late','The chart asked for a call at '+said[L]+': '+names+'.']
-  if(called===L)return ['You called at '+said[called],'That is when the chart asks for a call: '+names+'.']
-  if(called>=F)return ['Good catch at '+said[called],'You saw the change '+2*(L-called)+' hours before the chart’s limit.']
+  if(L<0)return called===null?['Right. No call needed','Nothing reached the chart’s limits, and nothing kept getting worse.']:['You called at '+said[called],'Nothing had reached the chart’s limits, and nothing kept getting worse. If you are worried, calling is still fine.']
+  if(called===null)return ['Nobody called tonight','A call was due at '+said[L]+': '+names+'.']
+  if(called>L)return ['You called at '+said[called]+', '+2*(called-L)+' hours late','A call was due at '+said[L]+': '+names+'.']
+  if(called===L)return ['You called at '+said[called],'That is when a call is due: '+names+'.']
+  if(called>=F)return ['Good catch at '+said[called],'You saw the change '+2*(L-called)+' hours before a call was due.']
   return ['You called at '+said[called],'Nothing had clearly changed yet. If you are worried on a real ward, calling is still fine. To pass, play again and find the first change.']
  }
  function said5(){
@@ -210,15 +218,15 @@ const nightWard=(()=>{
  }
  // Lines for the whole night. After the call they are pale: the simulated course without one.
  function trend(){
-  const {x,called}=run,W=340,h=190,X=i=>44+i*62,rr=x.plot==='rr',sets=rr?[[x.rr,'pr','RR']]:[[x.bp.map(b=>pair(b)[0]),'bp','Systolic'],[x.bp.map(b=>pair(b)[1]),'bp','Diastolic'],[x.pr,'pr','Pulse']]
-  const all=sets.flatMap(s=>s[0]).concat(rr?[24]:[]),lo=Math.min(...all)-(rr?3:8),hi=Math.max(...all)+(rr?3:12),y=v=>+(h-(v-lo)/(hi-lo)*(h-10)).toFixed(1),end=called===null?LAST:called
-  const pts=(a,f,t)=>a.map((v,i)=>[i,v]).filter(([i])=>i>=f&&i<=t).map(([i,v])=>X(i)+','+y(v)).join(' ')
+  const {x,called}=run,W=340,h=190,X=i=>44+i*62,rr=!!x.plot,one={rr:['Respiratory rate, all night',x.rr,'RR',24,'Call above 24'],hct:['HCT, all night',x.hct,'HCT',x.fell?0:x.usual*1.2,'20% above usual']}[x.plot],lim=one?.[3],sets=rr?[[one[1],'pr',one[2]]]:[[x.bp.map(b=>pair(b)[0]),'bp','Systolic'],[x.bp.map(b=>pair(b)[1]),'bp','Diastolic'],[x.pr,'pr','Pulse']]
+  const all=sets.flatMap(s=>s[0]).filter(v=>v!=='').concat(lim?[lim]:[]),lo=Math.min(...all)-(rr?3:8),hi=Math.max(...all)+(rr?3:12),y=v=>+(h-(v-lo)/(hi-lo)*(h-10)).toFixed(1),end=called===null?LAST:called
+  const pts=(a,f,t)=>a.map((v,i)=>[i,v]).filter(([i,v])=>v!==''&&i>=f&&i<=t).map(([i,v])=>X(i)+','+y(v)).join(' ')
   const area=(f,t)=>rr||t<=f?'':'<polygon points="'+pts(sets[0][0],f,t)+' '+pts(sets[1][0],f,t).split(' ').reverse().join(' ')+'"/>'
-  const line=(f,t)=>area(f,t)+sets.map(([a,c])=>'<polyline class="'+c+'" points="'+pts(a,f,t)+'"/>'+a.map((v,i)=>i>=f&&i<=t&&(i>f||!f)?'<circle class="'+c+'" cx="'+X(i)+'" cy="'+y(v)+'" r="4.5"/>':'').join('')).join('')
+  const line=(f,t)=>area(f,t)+sets.map(([a,c])=>'<polyline class="'+c+'" points="'+pts(a,f,t)+'"/>'+a.map((v,i)=>v!==''&&i>=f&&i<=t&&(i>f||!f)?'<circle class="'+c+'" cx="'+X(i)+'" cy="'+y(v)+'" r="4.5"/>':'').join('')).join('')
   // Names sit at the left end, where the three lines are furthest apart.
-  const tag=sets.map(([a,c,n],j)=>'<text class="'+c+'" x="'+(X(0)-2)+'" y="'+(y(a[0])+(rr||(x.pr[0]<sets[1][0][0]?j===2:j===1)?20:-10))+'">'+n+' '+a[0]+'</text>').join(''),ends=sets.map(([a,c],j)=>'<text class="'+c+'" x="'+(X(LAST)+8)+'" y="'+(y(a[LAST])+5+nudge(sets,j,y))+'">'+a[LAST]+'</text>').join('')
-  const say=rr?'Respiratory rate through the night: '+x.rr.join(', ')+'. The chart asks for a call above 24.':'BP through the night: '+x.bp.join(', ')+'. Pulse: '+x.pr.join(', ')+'.'
-  return '<section class="nwCard"><h4>'+(rr?'Respiratory rate, all night':'Pulse pressure, all night')+'</h4><svg class="nwTrend" viewBox="0 0 '+W+' '+(h+30)+'" role="img" aria-label="'+say+'">'+(rr?'<path class="lim" d="M40 '+y(24)+'H300"/><text class="lim" x="'+(X(0)-2)+'" y="'+(y(24)-7)+'">Call above 24</text>':'')+(end<LAST?'<g class="pale">'+line(end,LAST)+'</g>':'')+'<g>'+line(0,end)+'</g>'+tag+ends+T.map((t,i)=>'<text x="'+X(i)+'" y="'+(h+22)+'" text-anchor="middle">'+t+'</text>').join('')+'</svg>'+(end<LAST?'<p>The pale part is the simulated course without a call.</p>':'')+'</section>'
+  const tag=sets.map(([a,c,n],j)=>'<text class="'+c+'" x="'+(X(0)-2)+'" y="'+(y(a[0])+((rr?a[LAST]>a[0]:x.pr[0]<sets[1][0][0]?j===2:j===1)?20:-10))+'">'+n+' '+a[0]+'</text>').join(''),ends=sets.map(([a,c],j)=>'<text class="'+c+'" x="'+(X(LAST)+8)+'" y="'+(y(a[LAST])+5+nudge(sets,j,y))+'">'+a[LAST]+'</text>').join('')
+  const say=rr?one[0]+': '+one[1].filter(v=>v!=='').join(', ')+'. '+(lim?one[4]+'.':''):'BP through the night: '+x.bp.join(', ')+'. Pulse: '+x.pr.join(', ')+'.'
+  return '<section class="nwCard"><h4>'+(rr?one[0]:'Pulse pressure, all night')+'</h4><svg class="nwTrend" viewBox="0 0 '+W+' '+(h+30)+'" role="img" aria-label="'+say+'">'+(lim?'<path class="lim" d="M40 '+y(lim)+'H300"/><text class="lim" x="'+(X(0)-2)+'" y="'+(y(lim)-7)+'">'+one[4]+'</text>':'')+(end<LAST?'<g class="pale">'+line(end,LAST)+'</g>':'')+'<g>'+line(0,end)+'</g>'+tag+ends+T.map((t,i)=>'<text x="'+X(i)+'" y="'+(h+22)+'" text-anchor="middle">'+t+'</text>').join('')+'</svg>'+(end<LAST?'<p>The pale part is the simulated course without a call.</p>':'')+'</section>'
  }
  // Keeps the three end numbers from sitting on each other.
  function nudge(sets,j,y){
@@ -227,7 +235,7 @@ const nightWard=(()=>{
  }
  function story(){
   const {x,called}=run,L=limitAt(x);if(L<0)return ''
-  const rows=[[x.first[0],0,'','First change: '+x.first[1]],[L,1,'lim','The chart asks for a call: '+over(x,L).map(l=>small(l[0])).join(', ')]]
+  const rows=[[x.first[0],0,'','First change: '+x.first[1]],[L,1,'lim','A call is due: '+over(x,L).map(l=>small(l[0])).join(', ')]]
   if(called!==null)rows.push([called,called<L?.5:2,'you','You called'])
   return '<section class="nwCard"><h4>When did it start?</h4><ol class="nwTime">'+rows.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(([i,,c,t])=>'<li><b>'+T[i]+'</b><span class="'+c+'">'+t+'</span></li>').join('')+'</ol></section>'
  }
@@ -304,14 +312,17 @@ const nightWard=(()=>{
  // ---- moves ----
  const show=(keep,id='qHead')=>{learnV3.redraw(keep);$n(id)?.focus({preventScroll:true})}
  const near=[[-10,10],[4,10],[-10,-4]]
- function options(){const g=pp(run.x,run.at);run.opts=[g,...near[(run.at+beds.indexOf(run.x))%3].map(n=>g+n)].sort((a,b)=>a-b);run.slip=0;run.told=false}
+ function options(){const k=kind();run.slip=0;run.told=!k;if(!k){run.opts=[];return}
+  const g=WORK[k].v(run.x,run.at),n=(run.at+beds.indexOf(run.x))%3
+  const by=k==='pp'?near[n]:k==='hct'?(g<6?[4,9]:[[-5,5],[5,10],[-9,-4]][n]):g<.5?[.3,.8]:[[-.4,.4],[.3,.7],[-.3,.5]][n]
+  run.opts=[g,...by.map(d=>k==='ur'?+(g+d).toFixed(1):g+d)].sort((a,b)=>a-b)}
  // The sums and the buttons sit under the chart. Bring them up clear of the bottom bar, which is redrawn just after the page.
  const reveal=()=>requestAnimationFrame(()=>{const d=document.querySelector('.nwDo');if(!d)return;const box=$n('learnV3'),bar=[...document.querySelectorAll('.footBar')].find(b=>b.offsetHeight)?.getBoundingClientRect().top??innerHeight,need=d.getBoundingClientRect().bottom+18-bar;if(need>0&&!matchMedia('(min-width:1024px)').matches)box.scrollTop+=need})
  function start(id){const x=every.find(b=>b.id===id);if(!x)return
   if(set){set=null;caseFile.drop()}
   if(x.nodes){run={x,step:'act',cols:x.cols.slice(),node:0,sos:false,wrong:0,slow:false,log:[],saved:{},picked:[],list:[],made:false};on=true;ready();learnV3.at('night');show();return}
   run={x,at:0,step:'chart',called:null,picked:[],list:[],made:false};on=true;options();learnV3.at('night');show()}
- function sum(n){if(!run||run.told)return;if(n!==pp(run.x,run.at)){run.slip=n;show(true,'nwQ');return}run.told=true;run.slip=0;show(true,'nwQ');reveal()}
+ function sum(i){if(!run||run.told)return;const k=WORK[kind()],n=run.opts[i];if(n!==k.v(run.x,run.at)){run.slip=k.f(n);show(true,'nwQ');return}run.told=true;run.slip=0;show(true,'nwQ');reveal()}
  function wait(){if(!run?.told||run.step!=='chart')return;if(run.at<LAST){run.at++;options();show(true,'nwQ');reveal()}else end()}
  function call(){if(!run?.told||run.step!=='chart')return;run.called=run.at;if(!run.x.keys.length)return end();run.step='call';run.picked=[];run.list=shuffle([...run.x.keys,...run.x.less]);show()}
  function unsay(){run.step='chart';run.called=null;show(false,'nwQ');reveal()}
@@ -319,5 +330,5 @@ const nightWard=(()=>{
  function make(){if(run?.picked.length!==five)return;run.made=true;end()}
  function end(){if(run.x.nodes)actEnd();else mark();run.step='result';tried.add(run.x.id);if(run.marks.every(m=>m[0])){run.fresh=!passed(run.x.id);play.night(run.x.id)}show()}
  function leave(silent){on=false;if(set){set=null;caseFile.drop()}if(!silent)learnV3.show('practise')}
- return {page,path,meet,strip:()=>{const n=every.find(x=>!passed(x.id));return every.some(x=>passed(x.id))?'<button type="button" class="practiseRow tmStrip" onclick="learnV3.show(\'practise\')"><span>'+caught()+' of '+every.length+' Aedes caught<small>'+(n?'Next: bed '+n.bed:'Every patient passed')+'</small></span></button>':''},seeCatch,open,closed,after,caughtNow,place,view,state:id=>state(by(id)),start,sum,wait,call,unsay,pick,make,leave,on:()=>on,back:v=>{on=v&&!!(run||set)},order,on_,rewind,count:caught,size:every.length,ids:every.map(x=>x.id),test:{share,book,beds,acts:nightActs,view_,T,limits,over,limitAt,pp,map,fact,get run(){return run},get set(){return set}}}
+ return {page,path,meet,strip:()=>{const n=every.find(x=>!passed(x.id));return every.some(x=>passed(x.id))?'<button type="button" class="practiseRow tmStrip" onclick="learnV3.show(\'practise\')"><span>'+caught()+' of '+every.length+' Aedes caught<small>'+(n?'Next: bed '+n.bed:'Every patient passed')+'</small></span></button>':''},seeCatch,open,closed,after,caughtNow,place,view,state:id=>state(by(id)),start,sum,wait,call,unsay,pick,make,leave,on:()=>on,back:v=>{on=v&&!!(run||set)},order,on_,rewind,count:caught,size:every.length,ids:every.map(x=>x.id),test:{share,book,beds,acts:nightActs,view_,T,limits,more,kgh,rise,over,limitAt,pp,map,fact,get run(){return run},get set(){return set}}}
 })()

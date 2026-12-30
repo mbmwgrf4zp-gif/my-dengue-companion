@@ -15,8 +15,8 @@ const {chromium}=require(process.env.PLAYWRIGHT),type={'.html':'text/html','.js'
  const p0=await open({viewport:{width:390,height:844}})
  const beds=await p0.evaluate(()=>nightWard.test.beds)
  // Limits worked out here again, on their own.
- const calls=(x,i)=>{const [s,d]=x.bp[i].split('/').map(Number);return x.rr[i]>24||s-d<30||(s+2*d)/3<65||x.pr[i]<50||x.pr[i]>120||x.pr[i]>s||x.sp[i]<=95}
- const L={razif:3,mei:-1,salmah:3,hashim:4,kumar:3,hidayah:3}
+ const calls=(x,i)=>{const [s,d]=x.bp[i].split('/').map(Number);return x.rr[i]>24||s-d<30||(s+2*d)/3<65||x.pr[i]<50||x.pr[i]>120||x.pr[i]>s||x.sp[i]<=95||x.hct[i]!==''&&(x.hct[i]-x.usual)/x.usual>=.195||x.ur[i]!==''&&x.ur[i]/4/x.kg<.5}
+ const L={razif:3,mei:-1,salmah:4,hashim:4,kumar:3,hidayah:4}
  for(const x of beds){
   for(const k of ['temp','rr','bp','pr','sp','crt','hand','hct','ur'])ok(x[k].length===5,x.id+' '+k)
   const l=[0,1,2,3,4].findIndex(i=>calls(x,i));ok(l===L[x.id]&&await p0.evaluate(id=>nightWard.test.limitAt(nightWard.test.beds.find(b=>b.id===id)),x.id)===l,x.id+' limit at '+l)
@@ -25,12 +25,16 @@ const {chromium}=require(process.env.PLAYWRIGHT),type={'.html':'text/html','.js'
  }
  assert.deepEqual(await p0.evaluate(()=>nightWard.test.limits.map(l=>l[0])),['Respiratory rate above 24','Pulse pressure below 30','MAP below 65','Pulse below 50','Pulse above 120','Pulse higher than the systolic BP','SpO₂ 95% or less'])
  const fits=async(p,w)=>{const x=await p.evaluate(()=>{const d=$('learnV3'),box=d.querySelector('.learnPage');return {o:[d.scrollWidth-d.clientWidth,box.scrollWidth-box.clientWidth],cut:[...box.querySelectorAll('td,th,button,h3,h4')].filter(e=>e.offsetParent&&!e.classList.contains('vh')&&!e.closest('.nwGraph')&&e.scrollWidth>e.clientWidth+1).map(e=>e.textContent),small:[...box.querySelectorAll('button,summary')].filter(e=>e.offsetParent&&e.offsetHeight<44).map(e=>e.textContent),tiny:[...box.querySelectorAll('*')].filter(e=>e.offsetParent&&[...e.childNodes].some(c=>c.nodeType===3&&c.data.trim())&&parseFloat(getComputedStyle(e).fontSize)<13&&!e.classList.contains('vh')).map(e=>e.textContent)}});ok(x.o.every(v=>v<=0)&&!x.cut.length&&!x.small.length&&!x.tiny.length,w+' '+JSON.stringify(x))}
- const sum=async(p,wrong)=>{const r=await p.evaluate(()=>{const {run,pp}=nightWard.test;return [pp(run.x,run.at),run.opts]});ok(new Set(r[1]).size===3&&r[1].every(o=>o>0),'three sums');if(wrong){await p.click('.nwPick button:text-is("'+r[1].find(o=>o!==r[0])+'")');ok(/Take the diastolic from the systolic/.test(await p.innerText('#nwSay')),'shows the sum');ok(!await p.locator('.nwGo').count(),'no buttons yet')}ok((await p.locator('.nwChart .pp .nwNow').innerText())==='?','not told before the answer');await p.click('.nwPick button:text-is("'+r[0]+'")');ok((await p.locator('.nwChart .pp .nwNow').innerText()).startsWith(r[0]),'then filled in')}
+ // The two limits that are not on the chart, and the variety: pulse pressure gives away one of the six beds, not all.
+ ok(pg(17).includes('A rising HCT (≥20% from baseline) is a marker of plasma leakage')&&pg(31).includes('minimum 0.5 ml/kg/hour'),'HCT and urine limits');assert.deepEqual(await p0.evaluate(()=>nightWard.test.more.map(l=>[l[0],l[3]])),[['HCT 20% or more above usual',17],['Urine below 0.5 mL/kg/h',31]])
+ {const narrow=beds.filter(x=>x.bp.some(b=>{const [s,d]=b.split('/').map(Number);return s-d<30}));assert.deepEqual(narrow.map(x=>x.id),['razif'],'one bed turns on pulse pressure');ok(new Set(beds.flatMap(x=>x.work)).size===4&&beds.filter(x=>x.work.includes('hct')).length>=3&&beds.filter(x=>x.work.includes('ur')).length>=4,'three kinds of sum');for(const x of beds)x.work.forEach((k,i)=>ok(k!=='hct'&&k!=='ur'||x[k][i]!=='',x.id+' has the result it asks about'))}
+ const sum=async(p,wrong)=>{const r=await p.evaluate(()=>{const {run}=nightWard.test,x=run.x,i=run.at,k=x.work[i],[s,d]=x.bp[i].split('/').map(Number);return {k,v:k==='pp'?s-d:k==='hct'?Math.round((x.hct[i]-x.usual)/x.usual*100):+(x.ur[i]/4/x.kg).toFixed(1),opts:run.opts,told:run.told}});if(!r.k){ok(r.told&&await p.locator('.nwGo').count()===1&&!await p.locator('.nwPick').count(),'no sum, straight to the choice');return}
+  ok(new Set(r.opts).size===3&&r.opts.every(o=>o>=0)&&r.opts.includes(r.v),'three sums '+JSON.stringify(r));const b=v=>p.locator('.nwPick button').nth(r.opts.indexOf(v));if(wrong){await b(r.opts.find(o=>o!==r.v)).click();ok(/^Not [\d.]+%?\. (Take|Divide)/.test(await p.innerText('#nwSay')),'shows the sum');ok(!await p.locator('.nwGo').count(),'no buttons yet')}if(r.k==='pp')ok((await p.locator('.nwChart .pp .nwNow').innerText())==='?','not told before the answer');await b(r.v).click();if(r.k==='pp')ok((await p.locator('.nwChart .pp .nwNow').innerText()).startsWith(r.v),'then filled in');else ok(/CPG p\. (17|31)/.test(await p.innerText('.nwSum')),'says what it means')}
  // Play one patient. at = the reading to call on, or null.
  const play=async(p,x,at,w,good=true)=>{
   await p.evaluate(id=>nightWard.start(id),x.id)
   for(let i=0;i<5;i++){
-   await fits(p,w+' '+x.id+' ask '+i);await sum(p,i===1);await fits(p,w+' '+x.id+' '+i)
+   await fits(p,w+' '+x.id+' ask '+i);await sum(p,i===2);await fits(p,w+' '+x.id+' '+i)
    if(i)await p.waitForTimeout(40);if(i)ok(await p.evaluate(()=>{const n=[...document.querySelectorAll('.footBar')].find(b=>b.offsetHeight);return document.querySelector('.nwDo').getBoundingClientRect().bottom<=(n&&innerWidth<1024?n.getBoundingClientRect().top:innerHeight)}),w+' buttons clear of the bottom bar')
    const red=await p.locator('.nwChart .nwCall').count();ok(!!red===calls(x,i),x.id+' '+i+' red only at a limit')
    if(at===i){await p.click('text=Call the MO now');break}
