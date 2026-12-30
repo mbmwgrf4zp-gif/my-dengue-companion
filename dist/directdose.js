@@ -47,7 +47,7 @@ const directDose=(()=>{
   return '<div class="dd">'+(careful.has(m.id)?care:'')+(r.intent==='drug'?'':'<p class="ddWhy">'+m.why+'</p>')+worked(m)+'<p class="ddText">'+m.dose+'</p>'+(careful.has(m.id)?'':care)+
    '<p class="ddFrom">Adult dose text from Meds. '+(m.pages?'CPG p. '+m.pages.replace(',',', ')+(m.refs.length?', with other sources in Meds. ':'. '):'Not from the dengue CPG. ')+'Not adjusted for kidney or liver.</p></div>'
  }
- return {html,sums,use:k=>{pick=k;cik.redraw()},named}
+ return {html,sums,weights,use:k=>{pick=k;cik.redraw()},named}
 })()
 // Her button, at the top right of every page. On a workstation she is already in the sidebar.
 const aedesHead=(()=>{
