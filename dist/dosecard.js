@@ -8,6 +8,8 @@ const doseCard=(()=>{
  const fixed={2:['4 mg','once, slow IV'],9:['50 mg','IV every 6 h, or 200 mg/day by infusion',[6]],13:['20–40 mg','IV once, over 1–2 min'],14:['1.2 g','IV every 8 h for 5–7 days',[8]],15:['2 g','IV every 24 h for 5–7 days',[24]],16:['500 mg','IV or oral, daily for 3 days',[24]],17:['4.5 g','IV every 6–8 h for 7 days',[8,6]],18:['2 g','IV every 8 h for 7 days',[8]],19:['1 g','IV every 8 h for 7 days',[8]],22:['10 units','individual units'],23:['4–6 units','random donor concentrates'],25:['1–5 g','IV by severity (4–20 mmol)'],26:['90–180 mg','elemental calcium IV over 10–20 min, with ECG'],27:['20 mmol','phosphate in 500 mL glucose 5% over 12 h'],37:['200 mL','of glucose 10% IV over 10–15 min']}
  const act={38:['Withhold','during the acute illness'],39:['Withhold','and check ketones'],40:['Review','withhold if hypotensive'],41:['Review','consider withholding'],42:['Avoid','for pain or fever'],43:['Review','with cardiology'],44:['Review','agent, last dose, bleeding'],45:['Avoid','in dengue']}
  const none={10:'No dose here on purpose. The CPG does not give one, and it depends on the product. Haematology sets it.',11:'No dose here on purpose. It needs a haematology protocol and an oncology pharmacist.',35:'No dose here yet. The entry refers to the local RSI protocol.'}
+ // Whole sentences from the entry that must sit beside the number.
+ const keep={28:'Account for prehospital doses.',30:'Slower if cardiovascular risk.',31:'Standard doses may be excessive in shock.',33:'Not a shock regimen.',34:'Confirm dose basis in obesity.',36:'If potassium is low, replace first and defer until above 3.5 mmol/L.'}
  const careful=new Set([3,4,5,6,7,9,24,25,26,27,28,30,31,32,33,34,36])
  const n2=x=>fmt(x,x<10?2:x<100?1:0),big=(x,u)=>u==='mg'&&x>=1000?fmt(x/1000,2)+' g':n2(x)+' '+u
  const idx={Actual:1,Ideal:2,Adjusted:3}
@@ -19,6 +21,8 @@ const doseCard=(()=>{
   if(!ws.length)return {ws}
   const bmi=ws[0][2],auto=bmi>0&&bmi<=27.5
   if(b){const key=id+'|'+[v.kg,v.height,v.sex,v.preg,v.pw];if(auto&&b.value==='0'&&autoFor!==key){autoFor=key;b.value='1';meds.calc()}}
+  // Red cells keep one weight with their own calculator: the fluid weight until another is chosen (owner's decision, 0.9.3).
+  if(id===20){const c=prbcWeight42(),z=c||(v.btPrbc42===undefined&&Number.isFinite(quotaWeight44())?[v.fb,v.dose]:null);if(z&&+z[1]>0){const k=Object.keys(idx).find(k=>String(z[0]).startsWith(k));return {ws,on:k||'Manual',kg:+z[1],bmi,auto:auto&&k==='Actual'}}return {ws,on:auto?'Actual':'',kg:auto?ws[0][1]:0,bmi,auto}}
   if(b?.value==='4'){const c=+$('mdCustom')?.value;return {ws,on:'Manual',kg:c>0?c:0,bmi}}
   const on=b?Object.keys(idx).find(k=>idx[k]===+b.value)||'':pick||(auto?'Actual':''),w=ws.find(x=>x[0]===on)
   return {ws,on,kg:w?w[1]:0,bmi,auto}}
@@ -59,14 +63,14 @@ const doseCard=(()=>{
   const h3=d.querySelector(':scope>h3');if(h3&&pics[id]&&!h3.querySelector('svg'))h3.insertAdjacentHTML('beforeend',tiles.pic(pics[id]))
   if(!text||id===8||v.age!==''&&v.age!=null&&+v.age<18){$('doseNow')?.remove();return}
   const weighs=!!directDose.sums[id]&&!!id||[0,1,28].includes(id)||steps[id]&&id!==5,w=weighs?weigh():{ws:[1],kg:1},organ=!!$('mdOrgan')?.textContent
-  const inner=(weighs?who(w):'')+(careful.has(id)?'<p class="dcCare"><b>Check first.</b> '+row.watch+'</p>':'')+body(w)+(organ&&!act[id]&&!none[id]?'<p class="dcCare"><b>Not adjusted</b> for kidney or liver. See the note above.</p>':'')
+  const inner=(weighs?who(w):'')+(careful.has(id)?'<p class="dcCare"><b>Check first.</b> '+row.watch+'</p>':'')+body(w)+(keep[id]&&w.kg?'<p class="dcKeep">'+keep[id]+'</p>':'')+(organ&&!act[id]&&!none[id]?'<p class="dcCare"><b>Not adjusted</b> for kidney or liver. See the note above.</p>':'')
   let e=$('doseNow')
   if(!e){e=document.createElement('section');e.id='doseNow';e.className='doseNow';e.setAttribute('aria-label','Dose for this patient');text.before(e);was=''}
   text.classList.add('asText')
-  if(id===29||id===30||id===20&&w.kg){const c=d.querySelector(':scope>.medCalc');if(c){const f=document.createElement('details');f.innerHTML='<summary>Use another dosing weight</summary>';c.before(f);f.append(c)}}
+  if(id===29||id===30||id===20&&w.kg){const c=d.querySelector(':scope>'+(id===20?'.prbc42':'.medCalc'));if(c){const f=document.createElement('details');f.innerHTML='<summary>Use another dosing weight</summary>';c.before(f);f.append(c)}}
   if(was!==inner){was=inner;e.innerHTML=inner}}
  let due=0;const soon=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;draw()})}
  new MutationObserver(soon).observe($('medPanel'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['open']})
- $('medPanel').addEventListener('input',soon);$('medPanel').addEventListener('change',soon);$('gate').addEventListener('close',soon)
- return {draw,steps,fixed,act,none,use(k){const b=$('mdBasis');if(b){b.value=String(idx[k]);meds.calc()}else pick=k;draw();document.querySelector('.dcKg [aria-pressed=true]')?.focus({preventScroll:true})}}
+ $('medPanel').addEventListener('click',soon);$('medPanel').addEventListener('input',soon);$('medPanel').addEventListener('change',soon);$('gate').addEventListener('close',soon)
+ return {draw,keep,steps,fixed,act,none,use(k){const b=$('mdBasis');if(b){b.value=String(idx[k]);meds.calc()}else{const c=id===20&&[...document.querySelectorAll('.prbc42 button')].find(x=>x.textContent.startsWith(k));if(c)c.click();else pick=k}draw();document.querySelector('.dcKg [aria-pressed=true]')?.focus({preventScroll:true})}}
 })()
