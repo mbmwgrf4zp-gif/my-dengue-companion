@@ -65,7 +65,7 @@ hidayah:{b:2,small:'Pregnancy, in the CPG’s graph and tables',q:[
  ['She delivered during dengue. How long does she need intensive monitoring?','At least 24 to 48 hours',['6 hours','Until the baby is feeding'],'Watch for leakage, occult bleeding, postpartum haemorrhage and sudden deterioration.',73,'intensive monitoring for at least 24 to 48 hours','',''],
  ['Figure 14: by the end of pregnancy, plasma volume has risen by about ____.','45%',['10%','20%'],'The blue line. The HCT falls because plasma rises more than red cells.',70,null,'fig-14',''],
  ['Figure 14: which line drops lowest by the end of the second trimester?','PVR and blood pressure',['Haematocrit','Heart rate'],'It falls by about 20%, then climbs back by delivery.',70,null,'fig-14',''],
- ['Uncomplicated vaginal delivery: the suggested platelet threshold is above ____.','30',['10','80'],'For Caesarean section, instrumental delivery or spinal anaesthesia it is above 50.',73,'>30 x 109/L for uncomplicated vaginal delivery','','spi'],
+ ['Uncomplicated vaginal delivery: the suggested platelet threshold is above ____.','30',['10','80'],'For Caesarean section, instrumental delivery or a spinal it is above 50. That is a suggestion, not clearance for a spinal.',73,'>30 x 109/L for uncomplicated vaginal delivery','','spi'],
  ['Can a mother with dengue breastfeed?','Yes',['No, until the fever has gone','No, until NS1 is negative'],'If she is too ill, help her to express milk until she can resume.',73,'may continue breastfeeding','',''],
  ['A normal blood gas in pregnancy already shows ____.','a low PaCO₂',['a high PaCO₂','a high lactate'],'So acidosis can be under-estimated or over-estimated.',71,null,'','tab-preg']]},
 bakar:{b:2,small:'Blood products and what not to give',q:[

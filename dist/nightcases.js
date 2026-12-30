@@ -172,7 +172,7 @@ const nightActs=[
     sos:{t:'He is confused, and every count is lower.',ok:['Call ICU, and send ferritin for an HScore','You find it','Ferritin is 38,000. He needs organ support and a diagnosis at the same time.',63],
      no:[['Change the antibiotics, and repeat it all tomorrow','The clue was the fever and the counts together.',63],['Transfuse platelets and red cells, then wait','That replaced the counts, but not what was destroying them.',63]],col:['102/66',118,24,95,3,'Warm',30,25,'39.3']}},
    {t:'Ferritin is 38,000. The HScore makes HLH very likely, but he misses one of the usual criteria.',q:'Your plan?',
-    ok:['Start dexamethasone now, in ICU','His temperature comes down','Supportive care plus a short course of steroids is what most reports describe: dexamethasone 10 mg/m² daily for 3 to 4 days. There are no trials.',63],
+    ok:['Agree with haematology, and start dexamethasone in ICU','His temperature comes down','The score gives a probability. The specialists make the decision. Most reports describe supportive care plus dexamethasone 10 mg/m² daily for 3 to 4 days. There are no trials.',63],
     no:[['Wait until he meets every criterion','HLH progresses. A missing criterion today does not exclude it.',63],['Bone marrow first, and treat after the report','A marrow is not necessary when enough criteria are met.',63]],
     col:['112/70',102,20,97,2,'Warm',32,50,'38.2'],bad:['84/62',138,32,90,5,'Cold',25,5,'40.3'],
     sos:{t:'He is in shock and his gums are bleeding.',ok:['Dexamethasone, red cells and ICU support','He turns','Treat the HLH and support the organs together.',63],

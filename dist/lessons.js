@@ -104,7 +104,7 @@ add({group:T,title:'Reading the rapid test',tags:'RDT NS1 IgM IgG interpretation
 intro:'Tap the lines and see what the CPG table says for early and late fever.',
 sections:[
 ['Which test','The CPG’s first choice for adults is the combined rapid test for NS1, IgM and IgG. Reading the markers together is more useful than any one alone.'],
-['The day changes the meaning','The table has two halves: fever for less than 5 days, and fever for more than 5 days. The same lines can read differently in each. Early on, three negative lines mean “repeat if the story fits”.'],
+['The day changes the meaning','The table has two halves: fever for less than 5 days, and fever for more than 5 days. It does not say which half day 5 itself belongs to. The same lines can read differently in each. Early on, three negative lines mean “repeat if the story fits”.'],
 ['What rapid IgG cannot do','It shows that IgG is present, not how much. One positive IgG may be from an old infection. It should not be used by itself to diagnose acute or second dengue. A high-titre IgG capture ELISA is the test for that question.'],
 ['A pair is better than one','IgG that changes from negative to positive in two samples points to a current infection.']],
 at:'Read the lines, then the day, then the patient. Treat a patient who looks like dengue as dengue while you repeat the test. Notify on suspicion; do not wait for a positive line.',
@@ -178,11 +178,11 @@ sections:[
 ['Haematocrit is about change','A rise of 20% or more from the patient’s own baseline marks plasma leakage. From 40 to 48 is a 20% rise. If there is no baseline, the CPG gives Malaysian medians: men up to 60 years 46%, men over 60 years 42%, women 40%.'],
 ['The other tests','Liver tests, kidney profile, clotting, lactate and blood gases help follow the disease. Ask the treating doctor before sending troponin or CK.']],
 at:'Find an old blood count before you use a median. Put the haematocrit beside the time, the fluid given since the last one, and the patient’s perfusion.',
-slips:['Calling 40 to 48 “an 8% rise”. It is 8 points, and 20% of the baseline.','Relaxing because haematocrit fell. It falls with recovery, with extra fluid, and with bleeding.','Using a median in a patient with anaemia or thalassaemia.'],
+slips:['Calling 40 to 48 “an 8% rise”. It is 8 points, and 20% of the baseline.','Rounding 46 to 55 up to “20%”. It is 19.6%. Do the sum first, then look at the patient, who matters more than one decimal.','Relaxing because haematocrit fell. It falls with recovery, with extra fluid, and with bleeding.','Using a median in a patient with anaemia or thalassaemia.'],
 take:'Compare the patient with himself, not with the average.',
-q:'A man of 35, no old results. HCT 55% on day 5. By the CPG median of 46%, how do you read it?',
-options:['A rise of 9%, so no leak.','A rise of about 20%, which marks a leak if the median is close to his true baseline.','Normal for a man.'],correct:1,
-why:'55 minus 46 is 9 points, and 9 ÷ 46 is 19.6%, about 20%. The median is a stand-in, so read it with his perfusion and the next result.',
+q:'A man of 35, no old results. HCT 56% on day 5. By the CPG median of 46%, how do you read it?',
+options:['A rise of 10%, so no leak.','A rise of about 22%, which marks a leak if the median is close to his true baseline.','Normal for a man.'],correct:1,
+why:'56 minus 46 is 10 points, and 10 ÷ 46 is 21.7%, about 22%. The median is a stand-in, so read it with his perfusion and the next result.',
 tool:['Work out an HCT change','hct']})
 
 add({group:T,title:'Who is likely to get worse?',tags:'predictors severe dengue risk factor odds ratio obesity diabetes gallbladder AST mortality',draw:'risk',pp:'23–26',pdf:45,cards:'pre',figs:['fig-10'],

@@ -1,6 +1,6 @@
 // Dengue mastery: nights on the CPG's own monitoring chart (Appendix 10, p. 113), in four levels. All patients are fictional.
 // Levels 1 and 2: work out what that bed turns on (pulse pressure, HCT rise or urine per kg), decide when to call the MO, and pick what to say. Levels 3 and 4 (nightcases.js): give the orders, and the next reading answers. A patient can die, in simulation only.
-// Limits are the ones printed on the chart, and two more from the CPG: HCT 20% or more above usual (p. 17) and urine below 0.5 mL/kg/h (p. 31). It reads nothing from the patient session. It saves only which beds were passed (owner's approval, 29 Dec 2026).
+// Limits are the ones printed on the chart, and two more from the CPG: HCT 20% or more above usual (p. 17) and urine below 0.5 mL/kg/h (the ward sheet, p. 112). It reads nothing from the patient session. It saves only which beds were passed (owner's approval, 29 Dec 2026).
 const nightWard=(()=>{
  const T=['8 pm','10 pm','12 mn','2 am','4 am'],said=['8 p.m.','10 p.m.','midnight','2 a.m.','4 a.m.'],LAST=T.length-1
  // work = the sum asked at each reading, '' for none. hct and urine are due every second reading. first = the first change worth noticing. keys = the five facts that matter in the call.
@@ -35,7 +35,7 @@ const nightWard=(()=>{
  const limits=[['Respiratory rate above 24','rr',(x,i)=>x.rr[i]>24],['Pulse pressure below 30','pp',(x,i)=>pp(x,i)<30],['MAP below 65','map',(x,i)=>map(x,i)<65],['Pulse below 50','pr',(x,i)=>x.pr[i]<50],['Pulse above 120','pr',(x,i)=>x.pr[i]>120],['Pulse higher than the systolic BP','pr',(x,i)=>x.pr[i]>pair(x.bp[i])[0]],['SpO₂ 95% or less','sp',(x,i)=>x.sp[i]<=95]]
  // Two more reasons to call, from the CPG itself. They are judged on the reading that brings the result.
  const kgh=(x,i)=>x.ur[i]/4/x.kg,rise=(x,i)=>Math.round((x.hct[i]-x.usual)/x.usual*100)
- const more=[['HCT 20% or more above usual','hct',(x,i)=>x.kg&&!x.act&&x.hct[i]!==''&&rise(x,i)>=20,17],['Urine below 0.5 mL/kg/h','ur',(x,i)=>x.kg&&!x.act&&x.ur[i]!==''&&kgh(x,i)<.5,31]]
+ const more=[['HCT 20% or more above usual','hct',(x,i)=>x.kg&&!x.act&&x.hct[i]!==''&&rise(x,i)>=20,17],['Urine below 0.5 mL/kg/h','ur',(x,i)=>x.kg&&!x.act&&x.ur[i]!==''&&kgh(x,i)<.5,112]]
  const over=(x,i)=>[...limits,...more].filter(l=>l[2](x,i)),limitAt=x=>T.findIndex((_,i)=>over(x,i).length)
  const small=t=>/^[PRU][a-z]/.test(t)?t[0].toLowerCase()+t.slice(1):t
  const levels=['Spot it','Charts that mislead','You are the MO','ICU nights']

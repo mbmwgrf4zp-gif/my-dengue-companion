@@ -106,7 +106,7 @@ const learnV3=(()=>{
   const body=!p?(t.draw?vis.html(t.draw,t.title):'')+parts+at+slips+take:
    ask('Try it first',quiz,t.q,'try')+(t.draw?'<h4 class="seeWhy">See why</h4>'+vis.html(t.draw,t.title):'')+
    '<section><h4>What the CPG says</h4>'+bigFig(p.fig)+'</section>'+at+
-   '<section class="nextDo"><h4>What to do next</h4><ol>'+p.act.map(([x,pg])=>'<li>'+x+(pg?' <small class="nw">p.&nbsp;'+pg+'</small>':'')+'</li>').join('')+'</ol>'+figs+'</section>'+slips+take+
+   '<section class="nextDo"><h4>What to do next</h4><ol>'+p.act.map(([x,pg])=>'<li>'+x+(pg?' <small class="nw">p.&nbsp;'+pg+'</small>':/not from the dengue CPG/.test(x)?'':' <small class="nw">Good practice, not a CPG line</small>')+'</li>').join('')+'</ol>'+figs+'</section>'+slips+take+
    ask('Now a new patient','<p class="learnExample">Fictional teaching case. This one completes the lesson.</p>',p.check.q,'learn')+'<details class="moreText"><summary>Read more</summary>'+parts+'</details>'
   return '<article class="learnArticle t'+groups.indexOf(t.group)+(p?' guided':'')+'"><header><p>'+t.group+'</p><h3 tabindex="-1" id="lessonTitle">'+t.title+'</h3><p>'+t.intro+'</p></header>'+
    '<div class="learnText">'+body+'</div>'+
