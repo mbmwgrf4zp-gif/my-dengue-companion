@@ -70,7 +70,8 @@ const doseCard=(()=>{
   text.classList.add('asText')
   if(was!==inner){was=inner;e.innerHTML=inner}}
  let due=0;const soon=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;draw()})}
- new MutationObserver(soon).observe($('medPanel'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['open']})
+ // Drawn before the page is first shown, so nothing jumps and Back returns to the same place.
+ new MutationObserver(draw).observe($('medPanel'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['open']})
  $('medPanel').addEventListener('click',soon);$('medPanel').addEventListener('input',soon);$('medPanel').addEventListener('change',soon);$('gate').addEventListener('close',soon)
  return {draw,keep,steps,fixed,act,none,use(k){const b=$('mdBasis');if(b){b.value=String(idx[k]);meds.calc()}else{const c=id===20&&[...document.querySelectorAll('.prbc42 button')].find(x=>x.textContent.startsWith(k));if(c)c.click();else pick=k}draw();document.querySelector('.dcKg [aria-pressed=true]')?.focus({preventScroll:true})}}
 })()
