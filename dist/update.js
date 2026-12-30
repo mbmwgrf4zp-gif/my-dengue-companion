@@ -9,7 +9,7 @@ const appUpdate=(()=>{
   // The copy on claude.ai has no offline version to change, so it shows its version only.
   if(!sw||!document.querySelector('script[src^="offline.js"]')){box.className='upCard';box.innerHTML='<p role="status"><b>Version '+here().slice(1)+'</b></p>';return}
   box.className='upCard'+(state==='ready'?' ready':'')+(asked?' asking':'')
-  if(asked){box.innerHTML='<p role="status"><b>Update now?</b><small>The app restarts and this patient’s answers are cleared. Weight and height stay for 24 hours.</small></p><button type="button" class="yes" onclick="appUpdate.go()">Restart and update</button><button type="button" class="wait" onclick="appUpdate.later()">Later</button>';return}
+  if(asked){box.innerHTML='<p role="status"><b>Update now?</b><small>The app restarts and this patient’s answers are cleared. Weight, height and conditions stay for 24 hours.</small></p><button type="button" class="yes" onclick="appUpdate.go()">Restart and update</button><button type="button" class="wait" onclick="appUpdate.later()">Later</button>';return}
   const [head,sub]=say[state]
   box.innerHTML='<p role="status"><b>'+(state==='idle'?'Version '+here().slice(1):head)+'</b><small>'+(state==='ready'?'You have '+here():sub||(state==='none'?'Version '+here().slice(1):''))+'</small></p>'+
    (state==='ready'?'<button type="button" class="yes" onclick="appUpdate.ask()">Update now</button>':/busy|loading|going|stuck/.test(state)?'':'<button type="button" onclick="appUpdate.check()">Check</button>')

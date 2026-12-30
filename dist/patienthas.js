@@ -1,6 +1,6 @@
 // What this patient has: conditions are tapped once on High-risk patients, and the pages they can mislead then say so (owner's decision, 27 Dec 2026).
 // Each one is Yes, No or not known, and not known is never read as No. Asked once: the answer is shared by every page.
-// It changes no calculation. Kept only while the app is open; New patient clears it.
+// It changes no calculation. Kept beside the weight for 24 hours (gate.js); New patient clears it.
 const patientHas=(()=>{
  Object.assign(evidence,{
   vHasHct:['pp. 71, 75 and 79','Thalassaemia: HCT is unreliable as a marker of plasma leakage. Kidney disease: read HCT against the patient’s own baseline and trend. Pregnancy: dilution lowers HCT and can mask haemoconcentration.'],
@@ -47,7 +47,7 @@ const patientHas=(()=>{
   const ks=about[current],html=ks.map(tell).join('')+row(ks);if(!html)return
   const e=document.createElement('div');e.className='hasPath';e.innerHTML=html;h.after(e)}
  new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>!n.classList?.contains('hasPath'))))pathway()}).observe($('companion'),{childList:true})
- const again=()=>{fold();if($('shortCard'))paint();if(shell33.view()==='tool')update();pathway();strips();if($('bpPanel')?.open)bedPages.redraw()}
+ const again=()=>{fold();if($('shortCard'))paint();if(shell33.view()==='tool')update();pathway();strips();if($('bpPanel')?.open)bedPages.redraw();gate.keepHas()}
  const tap=roundsGuide.risk;roundsGuide.risk=k=>{no.delete(k);tap(k);again()}
  function ask(k){asking=k;again();document.querySelector('.uiAsk button')?.focus({preventScroll:true})}
  function set(k,x){asking=-1;no.delete(k);roundsGuide.put(k,x===1);if(x===0)no.add(k);again()}
@@ -75,7 +75,14 @@ const patientHas=(()=>{
   if(!e){e=document.createElement('div');e.id='hasList';at.after(e)}
   const html=ui.caution([['These can mislead you: '+list.join(', ').replace(/, ([^,]*)$/,' and $1'),'The tools will warn you.']]);if(e.innerHTML!==html)e.innerHTML=html}
  const show=roundsGuide.show;roundsGuide.show=(...a)=>{const r=show(...a);fold();marks();return r}
+ // As text for the 24-hour record: each condition with 1 for Yes or 0 for No, such as 41,80. Pregnancy set with the weight is kept there, not here.
+ const save=()=>Object.keys(name).map(Number).filter(k=>state(k)&&!(k===0&&yn('preg')===true)).map(k=>k+(has(k)?'1':'0')).join(',')
+ const parse=t=>String(t||'').split(',').filter(x=>/^\d[01]$/.test(x)&&name[x[0]]).map(x=>[+x[0],x[1]==='1'])
+ const list=t=>parse(t).filter(x=>x[1]).map(x=>name[x[0]]).join(', ')
+ function load(t){roundsGuide.clear();no.clear();asking=-1;for(const [k,on] of parse(t))on?roundsGuide.put(k,true):no.add(k);again()}
+ const misleads=()=>Object.keys(notes).filter(k=>hits(k).length).map(k=>words[k])
  const newOne=gate.fresh;gate.fresh=(...a)=>{clear();return newOne(...a)}
  const clear=()=>{roundsGuide.clear();no.clear();asking=-1;again()}
- return {pills:row,has,hits,tell,state,ask,set,clear,names:()=>Object.keys(name).map(Number).filter(has).map(i=>name[i]),denied:()=>[...no].map(i=>name[i])}
+ return {save,load,list,misleads,name:k=>name[k],flip:k=>set(k,has(k)?-1:1),pills:row,has,hits,tell,state,ask,set,clear,names:()=>Object.keys(name).map(Number).filter(has).map(i=>name[i]),denied:()=>[...no].map(i=>name[i])}
 })()
+gate.ready()

@@ -104,7 +104,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
   const c=await b.newContext(),q=await c.newPage();q.on('pageerror',e=>err.push(e.message));await q.addInitScript('Object.defineProperty(window,"localStorage",{get(){throw new DOMException("blocked","SecurityError")}})');await q.goto(url);await q.evaluate("gate.guess('kg',60);gate.guess('height',160);gate.pass()");await q.waitForFunction("!$('gate').open");assert.equal(await q.evaluate('v.dose'),60)
  })
  await step('same patient: holds only the agreed details, and fits every size',async()=>{
-  const p=await start(60,165);await p.evaluate("Object.assign(v,{sbp:'78',dbp:'45',hct1:'40'});editWeight()");await p.click('.go');assert.deepEqual(Object.keys(JSON.parse(await saved(p))).sort(),['at','height','kg','measured','preg','pw','sex','v']);await p.waitForTimeout(150)
+  const p=await start(60,165);await p.evaluate("Object.assign(v,{sbp:'78',dbp:'45',hct1:'40'});editWeight()");await p.click('.go');assert.deepEqual(Object.keys(JSON.parse(await saved(p))).sort(),['at','has','height','kg','measured','preg','pw','sex','v']);await p.waitForTimeout(150)
   for(const [w,h] of [[320,640],[360,740],[390,844],[768,1024],[1366,768],[683,384],[390,430]]){await p.setViewportSize({width:w,height:h});await p.reload();const r=await p.evaluate(()=>{const g=$('gate'),o=[];if(g.scrollWidth>g.clientWidth)o.push('wide');for(const e of g.querySelectorAll('button')){const x=e.getBoundingClientRect();if(x.height<43.5||x.bottom>innerHeight+1||e.scrollWidth>e.clientWidth+1)o.push(e.textContent)}return o});assert.deepEqual(r,[],w+'x'+h)}
  })
  await step('no script errors',async()=>assert.deepEqual(err,[]))
