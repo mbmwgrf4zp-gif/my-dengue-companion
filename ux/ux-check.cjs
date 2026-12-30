@@ -117,19 +117,19 @@ const screens={
   const a=await at(p);await p.waitForTimeout(300);assert.notEqual(await at(p),a);await p.click('#full34 .hold');const c=await at(p);await p.waitForTimeout(300);assert.equal(await at(p),c)
   const q=await open({reducedMotion:'reduce'});await q.evaluate('roundUI.open(3)');const d=await at(q);await q.waitForTimeout(300);assert.equal(await at(q),d);await p.context().close();await q.context().close()
  })
- await step('home: one screen, no scrolling, at most 15 things to tap',async()=>{
+ await step('home: one screen, no scrolling, at most 16 things to tap',async()=>{
   const sizes=[]
   for(const [w,h] of [[390,844],[412,915],[360,740],[1366,768],[1920,1080]]){
    const p=await open({viewport:{width:w,height:h},hasTouch:w<1024});await p.evaluate('document.fonts.ready')
    const r=await p.evaluate(()=>({over:document.documentElement.scrollHeight-innerHeight,n:[...document.querySelectorAll('#companion button,#top33 button,#appFoot button')].filter(e=>e.checkVisibility()).length,words:$('companion').innerText.trim().split(/\s+/).length}))
-   assert(r.over<=0,w+'x'+h+' scrolls by '+r.over);assert(r.n<=15,r.n+' controls');sizes.push(w+': '+r.n+' controls, '+r.words+' words');assert.match(await p.evaluate("[...document.fonts].map(f=>f.family+f.status).join()"),/DM Sans\W*loaded/);await p.context().close()
+   assert(r.over<=0,w+'x'+h+' scrolls by '+r.over);assert(r.n<=16,r.n+' controls');sizes.push(w+': '+r.n+' controls, '+r.words+' words');assert.match(await p.evaluate("[...document.fonts].map(f=>f.family+f.status).join()"),/DM Sans\W*loaded/);await p.context().close()
   }
   return sizes.join('; ')
  })
  await step('home: vessel lines up with its stops; nothing overlaps; title stays on one line with a weight set',async()=>{
   for(const [w,h] of [[390,844],[360,740],[1366,768]])for(const js of ["shell33.home()","shell33.start(2);answer(0);shell33.home()"]){
    const p=await open({viewport:{width:w,height:h},hasTouch:w<1024});await p.evaluate("Object.assign(v,{kg:'60',height:'160',fb:'Actual',dose:60});"+js);await p.waitForTimeout(60)
-   const r=await p.evaluate(()=>{const b=s=>document.querySelector(s).getBoundingClientRect(),o=[],a=b('.vessel'),c=b('.stops');if(Math.abs(a.top-c.top)>1||Math.abs(a.bottom-c.bottom)>1)o.push('vessel '+a.top+'-'+a.bottom+' stops '+c.top+'-'+c.bottom);if(a.bottom>b('.shockNow').top)o.push('vessel under the bar');if(b('.shockNow').bottom+5>b('.home-more').top)o.push('bar touches buttons');const t=document.querySelector('#top33 strong');if(innerWidth>=390&&innerWidth<1024&&t.getClientRects().length&&t.offsetHeight>30)o.push('title wraps '+t.offsetHeight);if(b('.askHome').height>70)o.push('ask wraps');return o})
+   const r=await p.evaluate(()=>{const b=s=>document.querySelector(s).getBoundingClientRect(),o=[],a=b('.vessel'),c=b('.stops');/* it may run past the stops, faded, by 18 px above and 6 below */if(a.top>c.top+1||a.top<c.top-19||a.bottom<c.bottom-1||a.bottom>c.bottom+7)o.push('vessel '+a.top+'-'+a.bottom+' stops '+c.top+'-'+c.bottom);if(a.bottom>b('.shockNow').top)o.push('vessel under the bar');if(b('.shockNow').bottom+5>b('.home-more').top)o.push('bar touches buttons');const t=document.querySelector('#top33 strong');if(innerWidth>=390&&innerWidth<1024&&t.getClientRects().length&&t.offsetHeight>30)o.push('title wraps '+t.offsetHeight);if(b('.askHome').height>70)o.push('ask wraps');return o})
    assert.deepEqual(r,[],w+' '+js);await p.context().close()
   }
  })

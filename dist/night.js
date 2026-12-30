@@ -330,5 +330,13 @@ const nightWard=(()=>{
  function make(){if(run?.picked.length!==five)return;run.made=true;end()}
  function end(){if(run.x.nodes)actEnd();else mark();run.step='result';tried.add(run.x.id);if(run.marks.every(m=>m[0])){run.fresh=!passed(run.x.id);play.night(run.x.id)}show()}
  function leave(silent){on=false;if(set){set=null;caseFile.drop()}if(!silent)learnV3.show('practise')}
- return {page,path,meet,strip:()=>{const n=every.find(x=>!passed(x.id));return every.some(x=>passed(x.id))?'<button type="button" class="practiseRow tmStrip" onclick="learnV3.show(\'practise\')"><span>'+caught()+' of '+every.length+' Aedes caught<small>'+(n?'Next: bed '+n.bed:'Every patient passed')+'</small></span></button>':''},seeCatch,open,closed,after,caughtNow,place,view,state:id=>state(by(id)),start,sum,wait,call,unsay,pick,make,leave,on:()=>on,back:v=>{on=v&&!!(run||set)},order,on_,rewind,count:caught,size:every.length,ids:every.map(x=>x.id),test:{share,book,beds,acts:nightActs,view_,T,limits,more,kgh,rise,over,limitAt,pp,map,fact,get run(){return run},get set(){return set}}}
+ // The strip on Home: the part of the road where the next patient waits. Not shown while a patient is being assessed.
+ const bands=[8.8,22.1,36.8,52.1,70]
+ function home(){
+  const next=every.find(x=>!passed(x.id)),i=next?taman.places.findIndex(p=>p.beds.includes(next.id)):0
+  return '<button type="button" class="trainHome" aria-label="Dengue training. '+(next?'Next: Bed '+next.bed+', '+taman.places[i].name+'. ':'')+caught()+' of '+every.length+' caught" onclick="nightWard.road()" style="--at:'+bands[Math.max(0,i)]+'%"><span><b>Dengue training</b><small>'+(next?'Next: Bed '+next.bed+', '+taman.places[i].name:'Every patient passed')+'</small></span><i>'+caught()+' of '+every.length+'</i></button>'
+ }
+ // From Home the map opens with the next bed in view.
+ function road(){learnV3.open();const s=document.querySelector('.tmSpot.next'),d=$('learnV3');if(s){const r=s.getBoundingClientRect();if(r.bottom>innerHeight-90)d.scrollTop+=r.top-innerHeight/2}}
+ return {page,path,home,road,meet,strip:()=>{const n=every.find(x=>!passed(x.id));return every.some(x=>passed(x.id))?'<button type="button" class="practiseRow tmStrip" onclick="learnV3.show(\'practise\')"><span>'+caught()+' of '+every.length+' Aedes caught<small>'+(n?'Next: bed '+n.bed:'Every patient passed')+'</small></span></button>':''},seeCatch,open,closed,after,caughtNow,place,view,state:id=>state(by(id)),start,sum,wait,call,unsay,pick,make,leave,on:()=>on,back:v=>{on=v&&!!(run||set)},order,on_,rewind,count:caught,size:every.length,ids:every.map(x=>x.id),test:{share,book,beds,acts:nightActs,view_,T,limits,more,kgh,rise,over,limitAt,pp,map,fact,get run(){return run},get set(){return set}}}
 })()

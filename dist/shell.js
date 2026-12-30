@@ -46,7 +46,7 @@ function home(){
   '<div class="home-session-actions">'+(finished?link('Previous result'+(sky.resultTime()?' · '+textSafe(sky.resultTime()):''),'shell33.resume()'):'')+link('Start new assessment','shell33.start(8)')+'</div></div>'
  $('companion').innerHTML='<section id="welcome"'+(hasSession?' class="again"':'')+'><div class="home-lead"><h1 tabindex="-1">'+(hasSession?'Continue with this patient':'Which phase?')+'</h1>'+resume+'</div>'+
  (typeof journey!=='undefined'?journey.home():'')+
- '<div class="home-more">'+(typeof needIcu!=='undefined'?needIcu.home():'')+(typeof cik!=='undefined'?cik.home():'')+'</div>'+previousReadings()+
+ '<div class="home-more">'+(typeof needIcu!=='undefined'?needIcu.home():'')+(typeof cik!=='undefined'?cik.home():'')+'</div>'+(!hasSession&&typeof nightWard!=='undefined'?nightWard.home():'')+previousReadings()+
  '</section>'
  render('home');window.scrollTo(0,0)
  if(typeof journey!=='undefined')journey.run()

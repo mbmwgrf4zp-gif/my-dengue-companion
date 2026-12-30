@@ -35,7 +35,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright')
  // Trying the first case does not finish a lesson. The first answer to the last question counts.
  await p.evaluate('learnV3.topic(8);learnV3.tryIt(0)');assert.equal(await p.evaluate('play.read().length'),0)
  await p.evaluate('learnV3.answer(2);learnV3.answer(0)');assert.equal(await p.evaluate('play.read().length'),0,'a second tap does not complete it');assert.deepEqual(await p.evaluate('play.look()'),[8])
- await p.reload();await p.evaluate('learnV3.open()');assert.match(await p.innerText('.learnOverview'),/1 lesson to look at again/)
+ await p.reload();await p.evaluate("learnV3.open();learnV3.show('lessons')");assert.match(await p.innerText('.learnOverview'),/1 lesson to look at again/)
  await p.click('text=1 lesson to look at again');assert.match(await p.innerText('#lessonTitle'),/shock/i);await p.locator('#learnOptions .learnAnswer[data-n="0"]').click();assert.match(await p.innerText('#learnFeedback'),/Lesson complete/);assert.deepEqual(await p.evaluate('[play.look(),play.read()]'),[[],[8]])
  // Going to the CPG picture and back keeps the answers.
  await p.evaluate('learnV3.topic(25);learnV3.tryIt(1)');await p.click('.bigFig');await p.click('.learnBack');assert.equal(await p.locator('#tryOptions small').count(),3,'answers kept')

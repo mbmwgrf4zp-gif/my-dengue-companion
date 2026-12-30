@@ -78,7 +78,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
 
  if(process.env.OLD)await step('clinical words, numbers and steps: the same as before',async()=>{
   const N=await open(),O=await open({},process.env.OLD);const say=async p=>p.evaluate(()=>{
-   const out={},drop='.srcWrap,.uiStrip,.uiCaution,.uiPills,.uiAsk,.hasTop,.hasAsk,.hasPath,.hasWarn,#hasList,.perch,details.origin,.medTags,.medRefs,.btRef,script,style,.footBar,nav',txt=e=>{const c=e.cloneNode(true);c.querySelectorAll(drop).forEach(x=>x.remove());[...c.querySelectorAll('button')].filter(b=>/^(Lesson|Learn): /.test(b.textContent)).forEach(b=>b.remove());return c.textContent.replace(/ Blank means not known\./,'').replace(/reference, v[\d.]+/,'reference').replace(/\s+/g,' ').trim()}
+   const out={},drop='.trainHome,.srcWrap,.uiStrip,.uiCaution,.uiPills,.uiAsk,.hasTop,.hasAsk,.hasPath,.hasWarn,#hasList,.perch,details.origin,.medTags,.medRefs,.btRef,script,style,.footBar,nav',txt=e=>{const c=e.cloneNode(true);c.querySelectorAll(drop).forEach(x=>x.remove());[...c.querySelectorAll('button')].filter(b=>/^(Lesson|Learn): /.test(b.textContent)).forEach(b=>b.remove());return c.textContent.replace(/ Blank means not known\./,'').replace(/reference, v[\d.]+/,'reference').replace(/\s+/g,' ').trim()}
    const shut=()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close())
    for(const r of meds.rows){shut();workspace.med(r.id);out['med '+r.name]=txt($('medPanel'))}
    for(let i=0;i<14;i++){shut();roundsGuide.show(i);out['round '+i]=txt($('library').querySelector('.rg'))}

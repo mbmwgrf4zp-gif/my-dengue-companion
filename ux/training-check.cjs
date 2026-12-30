@@ -1,0 +1,17 @@
+// Training on Home: the strip, its place, and where it leads. node ux/training-check.cjs   (needs Playwright)
+const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('path'),assert=require('assert/strict')
+;(async()=>{
+ const b=require('./no-gate.cjs')(await chromium.launch()),errs=[]
+ for(const [w,h] of [[320,568],[360,740],[393,720],[390,844],[430,932],[768,1024],[1366,768]]){
+  const p=await(await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce'})).newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto('file://'+path.join(__dirname,'../dist/index.html'))
+  const r=await p.evaluate(()=>{const q=s=>document.querySelector(s).getBoundingClientRect(),t=q('.trainHome');return {h:t.height,in:t.left>=0&&t.right<=innerWidth,under:t.top>=q('.icuHome').bottom&&t.top>=q('.shockNow').bottom,wide:document.documentElement.scrollWidth<=innerWidth,shock:q('.shockNow').bottom<=innerHeight,small:[...document.querySelectorAll('.trainHome *')].every(e=>parseFloat(getComputedStyle(e).fontSize)>=13),bug:!document.querySelector('.trainHome .bug,.trainHome svg')}})
+  assert(r.h>=44&&r.in&&r.under&&r.wide&&r.shock&&r.small&&r.bug,w+' '+JSON.stringify(r))
+  if(w<680){const u=await p.evaluate(()=>{const q=s=>document.querySelector(s).getBoundingClientRect(),h=q('#welcome h1'),v=q('.path .stream'),s=q('.stops');return {up:h.height>h.width,clear:h.right<=v.left+1||h.bottom<=v.top,fits:h.top>=0&&h.bottom<=q('.shockNow').top+1&&h.left>=0,cut:[...document.querySelectorAll('.stops *')].some(e=>e.scrollWidth>e.clientWidth+1&&e.clientWidth)}});assert(u.up===(w>=360)&&u.clear&&u.fits&&!u.cut,w+' heading '+JSON.stringify(u))}
+  // every next bed: the strip names it and the map opens with it in view
+  const ids=await p.evaluate('nightWard.ids');for(let i=0;i<=ids.length;i++){await p.evaluate("$('learnV3').open&&$('learnV3').close();shell33.home()");const said=await p.innerText('.trainHome');await p.click('.trainHome');assert.equal(await p.innerText('.learnTabs [aria-pressed=true]'),'Training');const s=await p.evaluate(()=>{const e=document.querySelector('.tmSpot.next');if(!e)return null;const r=e.getBoundingClientRect(),f=document.querySelector('#appFoot')?.getBoundingClientRect();return {t:e.getAttribute('aria-label'),seen:r.top>=0&&r.bottom<=innerHeight}})
+   if(i<ids.length){const bed=said.match(/Bed (\d+)/)[1];assert(s.t.startsWith('Next. Bed '+bed+'.')&&s.seen,w+' '+said+JSON.stringify(s));await p.evaluate(i=>play.night(nightWard.test.book?nightWard.ids[i]:i),i)}else assert(/Every patient passed/.test(said)&&!s)}
+  // hidden with a patient in progress; the background is the same navy in every phase
+  await p.evaluate("$('learnV3').close()");const bg=[];for(const f of [null,'febrile','start','critical','end','recovery']){await p.evaluate(f=>{journey.state.at=f;shell33.home()},f);bg.push(await p.evaluate(()=>getComputedStyle(document.body,'::before').backgroundImage))}assert.equal(new Set(bg).size,1);assert(/rgb\(23, 36, 63\)/.test(bg[0])&&await p.evaluate("document.querySelector('meta[name=theme-color]').content")==='#17243f')
+  await p.evaluate("shell33.start(2);shell33.home()");assert.equal(await p.locator('.trainHome').count(),0,'not beside a patient');await p.close();console.log('PASS',w)}
+ assert.deepEqual(errs,[]);await b.close();console.log('All training checks passed')
+})().catch(e=>{console.error(e.message);process.exit(1)})
