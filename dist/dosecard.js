@@ -19,7 +19,8 @@ const doseCard=(()=>{
  function weigh(){
   const ws=directDose.weights(),b=$('mdBasis')
   if(!ws.length)return {ws}
-  const bmi=ws[0][2],auto=bmi>0&&bmi<=27.5
+  // Lorazepam (40 kg) and paracetamol (50 kg) only need the actual weight for their cut-off (owner's decision, 30 Dec 2026).
+  const bmi=ws[0][2],auto=id===0||id===28||bmi>0&&bmi<=27.5
   if(b){const key=id+'|'+[v.kg,v.height,v.sex,v.preg,v.pw];if(auto&&b.value==='0'&&autoFor!==key){autoFor=key;b.value='1';meds.calc()}}
   // Red cells keep one weight with their own calculator: the fluid weight until another is chosen (owner's decision, 0.9.3).
   if(id===20){const c=prbcWeight42(),z=c||(v.btPrbc42===undefined&&Number.isFinite(quotaWeight44())?[v.fb,v.dose]:null);if(z&&+z[1]>0){const k=Object.keys(idx).find(k=>String(z[0]).startsWith(k));return {ws,on:k||'Manual',kg:+z[1],bmi,auto:auto&&k==='Actual'}}return {ws,on:auto?'Actual':'',kg:auto?ws[0][1]:0,bmi,auto}}
@@ -67,7 +68,6 @@ const doseCard=(()=>{
   let e=$('doseNow')
   if(!e){e=document.createElement('section');e.id='doseNow';e.className='doseNow';e.setAttribute('aria-label','Dose for this patient');text.before(e);was=''}
   text.classList.add('asText')
-  if(id===29||id===30||id===20&&w.kg){const c=d.querySelector(':scope>'+(id===20?'.prbc42':'.medCalc'));if(c){const f=document.createElement('details');f.innerHTML='<summary>Use another dosing weight</summary>';c.before(f);f.append(c)}}
   if(was!==inner){was=inner;e.innerHTML=inner}}
  let due=0;const soon=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;draw()})}
  new MutationObserver(soon).observe($('medPanel'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['open']})

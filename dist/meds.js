@@ -60,7 +60,9 @@ const pumps={3:[4,50,['Glucose 5%','Glucose 5% in saline'],0.01,3,320],4:[3,50,[
 const role={3:'First choice',4:'Selected cases',5:'Adjunct',6:'Inotrope',7:'Alternative',8:'Specialist',9:'Septic shock only',10:'Adjunct',11:'Rescue',14:'Preferred · CAP',15:'Alternative · CAP',16:'Add-on',17:'HAP / VAP',18:'HAP / VAP',19:'Alternative · MDR',28:'First line',29:'Second line',30:'Alternative'}
 const portal=()=>$('medPanel')
 const btn=(s,fn,attr='')=>'<button type="button" '+attr+' onclick="meds.'+fn+'">'+s+'</button>'
-const details=(title,body)=>'<details><summary>'+title+'</summary>'+body+'</details>'
+// Everything on a drug page is open: nothing to tap to read a precaution (owner's decision, 30 Dec 2026). Sources open on their own page.
+const details=(title,body)=>'<section class="medOpen"><h4>'+title+'</h4>'+body+'</section>'
+const fold=(title,body)=>'<details><summary>'+title+'</summary>'+body+'</details>'
 const tags=list=>'<div class="medTags">'+list.map(k=>'<span class="med'+k+'">'+k+'</span>').join('')+'</div>'
 const label=(s,b)=>'<div class="medBlock"><b>'+s+'</b><p>'+b+'</p></div>'
 const opts=(id,title,items,sel=0,fn='')=>'<label>'+title+'<select id="md'+id+'" '+(fn?'onchange="meds.'+fn+'"':'')+'>'+items.map((t,i)=>'<option value="'+i+'" '+(i===sel?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'
@@ -114,7 +116,7 @@ function filter(){
 function browse(i){query='';category=i;menu()}
 function references(r){
  const add=r.id===17||r.id===19
- return details('Evidence and sources', (r.pages?'<p>Malaysian adult dengue CPG · 4th ed. · printed pp. '+r.pages+'</p>'+r.pages.split(',').map(p=>link('CPG p. '+p,'./cpg-2026.pdf#page='+(+p+22))).join(''):'')+
+ return fold('Evidence and sources', (r.pages?'<p>Malaysian adult dengue CPG · 4th ed. · printed pp. '+r.pages+'</p>'+r.pages.split(',').map(p=>link('CPG p. '+p,'./cpg-2026.pdf#page='+(+p+22))).join(''):'')+
  (r.id===8?link('Algorithm 4 · p. xvii','./cpg-2026.pdf#page=22'):'')+
  r.refs.map(k=>link(docs[k],urls[k])).join('')+
  (add?link('MOH Critical Care Pharmacy Handbook · antimicrobial renal tables',urls[8].split('#')[0]):'')+
@@ -180,10 +182,7 @@ function indication(r){
  if(r.id===8)return '<div class="medBlock"><b>Is dexamethasone indicated?</b>'+opts('Dex','Clinical setting',['Choose indication','Routine dengue or shock alone','Suspected HLH','HLH treatment agreed with specialist','Cytokine storm without confirmed HLH','Independent steroid indication'],0,'dexa()')+'<div id="mdDexNote"></div></div>'
  const question=checkpoints[r.id]||({8:'Compatible bacterial focus, allergy, resistance risk and renal regimen reviewed?',10:'Current deficiency confirmed and clearance and ECG reviewed?',11:'Seizure stage and prior anticonvulsant doses checked?',12:'Induction plan reviewed for haemodynamic compromise?',13:'Induction, ventilation, contraindications and ongoing sedation addressed?'})[r.c]
  if(!question)return ''
- return details('Is this indicated?',opts('Check',question,['Choose','Yes','No','Uncertain'],0,'check()')+'<p id="mdAnswer"></p>')
-}
-function check(){
- $('mdAnswer').textContent=['','Confirm formulation, organ function and monitoring with the treating team.','Reassess the indication before using the reference dose.','Clarify the diagnosis and contraindications before proceeding.'][+get('Check')]
+ return details('Is this indicated?','<p>'+question+'</p>')
 }
 function dexa(){
  let i=+get('Dex')
@@ -319,5 +318,5 @@ function contextual(k,p){
  const g=({hlh:3,liver:4,cardiac:2,resp:10,neuro:9,metabolic:11,overload:5,infection:6,major:7,occult:7,blood:7,mixed:7,bloodReview:7,shock:1,comp:1,decomp:1,febrile:0,recovering:12,recovery:12})[k]??([20,21,22].includes(p)?1:-1)
  return g===-1?'':'<div class="rgLinks">'+btn('Medications · '+groups[g],'open('+g+')')+'</div>'
 }
-return {open,browse,menu,filter,card,contextual,weight,direction,calc,dexa,check,leave,component,contextChange,saveContext,clearContext,rows,matches,convert,organNote}
+return {open,browse,menu,filter,card,contextual,weight,direction,calc,dexa,leave,component,contextChange,saveContext,clearContext,rows,matches,convert,organNote}
 })()
