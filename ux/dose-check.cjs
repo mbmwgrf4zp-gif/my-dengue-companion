@@ -5,7 +5,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  const ask=async(p,q)=>{await p.evaluate(q=>cik.put(q),q);const d=p.locator('.askLog>:last-child');return (await d.locator('.dd').count())?(await d.locator('.dd').innerText()):''}
  let p=await open()
  // Every figure used in a sum is written in that drug's Meds entry.
- const src=await p.evaluate(()=>Object.entries(directDose.sums).map(([id,l])=>[meds.rows[id].name,meds.rows[id].dose+' '+meds.rows[id].watch,l]));assert.equal(src.length,10)
+ const src=await p.evaluate(()=>Object.entries(directDose.sums).map(([id,l])=>[meds.rows[id].name,meds.rows[id].dose+' '+meds.rows[id].watch,l]));assert.equal(src.length,11)
  for(const [n,t,l] of src)for(const [,lo,hi,u,how,cap] of l){const say=x=>String(x);assert(t.includes(say(lo)),n+' '+lo);if(hi)assert(t.includes(lo+'–'+hi),n+' '+hi);if(cap)assert(t.includes(cap===4500?'4,500 mg':'maximum 2 g'),n+' cap');for(const m of how.matchAll(/\d+(?:–\d+)?/g))assert(t.includes(m[0]),n+' '+how)}
  // Sums, by hand, at 60 kg.
  for(const [q,re] of [['nac',/9000 mg \(9 g\) IV over 15–60 min[\s\S]*750 mg\/h for 4 h[\s\S]*375 mg\/h[\s\S]*6000 mg \(6 g\)|9000 mg \(9 g\) IV over 15–60 min[\s\S]*750 mg\/h for 4 h[\s\S]*375 mg\/h[\s\S]*6000 mg\/day/],['keppra',/3600 mg \(3\.6 g\)/],['phenytoin',/1200 mg \(1\.2 g\)/],['ketamine',/60[.0]*–120 mg/],['etomidate',/6–18 mg/],['propofol dose',/60[.0]*–90 mg/],['rocuronium',/36–72 mg/],['insulin dose',/6 units\/h/]])assert.match(await ask(p,q),re,q)

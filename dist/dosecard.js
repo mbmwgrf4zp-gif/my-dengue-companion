@@ -7,10 +7,10 @@ const doseCard=(()=>{
  // [dose, how it is given, hours between doses, days]
  const fixed={2:['4 mg','once, slow IV'],9:['50 mg','IV every 6 h, or 200 mg/day by infusion',[6]],13:['20–40 mg','IV once, over 1–2 min'],14:['1.2 g','IV every 8 h for 5–7 days',[8]],15:['2 g','IV every 24 h for 5–7 days',[24]],16:['500 mg','IV or oral, daily for 3 days',[24]],17:['4.5 g','IV every 6–8 h for 7 days',[8,6]],18:['2 g','IV every 8 h for 7 days',[8]],19:['1 g','IV every 8 h for 7 days',[8]],22:['10 units','individual units'],23:['4–6 units','random donor concentrates'],25:['1–5 g','IV by severity (4–20 mmol)'],26:['90–180 mg','elemental calcium IV over 10–20 min, with ECG'],27:['20 mmol','phosphate in 500 mL glucose 5% over 12 h'],37:['200 mL','of glucose 10% IV over 10–15 min']}
  const act={38:['Withhold','during the acute illness'],39:['Withhold','and check ketones'],40:['Review','withhold if hypotensive'],41:['Review','consider withholding'],42:['Avoid','for pain or fever'],43:['Review','with cardiology'],44:['Review','agent, last dose, bleeding'],45:['Avoid','in dengue']}
- const none={10:'No dose here on purpose. The CPG does not give one, and it depends on the product. Haematology sets it.',11:'No dose here on purpose. It needs a haematology protocol and an oncology pharmacist.',35:'No dose here yet. The entry refers to the local RSI protocol.'}
+ const none={10:'No dose here on purpose. The CPG does not give one, and it depends on the product. Haematology sets it.',11:'No dose here on purpose. It needs a haematology protocol and an oncology pharmacist.'}
  // Whole sentences from the entry that must sit beside the number.
  const keep={28:'Account for prehospital doses.',30:'Slower if cardiovascular risk.',31:'Standard doses may be excessive in shock.',33:'Not a shock regimen.',34:'Confirm dose basis in obesity.',36:'If potassium is low, replace first and defer until above 3.5 mmol/L.'}
- const careful=new Set([3,4,5,6,7,9,24,25,26,27,28,30,31,32,33,34,36])
+ const careful=new Set([3,4,5,6,7,9,24,25,26,27,28,30,31,32,33,34,35,36])
  const n2=x=>fmt(x,x<10?2:x<100?1:0),big=(x,u)=>u==='mg'&&x>=1000?fmt(x/1000,2)+' g':n2(x)+' '+u
  const idx={Actual:1,Ideal:2,Adjusted:3}
  let id=-1,pick='',was='',autoFor=''
@@ -52,7 +52,7 @@ const doseCard=(()=>{
   if(id===1)return main('10 mg','IV over at least 3 min, at least 6 h apart',kg?'Most in 24 h for this patient: <b>'+n2(Math.min(30,.5*kg))+' mg</b>':'')
   if(id===24)return '<div class="dcTwo"><div><b>10 mmol/h</b><span>most, routine rate</span></div><div><b>40 mmol/L</b><span>most, peripheral line</span></div></div><p class="dcNote">Never IV push. The amount depends on the potassium, not the weight.</p>'
   if(id===28)return !kg?'':main(kg<40?'2 mg':'4 mg','IV slowly',kg<40?'Lower dose: below 40 kg':'')
-  if(fixed[id]){const [d,how,hs]=fixed[id];return main(d,how,id===27?'Runs at about '+fmt(500/12,0)+' mL/h':id===37?'Gives 20 g of glucose':'')+(hs?day(hs):id===22?bags(10):id===23?bags(4,2):'')}
+  if(fixed[id]){const [d,how,hs]=fixed[id];return main(d,how,id===27?'Runs at about '+fmt(500/12,0)+' mL/h':id===37?'Gives 20 g of glucose':id===26?'About 10–20 mL of calcium gluconate 10%':'')+(hs?day(hs):id===22?bags(10):id===23?bags(4,2):'')}
   if(!s||!kg)return ''
   if(id===12)return course(kg)
   return s.map(([t,a,b,u,how,cap])=>{const lo=cap?Math.min(cap,a*kg):a*kg;return b?main(n2(a*kg)+'–'+big(b*kg,u),how||'total')+range(a*kg,b*kg,u):main(big(lo,u),how,(cap&&a*kg>cap?'Maximum reached. ':'')+(id===30?'Takes at least '+Math.ceil(lo/50-1e-9)+' min':''))}).join('')}

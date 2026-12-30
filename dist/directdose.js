@@ -6,7 +6,7 @@ const directDose=(()=>{
   12:[['First',150,0,'mg','IV over 15–60 min'],['Then',12.5,0,'mg/h','for 4 h'],['Then',6.25,0,'mg/h','continuing'],['Other regimen, not both',100,0,'mg/day','infusion, up to 5 days']],
   29:[['Loading dose',60,0,'mg','IV over 15 min',4500]],30:[['Loading dose',20,0,'mg','IV, no faster than 50 mg/min',2000]],
   31:[['Induction',1,2,'mg','IV']],32:[['Induction',.1,.3,'mg','IV once']],33:[['Induction',1,1.5,'mg','IV, titrated']],34:[['Dose',.6,1.2,'mg','IV after induction']],
-  36:[['Infusion',.1,0,'units/h','IV, DKA protocol only']],20:[['Volume',5,10,'mL','']],21:[['Volume',10,20,'mL','']]}
+  35:[['Dose',1,0,'mg','IV for rapid sequence, after induction']],36:[['Infusion',.1,0,'units/h','IV, DKA protocol only']],20:[['Volume',5,10,'mL','']],21:[['Volume',10,20,'mL','']]}
  // Easy to harm with: the precaution is read before the dose.
  const careful=new Set([3,4,5,6,7,8,9,10,11,24,25,26,27,28,30,31,32,33,34,35,36])
  // Meds shows these only after the setting is chosen there. That guard stays.
