@@ -103,7 +103,7 @@ const verdict=(()=>{
   const html=(r.next?'<div>'+r.next+'</div>':'')+(r.ways.length?'<div class="vdGo">'+r.ways.map(k=>links[k]).join('')+'</div>':'')+(r.src?badge(r.src,evidence[r.src][2]==='ICU'?true:undefined):'')
   if(!html){box?.remove();seen='';return}
   if(!box){box=document.createElement('section');box.id='vdNext';box.setAttribute('aria-live','polite');seen=''}
-  if(box.previousElementSibling!==at)at.after(box)
+  const under=at.nextElementSibling?.matches('.resScale')?at.nextElementSibling:at;if(box.previousElementSibling!==under)under.after(box) // the result scale stays under the number
   // The approved line of values and limits comes after what to do. It is moved, not changed.
   const all=at.querySelector('.vdAll'),was=box.querySelector(':scope>.vdAll')
   if(html!==seen){seen=html;box.innerHTML=html}else was?.remove()

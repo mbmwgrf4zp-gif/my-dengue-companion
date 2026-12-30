@@ -184,18 +184,17 @@ box.style.setProperty('--ring','url("data:image/svg+xml,'+encodeURIComponent('<s
  }
  // Search results arrive as one long list; add headings that match what each entry opens.
  // Tools: only what turns a number into an answer, or a short bedside check. Name, plain-words hint, action.
- // Size follows importance: xl the volume, pic the two picture pages, md the two asked for most. Below them, every calculator one tap away,
- // by body system, and each in one place only (owner's decision, 27 Dec 2026). [heading, size, rows, colour]; a row can carry a fuller spoken name.
+ // Picture tiles, all on one screen: size follows importance, colour is the body system, and tools of one system stay side by side
+ // (owner's decision, 30 Dec 2026). [name, spoken hint, action, picture, colour, size]. Size: xl, pic (photo), w wide, t tall, or one square.
  const at=(i,j)=>'tool('+i+');openTab('+i+',true,'+j+')'
  const toolbox=[
-  ['','xl',[['Fluid volume','Bolus and infusion rate in mL','tool(1)']]],
-  ['','pic',[['Ultrasound','Tap what you see','pocus.open()'],['Chest X-ray','Tap what you see','cxr.open()']]],
-  ['','md',[['Blood products','Cells, plasma','tool(7)'],['HCT change','Leak or bleed','tool(2)']]],
-  ['Circulation','ch',[['Pulse pressure','',at(0,0)],['Perfusion','',at(0,2)],['PPV / SVV','',at(6,3)],['Flow change','',at(6,4)]],3],
-  ['Fluid','ch',[['Urine output','','tool(3)'],['In and out','Fluid accumulation','roundsGuide.show(8)'],['Stop IV?','Reduce or stop IV?','roundsGuide.show(1)'],['Lines','Lines and tubes','bedPages.open(\'lines\')']],1],
-  ['ABG and ventilator','ch',[['P/F ratio','',at(6,0)],['Lactate','',at(6,1)],['Vent','Driving pressure',at(6,2)],['ROX','For HFNC','roundsGuide.show(9)'],['HACOR','For NIV','roundsGuide.show(10)']],2],
-  ['Organs','ch',[['AKI','Stage, KDIGO','roundsGuide.show(11)'],['DIC','Score, ISTH','roundsGuide.show(13)'],['HLH','Screen, HScore','tool(4)'],['IAP','Intra-abdominal pressure','roundsGuide.show(12)'],['Heart, brain','Signs to act on','bedPages.open(\'signs\')']],2],
-  ['Patient','ch',[['Call doctor?','Numbers on the monitoring chart','ward.open()'],['Tests','Rapid test and initial investigations','bedPages.open(\'rdt\')'],['High-risk','Pregnancy, CKD and others','roundsGuide.show(3)'],['Warning signs','',at(0,3)],['Go home?','Discharge checks','tool(5)']],4]]
+  ['Fluid volume','Bolus and rate','tool(1)','bag',1,'xl'],['Ultrasound','Tap what you see','pocus.open()','',3,'pic'],['Chest X-ray','Tap what you see','cxr.open()','',3,'pic'],
+  ['HCT change','Leak or bleed','tool(2)','hct',1,'w'],['Blood products','Cells, plasma','tool(7)','blood',1,'w'],
+  ['Pulse pressure','',at(0,0),'pp',3,'w'],['Perfusion','',at(0,2),'finger',3],['PPV / SVV','',at(6,3),'ppv',3],
+  ['Urine output','','tool(3)','jug',1,'t'],['Flow change','After a leg raise or fluid',at(6,4),'flow',3,'w'],['Lines','Lines and tubes','bedPages.open(\'lines\')','body',1,'t'],['In and out','Fluid accumulation','roundsGuide.show(8)','io',1],['Stop IV?','Reduce or stop IV?','roundsGuide.show(1)','tap',1],
+  ['Lactate','',at(6,1),'lac',2,'w'],['P/F ratio','',at(6,0),'lung',2],['Vent','Driving pressure',at(6,2),'vent',2],['ROX','For HFNC','roundsGuide.show(9)','rox',2],['HACOR','For NIV','roundsGuide.show(10)','mask',2],
+  ['AKI','Stage, KDIGO','roundsGuide.show(11)','kidney',5],['DIC','Score, ISTH','roundsGuide.show(13)','clot',5],['Heart, brain','Signs to act on','bedPages.open(\'signs\')','ecg',5,'w'],['HLH','Screen, HScore','tool(4)','cell',5],['IAP','Intra-abdominal pressure','roundsGuide.show(12)','belly',5],
+  ['Call doctor?','Numbers on the monitoring chart','ward.open()','phone',4,'w'],['Tests','Rapid test and initial investigations','bedPages.open(\'rdt\')','kit',4],['High-risk','Pregnancy, CKD and others','roundsGuide.show(3)','risk',4],['Warning signs','',at(0,3),'warn',4,'w'],['Go home?','Discharge checks','tool(5)','home',4,'w']]
  // Everything that is read rather than calculated. Shown on "Bleeding or other problems".
  const ref=(...ks)=>ks.map(k=>[refs[k][0],"openReference('@"+k+"')"])
  const rounds=(...xs)=>xs.map(([t,i])=>[t,'roundsGuide.show('+i+')'])
@@ -211,7 +210,7 @@ box.style.setProperty('--ring','url("data:image/svg+xml,'+encodeURIComponent('<s
  function groupLibrary(){
   const box=$('matches');if(!box||box.dataset.tools)return
   box.dataset.tools='1';$('look').hidden=true;$('library').querySelector('h2').textContent='Tools'
-  box.innerHTML=toolbox.map(([t,size,rows,c])=>(t?'<h3>'+t+'</h3><div class="chips tone'+c+'" style="--n:'+rows.length+'">':'')+rows.map(([s,hint,fn])=>'<button type="button" class="choice '+size+'" onclick="'+fn+'"'+(t&&hint?' aria-label="'+s+'. '+hint+'"':'')+'>'+s+(t?'':'<small>'+hint+'</small>')+'</button>').join('')+(t?'</div>':'')).join('')
+  box.innerHTML=toolbox.map(([s,hint,fn,pic,c,size='s'])=>'<button type="button" class="choice tile '+size+' tone'+c+'" onclick="'+fn+'"'+(hint&&size!=='xl'?' aria-label="'+s+'. '+hint+'"':'')+'>'+tiles.pic(pic)+'<span>'+s+(size==='xl'?'<small>'+hint+'</small>':'')+'</span></button>').join('')
   box.insertAdjacentHTML('afterend','<nav class="footBar" aria-label="Main">'+shell33.bar('tools','closeLibrary();')+'</nav>')
  }
  function medList(){

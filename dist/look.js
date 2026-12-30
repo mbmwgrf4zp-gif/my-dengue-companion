@@ -48,9 +48,9 @@ const panel=(()=>{
   if(key==='accum'){const a=typed(0),b=typed(1),m=Math.max(a||0,b||0);return {a:part(a,m),b:part(b,m)}}
   return {}
  }
- const icons={ROX:'lungs',HACOR:'mask',KDIGO:'kidney',Abdominal:'belly',Overt:'clot',stop:'tap',icu:'screen',home:'home'}
+ const icons={stop:'tap',icu:'screen',home:'home'} // the scored pages have a scale instead (scales.js)
  function picture(s,art){
-  const old=document.querySelector('.resPic'),key=s&&(s.at.id==='shortResult'||s.at.id==='rgResult')&&(s.at.id==='rgResult'||s.at.querySelector('.metrics'))?s.key:''
+  const old=document.querySelector('.resPic'),key=s?.at&&(s.at.id==='shortResult'||s.at.id==='rgResult')&&(s.at.id==='rgResult'||s.at.querySelector('.metrics'))?s.key:''
   if(!key||!(pics[key]||icons[key])){old?.remove();return}
   let box=old
   if(!old||old.nextElementSibling!==s.at||old.dataset.key!==key){old?.remove();box=document.createElement('div');box.className='resPic';box.dataset.key=key;box.setAttribute('aria-hidden','true')

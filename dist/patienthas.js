@@ -65,7 +65,7 @@ const patientHas=(()=>{
  new MutationObserver(()=>{if(busy)return;busy=true;try{strips();marks()}finally{busy=false}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open']})
  // The High-risk page shows all three answers in words.
  function marks(){const lead=$('rgRisk0')?.closest('.rg')?.querySelector('p');if(lead&&!/not known/.test(lead.textContent))lead.textContent+=' Blank means not known.'
-  for(const k in name){const b=$('rgRisk'+k);if(!b)continue;const t=state(+k);if(b.dataset.state!==t){b.dataset.state=t;b.querySelector('small')?.remove();if(t)b.insertAdjacentHTML('beforeend','<small>'+(t==='yes'?'Yes':'No')+'</small>')}}}
+  for(const k in name){const b=$('rgRisk'+k);if(!b)continue;if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',tiles.pic('r'+k));const t=state(+k);if(b.dataset.state!==t){b.dataset.state=t;b.querySelector('small')?.remove();if(t)b.insertAdjacentHTML('beforeend','<small>'+(t==='yes'?'Yes':'No')+'</small>')}}}
  // On the High-risk page: which numbers can mislead.
  const words={hct:'HCT',urine:'urine output',bp:'BP',pulse:'pulse rate'}
  function fold(){
