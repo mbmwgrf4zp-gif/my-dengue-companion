@@ -3,6 +3,8 @@ float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){return ns(p)*.5+ns(p*2.1)*.27+ns(p*4.3)*.14+ns(p*9.)*.09;}
 float box(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);}
+// A crescent sign, open to the right. Never red: the red cross and red crescent are protected emblems.
+float cre(vec3 p,float r){p.y/=1.5;float a=max(length(p.xy)-r,.82*r-length(p.xy-vec2(.5*r,.0)));return max(a*.62,abs(p.z)-.02);}
 float gab(vec3 p,vec3 b,float r){float a=max(abs(p.z)*r+p.y-b.y,-p.y)*.78;return max(max(a,abs(p.x)-b.x),abs(p.z)-b.z);}
 // v = screen metres down the map; z on the ground = v/sin(EL)
 float rx(float v){return .92*sin(6.28318*v/3.9);}
@@ -33,11 +35,11 @@ vec2 map(vec3 p){float v=p.z*sin(EL);vec2 r=vec2(p.y,0.);
  float d=rd(p.xz);r=U(r,vec2(max(abs(abs(d)-.235)-.018,p.y-.018)*.8,12.));
  r=U(r,trees(p));
  if(v<2.0){for(int i=0;i<3;i++){float k=float(i);r=U(r,house(p-vec3(-1.5+.47*k,0,Z(.78)),i==1?4.:3.,.2));}for(int i=0;i<2;i++)r=U(r,house(p-vec3(-1.42+.62*float(i),0,Z(1.45)),i==1?3.:4.,.24));r=U(r,car(p-vec3(-1.13,0,Z(1.75)),13.));}
- else if(v<3.98){vec3 q=p-vec3(1.08,0,Z(2.98));r=U(r,block(q,vec3(.6,.22,.34),1.));r=U(r,vec2(box(q-vec3(0,.36,.36),vec3(.62,.05,.03)),14.));r=U(r,vec2(box(q-vec3(0,.2,.46),vec3(.2,.015,.12)),14.));r=U(r,vec2(min(box(q-vec3(0,.62,.2),vec3(.1,.033,.02)),box(q-vec3(0,.62,.2),vec3(.033,.1,.02))),14.));r=U(r,car(q-vec3(-.3,0,.62),15.));r=U(r,car(q-vec3(.32,0,.62),16.));}
- else if(v<5.95){vec3 q=p-vec3(-1.08,0,Z(4.85));r=U(r,block(q,vec3(.62,.3,.36),1.));r=U(r,vec2(box(q-vec3(.1,.3,.56),vec3(.36,.035,.2)),13.));r=U(r,vec2(min(box(q-vec3(-.2,.1,.72),vec3(.014,.14,.014)),box(q-vec3(.4,.1,.72),vec3(.014,.14,.014))),1.));r=U(r,vec2(min(box(q-vec3(-.36,.72,.3),vec3(.1,.033,.02)),box(q-vec3(-.36,.72,.3),vec3(.033,.1,.02))),13.));
+ else if(v<3.98){vec3 q=p-vec3(1.08,0,Z(2.98));r=U(r,block(q,vec3(.6,.22,.34),1.));r=U(r,vec2(box(q-vec3(0,.36,.36),vec3(.62,.05,.03)),14.));r=U(r,vec2(box(q-vec3(0,.2,.46),vec3(.2,.015,.12)),14.));r=U(r,vec2(cre(q-vec3(0,.69,.2),.14),14.));r=U(r,car(q-vec3(-.3,0,.62),15.));r=U(r,car(q-vec3(.32,0,.62),16.));}
+ else if(v<5.95){vec3 q=p-vec3(-1.08,0,Z(4.85));r=U(r,block(q,vec3(.62,.3,.36),1.));r=U(r,vec2(box(q-vec3(.1,.3,.56),vec3(.36,.035,.2)),13.));r=U(r,vec2(min(box(q-vec3(-.2,.1,.72),vec3(.014,.14,.014)),box(q-vec3(.4,.1,.72),vec3(.014,.14,.014))),1.));r=U(r,vec2(cre(q-vec3(-.34,.83,.3),.14),15.));
   vec3 a=q-vec3(.12,0,.72);r=U(r,vec2(box(a-vec3(-.03,.11,0),vec3(.13,.075,.065))-.008,1.));r=U(r,vec2(box(a-vec3(.14,.08,0),vec3(.05,.045,.06))-.008,1.));r=U(r,vec2(box(a-vec3(-.03,.1,0),vec3(.142,.013,.076)),13.));r=U(r,vec2(box(a-vec3(.06,.2,0),vec3(.015,.012,.045)),17.));r=U(r,vec2(box(a-vec3(0,.02,0),vec3(.13,.02,.075)),9.));}
  else if(v<7.95){vec3 q=p-vec3(1.05,0,Z(6.95));r=U(r,block(q,vec3(.6,.5,.32),1.));r=U(r,vec2(box(q-vec3(0,.16,.42),vec3(.22,.016,.12)),10.));r=U(r,car(q-vec3(-.45,0,.62),16.));}
- else if(v<10.2){vec3 q=p-vec3(-1.05,0,Z(9.4));r=U(r,block(q,vec3(.62,.62,.32),1.));r=U(r,vec2(min(box(q-vec3(0,1.42,.2),vec3(.12,.04,.02)),box(q-vec3(0,1.42,.2),vec3(.04,.12,.02))),17.));r=U(r,car(q-vec3(.4,0,.62),1.));}
+ else if(v<10.2){vec3 q=p-vec3(-1.05,0,Z(9.4));r=U(r,block(q,vec3(.62,.62,.32),1.));r=U(r,vec2(cre(q-vec3(0,1.5,.2),.17),18.));r=U(r,car(q-vec3(.4,0,.62),1.));}
  else if(v<11.6){vec3 q=p-vec3(1.15,0,Z(10.7));r=U(r,vec2(max(length(q.xz)-.46,abs(q.y-.03)-.03),12.));}
  else {vec3 q=p-vec3(-.98,0,Z(12.62));r=U(r,house(q,3.,.4));r=U(r,vec2(box(q-vec3(-.25,.42,-.05),vec3(.05,.16,.05)),4.));r=U(r,car(q-vec3(.62,0,.2),15.));}
  return r;}
@@ -66,7 +68,7 @@ void main(){vec2 f=gl_FragCoord.xy;vec3 tot=vec3(0);
  else if(m<3.5)c=lin(vec3(.68,.33,.22))*(.86+.16*step(.3,fract(p.z*17.)));
  else if(m<4.5)c=lin(vec3(.42,.36,.36))*(.86+.16*step(.3,fract(p.z*17.)));
  else if(m<8.5)c=vec3(.03,.05,.07);else if(m<9.5)c=vec3(.03);else if(m<10.5)c=lin(vec3(.62,.64,.68));else if(m<11.5)c=lin(vec3(.36,.27,.2));else if(m<12.5){c=lin(vec3(.74,.73,.7));vec2 q=p.xz-vec2(1.15,Z(10.7));if(v>9.9&&v<11.6&&length(q)<.47){c=lin(vec3(.42,.44,.47));float l=length(q);if(abs(l-.38)<.02)c=vec3(.75);if((abs(abs(q.x)-.12)<.025&&abs(q.y)<.18)||(abs(q.y)<.022&&abs(q.x)<.12)){c=vec3(.8,.75,.6);}}}
- else if(m<13.5){c=lin(vec3(.8,.12,.17));em=c*dusk*.4;}else if(m<14.5)c=lin(vec3(.12,.52,.4));else if(m<15.5)c=lin(vec3(.2,.42,.68));else if(m<16.5)c=lin(vec3(.82,.82,.84));else {c=vec3(.5,.05,.06);em=vec3(1.7,.16,.2)*(.4+dusk);}
+ else if(m<13.5){c=lin(vec3(.8,.12,.17));em=c*dusk*.4;}else if(m<14.5)c=lin(vec3(.12,.52,.4));else if(m<15.5)c=lin(vec3(.2,.42,.68));else if(m<16.5)c=lin(vec3(.82,.82,.84));else if(m<17.5){c=vec3(.5,.05,.06);em=vec3(1.7,.16,.2)*(.4+dusk);}else {c=vec3(.8,.76,.62);em=vec3(1.6,1.3,.75)*(.3+dusk*.8);}
  float df=max(dot(n,L),0.),sh=df>0.?shd(p+n*.004,L):0.,A=ao(p,n);
  vec3 col=c*(sun*df*sh+sky*(.62+.38*n.y)*A*1.25+sun*.09*A*max(dot(n,normalize(vec3(-L.x,.2,-L.z))),0.));
  float sp=pow(max(dot(reflect(d,n),L),0.),40.);if(m>13.||m==8.)col+=sun*sp*.35*sh;

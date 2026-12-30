@@ -5,7 +5,7 @@
 // step = hours between readings, 1 if not given. real = published deaths that share the turning point: [what happened, what it is, link].
 // They shaped the story only. Ages, numbers and details are changed, and every right order comes from the CPG.
 const nightActs=[
- {id:'bakar',lvl:3,bed:13,tag:'No better after fluid',name:'Encik Bakar',age:52,he:'he',day:6,kg:60,usual:42,row:'Lactate',from:22,to:'The ICU specialist',
+ {id:'bakar',lvl:3,bed:9,tag:'No better after fluid',name:'Encik Bakar',age:52,he:'he',day:6,kg:60,usual:42,row:'Lactate',from:22,to:'The ICU specialist',
   line:'60 kg. Compensated shock since 10 p.m. Two boluses of 600 mL crystalloid so far.',
   cols:[['112/74',112,22,98,4,'Cold',50,25,'3.1'],['110/72',116,22,98,4,'Cold','',15,'4.2'],['108/70',122,24,97,4,'Cold',39,10,'5.4']],
   nodes:[
@@ -31,7 +31,7 @@ const nightActs=[
   sus:'upper gut bleeding that was occult at first',facts:{was:'Compensated shock, no better after 1,200 mL crystalloid',hct:'HCT dropped from 50% to 39%, and lactate rose from 3.1 to 5.4',blood:'He has had repeated red cell transfusions',src:'Black stool. The endoscopy team is on the way',now:'Pulse, hands and lactate are better after blood'},back:['was'],less:['NS1 was positive on day 2','He has aching knees','He is a teacher'],ask:'Please review him now, and may I have an ICU bed?',
   what:'Occult bleeding',rule:'The HCT falls and the patient is worse: think blood, not more fluid.',p:55,
   real:[['A healthy 30-year-old man. His HCT dropped from 49% to 25% while his circulation got worse: concealed bleeding, then fluid overload. He died on day 13.','Nine dengue deaths in one ICU, Sri Lanka','https://pmc.ncbi.nlm.nih.gov/articles/PMC11605893/']]},
- {id:'vincent',lvl:4,bed:21,tag:'Cold after 2.8 litres',name:'Encik Vincent',age:48,he:'he',day:5,kg:70,usual:43,from:22,map:1,to:'The cardiologist',
+ {id:'vincent',lvl:4,bed:10,tag:'Cold after 2.8 litres',name:'Encik Vincent',age:48,he:'he',day:5,kg:70,usual:43,from:22,map:1,to:'The cardiologist',
   line:'ICU, 70 kg. He has had 2,800 mL crystalloid for hypotensive shock.',
   cols:[['82/64',108,26,95,5,'Cold',46,10],['84/66',112,28,94,5,'Cold','',5],['82/66',116,30,92,5,'Cold',45,5]],
   nodes:[
@@ -57,7 +57,7 @@ const nightActs=[
   sus:'dengue with myocardial dysfunction',facts:{was:'Hypotensive shock, no better after 2,800 mL crystalloid',hct:'HCT 45%, usual 43%, so leakage alone does not explain it',echo:'Echo: left ventricle barely moves, IVC full, no effusion',drug:'He is on noradrenaline and an inotrope',now:'Hands warm now, and urine is picking up'},back:['was'],less:['Platelets 64','NS1 was positive on day 2','He has an itchy rash'],ask:'Please come and see him. Is there anything you would change?',
   what:'Myocardial dysfunction',rule:'Shock that does not match the HCT: look at the heart before the next bolus.',p:62,
   real:[['A 37-year-old woman came in cold, with no recordable BP. Her HCT was only 40%, and echo showed severe left ventricular dysfunction. She died about 2 hours later of dengue myocarditis.','Case report with autopsy','https://pmc.ncbi.nlm.nih.gov/articles/PMC3821802/']]},
- {id:'mariam',lvl:3,bed:17,tag:'Wants to go home',name:'Puan Mariam',age:41,he:'she',day:4,usual:36,from:16,step:2,to:'The medical specialist',
+ {id:'mariam',lvl:3,bed:5,tag:'Wants to go home',name:'Puan Mariam',age:41,he:'she',day:4,usual:36,from:16,step:2,to:'The medical specialist',
   line:'55 kg. In the emergency department since 4 p.m. The fever has settled.',
   cols:[['110/70',92,18,99,2,'Warm',38,40],['110/70',96,18,98,2,'Warm','',35],['108/68',102,20,98,3,'Warm',42,20]],
   nodes:[
@@ -83,7 +83,7 @@ const nightActs=[
   sus:'plasma leakage in the critical phase',facts:{was:'The fever settled today, and she vomited four times',hct:'HCT rose from 38% to 42%, usual 36%',plt:'Platelets dropped from 110 to 62',drip:'She needed IV fluid, and it is being reduced in steps',pain:'Severe abdominal pain, with a little free fluid on the scan'},back:['was'],less:['NS1 was positive on day 2','She has an itchy rash','She works in a bank'],ask:'Please review her with me. She needs close monitoring tonight.',
   what:'Warning signs as the fever settles',rule:'The fever goes and she is vomiting: that is the time to keep her.',p:10,
   real:[['A 35-year-old woman was discharged on day 3 of fever. She came back in shock, her liver failed, and she died on day 8.','Nine dengue deaths in one ICU, Sri Lanka','https://pmc.ncbi.nlm.nih.gov/articles/PMC11605893/'],['Of 322 dengue deaths in Malaysia in 2013 and 2014, about 1 in 3 were suspected of dengue at first contact.','National review, Malaysia','https://pmc.ncbi.nlm.nih.gov/articles/PMC4874788/']]},
- {id:'lim',lvl:3,bed:15,tag:'Black stool, high HCT',name:'Encik Lim',age:67,he:'he',day:5,usual:42,from:22,to:'The ICU specialist',
+ {id:'lim',lvl:3,bed:6,tag:'Black stool, high HCT',name:'Encik Lim',age:67,he:'he',day:5,usual:42,from:22,to:'The ICU specialist',
   line:'60 kg. He takes diclofenac for his knees. One bolus of 600 mL crystalloid at 9 p.m.',
   cols:[['110/84',108,22,98,4,'Cold',50,20],['108/82',112,22,97,4,'Cold','',15],['100/78',122,26,97,5,'Cold',48,5]],
   nodes:[
@@ -109,7 +109,7 @@ const nightActs=[
   sus:'upper gut bleeding with plasma leakage',facts:{was:'He takes diclofenac for his knees',bleed:'Shock with a large black stool',hct:'HCT was 48% when he bled, so it looked like leakage alone',fib:'Fibrinogen was 70 mg/dL. He has had red cells and cryoprecipitate',lung:'The bleeding has stopped. Fluid is off, as his lungs were wet'},back:['was'],less:['NS1 was positive on day 2','He has an itchy rash','He is a retired teacher'],ask:'Please take him to ICU. Endoscopy is planned.',
   what:'Bleeding behind a high HCT',rule:'Black stool and shock: give blood, even when the HCT still looks high.',p:56,
   real:[['Of 10 adults who died of dengue in one hospital, 5 had massive gut bleeding. In 3 of them it began within 24 hours of admission.','Fatal dengue in adults, Taiwan','https://pmc.ncbi.nlm.nih.gov/articles/PMC3283557/'],['Severe bleeding was a cause in about 3 of every 10 dengue deaths in Malaysia in 2013 and 2014. The gut was the commonest site.','National review, Malaysia','https://pmc.ncbi.nlm.nih.gov/articles/PMC4874788/']]},
- {id:'rajan',lvl:4,bed:22,tag:'A new headache',name:'Encik Rajan',age:69,he:'he',day:4,usual:44,from:20,hi:205,row:'GCS',map:1,to:'The ICU specialist',
+ {id:'rajan',lvl:4,bed:11,tag:'A new headache',name:'Encik Rajan',age:69,he:'he',day:4,usual:44,from:20,hi:205,row:'GCS',map:1,to:'The ICU specialist',
   line:'High dependency ward. Heart failure after an old heart attack. He takes aspirin and clopidogrel.',
   cols:[['138/84',78,18,98,2,'Warm',45,45,15],['142/84',76,18,98,2,'Warm','',40,15],['148/86',72,18,97,2,'Warm',46,40,14]],
   nodes:[
@@ -135,7 +135,7 @@ const nightActs=[
   sus:'intracranial bleeding, with plasma leakage as well',facts:{was:'He takes aspirin and clopidogrel, and has heart failure',gcs:'New headache and vomiting, then his GCS dropped',ct:'CT showed an acute subdural haemorrhage. He has had surgery',plt:'Platelets were 46. He has had platelets, and both antiplatelets are on hold',now:'He leaked plasma after theatre. Fluid is guided by echo'},back:['was'],less:['NS1 was positive on day 2','He had a rash yesterday','His knees ache'],ask:'Please see him with me. I will ask cardiology about his antiplatelets.',
   what:'Intracranial haemorrhage',rule:'Low platelets, an antiplatelet and a new headache: scan the brain.',p:59,
   real:[['A 62-year-old man with heart disease kept taking aspirin and clopidogrel through his fever. He was found unconscious on day 4, with a large subdural haemorrhage, and died on day 8.','Nine dengue deaths in one ICU, Sri Lanka','https://pmc.ncbi.nlm.nih.gov/articles/PMC11605893/']]},
- {id:'osman',lvl:4,bed:23,tag:'Lactate still climbing',name:'Encik Osman',age:52,he:'he',day:5,usual:45,from:21,row:'GCS',map:1,to:'The liver specialist',
+ {id:'osman',lvl:4,bed:12,tag:'Lactate still climbing',name:'Encik Osman',age:52,he:'he',day:5,usual:45,from:21,row:'GCS',map:1,to:'The liver specialist',
   line:'ICU. Diabetes. In shock this evening, better after 3 litres of crystalloid.',
   cols:[['106/72',112,22,97,3,'Warm',48,35,15],['108/72',110,24,97,3,'Warm','',35,14],['108/70',110,26,97,3,'Warm',46,35,13]],
   nodes:[
@@ -161,7 +161,7 @@ const nightActs=[
   sus:'acute liver failure and kidney failure from dengue',facts:{was:'Diabetes, and shock earlier this evening',lac:'Lactate kept rising after his circulation improved',liver:'AST 9,600 and INR 3.2, with a falling GCS',krt:'On kidney replacement for pH 7.12 and potassium 6.9',drug:'On N-acetylcysteine. No paracetamol'},back:['was'],less:['NS1 was positive on day 2','He has an itchy rash','Platelets 34'],ask:'Please advise on his liver care, and whether he should move to your centre.',
   what:'Acute liver failure',rule:'Lactate climbs while the circulation looks better: look for the cause, not another bolus.',p:54,
   real:[['A 44-year-old man with diabetes arrived with no recordable BP and an HCT of 65%. He improved after 500 mL, but his AST went from 9,494 to 41,057 in a day. He died on day 5.','Nine dengue deaths in one ICU, Sri Lanka','https://pmc.ncbi.nlm.nih.gov/articles/PMC11605893/']]},
- {id:'amir',lvl:4,bed:24,tag:'The fever is back',name:'Encik Amir',age:26,he:'he',day:8,usual:43,from:6,step:12,row:'Temp',to:'The haematologist',
+ {id:'amir',lvl:4,bed:13,tag:'The fever is back',name:'Encik Amir',age:26,he:'he',day:8,usual:43,from:6,step:12,row:'Temp',to:'The haematologist',
   line:'High dependency ward. The fever left on day 6 and came back last night.',
   cols:[['112/70',104,20,97,2,'Warm',36,50,'38.6'],['110/68',110,22,97,2,'Warm','',50,'39.2'],['108/66',114,22,96,2,'Warm',33,45,'39.5']],
   nodes:[
