@@ -112,4 +112,5 @@
 - 2.32: mixed presentations. Pulse pressure now decides one ward bed out of six; the others turn on HCT rise, urine per kg, respiratory rate or a falling HCT. Bed 7 is harder. Nights ask three kinds of sum and add two CPG call signs (HCT 20% above usual, p. 17; urine below 0.5 mL/kg/h, p. 31). Seven case file scenes changed to match.
 - 2.33: training on Home. A picture strip under the emergency buttons shows the next bed and opens the map there; it is hidden while a patient is being assessed. Learn opens on Training (was Practise), then Lessons, then Look up. Home keeps one navy background, faded into the phone's status bar; the phase tint is gone. On phones "Which phase?" runs up the side of the vessel, which gives the phases its height, and the vessel fades out at both ends.
 - 2.33.1: Encik Ravi scene 4 adds oxygen and an examination for pulmonary oedema (owner, 30 Dec 2026), labelled as usual care, not a CPG line.
+- 30 Dec 2026: the owner checked and passed all 13 case files as they stand in 2.33.1. A second specialist has not reviewed them yet. See V2.33.1-CASE-FILE-REVIEW.md.
 - Next small fixes are 2.13.1 and so on. A larger change is 3.0.
