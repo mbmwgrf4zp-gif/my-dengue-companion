@@ -34,5 +34,7 @@ const taman=(()=>{
    items.map(x=>{const y=down[x.id],cx=road(y),out=x.state==='out',n=x.id===next
     return '<button type="button" class="tmSpot is-'+x.state+(n?' next':'')+(cx>240?' left':'')+'" style="'+(cx>240?'right:'+pc(W-cx,W):'left:'+pc(cx,W))+';top:'+pc(y-20,H)+'" onclick="'+x.js+'" aria-label="'+(n?'Next. ':'')+'Bed '+x.bed+'. '+x.say+'"><i aria-hidden="true">'+kin.draw(x.id,out?'shadow':x.state==='loose'||x.state==='rattle'?x.state:'')+'</i><b aria-hidden="true">'+(n?'<u>Next</u>':'')+'Bed '+x.bed+(x.state==='kept'?' ✓':'')+drops(x.lvl)+'</b></button>'}).join('')+'</div>'
  }
- return {draw,places,building,drops}
+ // One bed's stretch of road for the strip on Home: how far down the picture to look, and where the pin stands.
+ function stretch(id){const k=places.findIndex(p=>p.beds.includes(id)),i=k<0?places.length-1:k,mid=stand[i][1]+stand[i][2]/2,y=down[id]??mid;return {at:-(Math.min(y+48,Math.max(y-48,mid))/H*100).toFixed(2)+'%',x:pc(road(y),W),y:pc(y,H)}}
+ return {draw,places,building,drops,stretch}
 })()

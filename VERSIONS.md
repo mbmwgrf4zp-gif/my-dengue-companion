@@ -114,4 +114,5 @@
 - 2.33.1: Encik Ravi scene 4 adds oxygen and an examination for pulmonary oedema (owner, 30 Dec 2026), labelled as usual care, not a CPG line.
 - 30 Dec 2026: the owner checked and passed all 13 case files as they stand in 2.33.1. A second specialist has not reviewed them yet. See V2.33.1-CASE-FILE-REVIEW.md.
 - 2.34: training beds are numbered 1 to 13 in road order. Crescents, not crosses, on the map's roofs; never red, as the red cross and red crescent are protected emblems. The hospital stays unnamed (owner, 30 Dec 2026).
+- 2.35: the Home strip is called Dengue CPG training, shows the whole building with a pin on the next bed, and travels down the road once after a bed is passed.
 - Next small fixes are 2.13.1 and so on. A larger change is 3.0.

@@ -331,11 +331,18 @@ const nightWard=(()=>{
  function end(){if(run.x.nodes)actEnd();else mark();run.step='result';tried.add(run.x.id);if(run.marks.every(m=>m[0])){run.fresh=!passed(run.x.id);play.night(run.x.id)}show()}
  function leave(silent){on=false;if(set){set=null;caseFile.drop()}if(!silent)learnV3.show('practise')}
  // The strip on Home: the part of the road where the next patient waits. Not shown while a patient is being assessed.
- const bands=[8.8,22.1,36.8,52.1,70]
+ // After a bed is passed the strip travels to the next one, once. Nothing is saved for this: it compares with what Home showed last.
+ let shown_=null,listening=false
  function home(){
-  const next=every.find(x=>!passed(x.id)),i=next?taman.places.findIndex(p=>p.beds.includes(next.id)):0
-  return '<button type="button" class="trainHome" aria-label="Dengue training. '+(next?'Next: Bed '+next.bed+', '+taman.places[i].name+'. ':'')+caught()+' of '+every.length+' caught" onclick="nightWard.road()" style="--at:'+bands[Math.max(0,i)]+'%"><span><b>Dengue training</b><small>'+(next?'Next: Bed '+next.bed+', '+taman.places[i].name:'Every patient passed')+'</small></span><i>'+caught()+' of '+every.length+'</i></button>'
+  const l=$('learnV3');if(l&&!listening){listening=true;l.addEventListener('close',fresh)}
+  const now=every.find(x=>!passed(x.id))||null,was=shown_,covered=!!l?.open&&was
+  const next=covered?was.next:now,n=covered?was.n:caught(),from=!covered&&was?.next&&now&&was.next!==now?was.next:null
+  if(!covered)shown_={next,n}
+  const s=taman.stretch(next?.id),f=from&&taman.stretch(from.id),pin=(x,p,c)=>'<i class="trPin'+c+'" style="left:'+p.x+';top:'+p.y+'">'+x.bed+'</i>'
+  return '<button type="button" class="trainHome'+(from?' go':'')+'" onclick="nightWard.road()"><span class="trMap" aria-hidden="true"><span style="--to:'+s.at+(f?';--from:'+f.at:'')+'">'+(f?pin(from,f,' old'):'')+(next?pin(next,s,''):'')+'</span></span><span class="trText"><b>Dengue CPG training</b><small>'+(next?n+' of '+every.length+'. Next: Bed '+next.bed:'Every patient passed')+'</small></span></button>'
  }
+ // Learn opens over Home, so the strip is drawn again when Learn closes.
+ function fresh(){const e=document.querySelector('.trainHome'),now=every.find(x=>!passed(x.id))||null;if(!e||shown_.next===now&&shown_.n===caught())return;const on=document.activeElement===e;e.outerHTML=home();if(on)document.querySelector('.trainHome').focus({preventScroll:true})}
  // From Home the map opens with the next bed in view.
  function road(){learnV3.open();const s=document.querySelector('.tmSpot.next'),d=$('learnV3');if(s){const r=s.getBoundingClientRect();if(r.bottom>innerHeight-90)d.scrollTop+=r.top-innerHeight/2}}
  return {page,path,home,road,meet,strip:()=>{const n=every.find(x=>!passed(x.id));return every.some(x=>passed(x.id))?'<button type="button" class="practiseRow tmStrip" onclick="learnV3.show(\'practise\')"><span>'+caught()+' of '+every.length+' Aedes caught<small>'+(n?'Next: bed '+n.bed:'Every patient passed')+'</small></span></button>':''},seeCatch,open,closed,after,caughtNow,place,view,state:id=>state(by(id)),start,sum,wait,call,unsay,pick,make,leave,on:()=>on,back:v=>{on=v&&!!(run||set)},order,on_,rewind,count:caught,size:every.length,ids:every.map(x=>x.id),test:{share,book,beds,acts:nightActs,view_,T,limits,more,kgh,rise,over,limitAt,pp,map,fact,get run(){return run},get set(){return set}}}
