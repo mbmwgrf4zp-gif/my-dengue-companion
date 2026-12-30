@@ -73,14 +73,15 @@ const play=(()=>{
  const kind=b=>b.pick?'pick':b.order?'order':b.sort?'sort':'one'
  function set(b){
   const k=kind(b);ask={b,k,over:false,miss:0,at:0,got:[],said:'',marks:new Set()}
+  const no=whyNot[run.p?run.p.id+'#'+run.i:b.id]||[];ask.no=new Map((k==='pick'?b.x:k==='one'?b.o.slice(1):[]).map((t,i)=>[t,no[i]]))
   ask.list=k==='pick'?shuffle([...b.pick,...b.x]):k==='order'?shuffle(b.order):k==='sort'?b.items:mix(b.o)
  }
  const gap=(q,a)=>q.includes('____')?q.replace('____',a?'<b class="gap in">'+a+'</b>':'<b class="gap"><span class="vh">blank</span></b>'):q
- const row=(js,t,cls,tag,off,pressed)=>'<button type="button" class="learnAnswer '+cls+'" onclick="'+js+'"'+(off?' disabled':'')+(pressed===undefined?'':' aria-pressed="'+pressed+'"')+'><span>'+t+'</span>'+(tag?'<b>'+tag+'</b>':'')+'</button>'
+ const row=(js,t,cls,tag,off,pressed,why)=>'<button type="button" class="learnAnswer '+cls+'" onclick="'+js+'"'+(off?' disabled':'')+(pressed===undefined?'':' aria-pressed="'+pressed+'"')+'><span>'+t+(why?'<small>'+why+'</small>':'')+'</span>'+(tag?'<b>'+tag+'</b>':'')+'</button>'
  function choices(){
   const {b,k,over,list}=ask
-  if(k==='one')return list.map((t,i)=>row('play.tap('+i+')',t,over?t===b.o[0]?'right':i===ask.chosen?'wrong':'rest':'',over?t===b.o[0]?'Correct':i===ask.chosen?'Your answer':'':'',over)).join('')
-  if(k==='pick')return list.map((t,i)=>{const on=ask.marks.has(i),yes=b.pick.includes(t);return row('play.tap('+i+')',t,over?yes?on?'right':'missed':on?'wrong':'rest':on?'on':'',over?yes?on?'Yes':'You missed this':on?'Not this one':'':on?'✓':'',over,over?undefined:on)}).join('')+
+  if(k==='one')return list.map((t,i)=>row('play.tap('+i+')',t,over?t===b.o[0]?'right':i===ask.chosen?'wrong':'rest':'',over?t===b.o[0]?'Correct':i===ask.chosen?'Your answer':'':'',over,undefined,over&&ask.no.get(t))).join('')
+  if(k==='pick')return list.map((t,i)=>{const on=ask.marks.has(i),yes=b.pick.includes(t);return row('play.tap('+i+')',t,over?yes?on?'right':'missed':on?'wrong':'rest':on?'on':'',over?yes?on?'Yes':'You missed this':on?'Not this one':'':on?'✓':'',over,over?undefined:on,over&&ask.no.get(t))}).join('')+
    (over?'':btn('play.check()','Check','primary checkBtn'))
   if(k==='order')return list.map((t,i)=>{const n=ask.got.indexOf(t);return row('play.tap('+i+')',t,n>=0?'placed':ask.slip===i?'wrong':'',n>=0?String(n+1):ask.slip===i?'Not yet':'',n>=0||over)}).join('')
   const done=list.slice(0,ask.at).map(([t,side,why],i)=>'<li class="'+(ask.got[i]?'ok':'no')+'"><p>'+t+'</p><p><b>'+(ask.got[i]?'Correct: ':'No: ')+b.sort[side].toLowerCase()+'.</b> '+why+'</p></li>').reverse().join('')

@@ -1216,3 +1216,4 @@ body.stillAir :is(.bug,.bug *,.mateBug,.mateBug *,.hubWing,.breath,.wing,.drop,.
 /* The vessel carries on beyond the picture: both ends fade out. The play button sits outside the mask. */
 .path .vessel.tall{-webkit-mask:linear-gradient(transparent,#000 13%,#000 87%,transparent);mask:linear-gradient(transparent,#000 13%,#000 87%,transparent)}
 @media(min-width:360px) and (max-width:679px){#welcome:not(.again) .vessel.tall{top:-18px;height:calc(100% + 24px)}}
+#learnV3 #qBox .learnAnswer small{display:block;margin-top:3px;font-size:15px;font-weight:500;line-height:1.4}
