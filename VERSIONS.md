@@ -118,4 +118,5 @@
 - 2.36: clinical content audit of Learn (no design change). Bleeding with a raised or unchanged HCT, the colloid step of Algorithm 2, refractory shock with an EF of 50%, suggested platelet limits for a spinal, blood products by result, HLH as a specialist decision, day 5 testing, BMI 27.5, paracetamol limits, urine as a call sign (p. 112), and a label on every line that is not from the CPG.
 - 30 Dec 2026: the owner checked and passed the five case files changed in 2.36 (Encik Wong, Encik Sami, Puan Farah, Encik Faris, Encik Ravi). Day 5 with a negative rapid test: serology if suspicion is high, the owner's practice, marked as not a CPG rule.
 - 2.37: a reason under every wrong option in the 126 recall cards, 130 quick questions and 24 patient stories (701 reasons, `dist/whynot.js`), as the lessons and case files already have. No question, answer or design changed.
+- 30 Dec 2026: the owner checked and passed the 701 reasons in 2.37. A second specialist has not reviewed them yet.
 - Next small fixes are 2.13.1 and so on. A larger change is 3.0.
