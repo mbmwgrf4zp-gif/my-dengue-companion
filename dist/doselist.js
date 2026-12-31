@@ -13,6 +13,15 @@ const doseList=(()=>{
  const perMl={34:10}
  const short={34:'IV',35:'IV, rapid sequence'}
  const avoid={42:['Avoid','for pain or fever'],45:['Avoid','in dengue'],8:['Avoid','as routine treatment'],9:['Avoid','as routine treatment']}
+ // Asked for in bleeding, but the CPG does not support them. Its own words, printed pages 57 and 58, and no dose because it gives none (owner's yes, 31 Dec 2026).
+ // [name, CPG words, page, not for routine use, other names for search]
+ const unproven=[
+  ['Recombinant activated factor VII','does not significantly improve the control of bleeding, transfusion requirements or mortality in dengue haemorrhagic fever',57,1,'factor 7 viia rfviia novoseven'],
+  ['Tranexamic acid','has not been shown to significantly improve bleeding outcomes in dengue related bleeding and may cause adverse effects such as abdominal pain and pruritus. However, some guidelines still recommend it for menstrual bleeding',57,0,'txa cyklokapron transamin'],
+  ['Prothrombin complex concentrate (PCC)','There is no retrievable evidence supporting it in dengue associated bleeding',58,0,'octaplex beriplex'],
+  ['IV immunoglobulin (IVIG)','has not been shown to improve platelet count or clinical bleeding outcome',57,1,''],
+  ['IL-11, anti-D immunoglobulin, eltrombopag','may increase platelet counts but have not been shown to improve clinical bleeding outcomes',57,1,'il11 interleukin ']]
+ const adjuncts=(l=unproven)=>'<section class="dlNot"><h3>Not shown to help in dengue</h3>'+l.map(([n,t,p,no])=>'<div><b>'+n+'</b><p>'+t[0].toUpperCase()+t.slice(1)+'.</p>'+(no?'<p class="no">Should not be routinely used in dengue patients with bleeding.</p>':'')+'<a href="./cpg-2026.pdf#page='+(p+22)+'" target="_blank" rel="noopener">CPG p. '+p+(no||p===57&&n[0]==='T'?'–58':'')+'</a></div>').join('')+'</section>'
  let pick='',stamp='',shown=''
  const open=new Set(),n2=x=>doseCard.n2(x)
  function weigh(id){
@@ -61,11 +70,13 @@ const doseList=(()=>{
  function draw(){
   const box=$('dlBox');if(!box)return
   const now=[v.kg,v.height,v.sex,v.preg,v.pw].join();if(now!==stamp){stamp=now;pick=''}
-  const html=who(ids)+(cat>=0?parts[cat].map(([h,l])=>(h?'<h3>'+h+'</h3>':'')+l.map(i=>row(i,cat)).join('')).join(''):ids.map(i=>row(i,-1)).join(''))
+  const html=who(ids)+(cat>=0?parts[cat].map(([h,l])=>(h?'<h3>'+h+'</h3>':'')+l.map(i=>row(i,cat)).join('')).join(''):ids.map(i=>row(i,-1)).join(''))+(cat===7?adjuncts():'')
   if(html!==shown||!box.firstChild){shown=html;box.innerHTML=html}}
  // Runs before the list is first shown, so names never flash up without doses.
  function list(){
   const L=$('mdList');if(!L||$('dlBox'))return
+  const q=($('mdSearch')?.value||'').trim().toLowerCase(),hit=q.length>2&&!L.querySelector('.dlNot')?unproven.filter(x=>(x[0]+' '+x[4]).toLowerCase().includes(q)):[]
+  if(hit.length){L.insertAdjacentHTML('beforeend',adjuncts(hit));if(!L.querySelector('.medRow'))L.querySelector(':scope>p')?.remove()}
   if(v.age!==''&&v.age!=null&&+v.age<18)return
   const rows=[...L.querySelectorAll(':scope>.medRow')];if(!rows.length)return
   const title=$('medPanel').querySelector(':scope>h2'),search=$('mdSearch'),asked=search?.value.trim()
@@ -77,7 +88,7 @@ const doseList=(()=>{
  const names={0:'Fever & nausea',1:'Shock',2:'Cardiac',3:'HLH',4:'Liver failure',5:'Overload',6:'Infection',7:'Bleeding',8:'Electrolytes',9:'Seizures',10:'Intubation',11:'Glucose',12:'Own medicines',13:'Avoid in dengue'}
  new MutationObserver(list).observe($('medPanel'),{subtree:true,childList:true})
  $('gate').addEventListener('close',()=>setTimeout(draw))
- return {parts,note,pump,dose,draw,
+ return {unproven,parts,note,pump,dose,draw,
   toggle(id){open.has(id)?open.delete(id):open.add(id);draw();document.querySelector('#dlBox [data-id="'+id+'"] .dlTog')?.focus({preventScroll:true})},
   use(k){pick=k;draw();document.querySelector('#dlBox .dcKg [aria-pressed=true]')?.focus({preventScroll:true})}}
 })()
