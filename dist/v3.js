@@ -33,7 +33,7 @@ const learnV3=(()=>{
  function draw(){
   const reading=view==='lessons'&&active!==null
   const busy=doing.includes(view)&&play.busy(),seeing=view==='atlas'&&pic!==null,sub=under[view],deep=reading||busy||seeing||!!sub,library=!doing.includes(view),door=sub?sub[0]:view
-  dialog().innerHTML='<div class="learnHead'+(deep?' reading':'')+'">'+backButton(busy?'play.back()':seeing?'learnV3.leavePic()':'learnV3.'+(reading&&!document.body.hasAttribute('data-wide')?'index':sub?'up':'close')+'()',{name:'learnBack'})+'<h2 tabindex="-1">'+(sub&&!busy&&!seeing?sub[1]:'Learn dengue')+'</h2><div class="learnTabs" role="group" aria-label="Learning sections">'+tops.map(([k,s])=>'<button type="button" aria-pressed="'+(door===k)+'" onclick="learnV3.show(\''+k+'\')">'+s+'</button>').join('')+'</div>'+
+  dialog().innerHTML='<div class="learnHead'+(deep?' reading':'')+'">'+backButton(busy?'play.back()':seeing?'learnV3.leavePic()':'learnV3.'+(reading&&!document.body.hasAttribute('data-wide')?'index':sub?'up':'close')+'()',{name:'learnBack'})+'<h2 tabindex="-1"'+(view==='quick'?' class="long"':'')+'>'+(sub&&!busy&&!seeing?sub[1]:'Learn dengue')+'</h2><div class="learnTabs" role="group" aria-label="Learning sections">'+tops.map(([k,s])=>'<button type="button" aria-pressed="'+(door===k)+'" onclick="learnV3.show(\''+k+'\')">'+s+'</button>').join('')+'</div>'+
    '</div>'+
    (!library?play.page(view):view==='lessons'?'<div class="learnBody'+(reading?' reading':'')+'"><div class="learnList">'+listTools()+'<div id="learnResults" aria-live="polite"></div></div><div class="learnRead">'+(reading?lesson(active):overview())+'</div></div>':view==='atlas'?(seeing?picPage():atlasPage()):view==='guides'?guidePage():view==='lookup'?lookPage():casePage())
   if(!library)play.after()

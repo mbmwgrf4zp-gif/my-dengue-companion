@@ -96,7 +96,8 @@ const nightWard=(()=>{
   const spots=every.map(x=>{const st=state(x);return {id:x.id,bed:x.bed,lvl:lvl(x),state:st,say:'Difficulty '+lvl(x)+' of 4. '+said[st]+(st==='out'?'':'. '+kin.of(x.id).who),js:'nightWard.'+(st==='out'?'start':st==='loose'||st==='rattle'?'open':'meet')+"('"+x.id+"')"}})
   const tally=taman.places.map(p=>[p.beds.filter(id=>held(by(id))).length,p.beds.length])
   const asLine=line(spots,next)
-  return '<div class="learnPage practisePage nwPage pathPage"><section class="kinHead">'+cik.bug(n===every.length?'furious':n?'caught':'smug')+'<span><b>'+kin.says(n)+'</b><small>Caught: '+n+' of '+every.length+'</small></span></section>'+waiting()+
+  return '<div class="learnPage practisePage nwPage pathPage"><section class="kinHead">'+cik.bug(n===every.length?'furious':n?'caught':'smug')+'<span><b>'+kin.says(n)+'</b><small>Caught: '+n+' of '+every.length+'</small></span></section>'+ // Loose and rattling ones are met on the road itself, from their own bed (owner's decision, 31 Dec 2026).
+
    (half?'<button type="button" class="practiseRow carry" onclick="play.resume()"><span>Carry on<small>'+half.title+'</small></span></button>':'')+
    (next?'<button type="button" class="hero nextBed" onclick="nightWard.start(\''+next.id+'\')"><small>'+(lost(next)?'She got away. Try again':n?'Next patient':'Start here')+'</small><b>Bed '+next.bed+'</b><span>'+(next.tag?next.tag+'. ':'')+next.age+' years, day '+next.day+' of dengue. About '+(next.nodes?4:3)+' minutes.</span></button>':
     '<section class="nwCard"><h4>Every patient passed</h4><p>Play any bed again, or open a case file from any place on the road.</p></section>')+
@@ -161,8 +162,6 @@ const nightWard=(()=>{
    '<div class="learnNext">'+(next?btn("start('"+next.id+"')",'Next: bed '+next.bed,'primary'):'')+btn('leave()','Back to the road',next?'':'primary')+'</div></div>'
  }
  function seeCatch(){if(run?.fresh&&run.step==='result'){run.step='catch';show()}}
- // Rows above the map: who rattles, and who is still loose.
- const waiting=()=>every.filter(x=>['loose','rattle'].includes(state(x))).slice(0,2).map(x=>'<button type="button" class="practiseRow kinWait" onclick="nightWard.open(\''+x.id+'\')"><span>'+kin.of(x.id).who+(state(x)==='loose'?' is still loose':' is rattling the glass')+'<small>'+(state(x)==='loose'||!play.files().includes(x.id)?(caseFile.half(x.id)?'Carry on: ':'Case file: ')+caseFiles[x.id].title.toLowerCase():'3 scenes to keep '+(kin.of(x.id).male?'him':'her'))+'</small></span></button>').join('')
  // The case file (cases.js). No mosquito inside it: some scenes are about shock and death. all = from a place page: always the whole file.
  let set=null
  function open(id,whole){const x=by(id);if(!x)return;caseFile.open(id,!whole&&state(x)==='rattle'&&play.files().includes(id));set={x};on=true;learnV3.at('night');show()}
