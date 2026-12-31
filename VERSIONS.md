@@ -130,4 +130,5 @@
 - 2.43.1: the Recent row on Medications stays on one line.
 - 2.44: on Tools, High-risk and Warning signs are red, and Dengue tests (was Tests) is blue. All three come first, before fluids. High-risk stays red with a white border once a condition is marked.
 - 2.45: Learn spacing tidied: button rows no longer split words. The “still loose” cards are gone from Training; tap the bed on the Map or List instead.
+- 2.46: colour with a meaning on the pages you read in Tools and Meds: green do, amber careful, red avoid, blue information. No words or numbers changed.
 - Next small fixes are 2.13.1 and so on. A larger change is 3.0.

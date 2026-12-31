@@ -1295,3 +1295,12 @@ body:not(.stillAir) #medPanel .mdGrid .mvPush{animation-name:mvPush}body:not(.st
 #learnV3 .sevens button{padding-inline:10px}
 #learnV3 .forest button{padding-right:8px}
 @media(max-width:374px){.learnNext:not(:has(button:nth-child(4))) button{flex-basis:100%}.learnHead h2.long{font-size:15px}#learnV3 .learnHead:has(h2.long) .bk{width:44px!important;padding:0!important;justify-content:center}.learnHead:has(h2.long) .bk>:not(svg,i){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sevens{grid-template-columns:1fr}}
+/* Colour that means something on the reading cards: green do, amber careful, red avoid, blue information (owner's decision, 31 Dec 2026). See tint.js. */
+.tint{--tk:#9fd0ff;--tw:#1f3f6e;--te:#3e6ea8}.tint-g{--tk:#8fe3b6;--tw:#173f39;--te:#2f7a5f}.tint-a{--tk:#ffd27a;--tw:#3f3420;--te:#8a6a24}.tint-r{--tk:#ffb9c3;--tw:#48192f;--te:#99405a}
+.tint.tint{background:var(--tw)!important;border:1.5px solid var(--te)}.tint.tint>:is(h2,h3,h4,b){color:var(--tk)!important}
+.tint>:is(h2,h3,h4,b):has(>.ico){display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;margin-block:0 4px!important}.tint>:is(h2,h3,h4,b)>svg{flex:none;width:46px;height:36px;margin:0}
+.rgLine.tint{margin:0 0 10px;padding:14px 16px;border-radius:16px}.rgLine.tint>p{margin:4px 0 0}.rgLine.tint>b{font-size:18px}.rgLine.tint+button{margin-top:0}
+mark{background:none;color:var(--tk,#9fd0ff);font-weight:700}mark.tk-g{color:#8fe3b6}mark.tk-a{color:#ffd27a}mark.tk-r{padding:1px 7px;border-radius:7px;background:#8c1f38;color:#fff;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.doseNow.tint .dcDay u{box-shadow:0 0 0 3px var(--tw)}.tint button:not([aria-pressed=true],.dcFor button){background:#ffffff14}
+.doseNow.tint-r .dcAct b{background:#8c1f38;color:#fff}
+#medPanel .medTags .medAvoid{background:#8c1f38;color:#fff}
