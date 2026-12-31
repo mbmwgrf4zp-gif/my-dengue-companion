@@ -128,4 +128,5 @@
 - 2.42: on Tools, Fluid volume, Urine output, ROX and Warning signs keep moving. They stay still when the phone asks for less motion.
 - 2.43: on Medications, Shock, Avoid in dengue, Bleeding and Overload keep moving. Drug pages stay still.
 - 2.43.1: the Recent row on Medications stays on one line.
+- 2.44: on Tools, High-risk and Warning signs are red, and Dengue tests (was Tests) is blue. All three come first, before fluids. High-risk stays red with a white border once a condition is marked.
 - Next small fixes are 2.13.1 and so on. A larger change is 3.0.
