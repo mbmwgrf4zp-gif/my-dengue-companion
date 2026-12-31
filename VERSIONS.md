@@ -135,4 +135,5 @@
 - 2.48: Bleeding list shows what the CPG says about factor VIIa, tranexamic acid, PCC, IVIG and platelet-raising drugs (pp. 57–58). No doses.
 - 2.49: the app picks the dosing weight for every drug, so no page asks for actual, ideal or adjusted. Adjusted above BMI 27.5 for pressors, inotropes, FFP and red cells. Actual for acetylcysteine (counted up to 110 kg), levetiracetam, phenytoin and insulin. The acetylcysteine ceiling is named on its In dengue note, with its source.
 - 2.50: the five shock drugs get a rebuilt page: what may share the line, interactions, pharmacokinetics, pharmacodynamics and the physical properties, each line with its source. No dose changes. Checked by the owner.
+- 2.51: the five intubation drugs get the same rebuilt page, written from Stoelting’s Handbook (3rd ed. 2015) and the product labels. No dose changes. Checked by the owner.
 - Next small fixes are 2.13.1 and so on. A larger change is 3.0.

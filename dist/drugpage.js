@@ -12,7 +12,7 @@ const drugPage=(()=>{
   const has=titles.filter(([k])=>k==='line'?(f.line.no||[]).length+(f.line.yes||[]).length+(f.line.ask||[]).length:k==='dengue'?inDengue.notes[id]?.some(dengueOnly):f[k]?.length)
   return '<nav class="dpJump" aria-label="Jump to a section">'+has.map(([k,t,s])=>'<button type="button" onclick="drugPage.to(\''+k+'\')">'+(s||t)+'</button>').join('')+'</nav>'+
    has.map(([k,t])=>'<section class="dpPart" id="dp_'+k+'"><h3>'+t+'</h3>'+(k==='line'?mix(f.line):k==='dengue'?inDengue.html(id,dengueOnly):rows(f[k].map(x=>[x[0],x[1]])))+'</section>').join('')+
-   '<p class="dpFrom"><span>Sources</span>'+used(f).map(k=>'<a href="'+drugData.from[k][1]+'" target="_blank" rel="noopener">'+drugData.from[k][0]+'</a>').join('')+'</p>'
+   '<p class="dpFrom"><span>Sources</span>'+used(f).map(k=>drugData.from[k][1]?'<a href="'+drugData.from[k][1]+'" target="_blank" rel="noopener">'+drugData.from[k][0]+'</a>':'<span class="dpBook">'+drugData.from[k][0]+'</span>').join('')+'</p>'
  }
  // Drawn as soon as the page is built, after the dose and the approved sentence.
  function draw(){
