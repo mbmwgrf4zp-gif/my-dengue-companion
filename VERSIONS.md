@@ -127,4 +127,5 @@
 - 2.41: everything on a Meds page is open, with nothing to tap to read it. "Is this indicated?" is a line to read. Lorazepam and paracetamol use the actual weight for their cut-offs, so the dose always shows.
 - 2.42: on Tools, Fluid volume, Urine output, ROX and Warning signs keep moving. They stay still when the phone asks for less motion.
 - 2.43: on Medications, Shock, Avoid in dengue, Bleeding and Overload keep moving. Drug pages stay still.
+- 2.43.1: the Recent row on Medications stays on one line.
 - Next small fixes are 2.13.1 and so on. A larger change is 3.0.
