@@ -135,7 +135,7 @@ function medPill(id,m){
  if(b.hidden)return
  const key=['','Actual','Ideal','Adjusted','Manual'][+$('mdBasis')?.value]
  const x=key==='Manual'?+$('mdCustom').value:m[key]
- b.textContent=bsa?(m.Actual&&+v.height?'BSA '+Math.sqrt(m.Actual*v.height/3600).toFixed(2)+' m²':'Set BSA'):x?(key==='Adjusted'?'Adj':key)+' '+fmt(x,2)+' kg':'Set weight'
+ b.textContent=bsa?(m.Actual&&+v.height?'BSA '+Math.sqrt(m.Actual*v.height/3600).toFixed(2)+' m²':'Set BSA'):x?(key==='Actual'?'':(key==='Adjusted'?'Adj':key)+' ')+fmt(x,2)+' kg':'Set weight'
 }
 function prepare(){
  const el=$('basis33'),med=$('medPanel').open&&$('mdBasis'),blood=!$('medPanel').open&&mode==='tool'&&tab===7&&basis()
