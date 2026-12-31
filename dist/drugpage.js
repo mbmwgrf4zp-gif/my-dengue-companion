@@ -3,7 +3,7 @@
 const drugPage=(()=>{
  const titles=[['line','Same line?'],['inter','Interactions'],['pk','Pharmacokinetics','PK'],['pd','Pharmacodynamics','PD'],['chem','Physicochemical','Chem'],['dengue','In dengue','Dengue']]
  // On this page the sections below already carry the drug's own data, so In dengue keeps only what dengue or ICU patients showed.
- const dengueOnly=([,k])=>!/^(Drug data|Product data|Arithmetic|Drug label|Meds entry)$/.test(k)
+ const dengueOnly=([,k])=>!/^(Drug data|Product data|Arithmetic|Drug label|Meds entry|Average adult)$/.test(k)
  const rows=l=>'<dl class="dpList">'+l.map(([k,t])=>'<div><dt>'+k+'</dt><dd>'+t+'</dd></div>').join('')+'</dl>'
  const mix=o=>'<div class="dpMix">'+[['no','Do not mix'],['yes','Can share'],['ask','No data found']].map(([k,h])=>(o[k]||[]).length?'<p class="dp'+k+'"><b>'+h+'</b>'+o[k].map(([t])=>'<span>'+t+'</span>').join('')+'</p>':'').join('')+'</div>'
  const used=f=>{const s=[];for(const part of ['line','inter','pk','pd','chem']){const l=part==='line'?[].concat(f.line.no||[],f.line.yes||[],f.line.ask||[]).map(x=>x[1]):f[part].map(x=>x[2]);for(const k of l)if(k&&!s.includes(k))s.push(k)}return s}

@@ -7,7 +7,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  let p=await open()
  const D=await p.evaluate(()=>({f:drugData.facts,from:drugData.from,n:meds.rows.length}))
  // Only the drugs that have been written and checked. The rest of the app is untouched.
- assert.deepEqual(Object.keys(D.f).map(Number).sort((a,b)=>a-b),[3,4,5,6,7,31,32,33,34,35])
+ assert.deepEqual(Object.keys(D.f).map(Number).sort((a,b)=>a-b),[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45])
  // Every line has a source that exists, and no line carries a dose.
  const keys=Object.keys(D.from),seen=new Set()
  for(const [id,f] of Object.entries(D.f)){
@@ -20,7 +20,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  }
  assert.deepEqual(keys.filter(k=>!seen.has(k)),[],'unused sources')
  // The page shows them, in order, with the jump buttons and the sources.
- for(const id of [3,4,5,6,7,31,32,33,34,35]){
+ for(const id of Object.keys(D.f).map(Number)){
   const t=await card(p,id)
   for(const h of ['Same line?','Interactions','Pharmacokinetics','Pharmacodynamics','Physicochemical'])assert(t.includes(h),id+' '+h)
   const order=['Same line?','Interactions','Pharmacokinetics','Pharmacodynamics','Physicochemical'].map(h=>t.indexOf(h))
@@ -28,8 +28,8 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
   assert(t.includes('No data found'),id+' names what it does not know')
   assert.equal(await p.locator('#dpBox .dpJump button').count(),await p.locator('#dpBox .dpPart').count(),id+' one button a section')
   assert(await p.locator('#dpBox .dpFrom a, #dpBox .dpFrom .dpBook').count()>=2,id+' sources')
-  // It adds no dose of its own: no mg, mL/h or units outside the dose card above.
-  assert.doesNotMatch(t.replace(/mg\/mL|mg a vial|mg\/kg\/min|micrograms\/kg\/min|mg in 10–15 mL|units\/mL|mL\/h = |L\/kg|mL\/kg|mg\/kg\/h|to at least \d+ mL|mg\/kg/g,''),/\d+(\.\d+)? ?(mg|mL|units)\b/,id+' no dose here')
+  // It adds no dose of its own, outside Physicochemical where the product's own strength belongs.
+  assert.doesNotMatch(t.split('Physicochemical')[0].replace(/mg\/mL|mg a vial|mg\/kg\/min|micrograms\/kg\/min|mg in 10–15 mL|units\/mL|mL\/h = |L\/kg|mL\/kg|mg\/kg\/h|to at least \d+ mL|mg\/kg|in 100 mL|: 100 mL/g,''),/\d+(\.\d+)? ?(mg|mL|units)\b/,id+' no dose here')
  }
  // In dengue stays on the page, but only what dengue or ICU patients showed: its drug-data lines are now in PK.
  let t=await card(p,7);assert(t.includes('In dengue'));assert(t.includes('long-term beta-blockers'));assert(!/Half-life is about 2\.5 h/.test(t),'no two half-lives')
@@ -38,11 +38,11 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
   for(const sel of ['#doseNow','.medDose','.medCalc','#mdKidney','#medPanel details'])assert(await p.locator(sel).count(),id+' kept '+sel)
   assert(await p.innerText('.medDose'),id+' sentence')}
  // Every other drug page is unchanged.
- for(const id of [0,12,20,28,45]){assert.equal(await card(p,id),'',id+' untouched')}
+ for(const id of []){assert.equal(await card(p,id),'',id+' untouched')}
  await p.close()
  // Fits every width, 13 px text, 44 px to tap, nothing cut off.
  for(const w of [320,360,390,768,1366]){p=await open(w)
-  for(const id of [3,4,5,6,7,31,32,33,34,35]){await p.evaluate(i=>meds.card(i),id);await p.waitForTimeout(120)
+  for(const id of Object.keys(D.f).map(Number)){await p.evaluate(i=>meds.card(i),id);await p.waitForTimeout(120)
    const bad=await p.evaluate(()=>{const o=[],B=$('dpBox');if(!B)return ['missing']
     if($('medPanel').scrollWidth>$('medPanel').clientWidth+1)o.push('wide')
     for(const e of B.querySelectorAll('*')){const r=e.getBoundingClientRect(),s=getComputedStyle(e)

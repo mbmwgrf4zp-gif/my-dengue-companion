@@ -29,7 +29,7 @@ const doseCard=(()=>{
  const main=(t,how,sub='')=>'<div class="dcMain"><strong>'+t+'</strong><span>'+how+'</span>'+(sub?'<small>'+sub+'</small>':'')+'</div>'
  // ---- Pictures. Each one carries the timing, the amount or the decision. ----
  const day=hs=>'<div class="dcDay" role="img" aria-label="'+hs.map(h=>'Every '+h+' hours: '+24/h+(h===24?' dose':' doses')+' in 24 hours').join('. ')+'">'+hs.map(h=>'<div><i>'+Array.from({length:24/h},(_,k)=>'<u style="left:'+(k*h/24*100).toFixed(2)+'%"></u>').join('')+'</i><span>'+(24/h)+(h===24?' dose':' doses')+'</span></div>').join('')+'<p><span>0 h</span><span>12 h</span><span>24 h</span></p></div>'
- const range=(a,b,u)=>'<div class="dcRange" aria-hidden="true"><i></i><p><span>low '+big(a,u)+'</span><span>high '+big(b,u)+'</span></p></div>'
+ const range=()=>''
  const bags=(n,extra=0)=>'<div class="dcBags" aria-hidden="true">'+Array.from({length:n+extra},(_,i)=>'<svg viewBox="0 0 24 34"'+(i>=n?' class="maybe"':'')+'><path d="M3 5h18v18q0 5-5 5H8q-5 0-5-5zM12 1v4M12 28v5"/></svg>').join('')+'</div>'
  // Acetylcysteine: three steps, each slower than the last. Heights show the order, not the scale.
  const course=(kg)=>{const s=directDose.sums[12],f=k=>s[k][1]*kg;return '<ol class="dcCourse"><li style="--h:100%"><i></i><b>'+big(f(0),'mg')+'</b><span>over 15–60 min</span></li><li style="--h:52%"><i></i><b>'+n2(f(1))+' mg/h</b><span>for 4 h, '+big(f(1)*4,'mg')+' in all</span></li><li style="--h:28%"><i></i><b>'+n2(f(2))+' mg/h</b><span>after that</span></li></ol><p class="dcOr"><b>Or a different regimen:</b> '+big(f(3),'mg')+' a day by continuous infusion, up to 5 days. Do not use both.</p>'}
@@ -39,8 +39,8 @@ const doseCard=(()=>{
   if(id===7&&kidney()!==1)return '<p class="dcNote">Pump rates show once kidney function is set to “Stable, preserved” below.</p>'
   const list=steps[id].map(x=>[x,meds.convert(id,a,b,kg,x,false)]).filter(([,r])=>r&&!r.outside&&!(id===3&&c>160&&r.rate>19))
   if(!list.length)return '<p class="dcNote">Check the mixture below. Its strength is outside the supported range.</p>'
-  const top=Math.max(...list.map(x=>x[1].rate)),u=id===5?'units/min':'micrograms/kg/min'
-  return '<table class="dcPump"><caption>Pump rate for '+fmt(a,2)+(id===5?' units':' mg')+' in '+fmt(b,1)+' mL</caption><thead><tr><th scope="col">'+u+'</th><th scope="col">mL/h</th></tr></thead><tbody>'+list.map(([x,r])=>'<tr><th scope="row">'+x+'</th><td><i style="width:'+(r.rate/top*100).toFixed(1)+'%"></i><b>'+n2(r.rate)+'</b></td></tr>').join('')+'</tbody></table><p class="dcNote">For reading the pump. These steps are not targets. Change the mixture below if yours is different.</p>'}
+  const u=id===5?'units/min':'micrograms/kg/min'
+  return '<table class="dcPump"><caption>Pump rate for '+fmt(a,2)+(id===5?' units':' mg')+' in '+fmt(b,1)+' mL</caption><thead><tr><th scope="col">'+u+'</th><th scope="col">mL/h</th></tr></thead><tbody>'+list.map(([x,r])=>'<tr><th scope="row">'+x+'</th><td><b>'+n2(r.rate)+'</b></td></tr>').join('')+'</tbody></table><p class="dcNote">For reading the pump. These steps are not targets. Change the mixture below if yours is different.</p>'}
  function body(w){
   const s=directDose.sums[id],kg=w.kg
   if(steps[id])return ladder(w)
