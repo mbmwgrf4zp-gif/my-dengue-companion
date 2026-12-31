@@ -1,4 +1,4 @@
-// The four moving Tools tiles. node ux/tilemove-check.cjs   (needs Playwright)
+// The moving pictures: four on Tools, four on Medications. node ux/tilemove-check.cjs   (needs Playwright)
 const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('path'),assert=require('assert/strict')
 ;(async()=>{
  const b=await chromium.launch(),err=[],open=async(o={})=>{const p=await(await b.newContext({viewport:{width:390,height:844},...o})).newPage();p.on('pageerror',e=>err.push(e.message));await p.goto('file://'+path.join(__dirname,'../dist/index.html'));await p.evaluate('gate.look();libraryOpen()');await p.waitForTimeout(250);return p}
@@ -14,5 +14,12 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  p=await open();await p.evaluate("document.body.classList.add('stillAir')");assert.deepEqual(await live(p),[]);await p.context().close()
  // Less motion: the still pictures, with no stray drops.
  p=await open({reducedMotion:'reduce'});assert.deepEqual(await live(p),[]);assert.deepEqual(await p.evaluate("[...document.querySelectorAll('.mvDrop,.mvPee')].map(e=>getComputedStyle(e).opacity)"),['0','0']);await p.context().close()
+ // Medications: four move, and nothing moves on any drug page or list beside a dose.
+ const med=p=>p.evaluate(()=>[...new Set(document.getAnimations().filter(a=>a.playState==='running'&&/^mv/.test(a.animationName)).map(a=>a.effect.target.closest('#medPanel button')?.querySelector('b').textContent||'elsewhere'))].sort())
+ const four=['Avoid in dengue','Bleeding','Overload','Shock'];for(const [w,h] of [[320,640],[390,844],[1366,800]]){p=await open({viewport:{width:w,height:h}});await p.evaluate("closeLibrary();meds.open()");await p.waitForTimeout(250);assert.deepEqual(await med(p),four)
+  const b2=()=>p.evaluate(()=>[...document.querySelectorAll('.mdGrid button')].map(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round).join()}).join(' ')),a2=await b2();for(let i=0;i<4;i++){await p.waitForTimeout(300);assert.equal(await b2(),a2)}
+  if(w===390)for(let i=0;i<46;i++){await p.evaluate(i=>meds.card(i),i);await p.waitForTimeout(25);assert.deepEqual(await med(p),[],'drug '+i)}
+  await p.evaluate('meds.menu()');await p.waitForTimeout(150);if(w===390)assert.deepEqual(await p.evaluate("document.body.classList.add('stillAir')")||await med(p),[]);await p.context().close()}
+ p=await open({reducedMotion:'reduce'});await p.evaluate("closeLibrary();meds.open()");await p.waitForTimeout(200);assert.deepEqual(await med(p),[]);assert.equal(await p.evaluate("getComputedStyle(document.querySelector('.mvStrike')).strokeDasharray"),'none');await p.context().close()
  assert.deepEqual(err,[]);await b.close();console.log('All tile movement checks passed')
 })().catch(e=>{console.log('FAIL',e.stack.slice(0,700));process.exit(1)})
