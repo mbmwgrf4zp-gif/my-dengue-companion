@@ -21,34 +21,28 @@ const directDose=(()=>{
   const q=words(r.q),keys=[...m.name.split(/[\/ ]+/),...m.alias.split(' ')].map(x=>words(x).trim()).filter(x=>x.length>2&&!/^(acute|liver|shock|hepatitis|iv|soluble|existing)$/.test(x))
   return keys.some(k=>q.includes(' '+k+' ')||k.length>5&&q.includes(' '+k.slice(0,5)))?m:null
  }
- let pick=null,pickFor=''
  const size=x=>fmt(x,x<10?2:x<100?1:0),amount=(x,u)=>size(x)+' '+u+(u==='mg'&&x>=1000?' ('+fmt(x/1000,2)+' g)':'')
- function weights(){
-  if(yn('preg')&&!v.pw||!(+v.kg>0))return []
-  const m=bodyMass(+v.kg,+v.height,+v.sex);return ['Actual','Ideal','Adjusted'].filter(k=>m[k]>0).map(k=>[k,m[k],m.bmi])
+ // The app picks the weight, never the user (owner's decision, 31 Dec 2026). Each drug has one, whatever the patient's size.
+ // Lean (Janmahasatian), ideal and adjusted are never above actual. Adjusted only above BMI 27.5, the same rule as fluid in the CPG.
+ const own={1:'Actual',3:'Adjusted',4:'Adjusted',6:'Adjusted',7:'Adjusted',12:'Actual',20:'Adjusted',21:'Adjusted',28:'Actual',0:'Actual',29:'Actual',30:'Actual',31:'Lean',32:'Lean',33:'Lean',34:'Ideal',35:'Actual',36:'Actual'}
+ const most={12:110}
+ // {name, kg, note}. No height or sex: actual weight, and the note says what to add. Pregnancy: the booking or current weight already chosen.
+ function weightFor(id){
+  let k=own[id];const w=+v.kg,h=+v.height,m=bodyMass(w,h,+v.sex);if(!k||yn('preg')&&!v.pw||!(m.Actual>0))return null
+  if(k==='Adjusted'&&m.bmi>0&&m.bmi<=27.5)k='Actual'
+  if(yn('preg')&&(k==='Lean'||k==='Ideal'))k='Actual'
+  if(k==='Actual')return {name:k,kg:most[id]?Math.min(w,most[id]):w,note:most[id]&&w>most[id]?'Counted up to '+most[id]+' kg.':''}
+  const miss=[!(m.bmi>0)&&'height',!(+v.sex===1||+v.sex===2)&&'sex'].filter(Boolean)
+  if(k==='Adjusted'&&miss[0]==='height'||miss.length)return {name:'Actual',kg:w,note:'On actual weight. Add '+miss.join(' and ')+' for '+k.toLowerCase()+' weight.',miss:1}
+  return {name:k,kg:Math.min(w,k==='Lean'?(+v.sex===1?9270*w/(6680+216*m.bmi):9270*w/(8780+244*m.bmi)):m[k]),note:''}
  }
- // Intubation drugs each have one weight, the same as on the owner's Induction Card (31 Dec 2026): lean (Janmahasatian), ideal or actual, never above actual.
- // Without height and sex, or in pregnancy, the ordinary choice of weight stays.
- const own={31:'Lean',32:'Lean',33:'Lean',34:'Ideal',35:'Actual'}
- function ownWeight(id){
-  const k=own[id],w=+v.kg,m=bodyMass(w,+v.height,+v.sex);if(!k||yn('preg')||!(m.Actual>0))return null
-  if(k==='Actual')return [k,w,m.bmi]
-  if(!(m.Ideal>0)||!(m.bmi>0))return null
-  return [k,Math.min(w,k==='Ideal'?m.Ideal:+v.sex===1?9270*w/(6680+216*m.bmi):9270*w/(8780+244*m.bmi)),m.bmi]
- }
- const whole=id=>!!own[id]
+ const whole=id=>id>=31&&id<=35
+ const label=w=>weightName44(w.name).toLowerCase()+' weight'
  function worked(m){
   const list=sums[m.id];if(!list)return ''
-  const mine=ownWeight(m.id)
-  if(mine)return '<div class="ddFor">For '+fmt(mine[1],1)+' kg, '+weightName44(mine[0]).toLowerCase()+' weight'+(estimated44()?' <b class="est44">Estimated</b>':'')+'</div><dl>'+list.map(([t,a,b,u,how])=>'<div><dt>'+t+'</dt><dd><strong>'+(b?Math.round(a*mine[1])+'–':'')+Math.round((b||a)*mine[1])+' '+u+'</strong> '+how+'</dd></div>').join('')+'</dl>'
-  const ws=weights(),stamp=[v.kg,v.height,v.sex,v.pw].join()
-  if(stamp!==pickFor){pickFor=stamp;pick=null}
-  if(!ws.length)return '<button type="button" class="ddSet" onclick="cik.weigh()">Set weight to work it out</button>'
-  // Above BMI 27.5, or with no height, no weight is chosen for the user.
-  const bmi=ws[0][2],auto=bmi>0&&bmi<=27.5,on=pick||(auto?'Actual':''),w=ws.find(x=>x[0]===on)
-  return '<div class="ddFor">'+(w?'For '+fmt(w[1],2)+' kg, '+weightName44(w[0]).toLowerCase()+(estimated44()?' <b class="est44">Estimated</b>':''):bmi>27.5?'BMI is above 27.5. Choose the dosing weight.':'Choose the dosing weight.')+'</div>'+
-   (w?'<dl>'+list.map(([t,a,b,u,how,cap])=>{const lo=cap?Math.min(cap,a*w[1]):a*w[1],hi=b*w[1];return '<div><dt>'+t+'</dt><dd><strong>'+(b?size(lo)+'–'+amount(hi,u):amount(lo,u))+'</strong> '+how+(cap&&a*w[1]>cap?' <em>maximum reached</em>':'')+'</dd></div>'}).join('')+'</dl>':'')+
-   (ws.length>1||!auto?'<div class="ddKg" role="group" aria-label="Dosing weight">'+ws.map(([k,x])=>'<button type="button" aria-pressed="'+(k===on)+'" onclick="directDose.use(\''+k+'\')">'+weightName44(k)+' '+fmt(x,1)+' kg</button>').join('')+'</div>'+(ws.length<2?'<p class="ddFrom">Add the sex in the weight screen for ideal and adjusted weight.</p>':''):'')
+  const w=weightFor(m.id);if(!w)return '<button type="button" class="ddSet" onclick="cik.weigh()">Set weight to work it out</button>'
+  return '<div class="ddFor">For '+fmt(w.kg,whole(m.id)?1:2)+' kg, '+label(w)+(estimated44()?' <b class="est44">Estimated</b>':'')+'</div>'+(w.note?'<p class="ddFrom">'+w.note+'</p>':'')+
+   '<dl>'+list.map(([t,a,b,u,how,cap])=>{const raw=a*w.kg,lo=cap?Math.min(cap,raw):raw,hi=b*w.kg;return '<div><dt>'+t+'</dt><dd><strong>'+(whole(m.id)?(b?Math.round(lo)+'–':'')+Math.round(b?hi:lo)+' '+u:b?size(lo)+'–'+amount(hi,u):amount(lo,u))+'</strong> '+how+(cap&&raw>cap?' <em>maximum reached</em>':'')+'</dd></div>'}).join('')+'</dl>'
  }
  function html(r){
   if(r.kind||r.ask||r.choices)return ''
@@ -59,7 +53,7 @@ const directDose=(()=>{
   return '<div class="dd">'+(careful.has(m.id)?care:'')+(r.intent==='drug'?'':'<p class="ddWhy">'+m.why+'</p>')+worked(m)+'<p class="ddText">'+m.dose+'</p>'+(careful.has(m.id)?'':care)+
    '<p class="ddFrom">Adult dose text from Meds. '+(m.pages?'CPG p. '+m.pages.replace(',',', ')+(m.refs.length?', with other sources in Meds. ':'. '):'Not from the dengue CPG. ')+'Not adjusted for kidney or liver.</p></div>'
  }
- return {html,sums,weights,ownWeight,whole,use:k=>{pick=k;cik.redraw()},named}
+ return {html,sums,own,weightFor,whole,label,named}
 })()
 // Her button, at the top right of every page. On a workstation she is already in the sidebar.
 const aedesHead=(()=>{

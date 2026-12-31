@@ -22,16 +22,14 @@ const doseList=(()=>{
   ['IV immunoglobulin (IVIG)','has not been shown to improve platelet count or clinical bleeding outcome',57,1,''],
   ['IL-11, anti-D immunoglobulin, eltrombopag','may increase platelet counts but have not been shown to improve clinical bleeding outcomes',57,1,'il11 interleukin ']]
  const adjuncts=(l=unproven)=>'<section class="dlNot"><h3>Not shown to help in dengue</h3>'+l.map(([n,t,p,no])=>'<div><b>'+n+'</b><p>'+t[0].toUpperCase()+t.slice(1)+'.</p>'+(no?'<p class="no">Should not be routinely used in dengue patients with bleeding.</p>':'')+'<a href="./cpg-2026.pdf#page='+(p+22)+'" target="_blank" rel="noopener">CPG p. '+p+(no||p===57&&n[0]==='T'?'–58':'')+'</a></div>').join('')+'</section>'
- let pick='',stamp='',shown=''
+ let shown=''
  const open=new Set(),n2=x=>doseCard.n2(x)
+ // One weight per drug, chosen by the app. Red cells share it with their own calculator.
  function weigh(id){
-  const own=directDose.ownWeight(id);if(own)return own
-  const ws=directDose.weights();if(!ws.length)return null
-  if(id===0||id===28)return ws[0]
-  if(id===20){const z=prbcWeight42()||(v.btPrbc42===undefined&&Number.isFinite(quotaWeight44())?[v.fb,v.dose]:null);if(z&&+z[1]>0)return [String(z[0]),+z[1],ws[0][2]]}
-  return ws.find(x=>x[0]===pick)||(ws[0][2]>0&&ws[0][2]<=27.5?ws[0]:null)}
- const need=()=>directDose.weights().length?{big:'Choose weight',how:'above',ask:1}:{big:'Set weight',how:'to see the dose',ask:1}
- const basis=(t,w)=>t+(w?' · '+fmt(w[1],1)+' kg '+weightName44(w[0]).toLowerCase():'')
+  if(id===20){const z=prbcWeight42()||(v.btPrbc42===undefined&&Number.isFinite(quotaWeight44())?[v.fb,v.dose]:null);if(z&&+z[1]>0)return {name:String(z[0]),kg:+z[1],note:''}}
+  return directDose.weightFor(id)}
+ const need=()=>({big:'Set weight',how:'to see the dose',ask:1})
+ const basis=(t,w)=>t+(w?' · '+fmt(w.kg,1)+' kg '+weightName44(w.name).toLowerCase():'')
  // {basis, big, how}
  function dose(id,cat){
   if(cat===13&&avoid[id])return {basis:'',act:avoid[id][0],how:avoid[id][1]}
@@ -43,33 +41,30 @@ const doseList=(()=>{
    const [a,b,x]=pump[id],mix=[about[id],a+' mg in '+b+' mL'].filter(Boolean).join(' · '),w=weigh(id)
    if(id===7)return {basis:mix,big:'Set kidney function',how:'on the full page',ask:1}
    if(!w)return {basis:mix,...need()}
-   const r=meds.convert(id,a,b,w[1],x,false);return {basis:basis(mix,w),big:n2(r.rate)+' mL/h',how:'= '+x+' microgram'+(x>1?'s':'')+'/kg/min'}}
-  if(id===0){const w=weigh(0);return !w?{basis:'50 kg or more',big:'1 g',how:'at least 4 h apart, most 4 g in 24 h'}:w[1]<50?{basis:'Under 50 kg',big:'Lower dose',how:'work out with pharmacy',ask:1}:{basis:'50 kg or more',big:'1 g',how:'at least 4 h apart, most 4 g in 24 h'}}
-  if(id===1){const w=weigh(1);return {basis:'Fixed dose',big:'10 mg',how:'IV over at least 3 min, at least 6 h apart'+(w?', most '+n2(Math.min(30,.5*w[1]))+' mg in 24 h':'')}}
+   const r=meds.convert(id,a,b,w.kg,x,false);return {basis:basis(mix,w),big:n2(r.rate)+' mL/h',how:'= '+x+' microgram'+(x>1?'s':'')+'/kg/min'}}
+  if(id===0){const w=weigh(0);return !w?{basis:'50 kg or more',big:'1 g',how:'at least 4 h apart, most 4 g in 24 h'}:w.kg<50?{basis:'Under 50 kg',big:'Lower dose',how:'work out with pharmacy',ask:1}:{basis:'50 kg or more',big:'1 g',how:'at least 4 h apart, most 4 g in 24 h'}}
+  if(id===1){const w=weigh(1);return {basis:'Fixed dose',big:'10 mg',how:'IV over at least 3 min, at least 6 h apart'+(w?', most '+n2(Math.min(30,.5*w.kg))+' mg in 24 h':'')}}
   if(id===24)return {basis:'Most, by pump, peripheral 40 mmol/L',big:'10 mmol/h',how:'routine rate'}
-  if(id===28){const w=weigh(28);return !w?{basis:'2 mg if below 40 kg',big:'4 mg',how:'IV slowly'}:{basis:w[1]<40?'Below 40 kg':'40 kg or more',big:w[1]<40?'2 mg':'4 mg',how:'IV slowly'}}
+  if(id===28){const w=weigh(28);return !w?{basis:'2 mg if below 40 kg',big:'4 mg',how:'IV slowly'}:{basis:w.kg<40?'Below 40 kg':'40 kg or more',big:w.kg<40?'2 mg':'4 mg',how:'IV slowly'}}
   const f=doseCard.fixed[id];if(f)return {basis:about[id]||'Fixed dose',big:f[0],how:id===22?'check the local pool size':f[1]}
   const s=directDose.sums[id],w=weigh(id),[,a,b,u,how,cap]=s[0],rate=a+(b?'–'+b:'')+' '+u.replace('/h','')+'/kg'+(u.endsWith('/h')?'/h':''),lead=[about[id],rate].filter(Boolean).join(' · ')
   if(!w)return {basis:lead,...need()}
-  const whole=directDose.whole(id),lo=cap?Math.min(cap,a*w[1]):a*w[1],hi=b*w[1],L=whole?Math.round(lo):lo,H=whole?Math.round(hi):hi
-  return {basis:basis(lead,w),big:b?(whole?L+'–'+H+' '+u:n2(L)+'–'+doseCard.big(H,u)):whole?L+' '+u:doseCard.big(L,u),how:(short[id]||how||'')+(perMl[id]?' = '+fmt(L/perMl[id],1)+'–'+fmt(H/perMl[id],1)+'\u00a0mL':'')+(cap&&a*w[1]>cap?', maximum reached':''),more:id===12?s.slice(1,3).map(x=>'then '+n2(x[1]*w[1])+' mg/h '+x[4]):null}}
+  const whole=directDose.whole(id),lo=cap?Math.min(cap,a*w.kg):a*w.kg,hi=b*w.kg,L=whole?Math.round(lo):lo,H=whole?Math.round(hi):hi
+  return {basis:basis(lead,w),big:b?(whole?L+'–'+H+' '+u:n2(L)+'–'+doseCard.big(H,u)):whole?L+' '+u:doseCard.big(L,u),how:(short[id]||how||'')+(perMl[id]?' = '+fmt(L/perMl[id],1)+'–'+fmt(H/perMl[id],1)+'\u00a0mL':'')+(cap&&a*w.kg>cap?', maximum reached':''),more:id===12?s.slice(1,3).map(x=>'then '+n2(x[1]*w.kg)+' mg/h '+x[4]):null}}
  function row(id,cat){
-  const r=meds.rows[id],d=dose(id,cat),t=note[id],red=Array.isArray(t),on=open.has(id)
-  return '<div class="dl'+(on?' open':'')+'" data-id="'+id+'"><button type="button" class="dlMain" onclick="meds.card('+id+')"><b>'+r.name.replace('/','/<wbr>')+'</b>'+(d.basis?'<span class="dlBasis">'+d.basis+'</span>':'')+'<span class="dlDose'+(d.act?' '+d.act:'')+(d.ask?' ask':'')+'"><strong>'+(d.act||d.big)+'</strong> <span>'+d.how+'</span></span>'+(d.more?d.more.map(x=>'<span class="dlMore">'+x+'</span>').join(''):'')+(t?'<span class="dlNote'+(red?' r':'')+'">'+(red?t[0]:t)+'</span>':'')+'</button>'+
+  const r=meds.rows[id],d=dose(id,cat),wn=/ kg /.test(d.basis)&&weigh(id)?.note,t=note[id],red=Array.isArray(t),on=open.has(id)
+  return '<div class="dl'+(on?' open':'')+'" data-id="'+id+'"><button type="button" class="dlMain" onclick="meds.card('+id+')"><b>'+r.name.replace('/','/<wbr>')+'</b>'+(d.basis?'<span class="dlBasis">'+d.basis+'</span>':'')+'<span class="dlDose'+(d.act?' '+d.act:'')+(d.ask?' ask':'')+'"><strong>'+(d.act||d.big)+'</strong> <span>'+d.how+'</span></span>'+(d.more?d.more.map(x=>'<span class="dlMore">'+x+'</span>').join(''):'')+(wn?'<span class="dlMore">'+wn+'</span>':'')+(t?'<span class="dlNote'+(red?' r':'')+'">'+(red?t[0]:t)+'</span>':'')+'</button>'+
    '<button type="button" class="dlTog" aria-expanded="'+on+'" aria-label="'+r.name+' in dengue" onclick="doseList.toggle('+id+')">'+(on?'Close':'In dengue ›')+'</button>'+
    (on?'<div class="dlIn">'+inDengue.html(id)+'<button type="button" class="dlFull" onclick="meds.card('+id+')">Full page: '+(pump[id]||id===5?'pump calculator, ':'')+'kidney, precautions ›</button></div>':'')+'</div>'}
  function who(ids){
   if(!ids.some(id=>directDose.sums[id]||pump[id]||[0,1,28].includes(id)))return ''
-  const kg=+v.kg,m=bodyMass(kg,+v.height,+v.sex),ws=directDose.weights(),own=ids.some(i=>directDose.whole(i)),free=ids.some(i=>(directDose.sums[i]||pump[i])&&!directDose.ownWeight(i)&&i!==20)
+  const kg=+v.kg,m=bodyMass(kg,+v.height,+v.sex)
   const pumps=ids.some(i=>pump[i]&&i!==7)
   return '<div class="dlWho"><span>'+(kg>0?'<b>'+fmt(kg,2)+' kg</b>'+(+v.height>0?', '+fmt(+v.height,1)+' cm':'')+(m.bmi?', BMI '+fmt(m.bmi,1):'')+(estimated44()?' <b class="est44">Estimated</b>':''):'No weight yet')+'</span><button type="button" onclick="meds.weight()">'+(kg>0?'Change':'Set weight')+'</button></div>'+
-   (pumps?'<p class="dlHint soft">Pump rates show what one step equals. They are not targets.</p>':'')+
-   (kg>0&&own&&!yn('preg')&&!directDose.ownWeight(31)?'<p class="dlHint">Add height and sex for lean and ideal weight.</p>':'')+
-   (free&&ws.length&&!(ws[0][2]>0&&ws[0][2]<=27.5)?'<div class="dcKg" role="group" aria-label="Dosing weight">'+ws.map(([k,x])=>'<button type="button" aria-pressed="'+(k===pick)+'" onclick="doseList.use(\''+k+'\')">'+weightName44(k)+'<b>'+fmt(x,1)+' kg</b></button>').join('')+'</div>'+(pick?'':'<p class="dlHint">'+(ws[0][2]>27.5?'BMI is above 27.5. ':'')+'Choose the dosing weight.</p>'):'')}
+   (pumps?'<p class="dlHint soft">Pump rates show what one step equals. They are not targets.</p>':'')}
  let cat=-1,ids=[]
  function draw(){
   const box=$('dlBox');if(!box)return
-  const now=[v.kg,v.height,v.sex,v.preg,v.pw].join();if(now!==stamp){stamp=now;pick=''}
   const html=who(ids)+(cat>=0?parts[cat].map(([h,l])=>(h?'<h3>'+h+'</h3>':'')+l.map(i=>row(i,cat)).join('')).join(''):ids.map(i=>row(i,-1)).join(''))+(cat===7?adjuncts():'')
   if(html!==shown||!box.firstChild){shown=html;box.innerHTML=html}}
  // Runs before the list is first shown, so names never flash up without doses.
@@ -89,6 +84,5 @@ const doseList=(()=>{
  new MutationObserver(list).observe($('medPanel'),{subtree:true,childList:true})
  $('gate').addEventListener('close',()=>setTimeout(draw))
  return {unproven,parts,note,pump,dose,draw,
-  toggle(id){open.has(id)?open.delete(id):open.add(id);draw();document.querySelector('#dlBox [data-id="'+id+'"] .dlTog')?.focus({preventScroll:true})},
-  use(k){pick=k;draw();document.querySelector('#dlBox .dcKg [aria-pressed=true]')?.focus({preventScroll:true})}}
+  toggle(id){open.has(id)?open.delete(id):open.add(id);draw();document.querySelector('#dlBox [data-id="'+id+'"] .dlTog')?.focus({preventScroll:true})}}
 })()

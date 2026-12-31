@@ -21,12 +21,14 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  const src=await p.evaluate(()=>Object.entries(doseList.pump).map(([i,[a,b]])=>{meds.card(+i);return [+i,a,b,+$('mdAmount').value,+$('mdVol').value]}));for(const [i,a,b,x,y] of src)assert.deepEqual([a,b],[x,y],'mixture '+i)
  await p.close()
  // Weight above BMI 27.5: intubation drugs have their own weight, the rest wait for a choice. Lean never above actual, ideal never above actual.
- p=await open('110','160','1');l=await list(p,10);has(l,{31:/64\.0? ?kg lean|6\d(\.\d)? kg lean/,34:/57\.3 kg ideal 34–69 mg/,35:/110 kg actual 110 mg/});l=await list(p,9);assert.match(l[29],/Choose weight/);await p.click('#dlBox .dcKg button >> nth=0');assert.match(await p.innerText('.dl[data-id="29"]'),/4\.5 g[\s\S]*maximum reached/);await p.close()
+ p=await open('110','160','1');l=await list(p,10);has(l,{31:/64\.0? ?kg lean|6\d(\.\d)? kg lean/,34:/57\.3 kg ideal 34–69 mg/,35:/110 kg actual 110 mg/});l=await list(p,9);assert.match(l[29],/110 kg actual 4\.5 g[\s\S]*maximum reached/);assert.equal(await p.locator('#dlBox .dcKg').count(),0,'the app picks the weight')
+ has(await list(p,1),{3:/78\.4 kg adjusted/,9:/50 mg/});has(await list(p,7),{20:/78\.4 kg adjusted/,21:/78\.4 kg adjusted/});has(await list(p,4),{12:/110 kg actual[\s\S]*16\.5 g/});has(await list(p,11),{36:/110 kg actual 11 units\/h/});await p.close()
  p=await open('40','170','1');l=await list(p,10);assert.match(l[34],/40 kg ideal/);await p.close()
  // No weight, no sex, pregnancy, child.
  p=await open('','','');l=await list(p,10);for(const i of [31,32,33,34,35])assert.match(l[i],/Set weight/);assert.match((await list(p,6))[14],/1\.2 g/);await p.close()
- p=await open('60','160','');l=await list(p,10);assert.match(l[31],/60 kg actual 60–120 mg/);assert.match(await p.innerText('#dlBox'),/Add height and sex/);await p.close()
- p=await open('60','160','2',390,"v.preg='1'");l=await list(p,10);assert.match(l[31],/Set weight|Choose weight/);await p.close()
+ p=await open('60','160','');l=await list(p,10);assert.match(l[31],/60 kg actual 60–120 mg[\s\S]*Add sex for lean weight/);await p.close()
+ p=await open('100','','2');l=await list(p,1);assert.match(l[3],/100 kg actual[\s\S]*Add height for adjusted weight/);await p.close()
+ p=await open('60','160','2',390,"v.preg='1'");l=await list(p,10);assert.match(l[31],/Set weight/);await p.close()
  p=await open('30','130','1',390,"v.age='12'");await p.evaluate('meds.browse(10)');assert.equal(await p.locator('#dlBox').count(),0);await p.close()
  // Notes: all 46, each line with a known source and a visible kind; short.
  p=await open('60','160','2');const N=await p.evaluate(()=>({n:inDengue.notes,k:Object.keys(inDengue.from),c:meds.rows.length}));assert.equal(Object.keys(N.n).length,46);const used=new Set()
