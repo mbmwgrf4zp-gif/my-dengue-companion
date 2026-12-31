@@ -12,8 +12,8 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  for(const [id,t] of Object.entries(await p.evaluate('doseCard.keep'))){assert(rows[id][2].includes(t),rows[id][1]+' warning');assert((await see(p,+id)).includes(t),rows[id][1]+' warning shown')}
  // Every pump step is inside the drug's stated range.
  const range={3:[.01,3],4:[.04,1],5:[.01,.03],6:[.5,40],7:[.375,.75]};for(const [id,l] of Object.entries(await p.evaluate('doseCard.steps')))for(const x of l)assert(x>=range[id][0]&&x<=range[id][1],id+' '+x)
- // Sums by hand at 60 kg.
- const want={0:/1 g[\s\S]*4 g in 24 h/,1:/10 mg[\s\S]*30 mg/,12:/9 g[\s\S]*15–60 min[\s\S]*750 mg\/h[\s\S]*4 h, 3 g[\s\S]*375 mg\/h[\s\S]*6 g a day[\s\S]*Do not use both/,20:/300–600 mL/,21:/600–1200 mL/,28:/4 mg/,29:/3\.6 g/,30:/1\.2 g[\s\S]*at least 24 min/,31:/60–120 mg/,32:/6–18 mg/,33:/60–90 mg/,34:/36–72 mg/,35:/60 mg[\s\S]*after induction/,26:/90–180 mg[\s\S]*10–20 mL/,36:/6 units\/h/,3:/4 mg in 50 mL[\s\S]*0\.1\s+4\.5\b/,4:/3 mg in 50 mL[\s\S]*0\.1\s+6\b/,5:/0\.03\s+1\.8/,6:/250 mg in 50 mL[\s\S]*5\s+3\.6/}
+ // Sums by hand at 60 kg. Induction drugs use lean weight, 48.6 kg at 165 cm in a man (owner's decision, 31 Dec 2026).
+ const want={0:/1 g[\s\S]*4 g in 24 h/,1:/10 mg[\s\S]*30 mg/,12:/9 g[\s\S]*15–60 min[\s\S]*750 mg\/h[\s\S]*4 h, 3 g[\s\S]*375 mg\/h[\s\S]*6 g a day[\s\S]*Do not use both/,20:/300–600 mL/,21:/600–1200 mL/,28:/4 mg/,29:/3\.6 g/,30:/1\.2 g[\s\S]*at least 24 min/,31:/48\.6 kg, lean[\s\S]*49–97 mg/,32:/5–15 mg/,33:/49–73 mg/,34:/36–72 mg/,35:/60 mg[\s\S]*after induction/,26:/90–180 mg[\s\S]*10–20 mL/,36:/6 units\/h/,3:/4 mg in 50 mL[\s\S]*0\.1\s+4\.5\b/,4:/3 mg in 50 mL[\s\S]*0\.1\s+6\b/,5:/0\.03\s+1\.8/,6:/250 mg in 50 mL[\s\S]*5\s+3\.6/}
  for(const [id,re] of Object.entries(want))assert.match(await see(p,+id),re,rows[id][1])
  // Every page has a card and a picture, except guarded dexamethasone, which keeps its question.
  for(const [id,n,text] of rows){const t=await see(p,id);if(id===8)assert.equal(t,'');else assert(t.length>8,n);assert(await p.locator('#medPanel>h3 svg').count(),n+' picture');const dose=await p.evaluate(id=>meds.rows[id].dose,id);assert((await p.locator('.medDose').count()?await p.innerText('.medDose'):dose).includes(dose.slice(0,30))||id===8,n+' keeps its sentence')}
@@ -28,8 +28,8 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  p=await open(110,205);assert.match(await see(p,29),/4\.5 g[\s\S]*Maximum reached/);assert.match(await see(p,30),/2 g[\s\S]*Maximum reached[\s\S]*40 min/);await p.context().close()
  p=await open(38,150);assert.match(await see(p,28),/2 mg/);assert.match(await see(p,1),/19 mg/);assert.match(await see(p,0),/Under 50 kg/);assert.doesNotMatch(await see(p,0),/limit/);await p.context().close()
  // Above BMI 27.5 nothing is worked out until a weight is chosen.
- p=await open(90,150);for(const id of [12,31,29,3]){const t=await see(p,id);assert.match(t,/BMI is above 27\.5\. Choose the dosing weight/);assert.doesNotMatch(t,/\d m?g\/h|–\d+ mg|\d\s+m?g\b(?! in)/,'none yet '+id)}
- await see(p,12);await p.click('.dcKg button >> nth=0');assert.match(await p.innerText('#doseNow'),/For 90 kg[\s\S]*13\.5 g[\s\S]*1,?125 mg\/h/);await see(p,31);assert.equal(await p.locator('.dcKg [aria-pressed=true]').count(),0,'chosen again for each drug');await p.context().close()
+ p=await open(90,150);for(const id of [12,30,29,3]){const t=await see(p,id);assert.match(t,/BMI is above 27\.5\. Choose the dosing weight/);assert.doesNotMatch(t,/\d m?g\/h|–\d+ mg|\d\s+m?g\b(?! in)/,'none yet '+id)}
+ await see(p,12);await p.click('.dcKg button >> nth=0');assert.match(await p.innerText('#doseNow'),/For 90 kg[\s\S]*13\.5 g[\s\S]*1,?125 mg\/h/);await see(p,30);assert.equal(await p.locator('.dcKg [aria-pressed=true]').count(),0,'chosen again for each drug');await p.context().close()
  // Lorazepam and paracetamol go by the actual weight and never wait for a choice.
  for(const [kg,cm,l,q] of [[70,150,/For 70 kg, actual[\s\S]*4 mg/,/1 g/],[70,155,/4 mg/,/1 g/],[39,110,/2 mg/,/Under 50 kg/]]){const o=await open(kg,cm);assert.match(await see(o,28),l);assert.equal(await o.locator('.dcKg').count(),0);assert.match(await see(o,0),q);await o.context().close()}
  // Nothing on a drug page is folded away.

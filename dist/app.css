@@ -1304,3 +1304,14 @@ mark{background:none;color:var(--tk,#9fd0ff);font-weight:700}mark.tk-g{color:#8f
 .doseNow.tint .dcDay u{box-shadow:0 0 0 3px var(--tw)}.tint button:not([aria-pressed=true],.dcFor button){background:#ffffff14}
 .doseNow.tint-r .dcAct b{background:#8c1f38;color:#fff}
 #medPanel .medTags .medAvoid{background:#8c1f38;color:#fff}
+/* Doses on the Meds lists */
+#dlBox{margin-top:8px}#dlBox>h3{display:flex;align-items:center;gap:12px;margin:20px 0 2px;font-size:18px;color:#92cbff}#dlBox>h3:after{content:'';flex:1;height:2px;background:#46587f}
+.dlWho{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 4px 4px 14px;border-radius:14px;background:var(--sheet);font-size:15.5px}#medPanel .dlWho button{flex:none;min-height:44px;margin:0;padding:0 12px;border:0;background:none;color:#92cbff;font-size:15.5px;font-weight:600}#medPanel .dlHint{margin:8px 2px 0;font-size:15px;color:#ffd27a}#medPanel .dlHint.soft{color:#b2bdd3}#dlBox .dcKg{margin-top:8px}
+.dl{position:relative;border-bottom:1px solid #33466d}#medPanel .dlMain{display:block;width:100%;margin:0;padding:13px 0;border:0;border-radius:0;background:none;text-align:left;font-weight:400;font-size:16px;line-height:1.35;color:inherit}
+.dlMain>*{display:block}.dlMain>b{font-size:18px;padding-right:104px;overflow-wrap:anywhere}.dlBasis{font-size:14.5px;color:#b2bdd3;margin-top:2px}.dlDose{margin-top:2px;color:#d6e0f3}.dlDose strong{font-size:27px;line-height:1.2;letter-spacing:-.02em;color:#fff;margin-right:6px;font-variant-numeric:tabular-nums}.dlDose.ask strong{font-size:20px;color:#92cbff}
+.dlDose.Avoid strong,.dlDose.Withhold strong{color:#ffb9c3}.dlDose.Review strong{color:#ffd27a}.dlMore{color:#d6e0f3}.dlNote{margin-top:4px;font-size:15px;color:#ffd27a}.dlNote.r{color:#ffb9c3}
+#medPanel .dlTog{position:absolute;top:0;right:0;min-height:46px;width:auto;margin:0;padding:0 0 0 12px;border:0;background:none;color:#92cbff;font-size:14.5px;font-weight:500}
+.dl.open{margin:8px -10px;padding:0 12px;border:0;border-radius:16px;background:var(--sheet)}#medPanel .dl.open .dlTog{right:12px}
+.dlIn{padding:11px 0 12px;border-top:1px solid #46587f}.idList{margin:0;display:grid;gap:10px;font-size:15.5px;line-height:1.4}.idList div{display:grid;grid-template-columns:92px 1fr;gap:10px}.idList dt{color:#92cbff;font-size:14.5px;font-weight:700}.idList dd{margin:0}.idList small{display:block;font-size:13px;color:#b2bdd3}
+.idFrom{margin-top:10px;font-size:13.5px}.idFrom span{color:#b2bdd3}#medPanel .idFrom a{padding:12px 0;line-height:20px;border-bottom:1px solid #46587f}#medPanel .dlFull{width:100%;margin:12px 0 0;min-height:48px;border:0;border-radius:12px;background:#3a5490;color:#fff;text-align:left;font-size:15.5px;padding:10px 14px}
+@media(min-width:760px){#dlBox{max-width:640px}}

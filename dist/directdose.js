@@ -27,8 +27,20 @@ const directDose=(()=>{
   if(yn('preg')&&!v.pw||!(+v.kg>0))return []
   const m=bodyMass(+v.kg,+v.height,+v.sex);return ['Actual','Ideal','Adjusted'].filter(k=>m[k]>0).map(k=>[k,m[k],m.bmi])
  }
+ // Intubation drugs each have one weight, the same as on the owner's Induction Card (31 Dec 2026): lean (Janmahasatian), ideal or actual, never above actual.
+ // Without height and sex, or in pregnancy, the ordinary choice of weight stays.
+ const own={31:'Lean',32:'Lean',33:'Lean',34:'Ideal',35:'Actual'}
+ function ownWeight(id){
+  const k=own[id],w=+v.kg,m=bodyMass(w,+v.height,+v.sex);if(!k||yn('preg')||!(m.Actual>0))return null
+  if(k==='Actual')return [k,w,m.bmi]
+  if(!(m.Ideal>0)||!(m.bmi>0))return null
+  return [k,Math.min(w,k==='Ideal'?m.Ideal:+v.sex===1?9270*w/(6680+216*m.bmi):9270*w/(8780+244*m.bmi)),m.bmi]
+ }
+ const whole=id=>!!own[id]
  function worked(m){
   const list=sums[m.id];if(!list)return ''
+  const mine=ownWeight(m.id)
+  if(mine)return '<div class="ddFor">For '+fmt(mine[1],1)+' kg, '+weightName44(mine[0]).toLowerCase()+' weight'+(estimated44()?' <b class="est44">Estimated</b>':'')+'</div><dl>'+list.map(([t,a,b,u,how])=>'<div><dt>'+t+'</dt><dd><strong>'+(b?Math.round(a*mine[1])+'–':'')+Math.round((b||a)*mine[1])+' '+u+'</strong> '+how+'</dd></div>').join('')+'</dl>'
   const ws=weights(),stamp=[v.kg,v.height,v.sex,v.pw].join()
   if(stamp!==pickFor){pickFor=stamp;pick=null}
   if(!ws.length)return '<button type="button" class="ddSet" onclick="cik.weigh()">Set weight to work it out</button>'
@@ -47,7 +59,7 @@ const directDose=(()=>{
   return '<div class="dd">'+(careful.has(m.id)?care:'')+(r.intent==='drug'?'':'<p class="ddWhy">'+m.why+'</p>')+worked(m)+'<p class="ddText">'+m.dose+'</p>'+(careful.has(m.id)?'':care)+
    '<p class="ddFrom">Adult dose text from Meds. '+(m.pages?'CPG p. '+m.pages.replace(',',', ')+(m.refs.length?', with other sources in Meds. ':'. '):'Not from the dengue CPG. ')+'Not adjusted for kidney or liver.</p></div>'
  }
- return {html,sums,weights,use:k=>{pick=k;cik.redraw()},named}
+ return {html,sums,weights,ownWeight,whole,use:k=>{pick=k;cik.redraw()},named}
 })()
 // Her button, at the top right of every page. On a workstation she is already in the sidebar.
 const aedesHead=(()=>{

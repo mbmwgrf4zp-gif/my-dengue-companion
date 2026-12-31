@@ -19,6 +19,7 @@ const doseCard=(()=>{
  function weigh(){
   const ws=directDose.weights(),b=$('mdBasis')
   if(!ws.length)return {ws}
+  const mine=directDose.ownWeight(id);if(mine)return {ws:[mine],on:mine[0],kg:mine[1],bmi:mine[2],auto:true}
   // Lorazepam (40 kg) and paracetamol (50 kg) only need the actual weight for their cut-off (owner's decision, 30 Dec 2026).
   const bmi=ws[0][2],auto=id===0||id===28||bmi>0&&bmi<=27.5
   if(b){const key=id+'|'+[v.kg,v.height,v.sex,v.preg,v.pw];if(auto&&b.value==='0'&&autoFor!==key){autoFor=key;b.value='1';meds.calc()}}
@@ -27,7 +28,7 @@ const doseCard=(()=>{
   if(b?.value==='4'){const c=+$('mdCustom')?.value;return {ws,on:'Manual',kg:c>0?c:0,bmi}}
   const on=b?Object.keys(idx).find(k=>idx[k]===+b.value)||'':pick||(auto?'Actual':''),w=ws.find(x=>x[0]===on)
   return {ws,on,kg:w?w[1]:0,bmi,auto}}
- const who=w=>'<div class="dcFor"><span>'+(w.kg?'For <b>'+fmt(w.kg,2)+' kg</b>, '+(w.on==='Manual'?'your own dosing weight':weightName44(w.on).toLowerCase())+(estimated44()?' <b class="est44">Estimated</b>':''):!w.ws.length?'Exact dose needs a weight.':w.bmi>27.5?'BMI is above 27.5. Choose the dosing weight.':'Choose the dosing weight.')+'</span><button type="button" onclick="meds.weight()">'+(w.ws.length?'Change':'Set weight')+'</button></div>'+
+ const who=w=>'<div class="dcFor"><span>'+(w.kg?'For <b>'+fmt(w.kg,directDose.whole(id)?1:2)+' kg</b>, '+(w.on==='Manual'?'your own dosing weight':weightName44(w.on).toLowerCase()+(w.on==='Lean'?' weight':''))+(estimated44()?' <b class="est44">Estimated</b>':''):!w.ws.length?'Exact dose needs a weight.':w.bmi>27.5?'BMI is above 27.5. Choose the dosing weight.':'Choose the dosing weight.')+'</span><button type="button" onclick="meds.weight()">'+(w.ws.length?'Change':'Set weight')+'</button></div>'+
   (w.ws.length>1&&!w.auto||w.ws.length&&!w.auto&&!w.kg?'<div class="dcKg" role="group" aria-label="Dosing weight">'+w.ws.map(([k,x])=>'<button type="button" aria-pressed="'+(k===w.on)+'" onclick="doseCard.use(\''+k+'\')">'+weightName44(k)+'<b>'+fmt(x,1)+' kg</b></button>').join('')+'</div>':'')
  const main=(t,how,sub='')=>'<div class="dcMain"><strong>'+t+'</strong><span>'+how+'</span>'+(sub?'<small>'+sub+'</small>':'')+'</div>'
  // ---- Pictures. Each one carries the timing, the amount or the decision. ----
@@ -56,6 +57,8 @@ const doseCard=(()=>{
   if(fixed[id]){const [d,how,hs]=fixed[id];return main(d,how,id===27?'Runs at about '+fmt(500/12,0)+' mL/h':id===37?'Gives 20 g of glucose':id===26?'About 10–20 mL of calcium gluconate 10%':'')+(hs?day(hs):id===22?bags(10):id===23?bags(4,2):'')}
   if(!s||!kg)return ''
   if(id===12)return course(kg)
+  // Intubation doses are whole milligrams, as drawn up.
+  if(directDose.whole(id))return s.map(([,a,b,u,how])=>{const lo=Math.round(a*kg),hi=Math.round(b*kg);return b?main(lo+'–'+hi+' '+u,how)+range(lo,hi,u):main(lo+' '+u,how)}).join('')
   return s.map(([t,a,b,u,how,cap])=>{const lo=cap?Math.min(cap,a*kg):a*kg;return b?main(n2(a*kg)+'–'+big(b*kg,u),how||'total')+range(a*kg,b*kg,u):main(big(lo,u),how,(cap&&a*kg>cap?'Maximum reached. ':'')+(id===30?'Takes at least '+Math.ceil(lo/50-1e-9)+' min':''))}).join('')}
  function draw(){
   const d=$('medPanel'),text=d.querySelector('.medDose'),name=d.open&&$('drug33')?.textContent,row=name&&meds.rows.find(r=>r.name===name)
@@ -73,5 +76,5 @@ const doseCard=(()=>{
  // Drawn before the page is first shown, so nothing jumps and Back returns to the same place.
  new MutationObserver(draw).observe($('medPanel'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['open']})
  $('medPanel').addEventListener('click',soon);$('medPanel').addEventListener('input',soon);$('medPanel').addEventListener('change',soon);$('gate').addEventListener('close',soon)
- return {draw,keep,steps,fixed,act,none,use(k){const b=$('mdBasis');if(b){b.value=String(idx[k]);meds.calc()}else{const c=id===20&&[...document.querySelectorAll('.prbc42 button')].find(x=>x.textContent.startsWith(k));if(c)c.click();else pick=k}draw();document.querySelector('.dcKg [aria-pressed=true]')?.focus({preventScroll:true})}}
+ return {draw,big,n2,keep,steps,fixed,act,none,use(k){const b=$('mdBasis');if(b){b.value=String(idx[k]);meds.calc()}else{const c=id===20&&[...document.querySelectorAll('.prbc42 button')].find(x=>x.textContent.startsWith(k));if(c)c.click();else pick=k}draw();document.querySelector('.dcKg [aria-pressed=true]')?.focus({preventScroll:true})}}
 })()
