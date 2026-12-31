@@ -2,7 +2,8 @@
 const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('path'),assert=require('assert/strict')
 ;(async()=>{
  const b=require('./no-gate.cjs')(await chromium.launch()),err=[],file='file://'+path.join(__dirname,'../dist/index.html')
- const pages=[["bedPages.open('lines')",7],["bedPages.open('tests')",4],...[[2,4],[4,10],[5,4],[6,4],[7,2]].map(([i,n])=>['roundsGuide.show('+i+')',n]),["roundsGuide.show(3);const N=document.querySelectorAll('.rgPicks button').length;for(let i=0;i<N;i++)document.querySelectorAll('.rgPicks button')[i].click()",10],...[0,1,2,3].map(i=>['roundsGuide.show(0);roundsGuide.phase('+i+')',0]),...[3,12,15,38,42].map(i=>['meds.open();meds.card('+i+')',i===38?2:i===42?2:3])]
+ const pages=[["bedPages.open('lines')",7],["bedPages.open('tests')",4],...[[2,4],[4,10],[5,4],[6,4],[7,2]].map(([i,n])=>['roundsGuide.show('+i+')',n]),["roundsGuide.show(3);const N=document.querySelectorAll('.rgPicks button').length;for(let i=0;i<N;i++)document.querySelectorAll('.rgPicks button')[i].click()",10],...[0,1,2,3].map(i=>['roundsGuide.show(0);roundsGuide.phase('+i+')',0]),// Since 2.54 a drug page has no Precautions box, so one coloured box fewer on every drug.
+ ...[3,12,15,38,42].map(i=>['meds.open();meds.card('+i+')',i===38?1:i===42?1:2])]
  const seen=new Set()
  for(const w of [320,393,1280]){
   const open=async block=>{const p=await b.newPage({viewport:{width:w,height:900},reducedMotion:'reduce'});p.on('pageerror',e=>err.push(e.message));if(block)await p.route('**/tint.js*',r=>r.fulfill({contentType:'text/javascript',body:''}));await p.goto(file);await p.evaluate("v.kg='60';v.height='165';v.sex='1'");return p}

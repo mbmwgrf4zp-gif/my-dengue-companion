@@ -293,13 +293,6 @@ function component(id){
 function card(id){
  const r=rows[id];active=id;reverse=false
  recent=[id,...recent.filter(i=>i!==id)].slice(0,3)
- let extra=''
- if(r.c===8)extra='Adult pneumonia example with preserved organ function. Review cultures, source control, local susceptibility and allergy. Reassess at 48–72 h and narrow or stop if appropriate.'
- if(r.c===10)extra='Check current levels and urine output. Follow local ICU replacement protocol. Include diluent in intake and avoid automatic repeats.'
- if(r.c===12||r.c===13)extra='Assess pre-induction BP, oxygenation and drug sensitivity. Prepare ventilation and ongoing analgesia and sedation before paralysis.'
- if(r.c===2||r.c===3)extra='Use an infusion pump. Reassess perfusion, rhythm and BP during titration. Review ongoing need as shock resolves. Confirm exact formulation and access before using any mixture.'
- if(r.c===11)extra='Review seizure duration, prior drugs, glucose and airway. Reassess for persistent seizure activity and reversible causes.'
- if(id===8)extra='HScore and ferritin support assessment. Neither is a treatment threshold. Review the diagnosis and response with haematology before extending treatment.'
  const related=rows.filter(x=>x.id!==id&&x.g.includes(r.g[0])&&x.g[0]===r.g[0]).slice(0,5)
  const relatedHtml=related.length?details('Other drugs for this problem',related.map(entry).join('')):''
  const hlh=id===8
@@ -310,7 +303,6 @@ function card(id){
  '<div class="medDose" '+(hlh?'hidden':'')+'>'+r.dose+'</div>'+
  (id===7?context():'')+adjunct(id)+
  (!hlh?indication(r):'')+
- details('Precautions and reassessment','<p>'+r.watch+'</p>'+(extra?'<p>'+extra+'</p>':''))+
  (id!==7?context():'')+references(r)+relatedHtml)
  calc()
 }
