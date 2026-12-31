@@ -1316,3 +1316,14 @@ mark{background:none;color:var(--tk,#9fd0ff);font-weight:700}mark.tk-g{color:#8f
 .idFrom{margin-top:10px;font-size:13.5px}.idFrom span{color:#b2bdd3}#medPanel .idFrom a{padding:12px 0;line-height:20px;border-bottom:1px solid #46587f}#medPanel .dlFull{width:100%;margin:12px 0 0;min-height:48px;border:0;border-radius:12px;background:#3a5490;color:#fff;text-align:left;font-size:15.5px;padding:10px 14px}
 @media(min-width:760px){#dlBox{max-width:640px}}
 .dlNot{margin-top:26px;padding:14px 16px;border-radius:16px;background:var(--sheet)}.dlNot h3{margin:0 0 4px;font-size:18px;color:#ffb9c3}.dlNot div{padding:11px 0 0}.dlNot div+div{border-top:1px solid #46587f}.dlNot b{font-size:16.5px}#medPanel .dlNot p{margin:3px 0 0;font-size:15.5px;line-height:1.4;color:#d6e0f3}#medPanel .dlNot .no{color:#ffb9c3}#medPanel .dlNot a{display:inline-block;padding:12px 0;line-height:20px;font-size:14px}
+/* The drug page: what may share the line, interactions, PK, PD, chemistry */
+.dp{margin:16px 0 4px}
+.dpJump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+#medPanel .dpJump button{flex:none;width:auto;margin:0;padding:10px 14px;min-height:44px;border:0;border-radius:12px;background:var(--sheet);color:#92cbff;font-size:15px;font-weight:600}
+.dpPart{margin:0 0 20px;scroll-margin-top:66px}.dpPart h3{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-size:18.5px;color:#92cbff}.dpPart h3:after{content:'';flex:1;height:2px;background:#46587f}
+.dpList{margin:0}.dpList div{display:grid;grid-template-columns:106px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #33466d;font-size:15.5px;line-height:1.4}.dpList dt{color:#b2bdd3;font-size:14.5px}.dpList dd{margin:0}
+.dpMix{display:grid;gap:8px}#medPanel .dpMix p{margin:0;padding:10px 13px;border-radius:13px;font-size:15.5px;line-height:1.4;display:grid;gap:4px}.dpMix b{font-size:14.5px}
+.dpno{background:#4a1f33}.dpno b{color:#ffb9c3}.dpyes{background:#1b3b30}.dpyes b{color:#95e6bb}.dpask{background:#3a2f18}.dpask b{color:#ffd27a}
+.dpFrom{font-size:13.5px;color:#b2bdd3;margin:0 0 4px}#medPanel .dpFrom a{padding:13px 0;line-height:20px;border-bottom:1px solid #46587f}
+@media(max-width:359px){.dpList div{grid-template-columns:92px 1fr;gap:9px}}
+@media(min-width:760px){.dp{max-width:640px}}

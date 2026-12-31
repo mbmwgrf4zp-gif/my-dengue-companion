@@ -76,8 +76,8 @@ const inDengue=(()=>{
   43:[['Lasts','Drug data','The effect stays for the life of the platelet, about 7–9 days.','clop'],['Dengue','CPG, one cohort','Continuing long-term antiplatelets was not linked to more transfusion or DHF.',32]],
   44:[['Kidney','Drug data','Rivaroxaban: 66% through the kidney, half-life 9–13 h. Apixaban: about 25%, 8–15 h.','doac'],['Warfarin','Drug data','Half-life is about 40 h.','warf'],['Monitor','CPG','Watch closely. May need hospital referral.',32]],
   45:[['Lasts','Drug data','Ibuprofen and diclofenac: platelet function is normal after about 24 h. Others can take 3 days.','nsaid'],['Dengue','CPG','NSAIDs should not be used in dengue.',34]]}
- function html(id){
-  const list=notes[id],seen=[]
+ function html(id,keep){
+  const list=notes[id].filter(keep||(()=>true)),seen=[]
   for(const [,,,s] of list)if(!seen.includes(s))seen.push(s)
   const link=s=>typeof s==='number'?'<a href="./cpg-2026.pdf#page='+(s+22)+'" target="_blank" rel="noopener">CPG p. '+s+'</a>':s==='meds'?'':'<a href="'+from[s][1]+'" target="_blank" rel="noopener">'+from[s][0]+'</a>'
   return '<dl class="idList">'+list.map(([h,k,t])=>'<div><dt>'+h+'</dt><dd>'+t.trim()+' <small>'+k+'</small></dd></div>').join('')+'</dl>'+(seen.some(s=>s!=='meds')?'<div class="idFrom"><span>Sources</span>'+seen.map(link).join('')+'</div>':'')}
