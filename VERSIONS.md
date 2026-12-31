@@ -137,4 +137,5 @@
 - 2.50: the five shock drugs get a rebuilt page: what may share the line, interactions, pharmacokinetics, pharmacodynamics and the physical properties, each line with its source. No dose changes. Checked by the owner.
 - 2.51: the five intubation drugs get the same rebuilt page, written from Stoelting’s Handbook (3rd ed. 2015) and the product labels. No dose changes. Checked by the owner.
 - 2.52: the rebuilt drug page for the remaining 29 drugs, so all 46 now carry Same line?, Interactions, PK, PD and Physicochemical with their sources. The bar behind each pump rate and the low/high range wedge are gone.
+- 2.53: a drug page says a thing once. Where a PK or PD line repeated the In dengue note, the PK or PD line was cut and the In dengue note kept. Four pages gained a CPG line instead: hydrocortisone and beta-blockers on withholding, IV immunoglobulin on HLH, plasma on treating bleeding rather than a result.
 - Next small fixes are 2.13.1 and so on. A larger change is 3.0.

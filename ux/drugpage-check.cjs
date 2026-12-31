@@ -15,7 +15,8 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
   assert(line.length>=2,id+' line')
   for(const [t,k] of line){assert(t.length>8&&t.length<190,id+' '+t);if(k){assert(keys.includes(k),id+' '+k);seen.add(k)}}
   assert((f.line.ask||[]).length,id+' says where it has no data')
-  for(const part of ['inter','pk','pd','chem']){assert(f[part]?.length>=2,id+' '+part)
+  // Since 2.53 a page says a thing once: a PK or PD line that the In dengue note already carries was cut, so a section can hold one line.
+  for(const part of ['inter','pk','pd','chem']){assert(f[part]?.length>=1,id+' '+part)
    for(const [h,t,k] of f[part]){assert(h&&h.length<=24,id+' '+h);assert(t.length>4&&t.length<200,id+' '+t);assert(keys.includes(k),id+' '+part+' '+k);seen.add(k)}}
  }
  assert.deepEqual(keys.filter(k=>!seen.has(k)),[],'unused sources')
