@@ -4,7 +4,7 @@ const doseCard=(()=>{
  const pics={0:'temp',1:'pill',2:'pill',3:'gauge',4:'gauge',5:'gauge',6:'heart',7:'heart',8:'cell',9:'gauge',10:'cell',11:'cell',12:'liver',13:'drop',14:'bug',15:'bug',16:'bug',17:'bug',18:'bug',19:'bug',20:'blood',21:'bleed',22:'bleed',23:'bleed',24:'salt',25:'salt',26:'salt',27:'salt',28:'brain',29:'brain',30:'brain',31:'needle',32:'needle',33:'needle',34:'needle',35:'needle',36:'sugar',37:'sugar',38:'sugar',39:'sugar',40:'heart',41:'kidney',42:'stop',43:'pill',44:'bleed',45:'stop'}
  // Doses of common pressor steps, only to read the pump. None is a target.
  const steps={3:[.05,.1,.2,.3,.5,1],4:[.04,.1,.2,.3,.5,1],5:[.01,.02,.03],6:[2.5,5,7.5,10,15,20],7:[.375,.5,.75]}
- // The mixtures the ICU actually hangs, from the Selayang ICU Dilution Protocol 2024 (owner, 1 Jan 2027).
+ // The mixtures an ICU actually hangs, from a local ICU dilution protocol the owner supplied (1 Jan 2027).
  // The calculator is gone, so the card states the rate for each standard mixture instead.
  const mixes={3:[[4,50,'4 mg/50 mL'],[8,50,'8 mg/50 mL']],4:[[3,50,'3 mg/50 mL'],[6,50,'6 mg/50 mL']],5:[[100,100,'100 units/100 mL']],6:[[250,50,'250 mg/50 mL'],[500,50,'500 mg/50 mL']],7:[[10,50,'10 mg/50 mL']]}
  // [dose, how it is given, hours between doses, days]
@@ -47,7 +47,7 @@ const doseCard=(()=>{
   return '<table class="dcPump"><caption>Pump rate, mL/h<small>by dose in '+u+'</small></caption><thead><tr><th scope="col">Dose</th>'+
    cols.map(c=>'<th scope="col">'+c.label+'</th>').join('')+'</tr></thead><tbody>'+
    steps[id].map((x,i)=>'<tr><th scope="row">'+x+'</th>'+cols.map(c=>'<td>'+cell(c.r[i])+'</td>').join('')+'</tr>').join('')+
-   '</tbody></table>'
+   '</tbody></table><p class="dcFrom">Mixtures in local ICU practice, not in the dengue CPG. Check your own preparation.</p>'
  }
  function body(w){
   const s=directDose.sums[id],kg=w.kg

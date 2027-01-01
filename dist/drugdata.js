@@ -38,7 +38,7 @@ const drugData=(()=>{
   kcl:['NHS SPS · hypokalaemia','https://sps.nhs.uk/articles/hypokalaemia/'],
   mgs:['NHS SPS · acute hypomagnesaemia','https://sps.nhs.uk/articles/treating-acute-hypomagnesaemia-in-adults/'],
   pho:['NHS Scotland · hypophosphataemia','https://rightdecisions.scot.nhs.uk/media/1540/hypophosphataemia-in-primary-and-secondary-care.pdf#page=1'],
-  sel:['Hospital Selayang ICU Antimicrobial Dosing Guide in Renal Impairment',''],
+  sel:['Local ICU practice · antimicrobial dosing in renal impairment, not in the dengue CPG',''],
   ceft:['Ceftriaxone injection · SmPC','https://www.medicines.org.uk/emc/product/1361/smpc'],
   cpg32:['Malaysian CPG Management of Dengue in Adults, 4th ed. 2026 · p. 32',''],
   cpg34:['Malaysian CPG Management of Dengue in Adults, 4th ed. 2026 · p. 34',''],
