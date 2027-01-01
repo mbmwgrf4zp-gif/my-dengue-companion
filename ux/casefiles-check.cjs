@@ -5,11 +5,12 @@ const clean=t=>t.replace(/\s+/g,' ').replace(/[’‘]/g,"'").replace(/ﬁ/g,'fi
 const C=new Function(fs.readFileSync(path.join(D,'casedata.js'),'utf8')+';return caseFiles')()
 const {chromium}=require(process.env.PLAYWRIGHT)
 // Sums worked out again here, each from the page named.
-const sums={razif:{2:(48-40)/40*100},hidayah:{2:(42-35)/35*100},mariam:{4:90*24+50*50},lim:{2:(i=>i+.4*(92-i))(50+.91*13)},salmah:{6:10*64},kumar:{3:40+20+50,5:2900+1300+300},vincent:{4:(53-50)/50*100},rajan:{3:88/.8/34,4:1+3+2+4+2},amir:{4:10*1.8}}
+const sums={razif:{2:(48-40)/40*100,3:(122-70)-(110-72)},hidayah:{2:(42-35)/35*100},mariam:{4:90*24+50*50},lim:{2:(i=>i+.4*(92-i))(50+.91*13)},salmah:{6:10*64},kumar:{3:40+20+50,5:2900+1300+300},vincent:{4:(53-50)/50*100},rajan:{3:88/.8/34,4:1+3+2+4+2},amir:{4:10*1.8}}
 ;(async()=>{
  ok(Object.keys(C).length===13,'13 files');const used=new Set(),names=new Set();let longest=0,ones=0
  for(const [id,c] of Object.entries(C)){
-  ok(c.sc.length===6&&c.title&&/^(Encik|Puan|Cik|Nenek) .+, \d\d$/.test(c.who),id);names.add(c.who)
+  // 1 Jan 2027: files are story-led, 6 to 12 scenes, so the length is no longer fixed at six.
+  ok(c.sc.length>=6&&c.sc.length<=12&&c.title&&/^(Encik|Puan|Cik|Nenek) .+, \d\d$/.test(c.who),id);names.add(c.who)
   ok(new Set(c.sc.map(s=>s.k)).size>=3,'at least three kinds of task '+id)
   c.sc.forEach((s,i)=>{const w=id+' '+(i+1)
    for(const [p,t] of s.p){used.add(p);if(t)ok(A[ix(p)].includes(clean(t))||B[ix(p)].includes(clean(t)),w+' p. '+p+': '+t)}
@@ -36,7 +37,8 @@ const sums={razif:{2:(48-40)/40*100},hidayah:{2:(42-35)/35*100},mariam:{4:90*24+
   const ids=Object.keys(C)
   for(const id of ids){
    await p.evaluate(i=>nightWard.open(i,true),id)
-   for(let i=0;i<6;i++){const s=C[id].sc[i],w=id+' '+(i+1),slip=(i+ids.indexOf(id))%2
+   // 1 Jan 2027: files are no longer all six scenes, so play every scene this file has.
+   for(let i=0;i<C[id].sc.length;i++){const s=C[id].sc[i],w=id+' '+(i+1),slip=(i+ids.indexOf(id))%2
     ok(await p.innerText('.caseFile h3')===s.w&&!await p.locator('.cfWhy').count(),w+' asks first');await look(w)
     if(s.k==='one'){const by=async t=>p.locator('.cfOpt').nth(await p.evaluate(t=>caseFile.run.t.opts.findIndex(o=>o[0]===t),t)).click();if(slip){await by(s.a[1][0]);ok((await p.innerText('.cfOpt.no')).includes(s.a[1][1])&&!await p.locator('.cfWhy').count(),w+' says why, then try again');await by(s.a[2][0]);await look(w+' slipped')}await by(s.a[0])}
     if(s.k==='many'){const tap=async t=>p.locator('.cfOpt').nth(await p.evaluate(t=>caseFile.run.t.opts.findIndex(o=>o[0]===t),t)).click();if(slip){await tap(s.no[0][0]);await tap(s.yes[0]);await p.click('.cfCheck');ok((await p.innerText('.cfSay')).includes((s.yes.length-1)+' more to find')&&(await p.innerText('.cfOpt.no')).includes(s.no[0][1]),w+' more to find');for(const y of s.yes.slice(1))await tap(y)}else for(const y of s.yes)await tap(y);await p.click('.cfCheck')}
@@ -45,8 +47,11 @@ const sums={razif:{2:(48-40)/40*100},hidayah:{2:(42-35)/35*100},mariam:{4:90*24+
     if(s.k==='form'){for(let j=0;j<s.f.length;j++){const pick=async t=>p.locator('#cfForm fieldset').nth(j).locator('button').nth(await p.evaluate(([j,t])=>caseFile.run.t.opts[j][1].indexOf(t),[j,t])).click();if(slip&&j===1){await pick(s.f[j][2][0]);ok(/Not that one/.test(await p.locator('#cfForm fieldset').nth(j).innerText()),w+' not that one');await look(w+' slipped')}await pick(s.f[j][1])}}
     ok((await p.innerText('.cfWhy')).startsWith(slip?s.k==='num'&&i%2?'The answer is':'Right this time.':'Right first time.'),w+' '+slip);ok(await p.locator('.cfCites .cite').count()===new Set(s.p.map(x=>x[0])).size,w+' pages');ok(await p.evaluate(()=>document.activeElement.classList.contains('cfGo')),w+' focus moves on')
     if(s.after){await p.click('.cfMore summary');await p.waitForTimeout(20)}await look(w+' told');await p.click('.cfGo')}
-   ok(await p.locator('.nwTicks li').count()===6&&/3 of 6 right first time/.test(await p.innerText('.caseFile')),id+' ends');ok(!(await p.evaluate('play.files()')).includes(id),'3 is not enough');await look(id+' end')
-   await p.click('text=Play those 3');for(let k=0;k<3;k++){await p.evaluate(()=>{const c=caseFile,{t}=c.run,{s,k}=t;if(k==='one')c.tap(t.opts.findIndex(o=>o[2]));if(k==='many'){t.opts.forEach((o,i)=>{if(o[2])c.tap(i)});c.check()}if(k==='num'){document.getElementById('cfNum').value=String(s.a);c.check()}if(k==='order')s.steps.forEach(x=>c.tap(t.opts.indexOf(x)));if(k==='form')t.opts.forEach(([,o,r],j)=>c.fill(j,o.indexOf(r)))});await p.click('.cfGo')}
+   {const n=C[id].sc.length,txt=await p.innerText('.caseFile'),m=txt.match(/(\d+) of (\d+) right first time/)
+   ok(await p.locator('.nwTicks li').count()===n&&!!m&&+m[2]===n&&Math.abs(+m[1]-n/2)<=.5,id+' ends :: '+txt.slice(0,140).replace(/\n/g,' | '))
+   ok(!(await p.evaluate('play.files()')).includes(id),'half is not enough');await look(id+' end')
+   // 1 Jan 2027: the number that slipped follows the file's length.}
+   {const miss=C[id].sc.length-(+m[1]);await p.click('text='+(miss===1?'Play that one':'Play those '+miss));for(let k=0;k<miss;k++){await p.evaluate(()=>{const c=caseFile,{t}=c.run,{s,k}=t;if(k==='one')c.tap(t.opts.findIndex(o=>o[2]));if(k==='many'){t.opts.forEach((o,i)=>{if(o[2])c.tap(i)});c.check()}if(k==='num'){document.getElementById('cfNum').value=String(s.a);c.check()}if(k==='order')s.steps.forEach(x=>c.tap(t.opts.indexOf(x)));if(k==='form')t.opts.forEach(([,o,r],j)=>c.fill(j,o.indexOf(r)))});await p.click('.cfGo')}}}
    ok(/Case closed/.test(await p.innerText('.caseFile'))&&/still hiding/.test(await p.innerText('.caseFile')),id+' closed, bed still to pass');await look(id+' closed')
    await p.evaluate(i=>play.night(i),id);await p.evaluate("nightWard.leave()");ok(await p.evaluate(i=>nightWard.state(i),id)==='caught',id+' caught once the bed is passed')
   }

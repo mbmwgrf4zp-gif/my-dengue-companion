@@ -95,14 +95,16 @@ const caseFile=(()=>{
   const {c,list,marks,review}=run,n=list.length,ok=score(),want=review?KEEP:need(n),crit=missedCrit(),pass=ok>=want&&!crit,ways=nightWard.after(run.id,pass,review)
   return '<div class="learnPage nwPage caseFile"><header class="nwWho"><p>'+c.title+', '+c.who+'</p><h3 id="qHead" tabindex="-1">'+(pass?'Case closed':'Not closed yet')+'</h3><p>'+ok+' of '+n+' right first time. '+(pass?'':crit?'One of the scenes you missed is one a patient cannot afford. Play it again.':'You need '+want+'. Play the '+(n-ok)+' that slipped again.')+'</p></header>'+
    '<section class="nwCard"><h4>'+(ok===n?'What you did':'What to read again')+'</h4><ul class="nwTicks">'+list.map((s,i)=>'<li class="'+(marks[i]?'yes':s.crit?'crit':'')+'"><i aria-hidden="true">'+(marks[i]?'✓':'○')+'</i><span><b>'+s.q+'</b>'+(s.crit&&!marks[i]?'<em>This one matters most</em>':'')+'<span class="vh">'+(marks[i]?' Right first time':' Slipped')+'</span>'+(marks[i]?'':' '+cites(s))+'</span></li>').join('')+'</ul></section>'+
-   (c.dbf&&!review?debrief(c.dbf):'')+
+   (c.dbf&&!review?debrief(c.dbf,list):'')+
    '<div class="learnNext">'+(pass?'':btn('again()','Play '+(n-ok===1?'that one':'those '+(n-ok)),'primary'))+ways+'</div><p class="learnNote">Fictional patients and simulated readings, written from the CPG. A finished file is practice, not proof of competence. Only the files you finish are saved, on this device.</p></div>'
  }
  // The debrief is not a scene and is not scored. It says what happened, what changed the course, and where the first chance was.
- const debrief=d=>'<section class="nwCard cfDbf"><h4>What happened</h4><p>'+d.out+'</p>'+
+ const debrief=(d,list)=>{const ml=list.reduce((a,s)=>a+(s.ml||0),0)
+  return '<section class="nwCard cfDbf"><h4>What happened</h4><p>'+d.out+'</p>'+
+  (ml?'<p class="cfMl"><b>'+ml.toLocaleString('en')+' mL</b> of intravenous fluid in all'+(d.kg?', '+Math.round(ml/d.kg)+' mL/kg for '+d.kg+' kg':'')+'</p>':'')+
   '<dl><dt>What changed the course</dt><dd>'+d.turn+'</dd><dt>The first sign</dt><dd>'+d.first+'</dd><dt>The earliest chance to act</dt><dd>'+d.early+'</dd></dl>'+
   (d.line?'<h4>The timeline</h4><ol class="cfLine">'+d.line.map(([w,t])=>'<li><b>'+w+'</b><span>'+t+'</span></li>').join('')+'</ol>':'')+
-  '<p class="cfRead">'+d.read+'</p></section>'
+  '<p class="cfRead">'+d.read+'</p></section>'}
  const page=()=>run.step==='end'?end():scene()
  return {open,half,drop,page,tap,check,fill,tell,next,again,cite,pages:id=>[...new Set(caseFiles[id].sc.flatMap(pages))],get run(){return run}}
 })()
