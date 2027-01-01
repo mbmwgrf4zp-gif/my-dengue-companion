@@ -36,6 +36,7 @@ const doseCard=(()=>{
  const bags=(n,extra=0)=>'<div class="dcBags" aria-hidden="true">'+Array.from({length:n+extra},(_,i)=>'<svg viewBox="0 0 24 34"'+(i>=n?' class="maybe"':'')+'><path d="M3 5h18v18q0 5-5 5H8q-5 0-5-5zM12 1v4M12 28v5"/></svg>').join('')+'</div>'
  // Acetylcysteine: three steps, each slower than the last. Heights show the order, not the scale.
  const course=(kg)=>{const s=directDose.sums[12],f=k=>s[k][1]*kg;return '<ol class="dcCourse"><li style="--h:100%"><i></i><b>'+big(f(0),'mg')+'</b><span>over 15–60 min</span></li><li style="--h:52%"><i></i><b>'+n2(f(1))+' mg/h</b><span>for 4 h, '+big(f(1)*4,'mg')+' in all</span></li><li style="--h:28%"><i></i><b>'+n2(f(2))+' mg/h</b><span>after that</span></li></ol><p class="dcOr"><b>Or a different regimen:</b> '+big(f(3),'mg')+' a day by continuous infusion, up to 5 days. Do not use both.</p>'}
+ const strength=(a,b)=>id===5?n2(a/b)+' units/mL':1000*a/b>=1000?n2(a/b)+' mg/mL':n2(1000*a/b)+' micrograms/mL'
  function ladder(w){
   const kg=id===5?1:w.kg
   if(!kg)return ''
@@ -45,7 +46,7 @@ const doseCard=(()=>{
   if(!cols.length)return '<p class="dcNote">No rate for this weight. Check the weight and the mixture.</p>'
   const cell=r=>r&&!r.outside?'<b>'+n2(r.rate)+'</b>':'<span class="dcOut">—</span>'
   return '<table class="dcPump"><caption>Pump rate, mL/h<small>by dose in '+u+'</small></caption><thead><tr><th scope="col">Dose</th>'+
-   cols.map(c=>'<th scope="col">'+c.label+'</th>').join('')+'</tr></thead><tbody>'+
+   cols.map(c=>'<th scope="col">'+c.label+'<small>'+strength(c.a,c.b)+'</small></th>').join('')+'</tr></thead><tbody>'+
    steps[id].map((x,i)=>'<tr><th scope="row">'+x+'</th>'+cols.map(c=>'<td>'+cell(c.r[i])+'</td>').join('')+'</tr>').join('')+
    '</tbody></table><p class="dcFrom">Mixtures in local ICU practice, not in the dengue CPG. Check your own preparation.</p>'
  }
@@ -71,7 +72,7 @@ const doseCard=(()=>{
   const h3=d.querySelector(':scope>h3');if(h3&&pics[id]&&!h3.querySelector('svg'))h3.insertAdjacentHTML('beforeend',tiles.pic(pics[id]))
   if(!text||id===8||v.age!==''&&v.age!=null&&+v.age<18){$('doseNow')?.remove();return}
   const weighs=!!directDose.sums[id]&&!!id||[0,1,28].includes(id)||steps[id]&&id!==5,w=weighs?weigh():{kg:1},organ=!!$('mdOrgan')?.textContent
-  const inner=(weighs?who(w):'')+(careful.has(id)?'<p class="dcCare"><b>Check first.</b> '+row.watch+'</p>':'')+body(w)+(keep[id]&&w.kg?'<p class="dcKeep">'+keep[id]+'</p>':'')+(organ&&!act[id]&&!none[id]?'<p class="dcCare"><b>Not adjusted</b> for kidney or liver. See the note above.</p>':'')
+  const inner=(weighs?who(w):'')+(careful.has(id)?'<p class="dcCare"><b>Check first.</b> '+row.watch+'</p>':'')+body(w)+(keep[id]&&w.kg?'<p class="dcKeep">'+keep[id]+'</p>':'')+(drugData.renal[id]?'<p class="dcCare"><b>With working kidneys.</b> If the kidneys are failing, the dose changes: see <i>If the kidneys are failing</i> below.</p>':'')
   let e=$('doseNow')
   if(!e){e=document.createElement('section');e.id='doseNow';e.className='doseNow';e.setAttribute('aria-label','Dose for this patient');text.before(e);was=''}
   text.classList.add('asText')

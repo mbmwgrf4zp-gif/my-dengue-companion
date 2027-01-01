@@ -262,7 +262,6 @@ function calc(){
  const a=+get('Amount'),b=+get('Vol'),x=+get('Input'),c=(id===5?1:1000)*a/b
  $('mdStrength').textContent=positive(c)?fmtM(c)+(id===5?' units/mL':' micrograms/mL · '+fmtM(c/1000)+' mg/mL')+' · '+p[2][+get('Dil')]:'Check quantity and total volume.'
  out.textContent=''
- if(id===7&&patient.kidney!==1){out.textContent='Confirm preserved kidney function in the organ settings before using this standard rate.';return}
  if(!positive(w)){out.textContent='Select a valid dosing weight.';return}
  if(!positive(x)){out.textContent='Enter a positive '+(reverse?'rate':'dose')+'.';return}
  const r=convert(id,a,b,w,x,reverse)
