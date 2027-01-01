@@ -1212,6 +1212,17 @@ body.stillAir :is(.bug,.bug *,.mateBug,.mateBug *,.hubWing,.breath,.wing,.drop,.
 #matches#matches .tile.pic{font-size:16px;text-align:left;background:#09090b!important}#matches#matches .tile.pic span{z-index:1;inset:0;padding:0 13px;display:flex;align-items:center;background:linear-gradient(90deg,#0b101cee 38%,#0b101c00 80%)}
 #matches .tile.pic::before{background-position:50% 24%}#matches .tile.pic[onclick^=pocus]::before{background-position:30px -22px;background-size:500% auto;background-repeat:no-repeat}
 #matches#matches .tile:active{filter:brightness(1.2)}
+#library:has(#matches){background:#0c0d10 url(tools-bg.webp) 50% 20%/cover}
+#matches#matches .tile{background:rgba(255,255,255,.055)!important;box-shadow:none!important;border:1px solid rgba(255,255,255,.085)}
+#matches#matches .tile.tone6{background:rgba(190,24,60,.38)!important;border-color:rgba(255,120,140,.38)}
+#matches#matches .tile.pic{background:#09090b!important;border-color:rgba(255,255,255,.07)}
+/* Real glass only where the phone can afford it, and never when the reader asks for less transparency. */
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+ html.frostOk #matches#matches .tile{-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25)}}
+@media(prefers-reduced-transparency:reduce){#library:has(#matches){background:#0c0d10}
+ html.frostOk #matches#matches .tile,#matches#matches .tile{-webkit-backdrop-filter:none;backdrop-filter:none;background:#22252b!important}
+ #matches#matches .tile.tone6{background:#8c1530!important}}
+
 @media(max-width:359px){#matches#matches .tile{font-size:13px;letter-spacing:-.03em}#matches#matches .tile.w{font-size:14px}#matches#matches .tile.w span{inset:0 42% 0 9px}#matches#matches .tile.w .ico{width:38%;right:7px}#matches#matches .tile.xl{font-size:19px}#matches#matches .tile.xl span{inset:9px 36% auto 10px}#matches#matches .tile.xl .ico{width:34%}#matches#matches .tile.xl small{font-size:13px;margin-top:3px}#matches#matches .tile.pic{font-size:14.5px}#matches#matches .tile.pic span{padding-left:10px}}
 @media(min-width:1024px){#matches#matches{max-width:820px;gap:9px;grid-auto-rows:clamp(47px,calc((100dvh - 210px)/11),76px)}#matches#matches .tile{font-size:15px}#matches#matches .tile.w{font-size:17px}}
 /* Medications: the same tiles. Pictures take the right side, or the top of a small tile. */
