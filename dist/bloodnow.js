@@ -15,7 +15,7 @@ const bloodNow=(()=>{
  // Pages reached only after fluid has failed or shock has come back.
  const asks=new Set(['cHct','dHct','cRepeat','mechanism','@cPending','@dPending','@cContinue','@dContinue','@cColloid','@noBase','@mixed']),first=new Set(['@cInitial','@dInitial']),bleed=new Set(['@occult','@major'])
  const on=new Set();let none='',at=0,start=0,high='' // high: is HCT high or rising? Asked when severe acidosis is the only sign.
- const acidOnly=()=>on.size===1&&on.has('acid'),leaking=()=>acidOnly()&&high==='yes'
+ const acidOnly=()=>on.size===1&&on.has('acid')
  const root=()=>$('companion'),stage=()=>JSON.stringify([path,current])
  const time=ms=>{const [h,m]=new Date(ms+288e5).toISOString().slice(11,16).split(':').map(Number);return (h%12||12)+'.'+String(m).padStart(2,'0')+(h<12?' am':' pm')}
  const span=ms=>{const m=Math.max(0,Math.floor(ms/6e4));return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')}
@@ -35,8 +35,10 @@ const bloodNow=(()=>{
   return f<1?p('Give cryoprecipitate.','Below 100.','CPG p. 56.'):f<1.5?p('Still bleeding? Give cryoprecipitate.','100–149.',own):f<2?p('Still bleeding? Consider cryoprecipitate.','150–199. Sooner if pregnant or just delivered.',own):p('Fibrinogen is not the problem.','200 or more. Check PT, aPTT and platelets.')}
  const fib=()=>'<div class="bnFib"><label>Fibrinogen (mg/dL)<input type="text" inputmode="decimal" autocomplete="off" value="'+textSafe(sharedInput44('fib'))+'" oninput="bloodNow.fib(this.value)"></label><p role="status">'+fibSay()+'</p>'+ui.act("tool(7);bloodPick('btPage',1);bloodPick('btProduct',2)",'Cryoprecipitate dose')+'</div>'
  const askHct=()=>'<div class="bnFib" role="group" aria-label="Is HCT high or rising?"><p><b>Is HCT high or rising?</b></p><div class="bnTwo">'+[['yes','Yes'],['no','No, or not known']].map(([k,t])=>'<button type="button" data-hct="'+k+'" aria-pressed="'+(high===k)+'" onclick="bloodNow.hct(\''+k+'\')">'+t+'</button>').join('')+'</div></div>'
- const leak=()=>'<div class="bnLeak" role="status"><b>Leakage is likely</b><p>Check enough fluid was given. Bleeding can still hide behind a high HCT.</p><div class="usGo">'+ui.act("journey.open('shock')",'Treat shock')+ui.act('tool(2)','HCT change')+'</div></div>'
- const reply=()=>acidOnly()?askHct()+(high==='yes'?leak():high==='no'?answer():''):answer()
+ // A high HCT does not take the suspicion away: the CPG lists severe acidosis with organ dysfunction despite
+ // adequate fluid as a reason of its own to suspect occult bleeding (p. 63). It points to leakage as well, so both are treated.
+ const leak=()=>'<div class="bnLeak" role="status"><b>Leakage as well</b><p>A high or rising HCT points to plasma leakage too. Treat both: give fluid for the shock and look for the bleeding. A high HCT does not rule it out.</p><div class="usGo">'+ui.act("journey.open('shock')",'Treat shock')+ui.act('tool(2)','HCT change')+'</div></div>'
+ const reply=()=>acidOnly()?askHct()+(high?answer()+(high==='yes'?leak():''):''):answer()
  const answer=()=>{const w=volume();return '<div class="bnYes" role="status"><b>Suspect significant bleeding</b><p>'+words+'</p><p>'+(w?'<strong>'+w+'</strong> packed cells (5–10 mL/kg, '+fmt(v.dose,2)+' kg'+(estimated44()?', estimated':'')+'). ':'Packed cells 5–10 mL/kg. ')+'Then recheck perfusion and HCT.</p>'+clock()+go()+'</div>'+fib()}
  const page=()=>shell33.view()==='journey'&&journey.page()==='blood'
  function panel(){
@@ -79,7 +81,7 @@ const bloodNow=(()=>{
  function clear(){on.clear();none=high='';at=start=0;paint()}
  const fresh=gate.fresh;gate.fresh=(...a)=>{clear();return fresh(...a)}
  queueMicrotask(paint) // Home was drawn before this file loaded.
- return {page:()=>'<p class="bnPlt"><b>Low platelets without bleeding</b> is not a reason to transfuse.</p>',signs,words,line,clock,slot:()=>at&&!start?'':clock(),volume,any:()=>on.size>0&&!leaking(),clear,
+ return {page:()=>'<p class="bnPlt"><b>Low platelets without bleeding</b> is not a reason to transfuse.</p>',signs,words,line,clock,slot:()=>at&&!start?'':clock(),volume,any:()=>on.size>0,clear,
   tick(k,x){x?on.add(k):on.delete(k);none='';if(!on.has('acid'))high='';redraw('[data-bn="'+k+'"]')},
   hct(k){high=k;redraw('[data-hct="'+k+'"]')},
   fib(x){clinicalInput43('fib',x);root().querySelector('.bnFib p').innerHTML=fibSay();root().querySelector('.bnHost').dataset.was=html()}, // Only the answer is redrawn, so typing keeps the box.

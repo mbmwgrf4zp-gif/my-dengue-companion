@@ -36,11 +36,14 @@ const directDose=(()=>{
   if(k==='Adjusted'&&miss[0]==='height'||miss.length)return {name:'Actual',kg:w,note:'On actual weight. Add '+miss.join(' and ')+' for '+k.toLowerCase()+' weight.',miss:1}
   return {name:k,kg:Math.min(w,k==='Lean'?(+v.sex===1?9270*w/(6680+216*m.bmi):9270*w/(8780+244*m.bmi)):m[k]),note:''}
  }
+ // Lean and ideal weight need height and sex. Missing them, the app asks rather than using actual weight.
+ const needsBody=id=>['Lean','Ideal'].includes(own[id])
+ const missing=id=>{const w=weightFor(id);return !!(w&&w.miss&&needsBody(id))}
  const whole=id=>id>=31&&id<=35
  const label=w=>weightName44(w.name).toLowerCase()+' weight'
  function worked(m){
   const list=sums[m.id];if(!list)return ''
-  const w=weightFor(m.id);if(!w)return '<button type="button" class="ddSet" onclick="cik.weigh()">Set weight to work it out</button>'
+  const w=weightFor(m.id);if(!w||missing(m.id))return '<button type="button" class="ddSet" onclick="cik.weigh()">'+(w?'Add height and sex to work it out':'Set weight to work it out')+'</button>'
   return '<div class="ddFor">For '+fmt(w.kg,whole(m.id)?1:2)+' kg, '+label(w)+(estimated44()?' <b class="est44">Estimated</b>':'')+'</div>'+(w.note?'<p class="ddFrom">'+w.note+'</p>':'')+
    '<dl>'+list.map(([t,a,b,u,how,cap])=>{const raw=a*w.kg,lo=cap?Math.min(cap,raw):raw,hi=b*w.kg;return '<div><dt>'+t+'</dt><dd><strong>'+(whole(m.id)?(b?Math.round(lo)+'–':'')+Math.round(b?hi:lo)+' '+u:b?size(lo)+'–'+amount(hi,u):amount(lo,u))+'</strong> '+how+(cap&&raw>cap?' <em>maximum reached</em>':'')+'</dd></div>'}).join('')+'</dl>'
  }
@@ -53,7 +56,7 @@ const directDose=(()=>{
   return '<div class="dd">'+(careful.has(m.id)?care:'')+(r.intent==='drug'?'':'<p class="ddWhy">'+m.why+'</p>')+worked(m)+'<p class="ddText">'+m.dose+'</p>'+(careful.has(m.id)?'':care)+
    '<p class="ddFrom">Adult dose text from Meds. '+(m.pages?'CPG p. '+m.pages.replace(',',', ')+(m.refs.length?', with other sources in Meds. ':'. '):'Not from the dengue CPG. ')+'Not adjusted for kidney or liver.</p></div>'
  }
- return {html,sums,own,weightFor,whole,label,named}
+ return {html,sums,own,weightFor,whole,label,named,missing,needsBody}
 })()
 // Her button, at the top right of every page. On a workstation she is already in the sidebar.
 const aedesHead=(()=>{

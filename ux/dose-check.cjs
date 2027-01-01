@@ -7,8 +7,9 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  // Every figure used in a sum is written in that drug's Meds entry.
  const src=await p.evaluate(()=>Object.entries(directDose.sums).map(([id,l])=>[meds.rows[id].name,meds.rows[id].dose+' '+meds.rows[id].watch,l]));assert.equal(src.length,11)
  for(const [n,t,l] of src)for(const [,lo,hi,u,how,cap] of l){const say=x=>String(x);assert(t.includes(say(lo)),n+' '+lo);if(hi)assert(t.includes(lo+'–'+hi),n+' '+hi);if(cap)assert(t.includes(cap===4500?'4,500 mg':'maximum 2 g'),n+' cap');for(const m of how.matchAll(/\d+(?:–\d+)?/g))assert(t.includes(m[0]),n+' '+how)}
- // Sums, by hand, at 60 kg.
- for(const [q,re] of [['nac',/9000 mg \(9 g\) IV over 15–60 min[\s\S]*750 mg\/h for 4 h[\s\S]*375 mg\/h[\s\S]*6000 mg \(6 g\)|9000 mg \(9 g\) IV over 15–60 min[\s\S]*750 mg\/h for 4 h[\s\S]*375 mg\/h[\s\S]*6000 mg\/day/],['keppra',/3600 mg \(3\.6 g\)/],['phenytoin',/1200 mg \(1\.2 g\)/],['ketamine',/60[.0]*–120 mg/],['etomidate',/6–18 mg/],['propofol dose',/60[.0]*–90 mg/],['rocuronium',/36–72 mg/],['insulin dose',/6 units\/h/]])assert.match(await ask(p,q),re,q)
+ // Sums, by hand, at 60 kg. Sex is set here, so the lean and ideal weight drugs are worked out, not asked for.
+ await p.evaluate("v.sex='2'")
+ for(const [q,re] of [['nac',/9000 mg \(9 g\) IV over 15–60 min[\s\S]*750 mg\/h for 4 h[\s\S]*375 mg\/h[\s\S]*6000 mg \(6 g\)|9000 mg \(9 g\) IV over 15–60 min[\s\S]*750 mg\/h for 4 h[\s\S]*375 mg\/h[\s\S]*6000 mg\/day/],['keppra',/3600 mg \(3\.6 g\)/],['phenytoin',/1200 mg \(1\.2 g\)/],['ketamine',/38–77 mg/],['etomidate',/4–12 mg/],['propofol dose',/38–58 mg/],['rocuronium',/32–63 mg/],['insulin dose',/6 units\/h/]])assert.match(await ask(p,q),re,q)
  // The whole Meds sentence is always there, and high-risk drugs start with their caution.
  const all=await p.evaluate(()=>meds.rows.map(r=>[r.id,r.name,r.dose,r.watch]));let shown=0
  for(const [id,n,dose,watch] of all){const t=await ask(p,n);if(!t)continue;shown++;if(id===8){assert(!t.includes('10 mg/m'),'dexamethasone stays guarded');assert.match(t,/once an HLH specialist has agreed/);continue}assert(t.includes(dose),n);assert(t.includes(watch),n);if([3,4,5,6,7,24,27,30,31,32,33,34,35,36].includes(id))assert(t.startsWith('Check first.'),n)}
@@ -18,7 +19,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  // Caps, obesity, no weight, pregnancy.
  p=await open(390,844,90,180);await p.evaluate("v.kg='110';weightRefresh44?.()");assert.match(await ask(p,'keppra'),/maximum reached|Choose the dosing weight/)
  p=await open(390,844,90,150);let t=await ask(p,'nac');assert.match(t,/For 90 kg, actual weight[\s\S]*13500 mg \(13\.5 g\)/,'the app picks the weight, the user never chooses')
- assert.equal(await p.locator('.ddKg').count(),0);assert.match(await ask(p,'ketamine'),/For 90 kg, actual weight[\s\S]*Add sex for lean weight/)
+ assert.equal(await p.locator('.ddKg').count(),0);assert.match(await ask(p,'ketamine'),/Add height and sex to work it out/)
  p=await open(390,844,0);t=await ask(p,'nac');assert.match(t,/Set weight to work it out/);assert.match(t,/150 mg\/kg/);await p.click('.ddSet');assert(await p.evaluate("$('gate').open"));await p.click('[data-kg="60"]');await p.click('[data-height="160"]');await p.click('.go');await p.waitForTimeout(700);assert.match(await p.innerText('.dd'),/For 60 kg[\s\S]*9000 mg/,'filled in after the weight is set')
  // Her button: top right on every page, 42 px or more, one per header, opens her.
  const pages={tool:'tool(3)',blood:'tool(7)',shock:"journey.open('shock')",icu:"journey.open('icu')",question:'shell33.start(2)',result:'shell33.start(2);answer(0)',tools:'libraryOpen()',risk:'roundsGuide.show(3)',pregnancy:'roundsGuide.show(2)',round:'roundUI.open(0)',meds:'meds.open()',drug:'meds.open();meds.card(12)',walk:'walkOpen(6)',guide:'guides.show(3)',learn:'learnV3.open()',lesson:'learnV3.open();learnV3.topic(3)',more:'shell33.more()'}

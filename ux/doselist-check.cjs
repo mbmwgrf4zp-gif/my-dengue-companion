@@ -26,7 +26,8 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  p=await open('40','170','1');l=await list(p,10);assert.match(l[34],/40 kg ideal/);await p.close()
  // No weight, no sex, pregnancy, child.
  p=await open('','','');l=await list(p,10);for(const i of [31,32,33,34,35])assert.match(l[i],/Set weight/);assert.match((await list(p,6))[14],/1\.2 g/);await p.close()
- p=await open('60','160','');l=await list(p,10);assert.match(l[31],/60 kg actual 60–120 mg[\s\S]*Add sex for lean weight/);await p.close()
+ // Since 2.59 a lean or ideal weight drug asks for height and sex instead of falling back to actual weight (audit, 1 Jan 2027).
+ p=await open('60','160','');l=await list(p,10);assert.match(l[31],/Add height and sex for lean weight/);assert.doesNotMatch(l[31],/\d+–\d+ mg/);await p.close()
  p=await open('100','','2');l=await list(p,1);assert.match(l[3],/100 kg actual[\s\S]*Add height for adjusted weight/);await p.close()
  p=await open('60','160','2',390,"v.preg='1'");l=await list(p,10);assert.match(l[31],/Set weight/);await p.close()
  p=await open('30','130','1',390,"v.age='12'");await p.evaluate('meds.browse(10)');assert.equal(await p.locator('#dlBox').count(),0);await p.close()

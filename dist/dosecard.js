@@ -28,7 +28,7 @@ const doseCard=(()=>{
   // Red cells share one weight with their own calculator: the fluid weight, or another chosen there.
   if(id===20){const c=prbcWeight42()||(v.btPrbc42===undefined&&Number.isFinite(quotaWeight44())?[v.fb,v.dose]:null);if(c&&+c[1]>0)return {name:Object.keys(idx).find(k=>String(c[0]).startsWith(k))||'Manual',kg:+c[1],note:''}}
   return w}
- const who=w=>'<div class="dcFor"><span>'+(w.kg?'For <b>'+fmt(w.kg,directDose.whole(id)?1:2)+' kg</b>, '+(w.name==='Manual'?'your own dosing weight':directDose.label(w))+(estimated44()?' <b class="est44">Estimated</b>':''):'Exact dose needs a weight.')+'</span><button type="button" onclick="meds.weight()">'+(+v.kg>0?'Change':'Set weight')+'</button></div>'+(w.note?'<p class="dcNote">'+w.note+'</p>':'')
+ const who=w=>'<div class="dcFor"><span>'+(directDose.missing(id)?'Weighs <b>'+fmt(+v.kg,1)+' kg</b>. The dosing weight needs height and sex.':w.kg?'For <b>'+fmt(w.kg,directDose.whole(id)?1:2)+' kg</b>, '+(w.name==='Manual'?'your own dosing weight':directDose.label(w))+(estimated44()?' <b class="est44">Estimated</b>':''):'Exact dose needs a weight.')+'</span><button type="button" onclick="meds.weight()">'+(+v.kg>0?'Change':'Set weight')+'</button></div>'+(w.note&&!directDose.missing(id)?'<p class="dcNote">'+w.note+'</p>':'')
  const main=(t,how,sub='')=>'<div class="dcMain"><strong>'+t+'</strong><span>'+how+'</span>'+(sub?'<small>'+sub+'</small>':'')+'</div>'
  // ---- Pictures. Each one carries the timing, the amount or the decision. ----
  const day=hs=>'<div class="dcDay" role="img" aria-label="'+hs.map(h=>'Every '+h+' hours: '+24/h+(h===24?' dose':' doses')+' in 24 hours').join('. ')+'">'+hs.map(h=>'<div><i>'+Array.from({length:24/h},(_,k)=>'<u style="left:'+(k*h/24*100).toFixed(2)+'%"></u>').join('')+'</i><span>'+(24/h)+(h===24?' dose':' doses')+'</span></div>').join('')+'<p><span>0 h</span><span>12 h</span><span>24 h</span></p></div>'
@@ -52,6 +52,8 @@ const doseCard=(()=>{
  }
  function body(w){
   const s=directDose.sums[id],kg=w.kg
+  // Lean or ideal weight, with no height or sex: ask, do not work it out on actual weight (audit, 1 Jan 2027).
+  if(directDose.missing(id))return '<p class="dcNote"><b>Height and sex needed.</b> This drug is dosed on '+directDose.own[id].toLowerCase()+' weight. Tap Change above to add them.</p>'
   if(steps[id])return ladder(w)
   if(act[id]){const [k,t]=act[id];return '<div class="dcAct '+k+'"><b>'+k+'</b><span>'+t+'</span></div>'}
   if(none[id])return '<p class="dcNote">'+none[id]+'</p>'

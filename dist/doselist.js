@@ -29,9 +29,11 @@ const doseList=(()=>{
   if(id===20){const z=prbcWeight42()||(v.btPrbc42===undefined&&Number.isFinite(quotaWeight44())?[v.fb,v.dose]:null);if(z&&+z[1]>0)return {name:String(z[0]),kg:+z[1],note:''}}
   return directDose.weightFor(id)}
  const need=()=>({big:'Set weight',how:'to see the dose',ask:1})
+ const needBody=id=>({big:'Add height and sex',how:'for '+directDose.own[id].toLowerCase()+' weight',ask:1})
  const basis=(t,w)=>t+(w?' · '+fmt(w.kg,1)+' kg '+weightName44(w.name).toLowerCase():'')
  // {basis, big, how}
  function dose(id,cat){
+  if(directDose.missing(id))return {basis:about[id]||'',...needBody(id)}
   if(cat===13&&avoid[id])return {basis:'',act:avoid[id][0],how:avoid[id][1]}
   if(doseCard.act[id])return {basis:'',act:doseCard.act[id][0],how:doseCard.act[id][1]}
   if(id===8)return {basis:'Specialist only',big:'Choose the setting',how:'on the full page',ask:1}
