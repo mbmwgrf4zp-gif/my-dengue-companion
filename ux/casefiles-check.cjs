@@ -51,8 +51,9 @@ const sums={razif:{2:(48-40)/40*100},hidayah:{2:(42-35)/35*100},mariam:{4:90*24+
    await p.evaluate(i=>play.night(i),id);await p.evaluate("nightWard.leave()");ok(await p.evaluate(i=>nightWard.state(i),id)==='caught',id+' caught once the bed is passed')
   }
   // Home: the end of the road, and every page met.
-  // 1 Jan 2027: the district file sits beyond the thirteen bed files, so the tally is no longer 13 of 13.
-  await p.click('.tmPlace >> nth=5');ok(/You win/.test(await p.innerText('.placePage'))&&/13 of 13 caught, 13 of (\d+) case files, (\d+) of \2 CPG pages/.test(await p.innerText('.placePage')),'finale '+await p.innerText('.placePage'));
+  // 1 Jan 2027: the family is fourteen. Si Jentik has no bed and is caught by closing the district file,
+  // so passing every bed now leaves one still loose and Cik Aedes does not concede yet.
+  await p.click('.tmPlace >> nth=5');ok(/Catch my whole family/.test(await p.innerText('.placePage'))&&/13 of 14 caught, 13 of (\d+) case files, (\d+) of \2 CPG pages/.test(await p.innerText('.placePage')),'finale '+await p.innerText('.placePage'));
   // Half way: Back keeps the place, and nothing about it is saved.
   await p.evaluate("nightWard.leave();nightWard.open('mei',true)");await p.evaluate(()=>{const {t}=caseFile.run;t.opts.forEach(([,o,r],j)=>caseFile.fill(j,o.indexOf(r)));caseFile.next()});await p.click('.learnBack');ok(await p.isVisible('.placePage')||await p.isVisible('.taman'),'back where it was opened');await p.evaluate("nightWard.open('mei',true)");ok(await p.evaluate('caseFile.run.at')===1,'carries on');
   const raw=JSON.parse(await p.evaluate("localStorage.getItem('dengue-learn')"));ok(Object.keys(raw).every(k=>/^(v|cards|done|read|look|streak|nights|kin|kb|files)$/.test(k))&&raw.files.length===13,'only finished files are saved');

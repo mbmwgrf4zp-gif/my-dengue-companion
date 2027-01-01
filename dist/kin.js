@@ -3,6 +3,7 @@
 // Original drawings. They are shown on the path, the shelf and the catch only: never beside a patient, a death or a learning point.
 const kin=(()=>{
  const all=[
+ {id:'jentik',who:'Si Jentik',role:'the one still in the water',nick:'The One You Never See',trick:'She is not in your ward at all. She is in the water outside it, and every patient you treat grew up as one of her.',tell:'Notify on the day you suspect it. What stops the next patient happens in the taman, not at the bedside.',p:16,larva:1,d:'#14343a',b:'#5aa0a8',w:'#cfe8ee'},
   {id:'razif',who:'Kak Long',role:'the eldest sister',nick:'The Squeezer',trick:'She narrows the pulse pressure and leaves the systolic BP alone.',tell:'Work out the pulse pressure every time.',p:12,prop:'belt',d:'#232a3a',b:'#c8213b',w:'#c9d9ee'},
   {id:'mei',who:'Abang Ngah',role:'the only brother',nick:'The False Alarm',trick:'He does nothing at all. Only female mosquitoes bite.',tell:'One low number with everything else steady: compare it with the column before.',p:38,bite:2,male:1,prop:'cap',d:'#33513f',b:'#a9c08a',w:'#dcead9'},
   {id:'salmah',who:'Mak Long',role:'an aunt',nick:'The Hidden Bleeder',trick:'She lets the HCT fall, so it looks like recovery.',tell:'When the HCT falls, ask: is the patient better, or worse?',p:55,prop:'shades',d:'#4a2338',b:'#a5122b',w:'#ecd3dc'},
@@ -37,6 +38,7 @@ const kin=(()=>{
  // The drawing. out=true leaves her out: an empty glass.
  function draw(id,cls=''){
   const k=of(id),x=props[k.prop]||{},s=k.small?.84:1,W='#f7f9fc'
+  if(k.larva)return larva(k,cls,W)
   const line=(a,w)=>a.map(d=>'<path d="'+d+'" stroke="'+k.d+'" stroke-width="'+w+'"/><path d="'+d+'" stroke="'+W+'" stroke-width="'+(w-1.6)+'" stroke-dasharray="5 15" stroke-dashoffset="-10"/>').join('')
   const wing=f=>'<g transform="translate(120 122) scale('+f+' 1) rotate(24)"><path d="M8 0C40-26 84-22 88-4C88 14 42 18 8 8Z" fill="'+k.w+'" stroke="#8ea3c0" stroke-width="2"/><path d="M14 2C40-8 62-9 80-5M16 5C40 4 58 5 72 3" stroke="#8ea3c0" stroke-width="1.5" fill="none"/></g>'
   const belly=k.male?'M108 142C102 168 106 202 120 214C134 202 138 168 132 142Z':k.prop==='belt'?'M103 142C92 160 108 170 108 179C104 194 104 206 120 212C136 206 136 194 132 179C132 170 148 160 137 142Z':'M104 142C94 166 98 200 120 212C142 200 146 166 136 142Z'
@@ -50,7 +52,28 @@ const kin=(()=>{
    '<path d="'+(x.lids||'M83 77a19 19 0 0 1 38 0ZM119 77a19 19 0 0 1 38 0Z')+'" fill="'+k.d+'" stroke="'+W+'" stroke-opacity=".25" stroke-width="1.5"/>'+(x.head||'')+'<path d="M106 109Q113 104 117 108" stroke="'+W+'" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M120 102Q119 118 112 132" stroke="'+k.d+'" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M120 102Q119 118 112 132" stroke="#8d99b0" stroke-width="4" fill="none" stroke-linecap="round"/></g></g>'+
    '<g class="kinGlass"><path d="'+glass+'" fill="#fff" fill-opacity=".12" stroke="#8d9db5" stroke-width="4"/><path d="M56 44L49 168" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-opacity=".8"/></g></svg>'
  }
+
+ // Si Jentik. No wings, no legs, no proboscis: she cannot bite yet. The siphon at her tail holds her at the surface.
+ function larva(k,cls,W){
+  const seg=[[146,118],[141,134],[133,149],[122,162],[110,172]].map(([a,b],i)=>'<path d="M'+(a-11)+' '+(b-6)+'L'+(a+11)+' '+(b+6)+'" stroke="'+k.d+'" stroke-width="3" stroke-linecap="round" stroke-opacity=".55"/>').join('')
+  return '<svg class="kin '+cls+'" viewBox="0 0 240 250" aria-hidden="true"><ellipse cx="120" cy="232" rx="104" ry="13" fill="#cbd4e0"/>'+
+   '<path d="M37.6 100H202.4L210 230Q120 246 30 230Z" fill="'+k.b+'" fill-opacity=".22"/>'+
+   '<path d="M37.6 100H202.4" stroke="'+k.b+'" stroke-width="3" stroke-opacity=".75"/>'+
+   '<g class="kinBug">'+
+   '<path d="M152 88V112" stroke="'+k.d+'" stroke-width="9" stroke-linecap="round"/>'+
+   '<ellipse cx="152" cy="100" rx="15" ry="4" fill="none" stroke="'+k.b+'" stroke-width="2.5" stroke-opacity=".8"/>'+
+   '<path d="M150 114C149 140 142 160 127 173C118 181 108 186 101 187" stroke="'+k.d+'" stroke-width="27" fill="none" stroke-linecap="round"/>'+
+   '<path d="M150 114C149 140 142 160 127 173C118 181 108 186 101 187" stroke="'+k.b+'" stroke-width="20" fill="none" stroke-linecap="round"/>'+
+   seg+
+   '<ellipse cx="92" cy="188" rx="25" ry="22" fill="'+k.d+'"/>'+
+   '<path d="M70 196q-11 3-14 11m14-3q-12 5-13 13m15-27q-13-1-18 5" stroke="'+k.d+'" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+   '<circle cx="86" cy="182" r="9" fill="'+W+'"/><circle cx="86" cy="184" r="4.6" fill="#a5122b"/><circle cx="86" cy="184" r="2.3" fill="#18060b"/>'+
+   '<circle cx="104" cy="186" r="9" fill="'+W+'"/><circle cx="104" cy="188" r="4.6" fill="#a5122b"/><circle cx="104" cy="188" r="2.3" fill="#18060b"/>'+
+   '<circle cx="163" cy="78" r="5" fill="'+k.b+'" fill-opacity=".5"/><circle cx="176" cy="60" r="3.4" fill="'+k.b+'" fill-opacity=".4"/>'+
+   '</g>'+
+   '<g class="kinGlass"><path d="'+glass+'" fill="#fff" fill-opacity=".12" stroke="#8d9db5" stroke-width="4"/><path d="M56 44L49 168" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-opacity=".8"/></g></svg>'
+ }
  // What Cik Aedes says on the path.
- const says=n=>n===0?'You will never catch my family.':n===all.length?'My whole family. Rude.':n===1?'One of us. There are 12 more.':n+' of my family. '+(all.length-n)+' still flying.'
+ const says=n=>n===0?'You will never catch my family.':n===all.length?'My whole family. Rude.':n===1?'One of us. There are '+(all.length-1)+' more.':n+' of my family. '+(all.length-n)+' still flying.'
  return {all,of,draw,says}
 })()

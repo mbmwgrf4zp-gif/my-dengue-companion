@@ -96,13 +96,13 @@ const nightWard=(()=>{
   const spots=every.map(x=>{const st=state(x);return {id:x.id,bed:x.bed,lvl:lvl(x),state:st,say:'Difficulty '+lvl(x)+' of 4. '+said[st]+(st==='out'?'':'. '+kin.of(x.id).who),js:'nightWard.'+(st==='out'?'start':st==='loose'||st==='rattle'?'open':'meet')+"('"+x.id+"')"}})
   const tally=taman.places.map(p=>[p.beds.filter(id=>held(by(id))).length,p.beds.length])
   const asLine=line(spots,next)
-  return '<div class="learnPage practisePage nwPage pathPage"><section class="kinHead">'+cik.bug(n===every.length?'furious':n?'caught':'smug')+'<span><b>'+kin.says(n)+'</b><small>Caught: '+n+' of '+every.length+'</small></span></section>'+ // Loose and rattling ones are met on the road itself, from their own bed (owner's decision, 31 Dec 2026).
+  return '<div class="learnPage practisePage nwPage pathPage"><section class="kinHead">'+cik.bug(n===kin.all.length?'furious':n?'caught':'smug')+'<span><b>'+kin.says(n)+'</b><small>Caught: '+n+' of '+kin.all.length+'</small></span></section>'+ // Loose and rattling ones are met on the road itself, from their own bed (owner's decision, 31 Dec 2026).
 
    (half?'<button type="button" class="practiseRow carry" onclick="play.resume()"><span>Carry on<small>'+half.title+'</small></span></button>':'')+
    (next?'<button type="button" class="hero nextBed" onclick="nightWard.start(\''+next.id+'\')"><small>'+(lost(next)?'She got away. Try again':n?'Next patient':'Start here')+'</small><b>Bed '+next.bed+'</b><span>'+(next.tag?next.tag+'. ':'')+next.age+' years, day '+next.day+' of dengue. About '+(next.nodes?4:3)+' minutes.</span></button>':
     '<section class="nwCard"><h4>Every patient passed</h4><p>Play any bed again, or open a case file from any place on the road.</p></section>')+
    '<div class="tmSwitch" role="group" aria-label="Show the road as">'+['Map','List'].map((t,i)=>'<button type="button" aria-pressed="'+(asList===!!i)+'" onclick="nightWard.view('+!!i+')">'+t+'</button>').join('')+'</div>'+
-   (asList?asLine:taman.draw(spots,tally,next?.id,n===every.length))+'<p class="tmKey">'+taman.drops(1)+' easier, '+taman.drops(4)+' harder. Tap '+(asList?'a place':'a building')+' to see its CPG pages and case files.</p>'+
+   (asList?asLine:taman.draw(spots,tally,next?.id,n===kin.all.length))+'<p class="tmKey">'+taman.drops(1)+' easier, '+taman.drops(4)+' harder. Tap '+(asList?'a place':'a building')+' to see its CPG pages and case files.</p>'+
    '<button type="button" class="quizMe" onclick="play.quick()"><b>Just quiz me</b><small>6 questions, 1 minute'+(play.dues()?'. '+play.dues()+' to review':'')+'</small></button>'+
    '<details class="mapList"><summary>Patient stories</summary>'+
    levels.map((t,i)=>{const old=patients.filter(p=>stories[i].includes(p.g)),read=old.filter(p=>play.told(p.id)).length
@@ -132,7 +132,7 @@ const nightWard=(()=>{
  function placePage(){
   const p=taman.places[spot],seen=usedPages(),n=caught(),end=!p.beds.length,rows=p.ch.map(([name,list])=>[name,list,...share(list,seen)]),got=rows.reduce((a,r)=>a+r[2],0),whole=rows.reduce((a,r)=>a+r[3],0)
   return '<div class="learnPage nwPage placePage"><header class="placeHead">'+taman.building(spot)+'<div><h3 id="qHead" tabindex="-1">'+p.name+'</h3><p>'+p.line+'</p></div></header>'+
-   (end?'<section class="kinHead">'+cik.bug(n===every.length?'furious':'smug')+'<span><b>'+(n===every.length?'Fine. You win. Now clear the water at home, every week.':'Catch my whole family first. Then we talk.')+'</b><small>'+n+' of '+every.length+' caught, '+play.files().length+' of '+Object.keys(caseFiles).length+' case files, '+book.filter(q=>seen.has(q)).length+' of '+book.length+' CPG pages</small></span></section>':
+   (end?'<section class="kinHead">'+cik.bug(n===kin.all.length?'furious':'smug')+'<span><b>'+(n===kin.all.length?'Fine. You win. Now clear the water at home, every week.':'Catch my whole family first. Then we talk.')+'</b><small>'+n+' of '+kin.all.length+' caught, '+play.files().length+' of '+Object.keys(caseFiles).length+' case files, '+book.filter(q=>seen.has(q)).length+' of '+book.length+' CPG pages</small></span></section>':
    p.beds.map(by).map(x=>'<section class="nwCard placeBed"><h4>Bed '+x.bed+' '+taman.drops(lvl(x))+'</h4>'+(state(x)==='out'?'':'<p>'+kin.of(x.id).who+'. '+{loose:'Still loose: close the case file to catch '+(kin.of(x.id).male?'him':'her'),caught:'Caught',rattle:'Rattling the glass',kept:'Yours for good'}[state(x)]+'.</p>')+
     '<button type="button" class="placeRow" onclick="nightWard.start(\''+x.id+'\')"><span>'+x.name+', '+x.age+'<small>'+(x.tag?x.tag+'. ':'')+'About '+(x.nodes?4:3)+' minutes</small></span><b>'+(passed(x.id)?'✓<span class="vh">passed</span>':'Night shift')+'</b></button>'+caseRow(x)+'</section>').join(''))+
    (p.stop===undefined?'':'<button type="button" class="pathStop" onclick="'+stops[p.stop][0]+'"><span>'+stops[p.stop][1]+'<small>'+stops[p.stop][2]()+'</small></span></button>')+
@@ -149,8 +149,10 @@ const nightWard=(()=>{
      '<button type="button" class="placeRow" onclick="nightWard.open(\''+id+'\',true)"><span>'+c.title+'<small>'+c.who+'. '+(caseFile.half(id)?'Carry on':c.sc.length+' scenes, about '+Math.round(c.sc.length*.85)+' minutes')+'</small></span><b>'+(st?'✓<span class="vh">finished</span>':'Case file')+'</b></button>'}).join('')+'</section>'}
  const pdf=p=>typeof p==='string'?19+['xiv','xv','xvi','xvii'].indexOf(p):p+22
  // Passing the bed brings the glass down. Closing the case file catches her. Three days later she rattles, and three of its scenes again keep her for good. A caught one is never lost.
- const REST=3,state=x=>!passed(x.id)?'out':play.kin(x.id)===2?'kept':!play.kin(x.id)?'loose':play.since(x.id)>=REST?'rattle':'caught'
- const held=x=>!['out','loose'].includes(state(x)),caught=()=>every.filter(held).length
+ const REST=3,state=x=>x.free?(!play.files().includes(x.id)?'loose':play.kin(x.id)===2?'kept':play.since(x.id)>=REST?'rattle':'caught'):!passed(x.id)?'out':play.kin(x.id)===2?'kept':!play.kin(x.id)?'loose':play.since(x.id)>=REST?'rattle':'caught'
+ const held=x=>!['out','loose'].includes(state(x)),freeFile=()=>loose()[0]
+ const gotFree=()=>{const id=freeFile();return !!id&&play.files().includes(id)}
+ const caught=()=>every.filter(held).length+(gotFree()?1:0)
  // One of the caught, to read again. The others caught are one tap away.
  let look=null
  function meet(id){look=id;spot=null;learnV3.show('night')}
@@ -164,10 +166,10 @@ const nightWard=(()=>{
  const tell=k=>'<h4>'+k.nick+'</h4><p class="kinWho">'+k.who+', '+(k.albo?'<i>'+k.role+'</i>':k.role)+'</p><p>'+k.trick+(k.bite?' '+cite(k.bite):'')+'</p><p><b>'+k.tell+'</b> '+cite(k.p)+'</p>'
  // On its own screen, after the result and never on it.
  function catchPage(){
-  const {x}=run,k=kin.of(x.id),n=caught(),next=nextBed(x),home=taman.places.find(p=>p.beds.includes(x.id)),whole=home.beds.every(id=>held(by(id))),st=state(x)
+  const {x}=run,k=kin.of(x.id),n=caught(),next=x.free?null:nextBed(x),home=taman.places.find(p=>p.beds.includes(x.id))||taman.places[taman.places.length-1],whole=x.free?every.every(held):home.beds.every(id=>held(by(id))),st=state(x)
   if(st==='loose'){const c=caseFiles[x.id];return '<div class="learnPage nwPage catchPage"><h3 id="qHead" tabindex="-1">Quick. '+(k.male?'He':'She')+' is still loose</h3>'+kin.draw(x.id,'loose')+'<section class="nwCard"><h4>'+k.nick+'</h4><p class="kinWho">'+k.who+', '+(k.albo?'<i>'+k.role+'</i>':k.role)+'</p><p>Close one case file to catch '+(k.male?'him':'her')+'.</p><p><b>'+c.title+'</b><br>'+c.who+'. '+c.sc.length+' scenes, about '+Math.round(c.sc.length*.85)+' minutes.</p></section><div class="learnNext">'+btn("open('"+x.id+"')",'Open the case file','primary')+btn('leave()','Later')+'</div></div>'}
   return '<div class="learnPage nwPage catchPage"><h3 id="qHead" tabindex="-1">'+(st==='kept'?k.who+' is yours for good':'You caught '+k.who)+'</h3>'+kin.draw(x.id,'fresh')+'<section class="nwCard">'+tell(k)+'</section>'+
-   (n===every.length?'<section class="kinHead">'+cik.bug('furious')+'<span><b>'+kin.says(n)+'</b><small>All '+n+' caught</small></span></section>':'<p class="kinCount">'+(whole?home.name+' is clear. ':'')+n+' of '+every.length+' caught</p>')+
+   (n===kin.all.length?'<section class="kinHead">'+cik.bug('furious')+'<span><b>'+kin.says(n)+'</b><small>All '+n+' caught</small></span></section>':'<p class="kinCount">'+(whole?home.name+' is clear. ':'')+n+' of '+kin.all.length+' caught</p>')+
    '<div class="learnNext">'+(next?btn("start('"+next.id+"')",'Next: bed '+next.bed,'primary'):'')+btn('leave()','Back to the road',next?'':'primary')+'</div></div>'
  }
  function seeCatch(){if(run?.fresh&&run.step==='result'){run.step='catch';show()}}
@@ -175,8 +177,9 @@ const nightWard=(()=>{
  let set=null
  function open(id,whole){const x=by(id);if(!x){if(!caseFiles[id])return;caseFile.open(id,false);set={x:null,id};on=true;learnV3.at('night');return show()}caseFile.open(id,!whole&&state(x)==='rattle'&&play.files().includes(id));set={x};on=true;learnV3.at('night');show()}
  // A file finished well: the bed first, then she is caught; when she rattles she is kept.
- function closed(id,review){const x0=by(id);if(!x0){if(!review)play.file(id);return}const st=state(x0);if(!review)play.file(id);const was=play.kin(id);if(review||st==='rattle')play.hold(id,2);else play.hold(id,1);set.fresh=passed(id)&&play.kin(id)>was}
- const after=(id,pass)=>{const x=by(id);if(!x)return pass?btn('leave()','Back to the road','primary'):btn('leave()','Later');const k=kin.of(id),h=k.male?'him':'her';return !pass?btn('leave()','Later'):set.fresh?btn('caughtNow()',play.kin(id)===2?'See '+k.who:'Now catch '+h,'primary'):passed(id)?btn('leave()','Back to the road','primary'):'<p>'+k.who+' is still hiding. Pass the night shift at bed '+x.bed+' to catch '+h+'.</p>'+btn("start('"+id+"')",'Go to bed '+x.bed,'primary')+btn('leave()','Later')}
+ function closed(id,review){const x0=by(id);if(!x0){const was=play.kin(id);if(!review)play.file(id);play.hold(id,review?2:1);if(set)set.fresh=play.kin(id)>was;return}const st=state(x0);if(!review)play.file(id);const was=play.kin(id);if(review||st==='rattle')play.hold(id,2);else play.hold(id,1);set.fresh=passed(id)&&play.kin(id)>was}
+ const after=(id,pass)=>{const x=by(id);if(!x)return !pass?btn('leave()','Later'):set?.fresh?btn('caughtFree()','Now catch her','primary'):btn('leave()','Back to the road','primary');const k=kin.of(id),h=k.male?'him':'her';return !pass?btn('leave()','Later'):set.fresh?btn('caughtNow()',play.kin(id)===2?'See '+k.who:'Now catch '+h,'primary'):passed(id)?btn('leave()','Back to the road','primary'):'<p>'+k.who+' is still hiding. Pass the night shift at bed '+x.bed+' to catch '+h+'.</p>'+btn("start('"+id+"')",'Go to bed '+x.bed,'primary')+btn('leave()','Later')}
+ function caughtFree(){const id=freeFile();set=null;caseFile.drop();run={x:{id,free:1},step:'catch'};show()}
  function caughtNow(){const {x}=set;set=null;caseFile.drop();run={x,step:'catch'};show()}
  // The sum changes from bed to bed, as the sign that gives the patient away does.
  const kind=()=>run.x.work[run.at],WORK={
@@ -353,5 +356,5 @@ const nightWard=(()=>{
  function fresh(){const e=document.querySelector('.trainHome'),now=every.find(x=>!passed(x.id))||null;if(!e||shown_.next===now&&shown_.n===caught())return;const on=document.activeElement===e;e.outerHTML=home();if(on)document.querySelector('.trainHome').focus({preventScroll:true})}
  // From Home the map opens with the next bed in view.
  function road(){learnV3.open();const s=document.querySelector('.tmSpot.next'),d=$('learnV3');if(s){const r=s.getBoundingClientRect();if(r.bottom>innerHeight-90)d.scrollTop+=r.top-innerHeight/2}}
- return {page,path,home,road,meet,strip:()=>{const n=every.find(x=>!passed(x.id));return every.some(x=>passed(x.id))?'<button type="button" class="practiseRow tmStrip" onclick="learnV3.show(\'practise\')"><span>'+caught()+' of '+every.length+' Aedes caught<small>'+(n?'Next: bed '+n.bed:'Every patient passed')+'</small></span></button>':''},seeCatch,open,closed,after,caughtNow,place,view,state:id=>state(by(id)),start,sum,wait,call,unsay,pick,make,leave,on:()=>on,back:v=>{on=v&&!!(run||set)},order,on_,rewind,count:caught,size:every.length,ids:every.map(x=>x.id),test:{share,book,beds,acts:nightActs,view_,T,limits,more,kgh,rise,over,limitAt,pp,map,fact,get run(){return run},get set(){return set}}}
+ return {page,path,home,road,meet,strip:()=>{const n=every.find(x=>!passed(x.id));return every.some(x=>passed(x.id))?'<button type="button" class="practiseRow tmStrip" onclick="learnV3.show(\'practise\')"><span>'+caught()+' of '+kin.all.length+' Aedes caught<small>'+(n?'Next: bed '+n.bed:'Every patient passed')+'</small></span></button>':''},seeCatch,open,closed,after,caughtNow,caughtFree,place,view,state:id=>{const x=by(id);return x?state(x):state({id,free:1})},start,sum,wait,call,unsay,pick,make,leave,on:()=>on,back:v=>{on=v&&!!(run||set)},order,on_,rewind,count:caught,size:every.length,ids:every.map(x=>x.id),test:{share,book,beds,acts:nightActs,view_,T,limits,more,kgh,rise,over,limitAt,pp,map,fact,get run(){return run},get set(){return set}}}
 })()
