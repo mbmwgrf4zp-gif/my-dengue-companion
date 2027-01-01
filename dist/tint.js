@@ -31,9 +31,8 @@ const tint=(()=>{
   'Obesity':['b','','BMI above 27.5'],'Older adult':['a','','may be absent'],'Hypertension':['a','','usual values','relative hypotension'],
   'Diabetes':['g','','glucose, ketones, pH and osmolality'],'Cirrhosis':['a','','GI bleeding, hepatic decompensation and fluid tolerance','cumulative paracetamol exposure'],
   'CKD / ESKD':['a','','patient’s baseline','excretory capacity','Discuss renal support early'],'Heart failure':['a','','Tailor volume','only with overload and haemodynamic stability'],
-  'Pregnancy':['g','','Admit confirmed cases.','obstetrics, anaesthesia, critical care and neonatal support'],
-  // Medicines
-  'Is this indicated?':['b','']}
+  'Pregnancy':['g','','Admit confirmed cases.','obstetrics, anaesthesia, critical care and neonatal support']
+  }
  const tone={bad:'r',watch:'a',ok:'g',good:'g'}
  function stand(box,[words,k='']){
   const w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT)

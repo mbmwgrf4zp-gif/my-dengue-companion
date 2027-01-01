@@ -69,7 +69,9 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
    await p.evaluate(go);await p.click('#weight33 button');assert(await up(p),go);assert.equal(await p.inputValue(E+'[data-weight44=kg]')+'/'+await p.inputValue(E+'[data-weight44=height]'),'95/165');assert.equal(await p.getAttribute(E+'[data-sex="1"]','aria-pressed'),'true');assert.match(await p.innerText('.hangUse'),/75\.1 kg adjusted/);assert.equal(await p.locator(E+'.look,'+E+'.shockNow').count(),0)
    await p.click('.go');assert(!await up(p));assert(await p.evaluate(at),'returns to '+go)}
   assert.match(await p.innerText('.dose'),/1502/);await p.click('#weight33 button');await p.fill(E+'[data-weight44=kg]','60');await p.click('.go');assert.match(await p.innerText('.dose'),/1200/)
-  await p.evaluate("meds.open();meds.card(3)");await p.evaluate('meds.weight()');await p.selectOption('#select33','4');await p.fill('#custom33 input','72');await p.fill(E+'[data-weight44=kg]','61');await p.click('.go');assert.equal(await p.inputValue('#mdBasis')+'/'+await p.inputValue('#mdCustom'),'4/72');await p.waitForTimeout(120);assert.match(await p.textContent('.medWeight'),/61 kg/);await p.evaluate("$('medPanel').close()")
+  // Since 2.55 there is no dosing-basis select and no manual override: the app picks the weight per drug,
+  // and the gate sets the patient's actual weight, which the card follows (owner, 1 Jan 2027).
+  await p.evaluate("meds.open();meds.card(3)");await p.evaluate('meds.weight()');assert.equal(await p.locator('#select33').count(),0);await p.fill(E+'[data-weight44=kg]','61');await p.click('.go');await p.waitForTimeout(150);assert.match(await p.innerText('#doseNow .dcFor'),/61 kg/);await p.evaluate("$('medPanel').close()")
   await p.evaluate('walkOpen(0,5)');await p.evaluate('editWeight()');await p.fill(E+'[data-weight44=kg]','62');await p.click('.go');assert(await p.evaluate("$('walk').open"));assert.equal(await p.evaluate('v.uw'),62)
  })
  await step('Cancel, Escape and a half-typed change put everything back; a changed weight clears an old rate',async()=>{

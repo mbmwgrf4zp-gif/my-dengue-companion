@@ -4,6 +4,9 @@ const doseCard=(()=>{
  const pics={0:'temp',1:'pill',2:'pill',3:'gauge',4:'gauge',5:'gauge',6:'heart',7:'heart',8:'cell',9:'gauge',10:'cell',11:'cell',12:'liver',13:'drop',14:'bug',15:'bug',16:'bug',17:'bug',18:'bug',19:'bug',20:'blood',21:'bleed',22:'bleed',23:'bleed',24:'salt',25:'salt',26:'salt',27:'salt',28:'brain',29:'brain',30:'brain',31:'needle',32:'needle',33:'needle',34:'needle',35:'needle',36:'sugar',37:'sugar',38:'sugar',39:'sugar',40:'heart',41:'kidney',42:'stop',43:'pill',44:'bleed',45:'stop'}
  // Doses of common pressor steps, only to read the pump. None is a target.
  const steps={3:[.05,.1,.2,.3,.5,1],4:[.04,.1,.2,.3,.5,1],5:[.01,.02,.03],6:[2.5,5,7.5,10,15,20],7:[.375,.5,.75]}
+ // The mixtures the ICU actually hangs, from the Selayang ICU Dilution Protocol 2024 (owner, 1 Jan 2027).
+ // The calculator is gone, so the card states the rate for each standard mixture instead.
+ const mixes={3:[[4,50,'4 mg/50 mL'],[8,50,'8 mg/50 mL']],4:[[3,50,'3 mg/50 mL'],[6,50,'6 mg/50 mL']],5:[[100,100,'100 units/100 mL']],6:[[250,50,'250 mg/50 mL'],[500,50,'500 mg/50 mL']],7:[[10,50,'10 mg/50 mL']]}
  // [dose, how it is given, hours between doses, days]
  const fixed={2:['4 mg','once, slow IV'],9:['50 mg','IV every 6 h, or 200 mg/day by infusion',[6]],13:['20–40 mg','IV once, over 1–2 min'],14:['1.2 g','IV every 8 h for 5–7 days',[8]],15:['2 g','IV every 24 h for 5–7 days',[24]],16:['500 mg','IV or oral, daily for 3 days',[24]],17:['4.5 g','IV every 6–8 h for 7 days',[8,6]],18:['2 g','IV every 8 h for 7 days',[8]],19:['1 g','IV every 8 h for 7 days',[8]],22:['10 units','individual units'],23:['4–6 units','random donor concentrates'],25:['1–5 g','IV by severity (4–20 mmol)'],26:['90–180 mg','elemental calcium IV over 10–20 min, with ECG'],27:['20 mmol','phosphate in 500 mL glucose 5% over 12 h'],37:['200 mL','of glucose 10% IV over 10–15 min']}
  const act={38:['Withhold','during the acute illness'],39:['Withhold','and check ketones'],40:['Review','withhold if hypotensive'],41:['Review','consider withholding'],42:['Avoid','for pain or fever'],43:['Review','with cardiology'],44:['Review','agent, last dose, bleeding'],45:['Avoid','in dengue']}
@@ -34,13 +37,18 @@ const doseCard=(()=>{
  // Acetylcysteine: three steps, each slower than the last. Heights show the order, not the scale.
  const course=(kg)=>{const s=directDose.sums[12],f=k=>s[k][1]*kg;return '<ol class="dcCourse"><li style="--h:100%"><i></i><b>'+big(f(0),'mg')+'</b><span>over 15–60 min</span></li><li style="--h:52%"><i></i><b>'+n2(f(1))+' mg/h</b><span>for 4 h, '+big(f(1)*4,'mg')+' in all</span></li><li style="--h:28%"><i></i><b>'+n2(f(2))+' mg/h</b><span>after that</span></li></ol><p class="dcOr"><b>Or a different regimen:</b> '+big(f(3),'mg')+' a day by continuous infusion, up to 5 days. Do not use both.</p>'}
  function ladder(w){
-  const a=+$('mdAmount')?.value,b=+$('mdVol')?.value,kg=id===5?1:w.kg,c=(id===5?1:1000)*a/b
+  const kg=id===5?1:w.kg
   if(!kg)return ''
-  if(id===7&&kidney()!==1)return '<p class="dcNote">Pump rates show once kidney function is set to “Stable, preserved” below.</p>'
-  const list=steps[id].map(x=>[x,meds.convert(id,a,b,kg,x,false)]).filter(([,r])=>r&&!r.outside&&!(id===3&&c>160&&r.rate>19))
-  if(!list.length)return '<p class="dcNote">Check the mixture below. Its strength is outside the supported range.</p>'
   const u=id===5?'units/min':'micrograms/kg/min'
-  return '<table class="dcPump"><caption>Pump rate for '+fmt(a,2)+(id===5?' units':' mg')+' in '+fmt(b,1)+' mL</caption><thead><tr><th scope="col">'+u+'</th><th scope="col">mL/h</th></tr></thead><tbody>'+list.map(([x,r])=>'<tr><th scope="row">'+x+'</th><td><b>'+n2(r.rate)+'</b></td></tr>').join('')+'</tbody></table><p class="dcNote">For reading the pump. These steps are not targets. Change the mixture below if yours is different.</p>'}
+  const cols=mixes[id].map(([a,b,label])=>({a,b,label,r:steps[id].map(x=>meds.convert(id,a,b,kg,x,false))}))
+   .filter(c=>c.r.some(r=>r&&!r.outside))
+  if(!cols.length)return '<p class="dcNote">No rate for this weight. Check the weight and the mixture.</p>'
+  const cell=r=>r&&!r.outside?'<b>'+n2(r.rate)+'</b>':'<span class="dcOut">—</span>'
+  return '<table class="dcPump"><caption>Pump rate, mL/h<small>by dose in '+u+'</small></caption><thead><tr><th scope="col">Dose</th>'+
+   cols.map(c=>'<th scope="col">'+c.label+'</th>').join('')+'</tr></thead><tbody>'+
+   steps[id].map((x,i)=>'<tr><th scope="row">'+x+'</th>'+cols.map(c=>'<td>'+cell(c.r[i])+'</td>').join('')+'</tr>').join('')+
+   '</tbody></table>'
+ }
  function body(w){
   const s=directDose.sums[id],kg=w.kg
   if(steps[id])return ladder(w)
@@ -72,5 +80,5 @@ const doseCard=(()=>{
  // Drawn before the page is first shown, so nothing jumps and Back returns to the same place.
  new MutationObserver(draw).observe($('medPanel'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['open']})
  $('medPanel').addEventListener('click',soon);$('medPanel').addEventListener('input',soon);$('medPanel').addEventListener('change',soon);$('gate').addEventListener('close',soon)
- return {draw,big,n2,keep,steps,fixed,act,none}
+ return {draw,big,n2,keep,steps,fixed,act,none,mixes}
 })()

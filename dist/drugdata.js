@@ -38,6 +38,8 @@ const drugData=(()=>{
   kcl:['NHS SPS · hypokalaemia','https://sps.nhs.uk/articles/hypokalaemia/'],
   mgs:['NHS SPS · acute hypomagnesaemia','https://sps.nhs.uk/articles/treating-acute-hypomagnesaemia-in-adults/'],
   pho:['NHS Scotland · hypophosphataemia','https://rightdecisions.scot.nhs.uk/media/1540/hypophosphataemia-in-primary-and-secondary-care.pdf#page=1'],
+  sel:['Hospital Selayang ICU Antimicrobial Dosing Guide in Renal Impairment',''],
+  ceft:['Ceftriaxone injection · SmPC','https://www.medicines.org.uk/emc/product/1361/smpc'],
   cpg32:['Malaysian CPG Management of Dengue in Adults, 4th ed. 2026 · p. 32',''],
   cpg34:['Malaysian CPG Management of Dengue in Adults, 4th ed. 2026 · p. 34',''],
   cpg56:['Malaysian CPG Management of Dengue in Adults, 4th ed. 2026 · p. 56',''],
@@ -382,5 +384,16 @@ const drugData=(()=>{
    pd:[['Three risks','Bleeding, kidney injury and gastritis, all of which dengue already brings','cpg34'],['Instead','Paracetamol within its limits, and tepid sponging','cpg34']],
    chem:[['Form','Tablet, suppository or injection, depending on the agent','nsaid'],['Hidden','Cold and flu mixtures and topical gels hold them too','nsaid']]}
   }
- return {facts,from}
+ // The dose when the kidneys are failing, stated for every band, only for the drugs whose dose changes.
+ const renal={
+  1:{what:'Daily dose',rows:[['CrCl 15–60','Reduce the daily dose by 50%','meto'],['CrCl 15 or less','Reduce the daily dose by 75%','meto'],['Severe liver impairment','Halve the daily dose. Do not stack it on the kidney cut','meto']]},
+  7:{what:'Maintenance rate',rows:[['CrCl 10–30','0.23–0.33 micrograms/kg/min','mohcc'],['CrCl under 10','0.2–0.23 micrograms/kg/min','mohcc'],['Dialysis','No rate published. Do not extrapolate','mohcc']]},
+  14:{what:'Dose',rows:[['CrCl over 30','1.2 g every 8 h','sel'],['CrCl 10–30','1.2 g every 12 h','sel'],['CrCl under 10','1.2 g every 24 h','sel'],['Intermittent HD','Same as CrCl under 10','sel'],['CRRT','No data in the guide','sel']]},
+  15:{what:'Dose',rows:[['Kidneys alone','No reduction, as long as the liver is working','ceft'],['Severe kidney and liver together','Monitor closely','ceft']]},
+  17:{what:'Dose · severe infection',rows:[['CrCl over 40','4.5 g every 6 h','sel'],['CrCl 20–40','3.375 g every 6 h, or 4.5 g every 8 h','sel'],['CrCl under 20','2.25 g every 6 h, or 4.5 g every 12 h','sel'],['Intermittent HD','2.25 g every 8 h, or 4.5 g every 12 h','sel'],['CRRT','4.5 g every 8 h','sel'],['Over 4 h instead','3.375–4.5 g every 8 h, falling to 3.375 g every 8 h, then every 12 h by band','sel']]},
+  18:{what:'Dose · severe infection',rows:[['CrCl over 60','2 g every 8 h','sel'],['CrCl 30–60','2 g every 12 h','sel'],['CrCl 11–29','2 g every 24 h','sel'],['CrCl under 11','1 g every 24 h','sel'],['Intermittent HD','0.5–1 g every 24 h, or 1.5–2 g after dialysis on a thrice-weekly schedule','sel'],['CRRT','2 g every 8–12 h. Under 20 mL/kg/h effluent, every 12 h; 35 mL/kg/h or more, every 8 h','sel']]},
+  19:{what:'Dose',rows:[['CrCl over 50','1–2 g every 8 h','sel'],['CrCl 26–50','Same dose every 12 h','sel'],['CrCl 10–25','Half the dose every 12 h','sel'],['CrCl under 10','Half the dose every 24 h','sel'],['Intermittent HD','0.5–1 g every 24 h','sel'],['CRRT','After a 1 g load, 0.5–1 g every 8 h, or 1 g every 12 h over 3 h','sel'],['CNS infection','2 g every 12 h','sel']]},
+  29:{what:'Maintenance, not this load',rows:[['CrCl over 80','500–1500 mg every 12 h','lev'],['CrCl 50–80','500–1000 mg every 12 h','lev'],['CrCl 30–50','250–750 mg every 12 h','lev'],['CrCl under 30','250–500 mg every 12 h','lev'],['On dialysis','500–1000 mg every 24 h, plus 250–500 mg after the session','lev']]}
+ }
+ return {facts,from,renal}
 })()

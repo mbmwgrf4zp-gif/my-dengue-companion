@@ -13,14 +13,15 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  // Every pump step is inside the drug's stated range.
  const range={3:[.01,3],4:[.04,1],5:[.01,.03],6:[.5,40],7:[.375,.75]};for(const [id,l] of Object.entries(await p.evaluate('doseCard.steps')))for(const x of l)assert(x>=range[id][0]&&x<=range[id][1],id+' '+x)
  // Sums by hand at 60 kg. Induction drugs use lean weight, 48.6 kg at 165 cm in a man (owner's decision, 31 Dec 2026).
- const want={0:/1 g[\s\S]*4 g in 24 h/,1:/10 mg[\s\S]*30 mg/,12:/9 g[\s\S]*15–60 min[\s\S]*750 mg\/h[\s\S]*4 h, 3 g[\s\S]*375 mg\/h[\s\S]*6 g a day[\s\S]*Do not use both/,20:/300–600 mL/,21:/600–1200 mL/,28:/4 mg/,29:/3\.6 g/,30:/1\.2 g[\s\S]*at least 24 min/,31:/48\.6 kg, lean[\s\S]*49–97 mg/,32:/5–15 mg/,33:/49–73 mg/,34:/36–72 mg/,35:/60 mg[\s\S]*after induction/,26:/90–180 mg[\s\S]*10–20 mL/,36:/6 units\/h/,3:/4 mg in 50 mL[\s\S]*0\.1\s+4\.5\b/,4:/3 mg in 50 mL[\s\S]*0\.1\s+6\b/,5:/0\.03\s+1\.8/,6:/250 mg in 50 mL[\s\S]*5\s+3\.6/}
+ const want={0:/1 g[\s\S]*4 g in 24 h/,1:/10 mg[\s\S]*30 mg/,12:/9 g[\s\S]*15–60 min[\s\S]*750 mg\/h[\s\S]*4 h, 3 g[\s\S]*375 mg\/h[\s\S]*6 g a day[\s\S]*Do not use both/,20:/300–600 mL/,21:/600–1200 mL/,28:/4 mg/,29:/3\.6 g/,30:/1\.2 g[\s\S]*at least 24 min/,31:/48\.6 kg, lean[\s\S]*49–97 mg/,32:/5–15 mg/,33:/49–73 mg/,34:/36–72 mg/,35:/60 mg[\s\S]*after induction/,26:/90–180 mg[\s\S]*10–20 mL/,36:/6 units\/h/,3:/4 mg\/50 mL\s+8 mg\/50 mL[\s\S]*0\.1\s+4\.5\s+2\.25\b/,4:/3 mg\/50 mL\s+6 mg\/50 mL[\s\S]*0\.1\s+6\s+3\b/,5:/0\.03\s+1\.8/,6:/250 mg\/50 mL\s+500 mg\/50 mL[\s\S]*5\s+3\.6\s+1\.8/}
  for(const [id,re] of Object.entries(want))assert.match(await see(p,+id),re,rows[id][1])
  // Every page has a card and a picture, except guarded dexamethasone, which keeps its question.
  for(const [id,n,text] of rows){const t=await see(p,id);if(id===8)assert.equal(t,'');else assert(t.length>8,n);assert(await p.locator('#medPanel>h3 svg').count(),n+' picture');const dose=await p.evaluate(id=>meds.rows[id].dose,id);assert((await p.locator('.medDose').count()?await p.innerText('.medDose'):dose).includes(dose.slice(0,30))||id===8,n+' keeps its sentence')}
  for(const id of [10,11])assert.doesNotMatch(await see(p,id),/\d+ ?m?g/,'no invented dose '+id)
- // Milrinone waits for kidney function. The ladder follows the mixture.
- assert.match(await see(p,7),/kidney function is set/);await p.evaluate("(()=>{$('mdKidney').value='1';meds.contextChange()})()");await p.waitForTimeout(90);assert.match(await p.innerText('#doseNow'),/0\.375\s+\d/);await p.evaluate("(()=>{$('mdKidney').value='3';meds.contextChange()})()");await p.waitForTimeout(90);assert.doesNotMatch(await p.innerText('#doseNow'),/0\.375\s+\d/);assert.match(await see(p,19),/Not adjusted/);await p.evaluate("(()=>{$('mdKidney').value='0';meds.contextChange()})()")
- await see(p,3);await p.fill('#mdAmount','8');await p.waitForTimeout(90);assert.match(await p.innerText('#doseNow'),/8 mg in 50 mL[\s\S]*0\.1\s+2\.25/)
+ // Since 2.55 milrinone shows its rates straight away: the reduced rates by CrCl band are stated on the page
+ // instead of being gated behind a selector (owner, 1 Jan 2027). Noradrenaline shows both standard mixtures.
+ assert.match(await see(p,7),/0\.375\s+\d/)
+ assert.match(await see(p,3),/4 mg\/50 mL\s+8 mg\/50 mL[\s\S]*0\.1\s+4\.5\s+2\.25/)
  // The other calculator still opens, and a weight typed there is the one shown.
  await see(p,30);await p.selectOption('#mdBasis','4');await p.fill('#mdCustom','50');await p.waitForTimeout(90);assert.match(await p.innerText('#doseNow'),/50 kg[\s\S]*1 g[\s\S]*20 min/)
  await p.context().close()
@@ -37,8 +38,8 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  // Lorazepam and paracetamol go by the actual weight and never wait for a choice.
  for(const [kg,cm,l,q] of [[70,150,/For 70 kg, actual[\s\S]*4 mg/,/1 g/],[70,155,/4 mg/,/1 g/],[39,110,/2 mg/,/Under 50 kg/]]){const o=await open(kg,cm);assert.match(await see(o,28),l);assert.match(await see(o,0),q);await o.context().close()}
  // Nothing on a drug page is folded away.
- // Since 2.54 there is no Precautions box, so one open section is enough.
- {const o=await open();for(const [id,n] of rows){await see(o,id);assert.deepEqual(await o.evaluate(()=>[...$('medPanel').querySelectorAll('details')].filter(d=>d.checkVisibility()).map(d=>d.textContent.slice(0,30))),[],n+' folded');assert(await o.locator('#medPanel .medOpen h4:visible').count()>=1,n)}await o.context().close()}
+ // Since 2.55 a page can have no open section at all: the Precautions box and the indication question are gone.
+ {const o=await open();for(const [id,n] of rows){await see(o,id);assert.deepEqual(await o.evaluate(()=>[...$('medPanel').querySelectorAll('details')].filter(d=>d.checkVisibility()).map(d=>d.textContent.slice(0,30))),[],n+' folded')}await o.context().close()}
  // Red cells: the card and its calculator always use the same weight.
  p=await open(90,150);let t=await see(p,20);assert.match(t,/For 64\.\d+ kg, adjusted weight/);await p.click('.prbc42 button >> nth=1');await p.waitForTimeout(90);t=await p.innerText('#doseNow');assert.match(t,/For 48\.\d+ kg, ideal/);assert.match(t,/24\d–48\d mL/);assert.match(await p.innerText('.prbc42 output'),/24\d/);await p.fill('.prbc42 input','60');await p.waitForTimeout(90);assert.match(await p.innerText('#doseNow'),/60 kg[\s\S]*300–600 mL/);await p.context().close()
  p=await open(60,165,390,844,"v.kg='90';v.height='150';v.fb='Adjusted';v.dose=bodyMass(90,150,+v.sex).Adjusted");assert.match(await see(p,20),/For 64\.\d+ kg, adjusted[\s\S]*32\d–64\d mL/);assert.match(await p.innerText('.prbc42 output'),/32\d/);await p.context().close()

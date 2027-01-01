@@ -56,7 +56,7 @@ NSAIDs|13|0|CPG Avoid|Acute dengue pain or fever|Avoid ibuprofen, diclofenac and
  return {id,name,g:g.split(',').map(Number),c:+c,tags:tags.split(' '),why,dose,watch,pages,refs:refs?refs.split(','):[],alias}
 })
 // amount, final mL, diluents, dose limits, maximum supported strength
-const pumps={3:[4,50,['Glucose 5%','Glucose 5% in saline'],0.01,3,320],4:[3,50,['Glucose 5%','Saline 0.9%'],0.04,1,60],5:[100,100,['Saline 0.9%','Glucose 5%'],0.01,0.03,1],6:[250,50,['Glucose 5%','Saline 0.9%'],0.5,40,5000],7:[10,50,['Glucose 5%','Saline 0.9%'],0.375,0.75,200]}
+const pumps={3:[4,50,['Glucose 5%','Glucose 5% in saline'],0.01,3,320],4:[3,50,['Glucose 5%','Saline 0.9%'],0.04,1,120],5:[100,100,['Saline 0.9%','Glucose 5%'],0.01,0.03,1],6:[250,50,['Glucose 5%','Saline 0.9%'],0.5,40,10000],7:[10,50,['Glucose 5%','Saline 0.9%'],0.375,0.75,200]}
 const role={3:'First choice',4:'Selected cases',5:'Adjunct',6:'Inotrope',7:'Alternative',8:'Specialist',9:'Septic shock only',10:'Adjunct',11:'Rescue',14:'Preferred · CAP',15:'Alternative · CAP',16:'Add-on',17:'HAP / VAP',18:'HAP / VAP',19:'Alternative · MDR',28:'First line',29:'Second line',30:'Alternative'}
 const portal=()=>$('medPanel')
 const btn=(s,fn,attr='')=>'<button type="button" '+attr+' onclick="meds.'+fn+'">'+s+'</button>'
@@ -182,7 +182,7 @@ function indication(r){
  if(r.id===8)return '<div class="medBlock"><b>Is dexamethasone indicated?</b>'+opts('Dex','Clinical setting',['Choose indication','Routine dengue or shock alone','Suspected HLH','HLH treatment agreed with specialist','Cytokine storm without confirmed HLH','Independent steroid indication'],0,'dexa()')+'<div id="mdDexNote"></div></div>'
  const question=checkpoints[r.id]||({8:'Compatible bacterial focus, allergy, resistance risk and renal regimen reviewed?',10:'Current deficiency confirmed and clearance and ECG reviewed?',11:'Seizure stage and prior anticonvulsant doses checked?',12:'Induction plan reviewed for haemodynamic compromise?',13:'Induction, ventilation, contraindications and ongoing sedation addressed?'})[r.c]
  if(!question)return ''
- return details('Is this indicated?','<p>'+question+'</p>')
+ return ''
 }
 function dexa(){
  let i=+get('Dex')
@@ -208,8 +208,7 @@ function weightUI(id){
  const m=mass(),isPressor=[3,4].includes(id)
  return sharedWeight()+(m.bmi>=50?'<p>Extreme obesity · confirm dosing weight independently. No extra multiplier.</p>':'')+
  opts('Basis','Dosing basis',['Select weight','Actual','Ideal','Adjusted','Manual override'],0,'calc()')+
- '<div id="mdManual" hidden>'+num('Custom','Confirmed dosing kg')+'</div>'+
- details('How weight is used','Select the prescribed weight. The fluid weight is separate. An override applies to this card only. Ideal weight uses the shared height and sex coefficient. Adjusted = ideal + 0.4 × (actual − ideal). '+(isPressor?'In obesity, review ideal or adjusted weight for initial vasopressor dosing.':'Confirm drug-specific weight in obesity. No universal substitution.'))
+ '<div id="mdManual" hidden>'+num('Custom','Confirmed dosing kg')+'</div>'
 }
 function pumpUI(id){
  const [amt,vol,dils]=pumps[id]
@@ -276,7 +275,6 @@ function adjunct(id){
  if(id===20&&typeof prbcPanel42==='function')return prbcPanel42()
  if(id>=20&&id<=23)return (id===20?badge(78):badge(['ffp','cryo','plt'][id-21]))+btn('Open component calculator ›','component('+id+')')
  if(id===8)return '<div id="mdHlh" hidden>'+sharedWeight()+'<output id="mdBsa"></output>'+details('Formula','Mosteller BSA = √(actual kg × height in cm ÷ 3600). Daily amount = 10 × BSA in mg. Confirm the regimen with haematology. No validated extreme obesity adjustment is applied.')+'</div>'+btn('Open HLH screen ›','leave(4)')
- if(pumps[id])return pumpUI(id)
  if(id===29||id===30)return '<section class="medCalc"><h3>IV loading dose</h3>'+weightUI(id)+'<output id="mdOutput"></output></section>'
  return ''
 }
@@ -301,9 +299,9 @@ function card(id){
  '<h3>'+r.why+'</h3><div id="mdOrgan"></div>'+
  (hlh?indication(r):'')+
  '<div class="medDose" '+(hlh?'hidden':'')+'>'+r.dose+'</div>'+
- (id===7?context():'')+adjunct(id)+
+ adjunct(id)+
  (!hlh?indication(r):'')+
- (id!==7?context():'')+references(r)+relatedHtml)
+ references(r)+relatedHtml)
  calc()
 }
 function contextual(k,p){

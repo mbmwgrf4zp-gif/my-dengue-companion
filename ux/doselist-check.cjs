@@ -18,7 +18,7 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  // The full page and Cik Aedes give the same doses.
  for(const [id,re] of [[31,/38–77 mg/],[32,/4–12 mg/],[33,/38–58 mg/],[34,/32–63 mg/],[35,/60 mg/]]){await p.evaluate(i=>meds.card(i),id);assert.match(await p.innerText('#doseNow'),re);await p.evaluate(i=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());cik.open();cik.put(meds.rows[i].name)},id);assert.match(await p.innerText('.askLog>:last-child .dd'),re,'Cik '+id);await p.evaluate("$('ask').close();meds.open()")}
  // Every dose and frequency on a list is written in the drug's own entry or is its sum.
- const src=await p.evaluate(()=>Object.entries(doseList.pump).map(([i,[a,b]])=>{meds.card(+i);return [+i,a,b,+$('mdAmount').value,+$('mdVol').value]}));for(const [i,a,b,x,y] of src)assert.deepEqual([a,b],[x,y],'mixture '+i)
+ const src=await p.evaluate(()=>Object.entries(doseList.pump).map(([i,[a,b]])=>{const m=doseCard.mixes[+i][0];return [+i,a,b,m[0],m[1]]}));for(const [i,a,b,x,y] of src)assert.deepEqual([a,b],[x,y],'mixture '+i)
  await p.close()
  // Weight above BMI 27.5: intubation drugs have their own weight, the rest wait for a choice. Lean never above actual, ideal never above actual.
  p=await open('110','160','1');l=await list(p,10);has(l,{31:/64\.0? ?kg lean|6\d(\.\d)? kg lean/,34:/57\.3 kg ideal 34–69 mg/,35:/110 kg actual 110 mg/});l=await list(p,9);assert.match(l[29],/110 kg actual 4\.5 g[\s\S]*maximum reached/);assert.equal(await p.locator('#dlBox .dcKg').count(),0,'the app picks the weight')

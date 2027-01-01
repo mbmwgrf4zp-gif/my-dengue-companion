@@ -5,11 +5,14 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  const open=async(w=390,kg='60',cm='160',sx='2')=>{const p=await b.newPage({viewport:{width:w,height:844},reducedMotion:'reduce'});p.on('pageerror',e=>err.push(e.message));await p.goto('file://'+path.join(__dirname,'../dist/index.html'));await p.evaluate(([k,h,s])=>{v.kg=k;v.height=h;v.sex=s;meds.open()},[kg,cm,sx]);return p}
  const card=async(p,id)=>{await p.evaluate(i=>meds.card(i),id);await p.waitForTimeout(120);return p.locator('#dpBox').count()?p.innerText('#dpBox').catch(()=>''):''}
  let p=await open()
- const D=await p.evaluate(()=>({f:drugData.facts,from:drugData.from,n:meds.rows.length}))
+ const D=await p.evaluate(()=>({f:drugData.facts,from:drugData.from,renal:drugData.renal,n:meds.rows.length}))
  // Only the drugs that have been written and checked. The rest of the app is untouched.
  assert.deepEqual(Object.keys(D.f).map(Number).sort((a,b)=>a-b),[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45])
  // Every line has a source that exists, and no line carries a dose.
  const keys=Object.keys(D.from),seen=new Set()
+ // The kidney block has its own sources: stated doses by band, for the drugs whose dose changes.
+ for(const [id,r] of Object.entries(D.renal)){assert(r.rows.length>=2,id+' renal');assert(r.what&&r.what.length<=32,id+' what')
+  for(const [band,dose,k] of r.rows){assert(band.length>3&&band.length<34,id+' '+band);assert(dose.length>3&&dose.length<140,id+' '+dose);assert(keys.includes(k),id+' renal '+k);seen.add(k)}}
  for(const [id,f] of Object.entries(D.f)){
   const line=[].concat(f.line.no||[],f.line.yes||[],f.line.ask||[])
   assert(line.length>=2,id+' line')
@@ -29,14 +32,16 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
   assert(t.includes('No data found'),id+' names what it does not know')
   assert.equal(await p.locator('#dpBox .dpJump button').count(),await p.locator('#dpBox .dpPart').count(),id+' one button a section')
   assert(await p.locator('#dpBox .dpFrom a, #dpBox .dpFrom .dpBook').count()>=2,id+' sources')
-  // It adds no dose of its own, outside Physicochemical where the product's own strength belongs.
-  assert.doesNotMatch(t.split('Physicochemical')[0].replace(/mg\/mL|mg a vial|mg\/kg\/min|micrograms\/kg\/min|mg in 10–15 mL|units\/mL|mL\/h = |L\/kg|mL\/kg|mg\/kg\/h|to at least \d+ mL|mg\/kg|in 100 mL|: 100 mL/g,''),/\d+(\.\d+)? ?(mg|mL|units)\b/,id+' no dose here')
+  // It adds no dose of its own, outside Physicochemical and the kidney block, where stated doses belong.
+  assert.doesNotMatch(t.split('Physicochemical')[0].split('If the kidneys are failing')[0].replace(/mg\/mL|mg a vial|mg\/kg\/min|micrograms\/kg\/min|mg in 10–15 mL|units\/mL|mL\/h = |L\/kg|mL\/kg|mg\/kg\/h|to at least \d+ mL|mg\/kg|in 100 mL|: 100 mL/g,''),/\d+(\.\d+)? ?(mg|mL|units)\b/,id+' no dose here')
  }
  // In dengue stays on the page, but only what dengue or ICU patients showed: its drug-data lines are now in PK.
  let t=await card(p,7);assert(t.includes('In dengue'));assert(t.includes('long-term beta-blockers'));assert(!/Half-life is about 2\.5 h/.test(t),'no two half-lives')
- // The dose card, the approved sentence, the pump calculator, the kidney settings and the references all stay.
+ // Since 2.55 the pump calculator and the kidney selector are gone (owner, 1 Jan 2027): the card states the rate
+ // for each standard mixture, and the kidney bands are written out. The dose card, the sentence and the references stay.
  for(const id of [3,4,5,6,7]){await p.evaluate(i=>meds.card(i),id);await p.waitForTimeout(120)
-  for(const sel of ['#doseNow','.medDose','.medCalc','#mdKidney','#medPanel details'])assert(await p.locator(sel).count(),id+' kept '+sel)
+  for(const sel of ['#doseNow','.medDose','.dcPump','#medPanel details'])assert(await p.locator(sel).count(),id+' kept '+sel)
+  for(const sel of ['.medCalc','#mdKidney','#mdLiver'])assert.equal(await p.locator(sel).count(),0,id+' gone '+sel)
   assert(await p.innerText('.medDose'),id+' sentence')}
  // Every other drug page is unchanged.
  for(const id of []){assert.equal(await card(p,id),'',id+' untouched')}
