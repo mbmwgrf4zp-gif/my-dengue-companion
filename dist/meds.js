@@ -56,7 +56,7 @@ NSAIDs|13|0|CPG Avoid|Acute dengue pain or fever|Avoid ibuprofen, diclofenac and
  return {id,name,g:g.split(',').map(Number),c:+c,tags:tags.split(' '),why,dose,watch,pages,refs:refs?refs.split(','):[],alias}
 })
 // amount, final mL, diluents, dose limits, maximum supported strength
-const pumps={3:[4,50,['Glucose 5%','Glucose 5% in saline'],0.01,3,320],4:[3,50,['Glucose 5%','Saline 0.9%'],0.04,1,120],5:[100,100,['Saline 0.9%','Glucose 5%'],0.01,0.03,1],6:[250,50,['Glucose 5%','Saline 0.9%'],0.5,40,10000],7:[10,50,['Glucose 5%','Saline 0.9%'],0.375,0.75,200]}
+const pumps={3:[4,50,['Glucose 5%','Glucose 5% in saline'],0.01,3,320],4:[3,50,['Glucose 5%','Saline 0.9%'],0.04,1,120],5:[20,50,['Saline 0.9%','Glucose 5%'],0.01,0.03,1],6:[250,50,['Glucose 5%','Saline 0.9%'],0.5,40,10000],7:[10,50,['Glucose 5%','Saline 0.9%'],0.375,0.75,200]}
 const role={3:'First choice',4:'Selected cases',5:'Adjunct',6:'Inotrope',7:'Alternative',8:'Specialist',9:'Septic shock only',10:'Adjunct',11:'Rescue',14:'Preferred · CAP',15:'Alternative · CAP',16:'Add-on',17:'HAP / VAP',18:'HAP / VAP',19:'Alternative · MDR',28:'First line',29:'Second line',30:'Alternative'}
 const portal=()=>$('medPanel')
 const btn=(s,fn,attr='')=>'<button type="button" '+attr+' onclick="meds.'+fn+'">'+s+'</button>'

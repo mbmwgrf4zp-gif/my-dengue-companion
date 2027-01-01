@@ -141,4 +141,5 @@
 - 2.54: the Precautions and reassessment box is gone from every drug page, at the owner's request. The background leaves the navy blue for near black.
 - 2.55: the drug page decluttered, at the owner's request. Gone: the pump calculator, the kidney and liver selector, the indication question, the weight and calculation notes, and the second Sources block. New: the dose for every CrCl band on the eight drugs whose dose changes, from a local ICU dosing guide the owner supplied, labelled as local practice, and a pump rate column for each standard mixture in a local ICU dilution protocol. A drug page is 39% shorter.
 - 2.56: no hospital is named. The renal doses and the mixtures are labelled local ICU practice, not in the dengue CPG, in the app's own convention.
+- 2.57: vasopressin mixes 20 units in 50 mL, following the local ICU dilution protocol, in place of 100 units in 100 mL. Rates: 1.5, 3 and 4.5 mL/h for 0.01, 0.02 and 0.03 units/min.
 - Next small fixes are 2.13.1 and so on. A larger change is 3.0.
