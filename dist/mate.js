@@ -63,7 +63,11 @@ const mate=(()=>{
  // Everywhere she is under the glass, she knocks on it from inside. Only the picture moves; buttons and words stay still.
  // The Pause button beside the vessel stops her too, and she is still with reduced motion.
  const NS='http://www.w3.org/2000/svg'
+ // She can be drawn after the last redraw, so any new glass is roused as soon as it appears.
+ let due=0
  function knock(){for(const bug of document.querySelectorAll('.bug:not([data-knock])'))if(!bug.closest('.mateBug'))rouse(bug)}
+ function rouseSoon(){if(due)return;due=requestAnimationFrame(()=>{due=0;knock()})}
+ new MutationObserver(rouseSoon).observe(document.documentElement,{subtree:true,childList:true})
  function rouse(bug){
   const arms=bug.querySelectorAll(':scope>g[fill="none"]')[1],arm=arms?.querySelectorAll('path')
   if(arm?.length!==4)return

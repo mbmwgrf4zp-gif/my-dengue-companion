@@ -1274,7 +1274,32 @@ body.tooled #rgResult:has(+.resScale){min-height:0;padding-right:18px}
 .medDose.asText{margin:6px 0 14px;border-left-width:3px;font-size:16px;font-weight:450;line-height:1.45;color:var(--soft)}
 @media(max-width:359px){.doseNow{padding-inline:12px}.dcCourse b{font-size:17px}.dcMain strong{font-size:29px}#medPanel>h3 .ico.art{height:44px;width:50px}}@media(min-width:760px){.doseNow{max-width:640px}}
 /* Tools: four tiles that keep moving (owner's decision, 31 Dec 2026). Each shows what the tool is about, never a patient's result. At rest, and for anyone who asks for less motion, they are the still pictures. */
-.mvDrop,.mvPee{opacity:0}
+.mvDrop,.mvPee,.mvFade{opacity:0}
+/* Apple set, 1 Jan 2027: every loop shows what the tool measures, and stops with reduced motion or while shock is managed. */
+@media(prefers-reduced-motion:no-preference){body:not(.stillAir) #matches .tile :is(.mvRiseS,.mvSink,.mvHold,.mvTravel,.mvPulse,.mvBlanch,.mvFade,.mvTrace){animation:5s ease-in-out infinite}
+body:not(.stillAir) #matches .tile .mvRiseS{animation-name:mvRiseS}body:not(.stillAir) #matches .tile .mvSink{animation-name:mvSink}
+body:not(.stillAir) #matches .tile .mvHold{animation-name:mvHold;transform-origin:24px 24px}body:not(.stillAir) #matches .tile .mvTravel{animation-name:mvTravel}
+body:not(.stillAir) #matches .tile .mvPulse{animation-name:mvPulse;transform-box:fill-box;transform-origin:50% 50%}
+body:not(.stillAir) #matches .tile .mvPulse.p2{animation-delay:.5s}body:not(.stillAir) #matches .tile .mvPulse.p3{animation-delay:1s}
+body:not(.stillAir) #matches .tile .mvBlanch{animation-name:mvBlanch}body:not(.stillAir) #matches .tile .mvFade{animation-name:mvFade}
+body:not(.stillAir) #matches .tile .mvTrace{animation-name:mvTrace;stroke-dasharray:150;animation-timing-function:ease-out}
+body:not(.stillAir) #matches .tile :is(.mvBreathe,.mvDrop2,.mvSqueeze,.mvRing){animation:5s ease-in-out infinite}
+body:not(.stillAir) #matches .tile .mvBreathe{animation-name:mvBreathe;transform-box:fill-box;transform-origin:50% 90%}
+body:not(.stillAir) #matches .tile .mvDrop2{animation-name:mvDrop2}
+body:not(.stillAir) #matches .tile .mvSqueeze{animation-name:mvSqueeze}
+body:not(.stillAir) #matches .tile .mvRing{animation-name:mvRing;transform-box:fill-box;transform-origin:50% 50%}}
+@keyframes mvBreathe{0%,100%{transform:scale(1)}46%{transform:scale(1.1)}}
+@keyframes mvDrop2{0%,24%{transform:translateY(-4px);opacity:0}40%{opacity:1}80%{transform:translateY(3px);opacity:1}100%{transform:translateY(5px);opacity:0}}
+@keyframes mvSqueeze{0%,100%{transform:none}50%{transform:scaleX(1.5)}}
+@keyframes mvRing{0%,58%,100%{transform:rotate(0)}64%{transform:rotate(-11deg)}70%{transform:rotate(9deg)}76%{transform:rotate(-6deg)}82%{transform:rotate(0)}}
+@keyframes mvRiseS{0%,8%{transform:translateY(12px)}58%,100%{transform:none}}
+@keyframes mvSink{0%,8%{transform:none}58%,100%{transform:translateY(10px)}}
+@keyframes mvHold{0%,60%{transform:none;opacity:1}72%{transform:scale(.72);opacity:.35}100%{transform:scale(.72);opacity:.35}}
+@keyframes mvTravel{0%,6%{transform:none}64%,100%{transform:translate(38px,-17px)}}
+@keyframes mvPulse{0%,55%,100%{transform:scale(1);opacity:.55}22%{transform:scale(1.35);opacity:1}}
+@keyframes mvBlanch{0%,14%{opacity:0}30%,52%{opacity:1}74%,100%{opacity:0}}
+@keyframes mvFade{0%,20%{opacity:0}44%,92%{opacity:1}100%{opacity:0}}
+@keyframes mvTrace{0%,6%{stroke-dashoffset:150}62%,100%{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:no-preference){body:not(.stillAir) #matches .tile :is(.mvLevel,.mvFill,.mvNeedle,.mvBeat,.mvDrop,.mvPee){animation:5s ease-in-out infinite;will-change:transform}
 body:not(.stillAir) #matches .tile .mvLevel{animation-name:mvLevel}body:not(.stillAir) #matches .tile .mvFill{animation-name:mvFill}body:not(.stillAir) #matches .tile .mvNeedle{animation-name:mvNeedle;transform-origin:24px 31px}body:not(.stillAir) #matches .tile .mvBeat{animation:mvBeat 2.4s ease-in-out infinite;transform-origin:24px 24px}body:not(.stillAir) #matches .tile .mvDrop{animation:mvDrop 1s ease-in infinite}body:not(.stillAir) #matches .tile .mvPee{animation:mvPee 1s ease-in infinite}body:not(.stillAir) #matches .tile .mvLine{stroke-dasharray:4 40}}
 @keyframes mvLevel{0%{transform:none}72%{transform:translateY(28px)}88%,100%{transform:none}}@keyframes mvFill{0%{transform:translateY(27px)}78%,94%{transform:none}100%{transform:translateY(27px)}}@keyframes mvNeedle{0%{transform:none}18%,30%{transform:rotate(-42deg)}66%,78%{transform:rotate(92deg)}100%{transform:none}}@keyframes mvBeat{0%,40%,100%{transform:none}20%{transform:scale(1.13)}}@keyframes mvDrop{0%{transform:none;opacity:0}15%,75%{opacity:1}100%{transform:translateY(20px);opacity:0}}@keyframes mvPee{0%{transform:translateY(-6px);opacity:0}20%{opacity:1}100%{transform:translateY(24px);opacity:0}}
@@ -1282,6 +1307,22 @@ body:not(.stillAir) #matches .tile .mvLevel{animation-name:mvLevel}body:not(.sti
 @media(prefers-reduced-motion:no-preference){body:not(.stillAir) #medPanel .mdGrid :is(.mvPush,.mvStrike,.mvRise){animation:5s ease-in-out infinite;will-change:transform}
 body:not(.stillAir) #medPanel .mdGrid .mvPush{animation-name:mvPush}body:not(.stillAir) #medPanel .mdGrid .mvStrike{animation-name:mvStrike;stroke-dasharray:48}body:not(.stillAir) #medPanel .mdGrid .mvRise{animation-name:mvRise}body:not(.stillAir) #medPanel .mdGrid .mvBleed{animation:mvBleed 2.6s ease-in-out infinite}body:not(.stillAir) #medPanel .mdGrid .mvBleed.two{animation-delay:-1.3s}}
 #medPanel .mdGrid .ico.art{overflow:visible}
+/* Apple set on the Meds tiles, 1 Jan 2027. Same rule: still with reduced motion, still while shock is managed. */
+@media(prefers-reduced-motion:no-preference){body:not(.stillAir) #medPanel .mdGrid :is(.mvBleed,.mvCuff,.mvBolt,.mvFade2,.mvWobble,.mvDrop2,.mvBeat2,.mvRiseS){animation:5s ease-in-out infinite}
+body:not(.stillAir) #medPanel .mdGrid .mvBleed{animation-name:mvBleed}body:not(.stillAir) #medPanel .mdGrid .mvBleed.two{animation-delay:.7s}
+body:not(.stillAir) #medPanel .mdGrid .mvCuff{animation-name:mvCuff;transform-box:fill-box;transform-origin:50% 50%}
+body:not(.stillAir) #medPanel .mdGrid .mvBolt{animation-name:mvBolt}
+body:not(.stillAir) #medPanel .mdGrid .mvFade2{animation-name:mvFade2}
+body:not(.stillAir) #medPanel .mdGrid .mvWobble{animation-name:mvWobble;transform-box:fill-box;transform-origin:50% 50%}
+body:not(.stillAir) #medPanel .mdGrid .mvDrop2{animation-name:mvDrop2}
+body:not(.stillAir) #medPanel .mdGrid .mvBeat2{animation-name:mvBeat2;transform-box:fill-box;transform-origin:50% 60%}
+body:not(.stillAir) #medPanel .mdGrid .mvRiseS{animation-name:mvRiseS}}
+@keyframes mvBleed{0%,16%{transform:translateY(-3px);opacity:0}30%{opacity:1}74%{transform:translateY(4px);opacity:1}88%,100%{transform:translateY(6px);opacity:0}}
+@keyframes mvCuff{0%,100%{transform:scale(1)}48%{transform:scale(1.18)}}
+@keyframes mvBolt{0%,40%{opacity:.62}46%,56%{opacity:1}62%,100%{opacity:.62}}
+@keyframes mvFade2{0%,18%{opacity:1}46%,64%{opacity:.25}90%,100%{opacity:1}}
+@keyframes mvWobble{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg)}65%{transform:rotate(4deg)}}
+@keyframes mvBeat2{0%,100%{transform:scale(1)}14%{transform:scale(1.12)}26%{transform:scale(1)}40%{transform:scale(1.08)}}
 @keyframes mvPush{0%,6%{transform:none}78%{transform:translateX(-15px)}92%,100%{transform:none}}@keyframes mvStrike{0%,8%{stroke-dashoffset:48}28%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:-48}}@keyframes mvRise{0%,8%{transform:translateY(12px)}72%,86%{transform:none}100%{transform:translateY(12px)}}@keyframes mvBleed{0%{transform:translateY(-6px);opacity:0}25%,60%{transform:none;opacity:1}100%{transform:translateY(7px);opacity:0}}
 /* With a Recent row under them, the tiles give up a few pixels so the page still fits an iPhone without scrolling. */
 @media(max-width:1023px) and (max-height:899px){#medPanel .mdGrid:has(+.mdRecent)>button.mdAvoid,#medPanel .mdGrid:has(+.mdRecent)>button:is(.mdMid,.mdSmall,.mdOwn){min-height:48px!important}.mdRecent{margin-top:8px}#medPanel:has(>.footBar):has(.mdRecent){padding-bottom:calc(var(--foot) + 9px)}}
