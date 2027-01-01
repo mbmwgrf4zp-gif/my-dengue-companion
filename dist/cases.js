@@ -2,11 +2,17 @@
 // Fictional and separate from the patient session. It saves nothing itself: play.js keeps which files are finished.
 const caseFile=(()=>{
  const NEED=4,KEEP=2,runs={}
+ // Six scenes still need 4. Longer files need two thirds, rounded up: 10 needs 7, 12 needs 8.
+ const need=n=>n<=6?NEED:Math.ceil(n*2/3)
+ // A scene marked crit is safety-critical. Missing one first time means the file is not closed, however well the rest went.
+ const missedCrit=()=>run.list.some((s,i)=>s.crit&&run.marks[i]!==true)
  let run=null
  const $c=id=>document.getElementById(id),shuffle=a=>{const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[x[i],x[j]]=[x[j],x[i]]}return x}
  const roman=['xiv','xv','xvi','xvii'],pdf=p=>roman.includes(p)?19+roman.indexOf(p):p+22
  const cite=(p,short)=>'<a class="cite" target="_blank" rel="noopener" href="./cpg-2026.pdf#page='+pdf(p)+'">'+(short?'':'CPG ')+'p. '+p+' ↗</a>'
- const pages=s=>[...new Set(s.p.map(x=>x[0]))],cites=s=>'<p class="cfCites">CPG '+pages(s).map(p=>cite(p,1)).join(' ')+'</p>'
+ const pages=s=>[...new Set((s.p||[]).map(x=>x[0]))]
+ const outside=s=>s.src?'<p class="cfSrc">Not in the dengue CPG. '+[...new Set(s.src.map(x=>x[0]))].join(' · ')+'</p>':''
+ const cites=s=>(pages(s).length?'<p class="cfCites">CPG '+pages(s).map(p=>cite(p,1)).join(' ')+'</p>':'')+outside(s)
  const btn=(js,label,cls='')=>'<button type="button"'+(cls?' class="'+cls+'"':'')+' onclick="caseFile.'+js+'">'+label+'</button>'
  const figure=g=>'<button type="button" class="cfPic" aria-label="Make the picture larger or smaller" onclick="this.classList.toggle(\'big\')"><img src="cpg-'+g+'.webp" alt="From the CPG: '+learnV3.figure(g)+'"></button>'
  const near=(s,v)=>v>=(s.lo??s.a)&&v<=(s.hi??s.a)
@@ -48,7 +54,7 @@ const caseFile=(()=>{
  function tell(){run.t.shown=true;run.t.last=String(run.t.s.a);slip();done();paint()}
  function next(){if(!run?.t.over)return
   run.t=null;do run.at++;while(run.at<run.list.length&&run.marks[run.at]===true)
-  if(run.at>=run.list.length){run.step='end';const ok=score();if(ok>=(run.review?KEEP:NEED))nightWard.closed(run.id,run.review)}else deal()
+  if(run.at>=run.list.length){run.step='end';const ok=score();if(ok>=(run.review?KEEP:need(run.list.length))&&!missedCrit())nightWard.closed(run.id,run.review)}else deal()
   show()
  }
  const score=()=>run.marks.filter(Boolean).length
@@ -80,17 +86,23 @@ const caseFile=(()=>{
  function scene(){
   const {c,t}=run,{s}=t,over=t.over
   return '<div class="learnPage nwPage caseFile"><header class="cfHead"><p><b>'+c.title+'</b> <span>'+c.who+'</span></p>'+bar()+'</header>'+
-   '<section class="cfScene">'+(s.g?'<b class="nwTag">Mortality learning point</b>':'')+'<h3 id="qHead" tabindex="-1">'+s.w+'</h3><p>'+s.s+'</p>'+(s.t?table(s.t):'')+(s.pic?figure(s.pic):'')+'</section>'+
+   '<section class="cfScene">'+(s.g?'<b class="nwTag">Mortality learning point</b>':'')+'<h3 id="qHead" tabindex="-1">'+s.w+'</h3><p>'+s.s+'</p>'+(s.t?table(s.t):'')+(s.pic?figure(s.pic):'')+(s.viz&&typeof phViz!=='undefined'?phViz.draw(s.viz):'')+'</section>'+
    '<section class="cfAsk"><h4>'+s.q+'</h4>'+(hint[s.k]&&!over?'<p class="cfHint">'+hint[s.k]+'</p>':'')+'<div id="cfTask">'+task()+'</div>'+
    '<div aria-live="polite">'+(over?'<div class="cfWhy"><b>'+(t.shown?'The answer is '+s.a.toLocaleString('en')+(s.u?' '+s.u:'')+'.':t.slip?'Right this time.':'Right first time.')+'</b><p>'+s.why+'</p>'+cites(s)+'</div>'+btn('next()',last()?'Close the file':'Next scene','primary cfGo')+(s.after?'<details class="cfMore"><summary>See it in the CPG</summary>'+figure(s.after)+'</details>':''):'')+'</div></section></div>'
  }
  const last=()=>!run.list.some((s,i)=>i>run.at&&run.marks[i]!==true)
  function end(){
-  const {c,list,marks,review}=run,n=list.length,ok=score(),need=review?KEEP:NEED,pass=ok>=need,ways=nightWard.after(run.id,pass,review)
-  return '<div class="learnPage nwPage caseFile"><header class="nwWho"><p>'+c.title+', '+c.who+'</p><h3 id="qHead" tabindex="-1">'+(pass?'Case closed':'Not closed yet')+'</h3><p>'+ok+' of '+n+' right first time. '+(pass?'':'You need '+need+'. Play the '+(n-ok)+' that slipped again.')+'</p></header>'+
-   '<section class="nwCard"><h4>'+(ok===n?'What you did':'What to read again')+'</h4><ul class="nwTicks">'+list.map((s,i)=>'<li class="'+(marks[i]?'yes':'')+'"><i aria-hidden="true">'+(marks[i]?'✓':'○')+'</i><span><b>'+s.q+'</b><span class="vh">'+(marks[i]?' Right first time':' Slipped')+'</span>'+(marks[i]?'':' '+cites(s))+'</span></li>').join('')+'</ul></section>'+
+  const {c,list,marks,review}=run,n=list.length,ok=score(),want=review?KEEP:need(n),crit=missedCrit(),pass=ok>=want&&!crit,ways=nightWard.after(run.id,pass,review)
+  return '<div class="learnPage nwPage caseFile"><header class="nwWho"><p>'+c.title+', '+c.who+'</p><h3 id="qHead" tabindex="-1">'+(pass?'Case closed':'Not closed yet')+'</h3><p>'+ok+' of '+n+' right first time. '+(pass?'':crit?'One of the scenes you missed is one a patient cannot afford. Play it again.':'You need '+want+'. Play the '+(n-ok)+' that slipped again.')+'</p></header>'+
+   '<section class="nwCard"><h4>'+(ok===n?'What you did':'What to read again')+'</h4><ul class="nwTicks">'+list.map((s,i)=>'<li class="'+(marks[i]?'yes':s.crit?'crit':'')+'"><i aria-hidden="true">'+(marks[i]?'✓':'○')+'</i><span><b>'+s.q+'</b>'+(s.crit&&!marks[i]?'<em>This one matters most</em>':'')+'<span class="vh">'+(marks[i]?' Right first time':' Slipped')+'</span>'+(marks[i]?'':' '+cites(s))+'</span></li>').join('')+'</ul></section>'+
+   (c.dbf&&!review?debrief(c.dbf):'')+
    '<div class="learnNext">'+(pass?'':btn('again()','Play '+(n-ok===1?'that one':'those '+(n-ok)),'primary'))+ways+'</div><p class="learnNote">Fictional patients and simulated readings, written from the CPG. A finished file is practice, not proof of competence. Only the files you finish are saved, on this device.</p></div>'
  }
+ // The debrief is not a scene and is not scored. It says what happened, what changed the course, and where the first chance was.
+ const debrief=d=>'<section class="nwCard cfDbf"><h4>What happened</h4><p>'+d.out+'</p>'+
+  '<dl><dt>What changed the course</dt><dd>'+d.turn+'</dd><dt>The first sign</dt><dd>'+d.first+'</dd><dt>The earliest chance to act</dt><dd>'+d.early+'</dd></dl>'+
+  (d.line?'<h4>The timeline</h4><ol class="cfLine">'+d.line.map(([w,t])=>'<li><b>'+w+'</b><span>'+t+'</span></li>').join('')+'</ol>':'')+
+  '<p class="cfRead">'+d.read+'</p></section>'
  const page=()=>run.step==='end'?end():scene()
  return {open,half,drop,page,tap,check,fill,tell,next,again,cite,pages:id=>[...new Set(caseFiles[id].sc.flatMap(pages))],get run(){return run}}
 })()
