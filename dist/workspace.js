@@ -197,7 +197,11 @@ box.style.setProperty('--ring','url("data:image/svg+xml,'+encodeURIComponent('<s
   ['Urine output','','tool(3)','jug',1,'t'],['Lines','Lines and tubes','bedPages.open(\'lines\')','body',1,'t'],['In and out','Fluid accumulation','roundsGuide.show(8)','io',1],['Stop IV?','Reduce or stop IV?','roundsGuide.show(1)','tap',1],
   ['Lactate','',at(6,1),'lac',2],['P/F ratio','',at(6,0),'lung',2],['Vent','Driving pressure',at(6,2),'vent',2],['ROX','For HFNC','roundsGuide.show(9)','rox',2],['HACOR','For NIV','roundsGuide.show(10)','mask',2],
   ['AKI','Stage, KDIGO','roundsGuide.show(11)','kidney',5],['DIC','Score, ISTH','roundsGuide.show(13)','clot',5],['HLH','Screen, HScore','tool(4)','cell',5],['Heart, brain','Signs to act on','bedPages.open(\'signs\')','ecg',5,'s two'],
-  ['Call doctor?','Numbers on the monitoring chart','ward.open()','phone',4,'s two'],['Go home?','Discharge checks','tool(5)','home',4]]
+  ['Call doctor?','Numbers on the monitoring chart','ward.open()','phone',4,'s two'],['Go home?','Discharge checks','tool(5)','home',4],
+  // Need kit most wards do not have, so they sit last and quieter. The owner brought them back into the
+  // grid on 2 Jan 2027: they are tools, and anyone may move one up with rearrange.
+  ['PPV / SVV','Needs an arterial line',at(6,3),'ppv',3,'s',1],['Flow change','After a leg raise or fluid',at(6,4),'flow',3,'w',1],
+  ['IAP','Intra-abdominal pressure','roundsGuide.show(12)','belly',5,'s',1]]
  // Everything that is read rather than calculated. Shown on "Bleeding or other problems".
  const ref=(...ks)=>ks.map(k=>[refs[k][0],"openReference('@"+k+"')"])
  const rounds=(...xs)=>xs.map(([t,i])=>[t,'roundsGuide.show('+i+')'])
@@ -223,7 +227,7 @@ box.style.setProperty('--ring','url("data:image/svg+xml,'+encodeURIComponent('<s
  function groupLibrary(){
   const box=$('matches');if(!box)return;if(box.dataset.tools)return riskStrip()
   box.dataset.tools='1';$('look').hidden=true;$('library').querySelector('h2').textContent='Tools'
-  box.innerHTML=toolbox.map(([s,hint,fn,pic,c,size='s'])=>'<button type="button" class="choice tile '+size+' tone'+c+'" onclick="'+fn+'"'+(hint&&size!=='xl'?' aria-label="'+s+'. '+hint+'"':'')+'>'+tiles.pic(pic)+'<span>'+s+(size==='xl'?'<small>'+hint+'</small>':size==='strip'?'<small></small>':'')+'</span></button>').join('')
+  box.innerHTML=toolbox.map(([s,hint,fn,pic,c,size='s',kit])=>'<button type="button" class="choice tile '+size+' tone'+c+(kit?' kit':'')+'" onclick="'+fn+'"'+(hint&&size!=='xl'?' aria-label="'+s+'. '+hint+'"':'')+'>'+tiles.pic(pic)+'<span>'+s+(size==='xl'?'<small>'+hint+'</small>':size==='strip'?'<small></small>':'')+'</span></button>').join('')
   riskStrip()
   box.insertAdjacentHTML('afterend','<nav class="footBar" aria-label="Main">'+shell33.bar('tools','closeLibrary();')+'</nav>')
  }

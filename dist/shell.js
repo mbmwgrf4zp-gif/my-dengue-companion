@@ -189,7 +189,7 @@ function init(){
  if(native)Object.defineProperty(document,'fullscreenEnabled',{configurable:true,get:()=>innerWidth<1024&&native.get.call(document)})
  if(typeof workspace!=='undefined')workspace.init()
  const tile=(icon,label,i)=>btn(icon,label,typeof i==='string'?i:'shell33.action('+i+')')
- $('moreList').innerHTML=tile('person','New patient',5).replace('<button','<button class="newPt"')+'<div id="upCard" class="upCard"></div><div class="moreTiles">'+tile('book','CPG and references',0)+tile('chart','Visual guides',1)+tile('help','1-minute guide','newHere.open()')+tile('share','Share app',2)+'</div><h3 class="moreHead">Needs special equipment</h3><div class="moreTiles">'+tile('drop','PPV / SVV',"shell33.go('tool(6);openTab(6,true,3)')")+tile('fluid','Flow change',"shell33.go('tool(6);openTab(6,true,4)')")+tile('organ','Intra-abdominal pressure',"shell33.go('roundsGuide.show(12)')")+'</div>'
+ $('moreList').innerHTML=tile('person','New patient',5).replace('<button','<button class="newPt"')+'<div id="upCard" class="upCard"></div><div class="moreTiles">'+tile('book','CPG and references',0)+tile('chart','Visual guides',1)+tile('help','1-minute guide','newHere.open()')+tile('share','Share app',2)+'</div>'
  sheet($('sheet33'))
 }
 return {init,bar,cpg:cpgIcon,view:()=>mode,done,home,start,back,resume,reassess,sync,render,weight,prepare,apply,medPill,more,action,go,animate,refresh:()=>landing?sync():bedsideHome(),journey:t=>{leaveFocus();reference='';reviewing=editing=false;landing=current==='start';document.body.classList.add('home');journeyTitle=t;render('journey')}}

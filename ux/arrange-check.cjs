@@ -9,7 +9,7 @@ const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg'
 let n=0;const ok=(x,m)=>{n++;assert(x,m)}
 
 const grids={
- tools:{open:'libraryOpen()',sel:'#matches',count:25},
+ tools:{open:'libraryOpen()',sel:'#matches',count:28},
  meds:{open:'meds.open()',sel:'#mdList .mdGrid',count:14}
 }
 const keys=(p,sel)=>p.evaluate(s=>[...document.querySelector(s).children]

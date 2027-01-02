@@ -163,4 +163,5 @@
 - 2.76: each pin on the road draws its own pale disc, so the fourteen Aedes are still there in a browser that recolours the Learn pages to dark. ux/forcedark-check.cjs now holds the map too.
 - 2.77: the Tools and Medications tiles can be put in your own order. Tap the rearrange button beside the heading, tap a tile, tap where it goes. Reset order puts it back. Kept on that device only, in dengue-order.
 - 2.78: the Training page is thinner. The family card and Start here are one card, To catch one and the chart limits list are gone, the footer notes are gone, and Just quiz me is a filled card you cannot miss.
+- 2.79: PPV / SVV, Flow change and intra-abdominal pressure are back in the Tools grid, last and quieter, instead of sitting in More under the update check. All 28 still fit one screen, and you can move any of them up.
 - Next small fixes are 2.13.1 and so on. A larger change is 3.0.

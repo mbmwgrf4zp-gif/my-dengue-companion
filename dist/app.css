@@ -1443,3 +1443,9 @@ mark{background:none;color:var(--tk,#c1cfdd);font-weight:700}mark.tk-g{color:#8f
 #learnV3 .quizMe{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;margin-top:22px!important;padding:14px 16px!important;border:0!important;border-radius:18px!important;background:#1b5a60!important;color:#fff!important;box-shadow:0 -5px 0 -1px #2d7c83,0 -10px 0 -2px #3f9aa8}
 #learnV3 .quizMe b{font-size:18px}
 #learnV3 .quizMe small{color:#cfe8ee!important;font-size:14px}
+
+/* Tools that need kit most wards do not have: last in the grid and quieter, so they do not compete with
+   the everyday ones. The label keeps full contrast; only the picture and the panel are softened. */
+#matches .choice.tile.kit{background:#14161a}
+#matches .choice.tile.kit svg{opacity:.62}
+#matches .choice.tile.kit span{color:#c9ced6}
