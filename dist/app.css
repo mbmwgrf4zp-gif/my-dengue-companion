@@ -1305,19 +1305,11 @@ body:not(.stillAir) #matches .choice.t .mvFill{animation-name:mvFill}
 body:not(.stillAir) #matches .choice.t .mvPee{animation-name:mvPee}}
 @keyframes mvLevel{0%{transform:none}72%{transform:translateY(28px)}88%,100%{transform:none}}@keyframes mvFill{0%{transform:translateY(27px)}78%,94%{transform:none}100%{transform:translateY(27px)}}@keyframes mvNeedle{0%{transform:none}18%,30%{transform:rotate(-42deg)}66%,78%{transform:rotate(92deg)}100%{transform:none}}@keyframes mvBeat{0%,40%,100%{transform:none}20%{transform:scale(1.13)}}@keyframes mvDrop{0%{transform:none;opacity:0}15%,75%{opacity:1}100%{transform:translateY(20px);opacity:0}}@keyframes mvPee{0%{transform:translateY(-6px);opacity:0}20%{opacity:1}100%{transform:translateY(24px);opacity:0}}
 /* Medications: Shock, Avoid, Bleeding and Overload keep moving on the first page only. On a drug's own page the same pictures are still, so nothing moves beside a dose (owner's decision, 31 Dec 2026). */
-@media(prefers-reduced-motion:no-preference){body:not(.stillAir) #medPanel .mdGrid :is(.mvPush,.mvStrike,.mvRise){animation:5s ease-in-out infinite;will-change:transform}
-body:not(.stillAir) #medPanel .mdGrid .mvPush{animation-name:mvPush}body:not(.stillAir) #medPanel .mdGrid .mvStrike{animation-name:mvStrike;stroke-dasharray:48}body:not(.stillAir) #medPanel .mdGrid .mvRise{animation-name:mvRise}body:not(.stillAir) #medPanel .mdGrid .mvBleed{animation:mvBleed 2.6s ease-in-out infinite}body:not(.stillAir) #medPanel .mdGrid .mvBleed.two{animation-delay:-1.3s}}
+@media(prefers-reduced-motion:no-preference){body:not(.stillAir) #medPanel .mdGrid :is(.mvPush,.mvStrike){animation:5s ease-in-out infinite;will-change:transform}
+body:not(.stillAir) #medPanel .mdGrid .mvPush{animation-name:mvPush}body:not(.stillAir) #medPanel .mdGrid .mvStrike{animation-name:mvStrike;stroke-dasharray:48}}
 #medPanel .mdGrid .ico.art{overflow:visible}
 /* Apple set on the Meds tiles, 1 Jan 2027. Same rule: still with reduced motion, still while shock is managed. */
-@media(prefers-reduced-motion:no-preference){body:not(.stillAir) #medPanel .mdGrid :is(.mvBleed,.mvCuff,.mvBolt,.mvFade2,.mvWobble,.mvDrop2,.mvBeat2,.mvRiseS){animation:5s ease-in-out infinite}
-body:not(.stillAir) #medPanel .mdGrid .mvBleed{animation-name:mvBleed}body:not(.stillAir) #medPanel .mdGrid .mvBleed.two{animation-delay:.7s}
-body:not(.stillAir) #medPanel .mdGrid .mvCuff{animation-name:mvCuff;transform-box:fill-box;transform-origin:50% 50%}
-body:not(.stillAir) #medPanel .mdGrid .mvBolt{animation-name:mvBolt}
-body:not(.stillAir) #medPanel .mdGrid .mvFade2{animation-name:mvFade2}
-body:not(.stillAir) #medPanel .mdGrid .mvWobble{animation-name:mvWobble;transform-box:fill-box;transform-origin:50% 50%}
-body:not(.stillAir) #medPanel .mdGrid .mvDrop2{animation-name:mvDrop2}
-body:not(.stillAir) #medPanel .mdGrid .mvBeat2{animation-name:mvBeat2;transform-box:fill-box;transform-origin:50% 60%}
-body:not(.stillAir) #medPanel .mdGrid .mvRiseS{animation-name:mvRiseS}}
+/* Owner's decision, 2 Jan 2027: on Meds only Shock and Avoid in dengue move, as only the bag and the jug move on Tools. */
 @keyframes mvBleed{0%,16%{transform:translateY(-3px);opacity:0}30%{opacity:1}74%{transform:translateY(4px);opacity:1}88%,100%{transform:translateY(6px);opacity:0}}
 @keyframes mvCuff{0%,100%{transform:scale(1)}48%{transform:scale(1.18)}}
 @keyframes mvBolt{0%,40%{opacity:.62}46%,56%{opacity:1}62%,100%{opacity:.62}}

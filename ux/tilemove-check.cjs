@@ -16,8 +16,9 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  p=await open({reducedMotion:'reduce'});assert.deepEqual(await live(p),[]);assert(await p.evaluate("[...document.querySelectorAll('.mvDrop,.mvPee,.mvFade')].every(e=>getComputedStyle(e).opacity==='0')"),'no stray drops or half-faded marks');await p.context().close()
  // Medications: four move, and nothing moves on any drug page or list beside a dose.
  const med=p=>p.evaluate(()=>[...new Set(document.getAnimations().filter(a=>a.playState==='running'&&/^mv/.test(a.animationName)).map(a=>a.effect.target.closest('#medPanel button')?.querySelector('b').textContent||'elsewhere'))].sort())
- // Since the Apple set every problem tile moves on this page, and still nothing moves on a drug's own page.
- const four=['Avoid in dengue','Bleeding','Cardiac','Fever & nausea','Glucose','Infection','Intubation','Liver failure','Overload','Seizures','Shock'];for(const [w,h] of [[320,640],[390,844],[1366,800]]){p=await open({viewport:{width:w,height:h}});await p.evaluate("closeLibrary();meds.open()");await p.waitForTimeout(250);assert.deepEqual(await med(p),four)
+ // Owner's decision, 2 Jan 2027: on Meds only Shock and Avoid in dengue move, as only the bag and the jug move
+ // on Tools. Nothing moves on a drug's own page, which has not changed.
+ const four=['Avoid in dengue','Shock'];for(const [w,h] of [[320,640],[390,844],[1366,800]]){p=await open({viewport:{width:w,height:h}});await p.evaluate("closeLibrary();meds.open()");await p.waitForTimeout(250);assert.deepEqual(await med(p),four)
   const b2=()=>p.evaluate(()=>[...document.querySelectorAll('.mdGrid button')].map(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round).join()}).join(' ')),a2=await b2();for(let i=0;i<4;i++){await p.waitForTimeout(300);assert.equal(await b2(),a2)}
   if(w===390)for(let i=0;i<46;i++){await p.evaluate(i=>meds.card(i),i);await p.waitForTimeout(25);assert.deepEqual(await med(p),[],'drug '+i)}
   await p.evaluate('meds.menu()');await p.waitForTimeout(150);if(w===390)assert.deepEqual(await p.evaluate("document.body.classList.add('stillAir')")||await med(p),[]);await p.context().close()}
