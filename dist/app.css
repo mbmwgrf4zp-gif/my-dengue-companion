@@ -1113,7 +1113,9 @@ body.stillAir :is(.bug,.bug *,.mateBug,.mateBug *,.hubWing,.breath,.wing,.drop,.
 .nwWho{background:#222831;color:#fff;border-radius:20px;padding:13px 18px 15px;margin-bottom:12px}.nwWho p{margin:0;font-size:15px;line-height:1.45}.nwWho h3{font:700 21px/1.25 var(--show);margin:0 0 3px}.nwResult .nwWho h3,.nwCallPage .nwWho h3{font-size:26px}
 .nwChart{border:1px solid #cbcdd1;border-radius:14px;overflow:hidden;background:#fff}.nwChart table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0;font-size:14.5px;color:#101113}.nwChart th,.nwChart td{border:0;border-left:1px solid #dbdde0;border-top:1px solid #dbdde0;height:29px;padding:2px 1px;text-align:center;font-weight:600;line-height:1.15;background:none;color:inherit;overflow:hidden;overflow-wrap:normal}.nwChart th:first-child{width:27%;text-align:left;padding-left:9px;border-left:0;font-weight:700;font-size:13.5px}.nwChart thead th{background:#101113;color:#fff;border-color:#292a2c;border-top:0;font-size:13px}.nwChart thead .later{color:#b7babf}
 .nwChart td{font-variant-numeric:tabular-nums}.nwChart .rr th,.nwChart .rr td{background:#b9e3e6}.nwChart .pp th,.nwChart .pp td{background:#fbe0cd}.nwChart .cc th,.nwChart .cc td{background:#e4dcee}.nwChart tbody .nwNext{background:#f5f5f6}.nwChart tbody td.nwRed{color:#a5122b;font-weight:800}.nwChart tbody td.nwCall{background:#a5122b;color:#fff;font-weight:800}.nwChart .pp .nwNow{outline:3px solid #222831;outline-offset:-3px}
-.nwChart .nwGraph th,.nwChart .nwGraph td{padding:0;height:152px;vertical-align:top}.nwPlot{display:block;margin:0 auto;overflow:visible}.nwPlot .grid{stroke:#e6e7e9;fill:none}.nwPlot .bpMark,.nwPlot .prMark{fill:none;stroke:#222831;stroke-width:2.8;stroke-linecap:round}.nwPlot .prMark{stroke:#a5122b}.nwPlot .gap rect{fill:#f3b48c}.nwPlot .gap text{font:800 14px var(--body,inherit);fill:#101113}.nwPlot .low rect{fill:#a5122b}.nwPlot .low text{fill:#fff}
+.nwChart .nwGraph th,.nwChart .nwGraph td{padding:0;height:152px;vertical-align:top}.nwPlot{display:block;margin:0 auto;overflow:visible}.nwPlot .grid{stroke:#e6e7e9;fill:none}/* Samsung Internet recolours this page even though it asks for light only. Such a browser
+   recolours CSS colours but not SVG paint, so these marks take their colour from the text colour. */
+.nwPlot .bpMark,.nwPlot .prMark{filter:drop-shadow(0 0 1.6px #fff) drop-shadow(0 0 1.6px #fff);fill:none;stroke:#222831;stroke-width:2.8;stroke-linecap:round}.nwPlot .prMark{stroke:#c62035}.nwPlot .gap rect{fill:#f3b48c}.nwPlot .gap text{font:800 14px var(--body,inherit);fill:#101113}.nwPlot .low rect{fill:#a5122b}.nwPlot .low text{fill:#fff}
 .nwAxis{position:relative;font-size:13px;font-weight:600}.nwKey{color:#222831;font-weight:800}.nwKey.p{color:#a5122b}.nwAxis i{position:absolute;right:4px;font-style:normal;font-size:13px;line-height:18px;color:#2a2b2e}
 @media (prefers-reduced-motion:no-preference){.nwPlot .fresh rect{animation:nwGrow .45s ease-out;transform-origin:50% 100%;transform-box:fill-box}@keyframes nwGrow{from{transform:scaleY(0)}}}
 .nwDo{margin-top:12px}.nwAsk{background:#fff;border-radius:18px;padding:13px 16px 16px}.nwAsk h4{margin:0;font-size:18px}.nwAsk p{margin:3px 0 10px;font-size:15px}.nwPick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#learnV3 .nwPick button,#learnV3 .nwPick button:hover{min-height:50px;border:0;border-radius:14px;background:#e9eaed;color:#1a1f27;font-size:19px;font-weight:700}
@@ -1384,8 +1386,8 @@ mark{background:none;color:var(--tk,#c1cfdd);font-weight:700}mark.tk-g{color:#8f
 .pvFig figcaption{margin-bottom:.35rem;font-size:.82rem;color:var(--field)}
 .pvFig svg{width:100%;height:auto;display:block}
 .pvP{fill:#3f9aa8}.pvA{fill:#d8893f}
-.pvN{fill:var(--ink);font-size:13px;text-anchor:middle;font-weight:600}
-.pvY,.pvX{fill:var(--field);font-size:13px}
+.pvN{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;fill:var(--ink);font-size:13px;text-anchor:middle;font-weight:600}
+.pvY,.pvX{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;fill:var(--field);font-size:13px}
 .pvY{text-anchor:end}
 .pvRule{stroke:var(--line);stroke-width:.6}
 .pvKey{display:flex;gap:.9rem;margin:.35rem 0 0;font-size:.82rem}
