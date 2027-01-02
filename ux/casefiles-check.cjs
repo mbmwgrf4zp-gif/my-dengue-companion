@@ -15,7 +15,9 @@ const sums={razif:{2:(48-40)/40*100,3:(122-70)-(110-72)},hidayah:{3:(42-35)/35*1
   ok(new Set(c.sc.map(s=>s.k)).size>=3,'at least three kinds of task '+id)
   c.sc.forEach((s,i)=>{const w=id+' '+(i+1)
    for(const [p,t] of s.p){used.add(p);if(t)ok(A[ix(p)].includes(clean(t))||B[ix(p)].includes(clean(t)),w+' p. '+p+': '+t)}
-   ok(s.p.length&&s.why.length>30&&s.why.length<330&&s.s.length<360,w+' length '+s.s.length+' '+s.why.length)
+   // 2 Jan 2027, owner's decision: no upper limit on an explanation. The cap was never his rule; it was invented here
+   // in 2.30 and it cost real teaching text. Only the floor stays, to catch an explanation that was left empty.
+   ok(s.p.length&&s.why.length>30,w+' length '+s.s.length+' '+s.why.length)
    for(const g of [s.pic,s.after])ok(!g||fs.existsSync(path.join(D,'cpg-'+g+'.webp')),w+' '+g)
    ok(!/[–—]|\bdopamine|sodium bicarb/i.test(JSON.stringify([s.w,s.s,s.q,s.why,s.a,s.f,s.no,s.yes])),w+' wording')
    if(s.k==='num'){const v=sums[id]?.[i+1];ok(v!==undefined&&v>=(s.lo??s.a-.01)&&v<=(s.hi??s.a+.01)&&s.a>=(s.lo??s.a)&&s.a<=(s.hi??s.a),w+' sum '+v+' '+s.a)}
