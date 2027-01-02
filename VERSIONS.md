@@ -160,4 +160,5 @@
 - 2.73: The Helipad is the seventh place on the road, between ICU and Home, on the pad that was already in the picture. Si Jentik takes bed 14 there, and her public health case file is open from the start. Notification and the prerequisites for transfer are its CPG pages.
 - 2.74: the public health debrief carries the duty to notify a dengue death, labelled as printed in the 3rd edition of the CPG and in hospital policy, not in the 4th.
 - 2.75: the chart marks and the teaching chart's figures carry a pale halo, so they stay visible in a browser that recolours the Learn pages to dark against their wishes. New test: ux/forcedark-check.cjs.
+- 2.76: each pin on the road draws its own pale disc, so the fourteen Aedes are still there in a browser that recolours the Learn pages to dark. ux/forcedark-check.cjs now holds the map too.
 - Next small fixes are 2.13.1 and so on. A larger change is 3.0.

@@ -36,8 +36,23 @@ let n=0;const ok=(x,m)=>{n++;assert(x,m)}
     const sp=await spread(p,box)
     ok(sp>.18,(dark?'forced dark':'light')+': a chart mark is still drawn against its background, spread '+sp.toFixed(3))
   }
+  // the road map: each pin's disc must stay pale, so the dark drawing on it is still readable
+  await p.evaluate("learnV3.show('night')");await p.waitForTimeout(700)
+  const discs=await p.evaluate(()=>[...document.querySelectorAll('.tmSpot i')].map(e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height}}).filter(o=>o.w>10&&o.h>10&&o.y>60&&o.y+o.h<780))
+  ok(discs.length>=3,'the map draws its pins: '+discs.length)
+  for(const m of discs){
+    const box={x:Math.max(0,m.x+m.w*.2),y:Math.max(0,m.y+m.h*.2),width:m.w*.6,height:m.h*.6}
+    const png=await p.screenshot({clip:box})
+    const data=await p.evaluate(async d=>{const i=new Image();i.src='data:image/png;base64,'+d;await i.decode()
+      const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0)
+      return Array.from(x.getImageData(0,0,c.width,c.height).data)},png.toString('base64'))
+    const ls=[];for(let i=0;i<data.length;i+=4)ls.push(lum([data[i],data[i+1],data[i+2]]))
+    ls.sort((a,b)=>a-b)
+    const pale=ls[Math.floor(ls.length*.75)]
+    ok(pale>.45,(dark?'forced dark':'light')+': a pin disc is still pale, upper quartile '+pale.toFixed(3))
+  }
   await ctx.close()
  }
  await b.close();srv.close()
- console.log('Forced dark leaves every chart mark visible. '+n+' checks passed.')
+ console.log('Forced dark leaves every chart mark and map pin visible. '+n+' checks passed.')
 })().catch(e=>{console.error(e);process.exit(1)})

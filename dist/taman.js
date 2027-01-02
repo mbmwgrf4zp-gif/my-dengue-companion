@@ -24,6 +24,7 @@ const taman=(()=>{
  const down={jentik:1170,razif:85,mei:175,hashim:275,hidayah:365,mariam:465,lim:560,salmah:655,kumar:747,bakar:840,vincent:920,rajan:985,osman:1110,amir:1230},road=y=>180+92*Math.sin(2*Math.PI*(y-25)/390)
  // The helipad is off the road, so its pin stands on the pad in the picture.
  const off={jentik:295},spotX=id=>off[id]??road(down[id])
+ const disc='<svg class="tmDisc" viewBox="0 0 2 2" aria-hidden="true"><circle cx="1" cy="1" r="1" fill="#f4f6f7"/></svg>'
  const drop='<svg viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0Q10 7 10 9.5A5 4.5 0 0 1 0 9.5Q0 7 5 0Z"/></svg>'
  const drops=n=>'<span class="tmDrops"><span class="vh">Difficulty '+n+' of 4</span>'+drop.repeat(n)+'</span>'
  const pc=(v,all)=>(v/all*100).toFixed(2)+'%',at=(x,y)=>'left:'+pc(x,W)+';top:'+pc(y,H)
@@ -36,7 +37,7 @@ const taman=(()=>{
    '<i class="tmGlow" style="'+at(90,552)+'" aria-hidden="true"></i><i class="tmGlow slow" style="'+at(75,886)+'" aria-hidden="true"></i>'+
    '<i class="tmCik" style="'+at(road(1290),1285)+'" aria-hidden="true">'+cik.bug(won?'furious':'smug')+'</i>'+
    items.map(x=>{const y=down[x.id],cx=spotX(x.id),out=x.state==='out',n=x.id===next
-    return '<button type="button" class="tmSpot is-'+x.state+(n?' next':'')+(cx>240?' left':'')+'" style="'+(cx>240?'right:'+pc(W-cx,W):'left:'+pc(cx,W))+';top:'+pc(y-20,H)+'" onclick="'+x.js+'" aria-label="'+(n?'Next. ':'')+'Bed '+x.bed+'. '+x.say+'"><i aria-hidden="true">'+kin.draw(x.id,out?'shadow':x.state==='loose'||x.state==='rattle'?x.state:'')+'</i><b aria-hidden="true">'+(n?'<u>Next</u>':'')+'Bed '+x.bed+(x.state==='kept'?' ✓':'')+drops(x.lvl)+'</b></button>'}).join('')+'</div>'
+    return '<button type="button" class="tmSpot is-'+x.state+(n?' next':'')+(cx>240?' left':'')+'" style="'+(cx>240?'right:'+pc(W-cx,W):'left:'+pc(cx,W))+';top:'+pc(y-20,H)+'" onclick="'+x.js+'" aria-label="'+(n?'Next. ':'')+'Bed '+x.bed+'. '+x.say+'"><i aria-hidden="true">'+disc+kin.draw(x.id,out?'shadow':x.state==='loose'||x.state==='rattle'?x.state:'')+'</i><b aria-hidden="true">'+(n?'<u>Next</u>':'')+'Bed '+x.bed+(x.state==='kept'?' ✓':'')+drops(x.lvl)+'</b></button>'}).join('')+'</div>'
  }
  // One bed's stretch of road for the strip on Home: how far down the picture to look, and where the pin stands.
  function stretch(id){const k=places.findIndex(p=>p.beds.includes(id)),i=k<0?places.length-1:k,mid=stand[i][1]+stand[i][2]/2,y=down[id]??mid;return {at:-(Math.min(y+48,Math.max(y-48,mid))/H*100).toFixed(2)+'%',x:pc(spotX(id),W),y:pc(y,H)}}
