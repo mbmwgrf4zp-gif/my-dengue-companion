@@ -38,7 +38,7 @@ const sums={razif:{2:(48-40)/40*100,3:(122-70)-(110-72)},hidayah:{3:(42-35)/35*1
   const p=await (await b.newContext({viewport:{width,height},reducedMotion:'reduce'})).newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto('file://'+D+'/index.html');await p.evaluate("learnV3.open();learnV3.show('practise')")
   // Each page belongs to one place on the road, and every place counts from nothing to everything.
   if(width===390){const x=await p.evaluate(()=>{const T=taman.places,B=nightWard.test.book,has=(l,q)=>l.some(([a,z])=>typeof q==='string'?q===a:q>=a&&q<=(z??a));return {n:B.map(q=>T.flatMap(t=>t.ch).filter(([,l])=>has(l,q)).length),bad:B.filter(q=>T.flatMap(t=>t.ch).filter(([,l])=>has(l,q)).length!==1),beds:T.flatMap(t=>t.beds),none:nightWard.test.share([[2,117]],new Set()),pics:Object.values(caseFiles).flatMap(c=>c.sc.flatMap(s=>[s.pic,s.after])).filter(g=>g&&!learnV3.figure(g))}})
-   ok(!x.bad.length,'one place each: '+x.bad);ok(new Set(x.beds).size===13,'13 beds on the road');ok(x.none[0]===0&&x.none[1]>90,'counts');ok(!x.pics.length,'named '+x.pics)}
+   ok(!x.bad.length,'one place each: '+x.bad);ok(new Set(x.beds).size===14,'14 beds on the road');ok(x.none[0]===0&&x.none[1]>90,'counts');ok(!x.pics.length,'named '+x.pics)}
   const look=async w=>{const x=await p.evaluate(()=>{const d=document.getElementById('learnV3'),q=d.querySelector('.learnPage');return {o:[d.scrollWidth-d.clientWidth,q.scrollWidth-q.clientWidth],cut:[...q.querySelectorAll('td,th,button,h3,h4,legend,li')].filter(e=>e.offsetParent&&!e.matches('.vh,.cfPic')&&e.scrollWidth>e.clientWidth+1).map(e=>e.textContent),table:[...q.querySelectorAll('.cfTable')].some(t=>t.scrollWidth>t.clientWidth+1),small:[...q.querySelectorAll('button,summary')].filter(e=>e.offsetParent&&e.offsetHeight<44).map(e=>e.textContent),bug:q.querySelectorAll('.kin,.bug').length,bad:/undefined|NaN|null|\[object/.test(q.innerText)}});ok(x.o.every(v=>v<=0)&&!x.cut.length&&!x.table&&!x.small.length&&!x.bug&&!x.bad,width+' '+w+' '+JSON.stringify(x))}
   const ids=Object.keys(C)
   for(const id of ids){
@@ -62,9 +62,10 @@ const sums={razif:{2:(48-40)/40*100,3:(122-70)-(110-72)},hidayah:{3:(42-35)/35*1
    await p.evaluate(i=>play.night(i),id);await p.evaluate("nightWard.leave()");ok(await p.evaluate(i=>nightWard.state(i),id)==='caught',id+' caught once the bed is passed')
   }
   // Home: the end of the road, and every page met.
-  // 1 Jan 2027: the family is fourteen. Si Jentik has no bed and is caught by closing the district file,
-  // so passing every bed now leaves one still loose and Cik Aedes does not concede yet.
-  await p.click('.tmPlace >> nth=5');ok(/Catch my whole family/.test(await p.innerText('.placePage'))&&/13 of 14 caught, 13 of (\d+) case files, (\d+) of \2 CPG pages/.test(await p.innerText('.placePage')),'finale '+await p.innerText('.placePage'));
+  // 2 Jan 2027: Si Jentik now has bed 14 at the Helipad, the seventh place, so Home is nth=6.
+  // This suite plays only the thirteen files in casedata.js, not her public health file, so one of the
+  // fourteen is still uncaught here and Cik Aedes does not concede yet.
+  await p.click('.tmPlace >> nth=6');await p.waitForSelector('.kinHead');ok(/Catch my whole family/.test(await p.innerText('.placePage'))&&/13 of 14 caught, 13 of (\d+) case files, (\d+) of \2 CPG pages/.test(await p.innerText('.placePage')),'finale '+await p.innerText('.placePage'));
   // Half way: Back keeps the place, and nothing about it is saved.
   await p.evaluate("nightWard.leave();nightWard.open('mei',true)");await p.evaluate(()=>{const {t}=caseFile.run;t.opts.forEach(([,o,r],j)=>caseFile.fill(j,o.indexOf(r)));caseFile.next()});await p.click('.learnBack');ok(await p.isVisible('.placePage')||await p.isVisible('.taman'),'back where it was opened');await p.evaluate("nightWard.open('mei',true)");ok(await p.evaluate('caseFile.run.at')===1,'carries on');
   const raw=JSON.parse(await p.evaluate("localStorage.getItem('dengue-learn')"));ok(Object.keys(raw).every(k=>/^(v|cards|done|read|look|streak|nights|kin|kb|files)$/.test(k))&&raw.files.length===13,'only finished files are saved');
