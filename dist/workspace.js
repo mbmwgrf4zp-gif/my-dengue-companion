@@ -193,10 +193,10 @@ box.style.setProperty('--ring','url("data:image/svg+xml,'+encodeURIComponent('<s
   ['Warning signs','',at(0,3),'warn',6,'w'],['Dengue tests','Rapid test and initial investigations','bedPages.open(\'rdt\')','kit',7,'w'],
   ['Fluid volume','Bolus and rate','tool(1)','bag',1,'xl'],['Ultrasound','Tap what you see','pocus.open()','',3,'pic'],['Chest X-ray','Tap what you see','cxr.open()','',3,'pic'],
   ['HCT change','Leak or bleed','tool(2)','hct',1,'w'],['Blood products','Cells, plasma','tool(7)','blood',1,'w'],
-  ['Pulse pressure','',at(0,0),'pp',3,'w'],['Perfusion','',at(0,2),'finger',3],['PPV / SVV','',at(6,3),'ppv',3],
-  ['Urine output','','tool(3)','jug',1,'t'],['Flow change','After a leg raise or fluid',at(6,4),'flow',3,'w'],['Lines','Lines and tubes','bedPages.open(\'lines\')','body',1,'t'],['In and out','Fluid accumulation','roundsGuide.show(8)','io',1],['Stop IV?','Reduce or stop IV?','roundsGuide.show(1)','tap',1],
+  ['Pulse pressure','',at(0,0),'pp',3,'w'],['Perfusion','',at(0,2),'finger',3],
+  ['Urine output','','tool(3)','jug',1,'t'],['Lines','Lines and tubes','bedPages.open(\'lines\')','body',1,'t'],['In and out','Fluid accumulation','roundsGuide.show(8)','io',1],['Stop IV?','Reduce or stop IV?','roundsGuide.show(1)','tap',1],
   ['Lactate','',at(6,1),'lac',2],['P/F ratio','',at(6,0),'lung',2],['Vent','Driving pressure',at(6,2),'vent',2],['ROX','For HFNC','roundsGuide.show(9)','rox',2],['HACOR','For NIV','roundsGuide.show(10)','mask',2],
-  ['AKI','Stage, KDIGO','roundsGuide.show(11)','kidney',5],['DIC','Score, ISTH','roundsGuide.show(13)','clot',5],['HLH','Screen, HScore','tool(4)','cell',5],['IAP','Intra-abdominal pressure','roundsGuide.show(12)','belly',5],['Heart, brain','Signs to act on','bedPages.open(\'signs\')','ecg',5,'s two'],
+  ['AKI','Stage, KDIGO','roundsGuide.show(11)','kidney',5],['DIC','Score, ISTH','roundsGuide.show(13)','clot',5],['HLH','Screen, HScore','tool(4)','cell',5],['Heart, brain','Signs to act on','bedPages.open(\'signs\')','ecg',5,'s two'],
   ['Call doctor?','Numbers on the monitoring chart','ward.open()','phone',4,'s two'],['Go home?','Discharge checks','tool(5)','home',4]]
  // Everything that is read rather than calculated. Shown on "Bleeding or other problems".
  const ref=(...ks)=>ks.map(k=>[refs[k][0],"openReference('@"+k+"')"])

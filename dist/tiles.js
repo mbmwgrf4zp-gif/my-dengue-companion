@@ -1,7 +1,5 @@
 // Pictures for the Tools and Medications tiles, High-risk patients, and Heart and brain signs (owner's decision, 30 Dec 2026).
 // Drawings only. No tile shows a number: a limit printed large could be read as the patient's result.
-// Blurring 26 panes costs real work, so the glass is only switched on where the phone says it has the room.
-try{const n=navigator;if((n.deviceMemory||4)>=4&&(n.hardwareConcurrency||4)>=4)document.documentElement.classList.add('frostOk')}catch{}
 const tiles=(()=>{
  const cy='#7cc7f2',ye='#e8c86c',re='#d6455a',sk='#f2bda8',gr='#59c9a5',vi='#b79be8',dk='#0a2430'
  const svg=(x,box='0 0 48 40',cls='')=>'<svg class="ico art'+(cls?' '+cls:'')+'" viewBox="'+box+'" aria-hidden="true">'+x+'</svg>'

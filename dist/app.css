@@ -653,7 +653,7 @@ body:has(dialog:modal),body.docked{overflow:hidden}
 .gateEnd.two{grid-template-columns:1fr 1fr}.gateEnd .newOne{background:var(--rose);color:var(--ink);box-shadow:0 5px 0 var(--under);margin-bottom:5px}.gateEnd.two .shockNow{grid-column:1/-1;margin-top:4px}
 
 /* ---- Coloured tool and medicine cards, and Cik Aedes at the calculators ---- */
-:root{--tint1:#0f5f6b;--tint2:#312f38;--tint3:#236b75;--tint4:#2b2c2e}
+:root{--tint1:#14414f;--tint2:#242a33;--tint3:#1b5a60;--tint4:#272b31}
 :is(#matches,#mdList .medPair) :is(.tint1,.tint2,.tint3,.tint4){display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;text-align:left;color:#fff;border:0;padding:7px 10px!important;min-height:56px;font-size:15px;font-weight:650;line-height:1.2}
 #matches .tint1,#mdList .tint1{background:var(--tint1)!important;box-shadow:0 4px 0 #0f1516}#matches .tint2,#mdList .tint2{background:var(--tint2)!important;box-shadow:0 4px 0 #1e1d23}#matches .tint3,#mdList .tint3{background:var(--tint3)!important;box-shadow:0 4px 0 #181b1e}#mdList .tint4{background:var(--tint4)!important;box-shadow:0 4px 0 #1a1b1d}
 :is(#matches,#mdList) [class*=tint] span{min-width:0}#matches [class*=tint] small{color:#edf0f4!important}
@@ -1200,10 +1200,10 @@ body.stillAir :is(.bug,.bug *,.mateBug,.mateBug *,.hubWing,.breath,.wing,.drop,.
 @media(min-width:360px) and (max-width:679px){#welcome:not(.again) .vessel.tall{top:-18px;height:calc(100% + 24px)}}
 #learnV3 #qBox .learnAnswer small{display:block;margin-top:3px;font-size:15px;font-weight:500;line-height:1.4}
 /* Tools: picture tiles, all 28 on one screen. The row height follows the screen, so nothing scrolls from 740 px up. */
-:root{--tint5:#6b3b72}.ico.art{width:auto;stroke:#fff;stroke-width:2.2}.ico.art.thick{stroke-width:3}
+:root{--tint5:#1d3a63}.ico.art{width:auto;stroke:#fff;stroke-width:2.2}.ico.art.thick{stroke-width:3}
 #matches#matches{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(44px,calc((100dvh - 224px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/11),76px);gap:7px}
 #matches#matches .tile{position:relative;display:block;width:auto;min-width:0;min-height:0;height:100%;margin:0;padding:0!important;border:0;border-radius:15px;overflow:hidden;color:#fff;font-size:14px;font-weight:680;line-height:1.08;letter-spacing:-.015em;text-align:center;background:var(--tone)!important;box-shadow:none}
-#matches .tone1{--tone:var(--tint1)}#matches .tone2{--tone:var(--tint2)}#matches .tone3{--tone:var(--tint3)}#matches .tone4{--tone:var(--tint4)}#matches .tone5{--tone:var(--tint5)}#matches .tone6{--tone:#a51d36}#matches .tone7{--tone:#29323c}
+#matches .tone1{--tone:var(--tint1)}#matches .tone2{--tone:var(--tint2)}#matches .tone3{--tone:var(--tint3)}#matches .tone4{--tone:var(--tint4)}#matches .tone5{--tone:var(--tint5)}#matches .tone6{--tone:#a51d36}#matches .tone7{--tone:#222831}
 #matches#matches .tile:is(.w,.pic){grid-column:span 2}#matches#matches .tile.t{grid-row:span 2}#matches#matches .tile.xl{grid-column:span 2;grid-row:span 2;border-radius:22px}
 #matches#matches .tile .ico{position:absolute;left:0;width:100%;top:5px;height:calc(100% - 28px);max-height:36px}#matches#matches .tile span{position:absolute;inset:auto 3px 6px;width:auto;padding:0;background:none}
 #matches#matches .tile.t .ico{top:9px;height:calc(100% - 50px);max-height:84px}#matches#matches .tile.t span{bottom:9px}
@@ -1212,26 +1212,11 @@ body.stillAir :is(.bug,.bug *,.mateBug,.mateBug *,.hubWing,.breath,.wing,.drop,.
 #matches#matches .tile.pic{font-size:16px;text-align:left;background:#09090b!important}#matches#matches .tile.pic span{z-index:1;inset:0;padding:0 13px;display:flex;align-items:center;background:linear-gradient(90deg,#0b101cee 38%,#0b101c00 80%)}
 #matches .tile.pic::before{background-position:50% 24%}#matches .tile.pic[onclick^=pocus]::before{background-position:30px -22px;background-size:500% auto;background-repeat:no-repeat}
 #matches#matches .tile:active{filter:brightness(1.2)}
-#library:has(#matches){background:#0c0d10 url(tools-bg.webp) 50% 20%/cover}
-#matches#matches .tile{background:rgba(255,255,255,.055)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.085)!important}
-#matches#matches .tile.tone6{background:rgba(190,24,60,.38)!important;box-shadow:inset 0 0 0 1px rgba(255,120,140,.38)!important}
-#matches#matches .tile.pic{background:#09090b!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)!important}
-/* Real glass only where the phone can afford it, and never when the reader asks for less transparency. */
-@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
- html.frostOk #matches#matches .tile{-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25)}}
-@media(prefers-reduced-transparency:reduce){#library:has(#matches){background:#0c0d10}
- html.frostOk #matches#matches .tile,#matches#matches .tile{-webkit-backdrop-filter:none;backdrop-filter:none;background:#22252b!important}
- #matches#matches .tile.tone6{background:#8c1530!important}}
+/* Flat near-black in the CPG's own colours, as the Learn page uses them (owner, 2 Jan 2027). No backdrop, no glass. */
+#library:has(#matches){background:var(--page)}
+#matches#matches .tile.pic{background:#09090b!important}
+#medPanel:has(#mdList){background:var(--page)}
 /* Meds in the same dark glass as Tools, over the same backdrop from a different part of the picture. */
-#medPanel:has(#mdList){background:#0c0d10 url(tools-bg.webp) 50% 72%/cover}
-#medPanel #mdList :is(.tint1,.tint2,.tint3,.tint4),#medPanel .mdShock{background:rgba(255,255,255,.055)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.085)!important}
-#medPanel .mdShock{background:rgba(255,255,255,.1)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)!important}
-#medPanel #mdList .mdAvoid{background:rgba(190,24,60,.38)!important;box-shadow:inset 0 0 0 1px rgba(255,120,140,.38)!important}
-@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
- html.frostOk #medPanel #mdList :is(.tint1,.tint2,.tint3,.tint4),html.frostOk #medPanel .mdShock,html.frostOk #medPanel #mdList .mdAvoid{-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25)}}
-@media(prefers-reduced-transparency:reduce){#medPanel:has(#mdList){background:#0c0d10}
- #medPanel #mdList :is(.tint1,.tint2,.tint3,.tint4),#medPanel .mdShock{-webkit-backdrop-filter:none;backdrop-filter:none;background:#22252b!important}
- #medPanel #mdList .mdAvoid{background:#8c1530!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
 
 
 @media(max-width:359px){#matches#matches .tile{font-size:13px;letter-spacing:-.03em}#matches#matches .tile.w{font-size:14px}#matches#matches .tile.w span{inset:0 42% 0 9px}#matches#matches .tile.w .ico{width:38%;right:7px}#matches#matches .tile.xl{font-size:19px}#matches#matches .tile.xl span{inset:9px 36% auto 10px}#matches#matches .tile.xl .ico{width:34%}#matches#matches .tile.xl small{font-size:13px;margin-top:3px}#matches#matches .tile.pic{font-size:14.5px}#matches#matches .tile.pic span{padding-left:10px}}
@@ -1298,18 +1283,7 @@ body.tooled #rgResult:has(+.resScale){min-height:0;padding-right:18px}
 /* Tools: four tiles that keep moving (owner's decision, 31 Dec 2026). Each shows what the tool is about, never a patient's result. At rest, and for anyone who asks for less motion, they are the still pictures. */
 .mvDrop,.mvPee,.mvFade{opacity:0}
 /* Apple set, 1 Jan 2027: every loop shows what the tool measures, and stops with reduced motion or while shock is managed. */
-@media(prefers-reduced-motion:no-preference){body:not(.stillAir) #matches .tile :is(.mvRiseS,.mvSink,.mvHold,.mvTravel,.mvPulse,.mvBlanch,.mvFade,.mvTrace){animation:5s ease-in-out infinite}
-body:not(.stillAir) #matches .tile .mvRiseS{animation-name:mvRiseS}body:not(.stillAir) #matches .tile .mvSink{animation-name:mvSink}
-body:not(.stillAir) #matches .tile .mvHold{animation-name:mvHold;transform-origin:24px 24px}body:not(.stillAir) #matches .tile .mvTravel{animation-name:mvTravel}
-body:not(.stillAir) #matches .tile .mvPulse{animation-name:mvPulse;transform-box:fill-box;transform-origin:50% 50%}
-body:not(.stillAir) #matches .tile .mvPulse.p2{animation-delay:.5s}body:not(.stillAir) #matches .tile .mvPulse.p3{animation-delay:1s}
-body:not(.stillAir) #matches .tile .mvBlanch{animation-name:mvBlanch}body:not(.stillAir) #matches .tile .mvFade{animation-name:mvFade}
-body:not(.stillAir) #matches .tile .mvTrace{animation-name:mvTrace;stroke-dasharray:150;animation-timing-function:ease-out}
-body:not(.stillAir) #matches .tile :is(.mvBreathe,.mvDrop2,.mvSqueeze,.mvRing){animation:5s ease-in-out infinite}
-body:not(.stillAir) #matches .tile .mvBreathe{animation-name:mvBreathe;transform-box:fill-box;transform-origin:50% 90%}
-body:not(.stillAir) #matches .tile .mvDrop2{animation-name:mvDrop2}
-body:not(.stillAir) #matches .tile .mvSqueeze{animation-name:mvSqueeze}
-body:not(.stillAir) #matches .tile .mvRing{animation-name:mvRing;transform-box:fill-box;transform-origin:50% 50%}}
+/* Owner's decision, 2 Jan 2027: on Tools only the fluid bag and the urine jug move. The rest of the tiles are still. */
 @keyframes mvBreathe{0%,100%{transform:scale(1)}46%{transform:scale(1.1)}}
 @keyframes mvDrop2{0%,24%{transform:translateY(-4px);opacity:0}40%{opacity:1}80%{transform:translateY(3px);opacity:1}100%{transform:translateY(5px);opacity:0}}
 @keyframes mvSqueeze{0%,100%{transform:none}50%{transform:scaleX(1.5)}}
@@ -1322,8 +1296,13 @@ body:not(.stillAir) #matches .tile .mvRing{animation-name:mvRing;transform-box:f
 @keyframes mvBlanch{0%,14%{opacity:0}30%,52%{opacity:1}74%,100%{opacity:0}}
 @keyframes mvFade{0%,20%{opacity:0}44%,92%{opacity:1}100%{opacity:0}}
 @keyframes mvTrace{0%,6%{stroke-dashoffset:150}62%,100%{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:no-preference){body:not(.stillAir) #matches .tile :is(.mvLevel,.mvFill,.mvNeedle,.mvBeat,.mvDrop,.mvPee){animation:5s ease-in-out infinite;will-change:transform}
-body:not(.stillAir) #matches .tile .mvLevel{animation-name:mvLevel}body:not(.stillAir) #matches .tile .mvFill{animation-name:mvFill}body:not(.stillAir) #matches .tile .mvNeedle{animation-name:mvNeedle;transform-origin:24px 31px}body:not(.stillAir) #matches .tile .mvBeat{animation:mvBeat 2.4s ease-in-out infinite;transform-origin:24px 24px}body:not(.stillAir) #matches .tile .mvDrop{animation:mvDrop 1s ease-in infinite}body:not(.stillAir) #matches .tile .mvPee{animation:mvPee 1s ease-in infinite}body:not(.stillAir) #matches .tile .mvLine{stroke-dasharray:4 40}}
+/* Owner's decision, 2 Jan 2027: only the fluid bag and the urine jug move. Fluid volume is the one xl tile,
+   so scoping the drip to it leaves the blood drop on Blood products still. */
+@media(prefers-reduced-motion:no-preference){body:not(.stillAir) #matches .choice:is(.xl,.t) :is(.mvLevel,.mvFill,.mvDrop,.mvPee){animation:5s ease-in-out infinite;will-change:transform}
+body:not(.stillAir) #matches .choice.xl .mvLevel{animation-name:mvLevel}
+body:not(.stillAir) #matches .choice.xl .mvDrop{animation-name:mvDrop}
+body:not(.stillAir) #matches .choice.t .mvFill{animation-name:mvFill}
+body:not(.stillAir) #matches .choice.t .mvPee{animation-name:mvPee}}
 @keyframes mvLevel{0%{transform:none}72%{transform:translateY(28px)}88%,100%{transform:none}}@keyframes mvFill{0%{transform:translateY(27px)}78%,94%{transform:none}100%{transform:translateY(27px)}}@keyframes mvNeedle{0%{transform:none}18%,30%{transform:rotate(-42deg)}66%,78%{transform:rotate(92deg)}100%{transform:none}}@keyframes mvBeat{0%,40%,100%{transform:none}20%{transform:scale(1.13)}}@keyframes mvDrop{0%{transform:none;opacity:0}15%,75%{opacity:1}100%{transform:translateY(20px);opacity:0}}@keyframes mvPee{0%{transform:translateY(-6px);opacity:0}20%{opacity:1}100%{transform:translateY(24px);opacity:0}}
 /* Medications: Shock, Avoid, Bleeding and Overload keep moving on the first page only. On a drug's own page the same pictures are still, so nothing moves beside a dose (owner's decision, 31 Dec 2026). */
 @media(prefers-reduced-motion:no-preference){body:not(.stillAir) #medPanel .mdGrid :is(.mvPush,.mvStrike,.mvRise){animation:5s ease-in-out infinite;will-change:transform}

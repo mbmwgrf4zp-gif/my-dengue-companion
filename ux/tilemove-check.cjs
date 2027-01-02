@@ -4,10 +4,9 @@ const {chromium}=require(process.env.PLAYWRIGHT||'playwright'),path=require('pat
  const b=await chromium.launch(),err=[],open=async(o={})=>{const p=await(await b.newContext({viewport:{width:390,height:844},...o})).newPage();p.on('pageerror',e=>err.push(e.message));await p.goto('file://'+path.join(__dirname,'../dist/index.html'));await p.evaluate('gate.look();libraryOpen()');await p.waitForTimeout(250);return p}
  const live=p=>p.evaluate(()=>document.getAnimations().filter(a=>a.effect.target?.closest?.('#matches')&&a.playState==='running').map(a=>[a.effect.target.closest('.tile').querySelector('span').textContent,a.animationName,a.effect.getTiming().iterations,a.effect.getTiming().duration]))
  let p=await open(),l=await live(p);const names=[...new Set(l.map(x=>x[0].replace(/Bolus.*/,'').trim()))].sort()
- // Since the Apple set (owner, 1 Jan 2027) every tool that has something to show keeps moving, gently, on this page only.
- assert.deepEqual(names,["AKI","Blood products","Call doctor?","DIC","Dengue tests","Flow change","Fluid volume","Go home?","HACOR","HCT change","HLH","Heart, brain","IAP","In and out","Lactate","Lines","P/F ratio","PPV / SVV","Perfusion","Pulse pressure","ROX","Stop IV?","Urine output","Vent","Warning signs"]);assert(l.every(x=>x[2]===Infinity),'keeps moving')
- // The triangle beats slowly and never flashes: under one beat in two seconds, and it stays visible.
- assert(l.find(x=>x[1]==='mvBeat')[3]>=2000);const op=await p.evaluate(async()=>{let m=1;for(let i=0;i<25;i++){m=Math.min(m,+getComputedStyle(document.querySelector('.mvBeat')).opacity);await new Promise(r=>setTimeout(r,60))}return m});assert.equal(op,1)
+// Owner's decision, 2 Jan 2027: only the fluid bag and the urine jug move on Tools. Nothing else does, so the
+// slow-beat and opacity checks on the warning triangle are gone with it.
+ assert.deepEqual(names,["Fluid volume","Urine output"])
  // Movement stays inside the tile, never pushes the page, and the tiles still work.
  const box=()=>p.evaluate(()=>[...document.querySelectorAll('#matches .tile')].map(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round).join()}).join(' ')),a=await box();for(let i=0;i<8;i++){await p.waitForTimeout(300);assert.equal(await box(),a)}
  await p.click('#matches >> text=ROX');await p.waitForTimeout(150);assert.deepEqual(await live(p),[],'rests when Tools is closed');await p.context().close()

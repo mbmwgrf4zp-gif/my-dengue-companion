@@ -2,7 +2,7 @@
 // It reads the pathway the doctor is in. It decides nothing, stores nothing, and goes with New patient.
 const care=(()=>{
  const ever={shock:false,bleed:false}
- const kind=k=>{const x=k.replace('@','')
+ const kind=k=>{const x=String(k||'').replace('@','')   // a missing key means no status, not a thrown error
   return /^(cStage|c(First|Second|Third|Hct|Repeat|Initial|Monitor|Pending|Continue|Better|Colloid))$/.test(x)?'Compensated shock':/^(dStage|d(First|Second|Hct|Initial|Monitor|Pending|Continue|Better))$/.test(x)?'Decompensated shock':/^(mechanism|loss|distribution|pump|obstruction|mixed|noBase)$/.test(x)?'Persistent or recurrent shock':x==='major'?'Major bleeding':x==='occult'?'Possible significant bleeding':x==='bleeding'?'Suspected bleeding':x==='bloodReview'?'Bleeding review':''}
  // The latest pathway reached, not the first one chosen.
  function now(){
