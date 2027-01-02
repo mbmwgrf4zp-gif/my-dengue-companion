@@ -153,7 +153,10 @@ const play=(()=>{
  const figure=g=>'<img class="kinPic" src="cpg-'+g+'.webp" alt="From the CPG: '+learnV3.figure(g)+'">'
  const vial=(s,big='')=>{const l=level(s[0]);return '<svg class="vial'+big+'" viewBox="0 0 44 70" aria-hidden="true"><path d="M9 14h26v42a13 13 0 0 1-26 0z" class="glass"/><g clip-path="url(#vialClip)"><rect class="'+(l.name==='Fading'?'pale':'full')+'" x="9" width="26" height="55" y="'+(69-l.fill*53).toFixed(1)+'"/></g><rect x="6" y="6" width="32" height="8" rx="3" class="cap"/></svg>'}
  const clip='<svg class="defs" aria-hidden="true"><clipPath id="vialClip"><path d="M9 14h26v42a13 13 0 0 1-26 0z"/></clipPath></svg>'
- const saved=()=>'<p class="learnNote">'+(canSave?'Your learning progress is saved on this device only. No patient information is kept.':'This browser cannot save progress, so it will be lost when you close the page.')+'</p>'
+ // quiet: say nothing when progress is being kept, which the end of every case file already says.
+ // The warning when it cannot be kept is always shown, because the learner would otherwise lose work.
+ const saved=quiet=>canSave?(quiet?'':'<p class="learnNote">Your learning progress is saved on this device only. No patient information is kept.</p>')
+  :'<p class="learnNote">This browser cannot save progress, so it will be lost when you close the page.</p>'
  function finish(){
   const ok=run.marks.filter(Boolean).length,n=run.n,missed=[...new Set(run.missed)],hers=missed.length&&!run.p?.grave&&!missed.some(id=>quiet(cardBeat(id)))
   const met=[...new Set((run.p?run.p.beats.flatMap(b=>[].concat(b.c)):run.deck)  .map(sec))].map(k=>sections.find(s=>s[0]===k))

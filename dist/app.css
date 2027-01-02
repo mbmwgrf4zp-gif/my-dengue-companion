@@ -1429,3 +1429,17 @@ mark{background:none;color:var(--tk,#c1cfdd);font-weight:700}mark.tk-g{color:#8f
 .arranging>*:not(.arrangePick){outline:2px dashed #ffffff4d;outline-offset:-3px}
 .arrangePick{outline:3px solid #3ddc97!important;outline-offset:-3px;transform:scale(.95)}
 @media (prefers-reduced-motion:reduce){.arrangePick{transform:none}}
+
+/* The Training page: one card holds the family count and the next bed, and the quiz reads as its own
+   thing, a short stack of cards (owner's decisions, 2 Jan 2027). */
+#learnV3 .kinHead.nextIn{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
+#learnV3 .kinHead.nextIn>span{min-width:0}
+#learnV3 .nextGo{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;width:100%;margin:2px 0 0;padding:10px 12px;border:0;border-radius:14px;background:var(--tint1);color:#fff;text-align:left}
+#learnV3 .nextGo>span:first-child{display:flex;align-items:baseline;gap:8px;min-width:0}
+#learnV3 .nextGo small{color:#cfe8ee;font-size:13.5px;font-weight:600;letter-spacing:.01em}
+#learnV3 .nextGo b{font-size:19px}
+#learnV3 .nextGo .nextWho{grid-column:1;color:#cfe8ee;font-size:13.5px}
+#learnV3 .nextGo i{grid-row:1/-1;grid-column:2;font-size:26px;font-style:normal;opacity:.85}
+#learnV3 .quizMe{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;margin-top:22px!important;padding:14px 16px!important;border:0!important;border-radius:18px!important;background:#1b5a60!important;color:#fff!important;box-shadow:0 -5px 0 -1px #2d7c83,0 -10px 0 -2px #3f9aa8}
+#learnV3 .quizMe b{font-size:18px}
+#learnV3 .quizMe small{color:#cfe8ee!important;font-size:14px}

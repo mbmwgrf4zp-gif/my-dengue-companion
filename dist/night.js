@@ -50,7 +50,7 @@ const nightWard=(()=>{
  const lesson=(x,head,say)=>'<section class="nwCard'+(x.real?' nwReal':'')+'">'+(x.real?'<b class="nwTag">Mortality learning point</b>':'')+'<h4>'+head+'</h4><p>'+say+'</p>'+(x.real?'<h5>This has happened</h5>'+x.real.map(([t,n,u])=>'<p>'+t+' <a target="_blank" rel="noopener noreferrer" href="'+u+'">'+n+'&nbsp;↗</a></p>').join('')+'<small>Published deaths, not from the CPG or a hospital review. They shaped this story, not the treatment.</small>':'')+'</section>'
  const btn=(js,label,cls='')=>'<button type="button"'+(cls?' class="'+cls+'"':'')+' onclick="nightWard.'+js+'">'+label+'</button>'
  const cite=p=>'<a class="cite" target="_blank" rel="noopener" href="./cpg-2026.pdf#page='+(p+22)+'">CPG p. '+p+' ↗</a>'
- const limitList=()=>'<details class="nwLimits"><summary>When the chart says to call</summary><ul>'+limits.map(l=>'<li>'+l[0]+'</li>').join('')+'</ul><p>Printed in red as well: pale or mottled skin, CRT over 3 seconds, cold hands, weak pulse. '+cite(113)+'</p><p>Not on the chart’s list, but reasons to call as well: '+more.map(l=>small(l[0])+' '+cite(l[3])).join(', ')+'</p></details>'
+
 
  // ---- the chart ----
  const H=152
@@ -100,18 +100,20 @@ const nightWard=(()=>{
   const spots=every.map(x=>{const st=state(x);return {id:x.id,bed:x.bed,lvl:lvl(x),state:st,say:'Difficulty '+lvl(x)+' of 4. '+said[st]+(st==='out'?'':'. '+kin.of(x.id).who),js:'nightWard.'+(st==='out'?'start':st==='loose'||st==='rattle'?'open':'meet')+"('"+x.id+"')"}})
   const tally=taman.places.map(p=>[p.beds.filter(id=>held(by(id))).length,p.beds.length])
   const asLine=line(spots,next)
-  return '<div class="learnPage practisePage nwPage pathPage"><section class="kinHead">'+cik.bug(n===kin.all.length?'furious':n?'caught':'smug')+'<span><b>'+kin.says(n)+'</b><small>Caught: '+n+' of '+kin.all.length+'</small></span></section>'+ // Loose and rattling ones are met on the road itself, from their own bed (owner's decision, 31 Dec 2026).
+  // One card carries the family count and the next bed, instead of a card and a hero (owner, 2 Jan 2027).
+ return '<div class="learnPage practisePage nwPage pathPage"><section class="kinHead'+(next?' nextIn':'')+'">'+cik.bug(n===kin.all.length?'furious':n?'caught':'smug')+'<span><b>'+kin.says(n)+'</b><small>Caught: '+n+' of '+kin.all.length+'</small></span>'+
+  (next?'<button type="button" class="nextGo nextBed" onclick="nightWard.start(\''+next.id+'\')"><span><small>'+(lost(next)?'She got away. Try again':n?'Next patient':'Start here')+'</small><b>Bed '+next.bed+'</b></span><span class="nextWho">'+(next.tag?next.tag+'. ':'')+next.age+' years, day '+next.day+' of dengue. About '+(next.nodes?4:3)+' minutes.</span><i aria-hidden="true">\u203a</i></button>':'')+'</section>'+ // Loose and rattling ones are met on the road itself, from their own bed (owner's decision, 31 Dec 2026).
 
    (half?'<button type="button" class="practiseRow carry" onclick="play.resume()"><span>Carry on<small>'+half.title+'</small></span></button>':'')+
-   (next?'<button type="button" class="hero nextBed" onclick="nightWard.start(\''+next.id+'\')"><small>'+(lost(next)?'She got away. Try again':n?'Next patient':'Start here')+'</small><b>Bed '+next.bed+'</b><span>'+(next.tag?next.tag+'. ':'')+next.age+' years, day '+next.day+' of dengue. About '+(next.nodes?4:3)+' minutes.</span></button>':
-    '<section class="nwCard"><h4>Every patient passed</h4><p>Play any bed again, or open a case file from any place on the road.</p></section>')+
+   (next?'':
+   '<section class="nwCard"><h4>Every patient passed</h4><p>Play any bed again, or open a case file from any place on the road.</p></section>')+
    '<div class="tmSwitch" role="group" aria-label="Show the road as">'+['Map','List'].map((t,i)=>'<button type="button" aria-pressed="'+(asList===!!i)+'" onclick="nightWard.view('+!!i+')">'+t+'</button>').join('')+'</div>'+
    (asList?asLine:taman.draw(spots,tally,next?.id,n===kin.all.length))+'<p class="tmKey">'+taman.drops(1)+' easier, '+taman.drops(4)+' harder. Tap '+(asList?'a place':'a building')+' to see its CPG pages and case files.</p>'+
    '<button type="button" class="quizMe" onclick="play.quick()"><b>Just quiz me</b><small>6 questions, 1 minute'+(play.dues()?'. '+play.dues()+' to review':'')+'</small></button>'+
    '<details class="mapList"><summary>Patient stories</summary>'+
    levels.map((t,i)=>{const old=patients.filter(p=>stories[i].includes(p.g)),read=old.filter(p=>play.told(p.id)).length
     return '<details class="nwOld"><summary>'+t+'<span>'+read+' of '+old.length+'</span></summary>'+old.map(p=>'<button type="button" onclick="play.start(\''+p.id+'\')"><span>'+p.title+'<small>'+p.name+'</small></span><b>'+(play.told(p.id)?'Done':'')+'</b></button>').join('')+'</details>'}).join('')+'</details>'+
-   '<section class="nwCard"><h4>To catch one</h4><p>Pass the night shift: catch it early, treat by the CPG, and hand over well. Then close the case file. There is no timer.</p></section>'+limitList()+'<p class="learnNote">All patients are fictional and every response is simulated. Passing a bed is practice, not proof of competence.</p>'+play.saved()+'</div>'
+   play.saved(true)+'</div>'
  }
  // The same road as a rail line: every case by name, with how much of the CPG each place has covered.
  let asList=false
