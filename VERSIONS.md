@@ -161,4 +161,5 @@
 - 2.74: the public health debrief carries the duty to notify a dengue death, labelled as printed in the 3rd edition of the CPG and in hospital policy, not in the 4th.
 - 2.75: the chart marks and the teaching chart's figures carry a pale halo, so they stay visible in a browser that recolours the Learn pages to dark against their wishes. New test: ux/forcedark-check.cjs.
 - 2.76: each pin on the road draws its own pale disc, so the fourteen Aedes are still there in a browser that recolours the Learn pages to dark. ux/forcedark-check.cjs now holds the map too.
+- 2.77: the Tools and Medications tiles can be put in your own order. Tap the rearrange button beside the heading, tap a tile, tap where it goes. Reset order puts it back. Kept on that device only, in dengue-order.
 - Next small fixes are 2.13.1 and so on. A larger change is 3.0.

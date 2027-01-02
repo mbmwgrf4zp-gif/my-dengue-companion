@@ -1415,3 +1415,17 @@ mark{background:none;color:var(--tk,#c1cfdd);font-weight:700}mark.tk-g{color:#8f
 .placeShut small{display:block;margin-top:.15rem;font-size:.82rem;color:var(--field)}
 @media(max-width:360px){.pvFind{grid-template-columns:1fr}}
 .cfDbf .cfMl{margin:.4rem 0 0;padding:.45rem .6rem;border-radius:10px;background:var(--calm,rgba(128,128,128,.08));font-size:.95rem}
+
+/* Rearranging the Tools and Medications tiles (owner's decision, 2 Jan 2027). A grid holding a custom
+   order packs densely, because tiles are different widths and a free order would otherwise leave holes. */
+.isArranged{grid-auto-flow:dense}
+.arrangeGo{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-inline-start:8px;padding:0;border:0;border-radius:10px;background:#ffffff1a;color:inherit;vertical-align:middle}
+.arrangeGo:hover{background:#ffffff2e}
+.arrangeBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;padding:9px 11px;border-radius:14px;background:#ffffff14;font-size:14px}
+.arrangeBar span{flex:1 1 9em;min-width:0}
+.arrangeBar button{padding:7px 13px;border:0;border-radius:9px;background:#ffffff26;color:inherit;font:inherit;font-weight:600}
+.arrangeBar .arrangeDone{background:#0f5a4e;color:#fff}
+.arranging>*{cursor:move}
+.arranging>*:not(.arrangePick){outline:2px dashed #ffffff4d;outline-offset:-3px}
+.arrangePick{outline:3px solid #3ddc97!important;outline-offset:-3px;transform:scale(.95)}
+@media (prefers-reduced-motion:reduce){.arrangePick{transform:none}}
