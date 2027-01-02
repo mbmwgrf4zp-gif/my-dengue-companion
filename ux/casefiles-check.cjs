@@ -6,7 +6,7 @@ const C=new Function(fs.readFileSync(path.join(D,'casedata.js'),'utf8')+';return
 const {chromium}=require(process.env.PLAYWRIGHT)
 // Sums worked out again here, each from the page named.
 // 1 Jan 2027: scenes were added to every file, so the scene numbers moved. Every value below is unchanged; only which scene it belongs to has.
-const sums={razif:{2:(48-40)/40*100,3:(122-70)-(110-72)},hidayah:{3:(42-35)/35*100},mariam:{5:90*24+50*50},lim:{3:(i=>i+.4*(92-i))(50+.91*13)},salmah:{8:10*64},kumar:{3:40+20+50,6:2900+1300+300},vincent:{5:(53-50)/50*100},rajan:{5:88/.8/34,6:1+3+2+4+2},amir:{5:10*1.8}}
+const sums={razif:{2:(48-40)/40*100,3:(122-70)-(110-72)},hidayah:{3:(42-35)/35*100},mariam:{5:90*24+50*50},lim:{3:(i=>i+.4*(92-i))(50+.91*13)},salmah:{6:10*64},kumar:{3:40+20+50,5:2900+1300+300},vincent:{5:(53-50)/50*100},rajan:{5:88/.8/34,7:1+3+2+4+2},amir:{5:10*1.8}}
 ;(async()=>{
  ok(Object.keys(C).length===13,'13 files');const used=new Set(),names=new Set();let longest=0,ones=0
  for(const [id,c] of Object.entries(C)){
@@ -19,7 +19,10 @@ const sums={razif:{2:(48-40)/40*100,3:(122-70)-(110-72)},hidayah:{3:(42-35)/35*1
    // in 2.30 and it cost real teaching text. Only the floor stays, to catch an explanation that was left empty.
    ok(s.p.length&&s.why.length>30,w+' length '+s.s.length+' '+s.why.length)
    for(const g of [s.pic,s.after])ok(!g||fs.existsSync(path.join(D,'cpg-'+g+'.webp')),w+' '+g)
-   ok(!/[–—]|\bdopamine|sodium bicarb/i.test(JSON.stringify([s.w,s.s,s.q,s.why,s.a,s.f,s.no,s.yes])),w+' wording')
+   // 2 Jan 2027, owner's decision: dopamine and sodium bicarbonate are clinical decisions, not banned words.
+   // The ban was invented here in 2.30 and never asked for. It contradicted the rest of the app, which teaches
+   // both, and it cost a correct scene on the pH 7.20 threshold. Only the dash check remains; that one is style.
+   ok(!/[–—]/.test(JSON.stringify([s.w,s.s,s.q,s.why,s.a,s.f,s.no,s.yes])),w+' wording')
    if(s.k==='num'){const v=sums[id]?.[i+1];ok(v!==undefined&&v>=(s.lo??s.a-.01)&&v<=(s.hi??s.a+.01)&&s.a>=(s.lo??s.a)&&s.a<=(s.hi??s.a),w+' sum '+v+' '+s.a)}
    if(s.k==='one'){ok(s.a.length===3&&s.a.slice(1).every(o=>o.length===2&&o[1].length>15),w);const L=[s.a[0].length,...s.a.slice(1).map(o=>o[0].length)];ones++;longest+=L[0]===Math.max(...L)}
    if(s.k==='many')ok(s.yes.length>=3&&s.no.length===2+(s.no.length>2)&&s.no.every(o=>o.length===2),w)
