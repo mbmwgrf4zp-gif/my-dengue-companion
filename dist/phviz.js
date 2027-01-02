@@ -4,8 +4,15 @@
 const phViz=(()=>{
  // One fictional line list of 23 cases. Each bucket holds [passive, active]. The same 23 cases appear in both views.
  const band=['Day −7 to −1','Day 0 to 6','Day 7 to 13','Day 14 to 20','Day 21 to 27','Day 28 to 34','Day 35 to 41','Day 42 to 48']
- const byOnset=[[1,1],[3,4],[2,4],[2,2],[1,1],[1,0],[0,1],[0,0]]
- const byNotice=[[0,0],[3,2],[2,5],[2,3],[2,2],[1,0],[0,1],[0,0]]
+ // One fictional line list of 23 patients: [day symptoms started, day notified, how found].
+ // Both views are counted from this, so the two curves can never drift apart.
+ const list=[[-4,0,'P'],[1,5,'P'],[3,7,'P'],[5,9,'P'],[8,12,'P'],[11,15,'P'],[15,19,'P'],[18,22,'P'],[22,26,'P'],[29,33,'P'],
+  [-2,5,'A'],[0,5,'A'],[2,6,'A'],[4,6,'A'],[6,8,'A'],[7,9,'A'],[9,11,'A'],[10,12,'A'],[12,14,'A'],[14,16,'A'],[17,19,'A'],[24,26,'A'],[36,38,'A']]
+ const bandOf=d=>Math.max(0,Math.min(7,Math.floor((d+7)/7)))
+ const tally=which=>{const r=Array.from({length:8},()=>[0,0])
+  for(const c of list)r[bandOf(c[which])][c[2]==='A'?1:0]++
+  return r}
+ const byOnset=tally(0),byNotice=tally(1)
  const marks=[[1,'First case notified'],[1,'Second case notified'],[2,'Active case detection begins'],[2,'Breeding-site elimination and spraying'],[4,'Control widens to 400 m'],[5,'Repeat premises survey']]
  let view='onset'
 

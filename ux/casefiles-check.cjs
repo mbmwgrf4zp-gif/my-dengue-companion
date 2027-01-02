@@ -6,7 +6,7 @@ const C=new Function(fs.readFileSync(path.join(D,'casedata.js'),'utf8')+';return
 const {chromium}=require(process.env.PLAYWRIGHT)
 // Sums worked out again here, each from the page named.
 // 1 Jan 2027: scenes were added to every file, so the scene numbers moved. Every value below is unchanged; only which scene it belongs to has.
-const sums={razif:{2:(48-40)/40*100,3:(122-70)-(110-72)},hidayah:{3:(42-35)/35*100},mariam:{5:90*24+50*50},lim:{3:(i=>i+.4*(92-i))(50+.91*13)},salmah:{6:10*64},kumar:{3:40+20+50,5:2900+1300+300},vincent:{5:(53-50)/50*100},rajan:{5:88/.8/34,7:1+3+2+4+2},amir:{5:10*1.8}}
+const sums={razif:{2:(48-40)/40*100,3:(122-70)-(110-72)},hidayah:{3:(42-35)/35*100},mariam:{5:90*24+50*50},lim:{3:(i=>i+.4*(92-i))(50+.91*13)},salmah:{6:10*64},kumar:{3:40+20+50,5:2900+1300+300},vincent:{5:(53-50)/50*100},rajan:{5:88/.8/34,6:1+3+2+4+2},amir:{5:10*1.8}}
 ;(async()=>{
  ok(Object.keys(C).length===13,'13 files');const used=new Set(),names=new Set();let longest=0,ones=0
  for(const [id,c] of Object.entries(C)){
